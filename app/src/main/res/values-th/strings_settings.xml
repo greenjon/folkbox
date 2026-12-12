@@ -17,6 +17,7 @@
     <string name="settings_size_large">ใหญ่</string>
     <string name="settings_size_huge">ใหญ่มาก</string>
     <string name="settings_bottom_nav">แถบนำทางด้านล่าง</string>
+    <string name="settings_inbuilt_status_bar">แถบสถานะในตัว</string>
     <string name="settings_theme_scaling">การปรับขนาดธีม</string>
     <string name="settings_scaling_pixel_perfect">พิกเซลตรงตัว</string>
     <string name="settings_scaling_fill">เต็มจอ</string>

@@ -204,8 +204,14 @@ Settings set the colours and layout.
 - **Line Separator**: the lines between list rows: Auto, Off, or a
   thickness.
 - **Colours**: the colour picker for each colour (below).
-- *Font*, *Base Skin* and *Clear Backdrop* aren't available; a theme's
-  `.cfg` sets the font its skin uses.
+- **Font**: lists Rockbox's fonts by height (the number in each name is
+  its height in the theme's pixels). Choosing one makes it the theme's
+  menu font at once, and the list stays open so you can try sizes one
+  after another. A theme that names its own menu font in its skin
+  (Cupertino does) keeps it, as in Rockbox.
+- **Base Skin**: the theme's status bar skin (`.sbs`), or the *Inbuilt
+  Status Bar* made from the Status Bar and UI Viewport settings.
+- *Clear Backdrop* isn't available.
 
 ### Colours
 

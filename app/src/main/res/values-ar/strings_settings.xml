@@ -17,6 +17,7 @@
     <string name="settings_size_large">كبير</string>
     <string name="settings_size_huge">ضخم</string>
     <string name="settings_bottom_nav">التنقل في الأسفل</string>
+    <string name="settings_inbuilt_status_bar">شريط الحالة المدمج</string>
     <string name="settings_theme_scaling">تحجيم السمة</string>
     <string name="settings_scaling_pixel_perfect">دقة البكسل</string>
     <string name="settings_scaling_fill">ملء</string>

@@ -17,6 +17,7 @@
     <string name="settings_size_large">Suuri</string>
     <string name="settings_size_huge">Valtava</string>
     <string name="settings_bottom_nav">Navigointi alhaalla</string>
+    <string name="settings_inbuilt_status_bar">Sisäänrakennettu tilarivi</string>
     <string name="settings_theme_scaling">Teeman skaalaus</string>
     <string name="settings_scaling_pixel_perfect">Pikselintarkka</string>
     <string name="settings_scaling_fill">Täytä</string>

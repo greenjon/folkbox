@@ -17,6 +17,7 @@
     <string name="settings_size_large">बड़ा</string>
     <string name="settings_size_huge">बहुत बड़ा</string>
     <string name="settings_bottom_nav">नेविगेशन नीचे</string>
+    <string name="settings_inbuilt_status_bar">अंतर्निहित स्टेटस बार</string>
     <string name="settings_theme_scaling">थीम स्केलिंग</string>
     <string name="settings_scaling_pixel_perfect">सटीक पिक्सेल</string>
     <string name="settings_scaling_fill">भरें</string>

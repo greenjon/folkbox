@@ -124,6 +124,9 @@ internal fun rememberTheme(): Theme? {
         if (loaded.value?.first != key) {
             val k = key
             val t = withContext(Dispatchers.IO) { loadTheme(ctx) }
+            // Until its status bar's first frame says where menus go, the old theme's place for
+            // them: without it the screen's list fills the whole frame for a frame, and jumps.
+            t?.ui = t?.renderer?.uiViewport() ?: loaded.value?.second?.ui
             loaded.value = k to t
         }
     }

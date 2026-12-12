@@ -17,6 +17,7 @@
     <string name="settings_size_large">Grande</string>
     <string name="settings_size_huge">Enorme</string>
     <string name="settings_bottom_nav">Navigazione in Basso</string>
+    <string name="settings_inbuilt_status_bar">Barra di stato integrata</string>
     <string name="settings_theme_scaling">Scala del tema</string>
     <string name="settings_scaling_pixel_perfect">Pixel esatti</string>
     <string name="settings_scaling_fill">Riempi</string>

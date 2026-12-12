@@ -17,6 +17,7 @@
     <string name="settings_size_large">Velká</string>
     <string name="settings_size_huge">Obrovská</string>
     <string name="settings_bottom_nav">Navigace dole</string>
+    <string name="settings_inbuilt_status_bar">Vestavěný stavový řádek</string>
     <string name="settings_theme_scaling">Měřítko motivu</string>
     <string name="settings_scaling_pixel_perfect">Přesné pixely</string>
     <string name="settings_scaling_fill">Vyplnit</string>

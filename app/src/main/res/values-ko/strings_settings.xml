@@ -17,6 +17,7 @@
     <string name="settings_size_large">크게</string>
     <string name="settings_size_huge">아주 크게</string>
     <string name="settings_bottom_nav">내비게이션을 아래에 표시</string>
+    <string name="settings_inbuilt_status_bar">내장 상태 표시줄</string>
     <string name="settings_theme_scaling">테마 크기 조정</string>
     <string name="settings_scaling_pixel_perfect">픽셀 단위</string>
     <string name="settings_scaling_fill">채우기</string>

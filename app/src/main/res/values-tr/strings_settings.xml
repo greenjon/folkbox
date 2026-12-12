@@ -17,6 +17,7 @@
     <string name="settings_size_large">Büyük</string>
     <string name="settings_size_huge">Çok büyük</string>
     <string name="settings_bottom_nav">Gezinme Altta</string>
+    <string name="settings_inbuilt_status_bar">Yerleşik Durum Çubuğu</string>
     <string name="settings_theme_scaling">Tema Ölçekleme</string>
     <string name="settings_scaling_pixel_perfect">Piksel Kusursuz</string>
     <string name="settings_scaling_fill">Doldur</string>

@@ -66,7 +66,11 @@ Anything new goes here in the same change that introduces it.
   port of Rockbox's db_folder_select plugin over the music folder, and the
   list is matched as Rockbox's autoresumable() does.
 - **Browse actions.** Fonts and skins can't be picked from Browse Theme
-  Files' file list: a theme's `.cfg` sets them.
+  Files' file list: a theme's `.cfg` sets them. Theme Settings › Font and
+  Base Skin list them instead: Font lists the built-in font pack and the
+  fonts packages installed, and stays open after a pick; Base Skin has an
+  Inbuilt Status Bar row first (`sbs: -`), which Rockbox's file browser
+  can't offer.
 - **Language.** Rockbox's 48 languages are built in, made from its own
   `.lang` files the way Rockbox builds `.lng` files, so strings a language
   doesn't translate stay English as in Rockbox. General Settings ›

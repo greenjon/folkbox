@@ -17,6 +17,7 @@
     <string name="settings_size_large">大</string>
     <string name="settings_size_huge">特大</string>
     <string name="settings_bottom_nav">導覽列置於底部</string>
+    <string name="settings_inbuilt_status_bar">內建狀態列</string>
     <string name="settings_theme_scaling">主題縮放</string>
     <string name="settings_scaling_pixel_perfect">像素精確</string>
     <string name="settings_scaling_fill">填滿</string>

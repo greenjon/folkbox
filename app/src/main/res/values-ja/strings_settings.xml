@@ -17,6 +17,7 @@
     <string name="settings_size_large">大</string>
     <string name="settings_size_huge">特大</string>
     <string name="settings_bottom_nav">ナビゲーションを下部に表示</string>
+    <string name="settings_inbuilt_status_bar">内蔵ステータスバー</string>
     <string name="settings_theme_scaling">テーマの拡大</string>
     <string name="settings_scaling_pixel_perfect">ピクセル単位</string>
     <string name="settings_scaling_fill">画面に合わせる</string>

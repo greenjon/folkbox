@@ -17,6 +17,7 @@
     <string name="settings_size_large">Mare</string>
     <string name="settings_size_huge">Uriașă</string>
     <string name="settings_bottom_nav">Navigare jos</string>
+    <string name="settings_inbuilt_status_bar">Bară de stare integrată</string>
     <string name="settings_theme_scaling">Scalarea temei</string>
     <string name="settings_scaling_pixel_perfect">Pixeli exacți</string>
     <string name="settings_scaling_fill">Umple</string>

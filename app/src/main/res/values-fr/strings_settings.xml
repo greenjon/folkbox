@@ -17,6 +17,7 @@
     <string name="settings_size_large">Grande</string>
     <string name="settings_size_huge">Très grande</string>
     <string name="settings_bottom_nav">Navigation en bas</string>
+    <string name="settings_inbuilt_status_bar">Barre d’état intégrée</string>
     <string name="settings_theme_scaling">Mise à l’échelle du thème</string>
     <string name="settings_scaling_pixel_perfect">Pixels exacts</string>
     <string name="settings_scaling_fill">Remplir</string>

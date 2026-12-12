@@ -17,6 +17,7 @@
     <string name="settings_size_large">Handia</string>
     <string name="settings_size_huge">Erraldoia</string>
     <string name="settings_bottom_nav">Nabigazioa Behean</string>
+    <string name="settings_inbuilt_status_bar">Egoera-barra integratua</string>
     <string name="settings_theme_scaling">Gaiaren eskalatzea</string>
     <string name="settings_scaling_pixel_perfect">Pixel zehatzak</string>
     <string name="settings_scaling_fill">Bete</string>

@@ -191,6 +191,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                 "config", "eqs" -> loader.launch(arrayOf("*/*"))
                 "themes" -> stack += Page.Themes(item.text)
                 "wps" -> stack += Page.Layouts(item.text)
+                "fonts" -> stack += Page.Fonts(item.text)
+                "sbs" -> stack += Page.BaseSkins(item.text)
                 "langs" -> stack += Page.Languages(item.text)
                 else -> message = tr(R.string.settings_not_available, item.text)
             }
@@ -403,6 +405,46 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                     }
                 }
             }
+            is Page.Fonts -> {
+                // Rockbox's browser of /.rockbox/fonts: choosing one makes it the UI font. The list
+                // stays, so sizes can be tried one after another (a theme's lists show the change).
+                @Suppress("UNUSED_EXPRESSION") revision
+                val fonts = remember { llm.slop.folkbox.skin.ThemeFiles.fonts(ctx) }
+                val setting = cat.byCfg["font"]
+                val cur = setting?.let { store.text(it).trim().substringAfterLast('/').removeSuffix(".fnt") }
+                RockList(Modifier.fillMaxSize(), state = rememberLazyListState(
+                    (fonts.indexOfFirst { it.removeSuffix(".fnt") == cur } - 3).coerceAtLeast(0))) {
+                    items(fonts) { f ->
+                        val name = f.removeSuffix(".fnt")
+                        RockRow(name, selected = name == cur) {
+                            setting?.let { store.setText(it, "/.rockbox/fonts/$f") }
+                        }
+                    }
+                }
+            }
+            is Page.BaseSkins -> {
+                // Rockbox's browser of the .sbs files in /.rockbox/wps; first, the status bar Rockbox
+                // builds from the Status Bar and UI Viewport settings ("sbs: -"), which it has no row for.
+                @Suppress("UNUSED_EXPRESSION") revision
+                val skins = remember { llm.slop.folkbox.skin.ThemeFiles.skins(ctx, "sbs") }
+                val setting = cat.byCfg["sbs"]
+                val value = setting?.let { store.text(it).trim() }.orEmpty()
+                val curFile = remember(value) {
+                    llm.slop.folkbox.skin.ThemeFiles.skinFile(llm.slop.folkbox.skin.ThemeFiles.files(ctx), value, "sbs")
+                }
+                RockList(Modifier.fillMaxSize()) {
+                    item {
+                        RockRow(tr(R.string.settings_inbuilt_status_bar), icon = G.Config, selected = curFile == null) {
+                            setting?.let { store.setText(it, "-") }
+                        }
+                    }
+                    items(skins) { f ->
+                        RockRow(f.name.removeSuffix(".sbs"), icon = G.Config, selected = curFile == f) {
+                            setting?.let { store.setText(it, "/.rockbox/wps/${f.name}") }
+                        }
+                    }
+                }
+            }
             is Page.Languages -> {
                 // Rockbox lists the .lng files in /.rockbox/langs; Folkbox has them built in,
                 // and first offers the phone's language (what an empty "lang" means here).
@@ -559,6 +601,8 @@ private sealed interface Page {
     data class Colour(override val title: String, val which: Int) : Page
     data class Themes(override val title: String) : Page
     data class Layouts(override val title: String) : Page
+    data class Fonts(override val title: String) : Page
+    data class BaseSkins(override val title: String) : Page
     data class Languages(override val title: String) : Page
     data class MainMenuCfg(override val title: String) : Page
     /** db_folder_select for a path-list setting; [revert] restores [revertTo] if nothing is saved. */

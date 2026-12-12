@@ -17,6 +17,7 @@
     <string name="settings_size_large">Malaki</string>
     <string name="settings_size_huge">Napakalaki</string>
     <string name="settings_bottom_nav">Nasa Ibaba ang Nabigasyon</string>
+    <string name="settings_inbuilt_status_bar">Built-in na Status Bar</string>
     <string name="settings_theme_scaling">Pag-scale ng Tema</string>
     <string name="settings_scaling_pixel_perfect">Eksaktong Pixel</string>
     <string name="settings_scaling_fill">Punuin</string>

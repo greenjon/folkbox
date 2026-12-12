@@ -105,11 +105,21 @@ object ThemeFiles {
             .sortedWith(compareBy({ !it.bundled }, { it.name.lowercase() }))
     }
 
-    /** The .wps files, for the While Playing Screen list. */
-    fun skins(ctx: Context): List<File> {
+    /** The .wps files, for the While Playing Screen list; [ext] "sbs" for the Base Skin list. */
+    fun skins(ctx: Context, ext: String = "wps"): List<File> {
         ensureBundled(ctx)
-        return File(root(ctx), "wps").listFiles { f -> f.isFile && f.name.endsWith(".wps") }.orEmpty()
+        return File(root(ctx), "wps").listFiles { f -> f.isFile && f.name.endsWith(".$ext") }.orEmpty()
             .sortedBy { it.name.lowercase() }
+    }
+
+    /**
+     * The .fnt files Rockbox's Font browser lists from /.rockbox/fonts: the font pack's and the
+     * ones packages installed, by name (so by height, as Rockbox names them "15-Adobe-Helvetica").
+     */
+    fun fonts(ctx: Context): List<String> {
+        val pack = ctx.assets.list(FONT_PACK).orEmpty().toList()
+        val installed = File(root(ctx), "fonts").list().orEmpty().toList()
+        return (pack + installed).filter { it.endsWith(".fnt") }.distinct().sortedBy { it.lowercase() }
     }
 
     private fun packages(ctx: Context): List<Pair<String, List<String>>> =

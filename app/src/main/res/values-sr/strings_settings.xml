@@ -17,6 +17,7 @@
     <string name="settings_size_large">Велико</string>
     <string name="settings_size_huge">Огромно</string>
     <string name="settings_bottom_nav">Навигација при дну</string>
+    <string name="settings_inbuilt_status_bar">Уграђена трака стања</string>
     <string name="settings_theme_scaling">Скалирање теме</string>
     <string name="settings_scaling_pixel_perfect">Тачни пиксели</string>
     <string name="settings_scaling_fill">Попуни</string>

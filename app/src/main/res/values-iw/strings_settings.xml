@@ -17,6 +17,7 @@
     <string name="settings_size_large">גדול</string>
     <string name="settings_size_huge">ענק</string>
     <string name="settings_bottom_nav">ניווט בתחתית</string>
+    <string name="settings_inbuilt_status_bar">שורת מצב מובנית</string>
     <string name="settings_theme_scaling">שינוי גודל ערכת הנושא</string>
     <string name="settings_scaling_pixel_perfect">פיקסלים מדויקים</string>
     <string name="settings_scaling_fill">מילוי</string>

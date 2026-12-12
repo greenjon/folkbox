@@ -17,6 +17,7 @@
     <string name="settings_size_large">Large</string>
     <string name="settings_size_huge">Huge</string>
     <string name="settings_bottom_nav">Navigation at Bottom</string>
+    <string name="settings_inbuilt_status_bar">Inbuilt Status Bar</string>
     <string name="settings_theme_scaling">Theme Scaling</string>
     <string name="settings_scaling_pixel_perfect">Pixel Perfect</string>
     <string name="settings_scaling_fill">Fill</string>
