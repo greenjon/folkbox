@@ -30,7 +30,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -311,7 +310,7 @@ internal fun ThemeFrame(theme: Theme, controller: MediaController?, nav: Nav, co
             val density = LocalDensity.current
             val w = constraints.maxWidth.toFloat()
             val h = constraints.maxHeight.toFloat()
-            val (k, at) = fit(theme.sbs.width, theme.sbs.height, w, h)
+            val (k, at) = fit(theme.sbs.width, theme.sbs.height, w, h, fillScaling)
             val off = theme.off > 0
             val vp = if (wpsShown || off) null else theme.ui
             // The whole frame for the WPS; the whole LCD with the theme off; else the UI viewport.
@@ -361,14 +360,12 @@ private fun SplashBox(lists: ThemeLists, text: String, vw: Int, vh: Int, lcdHeig
     val img = remember(lists, text, vw, vh, lcdHeight) { lists.look.splash(vw, vh, text, lcdHeight) } ?: return
     val bitmap = remember(img) {
         android.graphics.Bitmap.createBitmap(img.px, img.w, img.h, android.graphics.Bitmap.Config.ARGB_8888)
-            .asImageBitmap()
     }
+    val lcdImage = remember { LcdImage() }
     val density = LocalDensity.current
     androidx.compose.foundation.Canvas(Modifier
         .offset { IntOffset((img.x * k).roundToInt(), (img.y * k).roundToInt()) }
         .size(with(density) { (img.w * k).toDp() }, with(density) { (img.h * k).toDp() })) {
-        drawImage(bitmap, IntOffset.Zero, androidx.compose.ui.unit.IntSize(img.w, img.h), IntOffset.Zero,
-            androidx.compose.ui.unit.IntSize((img.w * k).roundToInt(), (img.h * k).roundToInt()),
-            filterQuality = androidx.compose.ui.graphics.FilterQuality.None)
+        lcdImage.draw(this, bitmap, IntOffset.Zero, k)
     }
 }

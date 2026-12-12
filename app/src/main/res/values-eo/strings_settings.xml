@@ -17,6 +17,9 @@
     <string name="settings_size_large">Granda</string>
     <string name="settings_size_huge">Grandega</string>
     <string name="settings_bottom_nav">Navigado malsupre</string>
+    <string name="settings_theme_scaling">Skalado de etoso</string>
+    <string name="settings_scaling_pixel_perfect">Ĝustaj rastrumeroj</string>
+    <string name="settings_scaling_fill">Plenigi</string>
     <string name="settings_click_wheel">Klakrado</string>
     <string name="settings_wheel_side">Flanko de la rado horizontale</string>
     <string name="settings_side_right">Dekstre</string>

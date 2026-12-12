@@ -17,6 +17,9 @@
     <string name="settings_size_large">Suur</string>
     <string name="settings_size_huge">Väga suur</string>
     <string name="settings_bottom_nav">Navigeerimine all</string>
+    <string name="settings_theme_scaling">Teema skaleerimine</string>
+    <string name="settings_scaling_pixel_perfect">Pikslitäpne</string>
+    <string name="settings_scaling_fill">Täida</string>
     <string name="settings_click_wheel">Klikiratas</string>
     <string name="settings_wheel_side">Ratta pool rõhtpaigutuses</string>
     <string name="settings_side_right">Parem</string>

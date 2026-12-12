@@ -621,6 +621,7 @@ object FolkboxSettings {
     const val FLAT = "folkbox flat style"
     const val TEXT_SIZE = "folkbox text size"
     const val BOTTOM_NAV = "folkbox navigation at bottom"
+    const val THEME_SCALING = "folkbox theme scaling"
     const val WHEEL = "folkbox click wheel"
     const val WHEEL_SIDE = "folkbox wheel side"
     const val WHEEL_SENSITIVITY = "folkbox wheel sensitivity"
@@ -642,6 +643,9 @@ object FolkboxSettings {
         Choice(TEXT_SIZE, R.string.settings_text_size,
             listOf(R.string.settings_size_small, R.string.settings_size_normal, R.string.settings_size_large, R.string.settings_size_huge), listOf("small", "normal", "large", "huge"), 1),
         Bool(BOTTOM_NAV, R.string.settings_bottom_nav, false),
+        // How a theme's LCD fills the screen (ui/LcdScale.kt fit()).
+        Choice(THEME_SCALING, R.string.settings_theme_scaling,
+            listOf(R.string.settings_scaling_pixel_perfect, R.string.settings_scaling_fill), listOf("pixel perfect", "fill"), 1),
         // The click wheel (ui/ClickWheel.kt); sensitivity indexes WheelMotion.STEP_DEGREES.
         Bool(WHEEL, R.string.settings_click_wheel, false),
         Choice(WHEEL_SIDE, R.string.settings_wheel_side,

@@ -17,6 +17,9 @@
     <string name="settings_size_large">大</string>
     <string name="settings_size_huge">特大</string>
     <string name="settings_bottom_nav">导航栏置于底部</string>
+    <string name="settings_theme_scaling">主题缩放</string>
+    <string name="settings_scaling_pixel_perfect">像素精确</string>
+    <string name="settings_scaling_fill">填满</string>
     <string name="settings_click_wheel">点按式转盘</string>
     <string name="settings_wheel_side">横屏时转盘位置</string>
     <string name="settings_side_right">右对齐</string>

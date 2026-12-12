@@ -64,6 +64,8 @@ data class Palette(
     val textScale: Float = 1f,
     /** Folkbox Navigation at Bottom. */
     val bottomNav: Boolean = false,
+    /** Folkbox Theme Scaling is Fill, not Pixel Perfect ([fit]). */
+    val themeFill: Boolean = true,
 ) {
     /** Text and background far enough apart to read (WCAG's 3:1, for large text). */
     val readable get() = contrast(fg, bg) >= 3f
@@ -93,6 +95,7 @@ data class Palette(
                 textScale = llm.slop.folkbox.FolkboxSettings.TEXT_SCALES
                     .getOrElse(store.int(llm.slop.folkbox.FolkboxSettings.TEXT_SIZE)) { 1f },
                 bottomNav = store.int(llm.slop.folkbox.FolkboxSettings.BOTTOM_NAV) != 0,
+                themeFill = store.int(llm.slop.folkbox.FolkboxSettings.THEME_SCALING) == 1,
             )
         }
     }

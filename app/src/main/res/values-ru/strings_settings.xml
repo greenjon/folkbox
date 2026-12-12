@@ -17,6 +17,9 @@
     <string name="settings_size_large">Большой</string>
     <string name="settings_size_huge">Огромный</string>
     <string name="settings_bottom_nav">Навигация внизу</string>
+    <string name="settings_theme_scaling">Масштаб темы</string>
+    <string name="settings_scaling_pixel_perfect">Точные пиксели</string>
+    <string name="settings_scaling_fill">Заполнить</string>
     <string name="settings_click_wheel">Колесо прокрутки</string>
     <string name="settings_wheel_side">Сторона колеса в альбомной ориентации</string>
     <string name="settings_side_right">Справа</string>

@@ -42,7 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.composed
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -347,13 +346,8 @@ internal fun Modifier.themedLine(lists: ThemeLists, lines: List<String>, icon: I
         val w = (size.width / k).toInt().coerceAtLeast(1)
         val px = look.draw(w, h, lines, icon, showIcons, selected, right, dim, title)
         val image = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888)
-            .asImageBitmap()
-        onDrawBehind {
-            drawImage(image, androidx.compose.ui.unit.IntOffset.Zero, androidx.compose.ui.unit.IntSize(w, h),
-                androidx.compose.ui.unit.IntOffset.Zero,
-                androidx.compose.ui.unit.IntSize(Math.round(w * k), Math.round(h * k)),
-                filterQuality = androidx.compose.ui.graphics.FilterQuality.None)
-        }
+        val lcd = LcdImage()
+        onDrawBehind { lcd.draw(this, image, androidx.compose.ui.unit.IntOffset.Zero, k) }
     }
 }
 
@@ -371,13 +365,8 @@ internal fun Modifier.themedItem(lists: ThemeLists, cfg: llm.slop.folkbox.skin.L
         val w = if (cfg.tile && cfg.width > 0) minOf(cfg.width, full) else full
         val px = lists.theme.items.renderItem(cfg, item, w, h, System.currentTimeMillis())
         val image = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888)
-            .asImageBitmap()
-        onDrawBehind {
-            drawImage(image, androidx.compose.ui.unit.IntOffset.Zero, androidx.compose.ui.unit.IntSize(w, h),
-                androidx.compose.ui.unit.IntOffset.Zero,
-                androidx.compose.ui.unit.IntSize(Math.round(w * k), Math.round(h * k)),
-                filterQuality = androidx.compose.ui.graphics.FilterQuality.None)
-        }
+        val lcd = LcdImage()
+        onDrawBehind { lcd.draw(this, image, androidx.compose.ui.unit.IntOffset.Zero, k) }
     }
 }
 
@@ -405,13 +394,8 @@ internal fun RbText(text: String, style: androidx.compose.ui.text.TextStyle, mod
             val px = IntArray(w * h) { if (inverse) look.fg or -0x1000000 else 0 }
             look.text(px, w, h, 0, 0, text, if (inverse) look.bg else look.fg, w)
             val image = android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888)
-                .asImageBitmap()
-            onDrawBehind {
-                drawImage(image, androidx.compose.ui.unit.IntOffset.Zero, androidx.compose.ui.unit.IntSize(w, h),
-                    androidx.compose.ui.unit.IntOffset.Zero,
-                    androidx.compose.ui.unit.IntSize(Math.round(w * k), Math.round(h * k)),
-                    filterQuality = androidx.compose.ui.graphics.FilterQuality.None)
-            }
+            val lcd = LcdImage()
+            onDrawBehind { lcd.draw(this, image, androidx.compose.ui.unit.IntOffset.Zero, k) }
         })
 }
 

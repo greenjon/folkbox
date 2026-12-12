@@ -17,6 +17,9 @@
     <string name="settings_size_large">Великий</string>
     <string name="settings_size_huge">Величезний</string>
     <string name="settings_bottom_nav">Навігація внизу</string>
+    <string name="settings_theme_scaling">Масштаб теми</string>
+    <string name="settings_scaling_pixel_perfect">Точні пікселі</string>
+    <string name="settings_scaling_fill">Заповнити</string>
     <string name="settings_click_wheel">Колесо прокрутки</string>
     <string name="settings_wheel_side">Бік колеса в альбомній орієнтації</string>
     <string name="settings_side_right">Справа</string>

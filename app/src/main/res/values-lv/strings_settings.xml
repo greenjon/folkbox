@@ -17,6 +17,9 @@
     <string name="settings_size_large">Liels</string>
     <string name="settings_size_huge">Milzīgs</string>
     <string name="settings_bottom_nav">Navigācija apakšā</string>
+    <string name="settings_theme_scaling">Tēmas mērogošana</string>
+    <string name="settings_scaling_pixel_perfect">Precīzi pikseļi</string>
+    <string name="settings_scaling_fill">Aizpildīt</string>
     <string name="settings_click_wheel">Klikšķa ritenis</string>
     <string name="settings_wheel_side">Riteņa puse ainavas režīmā</string>
     <string name="settings_side_right">Pa labi</string>

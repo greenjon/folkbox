@@ -17,6 +17,9 @@
     <string name="settings_size_large">Nagy</string>
     <string name="settings_size_huge">Hatalmas</string>
     <string name="settings_bottom_nav">Navigáció alul</string>
+    <string name="settings_theme_scaling">Téma méretezése</string>
+    <string name="settings_scaling_pixel_perfect">Pixelpontos</string>
+    <string name="settings_scaling_fill">Kitöltés</string>
     <string name="settings_click_wheel">Kattintókerék</string>
     <string name="settings_wheel_side">A kerék oldala fekvő módban</string>
     <string name="settings_side_right">Jobbra</string>

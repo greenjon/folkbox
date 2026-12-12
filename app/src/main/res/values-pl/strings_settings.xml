@@ -17,6 +17,9 @@
     <string name="settings_size_large">Duży</string>
     <string name="settings_size_huge">Ogromny</string>
     <string name="settings_bottom_nav">Nawigacja na dole</string>
+    <string name="settings_theme_scaling">Skalowanie motywu</string>
+    <string name="settings_scaling_pixel_perfect">Dokładne piksele</string>
+    <string name="settings_scaling_fill">Wypełnij</string>
     <string name="settings_click_wheel">Kółko klikające</string>
     <string name="settings_wheel_side">Strona kółka w poziomie</string>
     <string name="settings_side_right">Do prawej</string>

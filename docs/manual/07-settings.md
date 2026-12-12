@@ -248,6 +248,11 @@ doesn't have:
   text.
 - **Navigation at Bottom**: moves each screen's title bar to the bottom of
   the screen.
+- **Theme Scaling**: how a Rockbox theme, drawn for a small screen, is
+  enlarged. **Fill** (the default) makes it as large as the space allows,
+  softening the pixel edges very slightly; **Pixel Perfect** enlarges it
+  only by whole steps (2×, 3×…), so every pixel stays exact but more of the
+  screen can be left empty.
 - **Click Wheel**: shows a scroll wheel below the screen for one-thumb use,
   driven as Rockbox drives an iPod. Off by default. See [The click
   wheel](03-interface.md#the-click-wheel).

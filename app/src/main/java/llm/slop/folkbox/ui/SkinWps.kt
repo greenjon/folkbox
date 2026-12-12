@@ -37,15 +37,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -67,7 +64,7 @@ import llm.slop.folkbox.skin.TouchRegion
 import llm.slop.folkbox.tr
 import org.json.JSONObject
 import java.io.File
-import kotlin.math.floor
+import kotlin.math.roundToInt
 import kotlin.math.min
 
 /** Loading Rockbox .wps skins with the theme settings in use. */
@@ -119,8 +116,8 @@ object Skins {
 enum class SkinTouch { TAP, LONG, HOLD, RELEASE, DRAG }
 
 /**
- * The While Playing Screen drawn by a Rockbox skin: its virtual LCD scaled up by
- * a whole number, nearest-neighbour, centred on the theme's background colour.
+ * The While Playing Screen drawn by a Rockbox skin: its virtual LCD scaled as Theme
+ * Scaling says ([fit], [LcdImage]), centred on the theme's background colour.
  * Touch goes to the skin's %T regions; a skin without any gets [fallback]'s
  * gestures. [state] is read each frame.
  */
@@ -174,7 +171,7 @@ internal fun SkinView(
     val store = remember { SettingsStore.get(ctx) }
     val skin = renderer.skin
     val bitmap = remember(skin) { Bitmap.createBitmap(skin.width, skin.height, Bitmap.Config.ARGB_8888) }
-    val image = remember(bitmap) { bitmap.asImageBitmap() }
+    val lcdImage = remember(bitmap) { LcdImage() }
     var frame by remember { mutableIntStateOf(0) }
     val current by rememberUpdatedState(state)
     val sbs by rememberUpdatedState(under)
@@ -299,22 +296,14 @@ internal fun SkinView(
         Canvas(Modifier.fillMaxSize().then(touch)) {
             @Suppress("UNUSED_EXPRESSION") frame
             val (k, at) = fit(skin, size.width, size.height)
-            drawImage(image, IntOffset.Zero, IntSize(skin.width, skin.height),
-                IntOffset(at.x.toInt(), at.y.toInt()), IntSize((skin.width * k).toInt(), (skin.height * k).toInt()),
-                filterQuality = FilterQuality.None)
+            // Rounded as ThemeFrame places the UI viewport over it.
+            lcdImage.draw(this, bitmap, IntOffset(at.x.roundToInt(), at.y.roundToInt()), k)
         }
     }
 }
 
-/** The scale (a whole number when the LCD fits at least once) and the top-left corner. */
-private fun fit(skin: Skin, w: Float, h: Float): Pair<Float, Offset> = fit(skin.width, skin.height, w, h)
-
-/** An LCD of [lw] x [lh] in [w] x [h] pixels: the scale and the top-left corner. */
-internal fun fit(lw: Int, lh: Int, w: Float, h: Float): Pair<Float, Offset> {
-    val f = min(w / lw, h / lh)
-    val k = if (f >= 1f) floor(f) else f
-    return k to Offset((w - lw * k) / 2f, (h - lh * k) / 2f)
-}
+/** The scale and the top-left corner, as Theme Scaling says. */
+private fun fit(skin: Skin, w: Float, h: Float): Pair<Float, Offset> = fit(skin.width, skin.height, w, h, fillScaling)
 
 /** Inside the region (and, for a bar, its padding), in LCD pixels. */
 private fun hit(r: TouchRegion, lx: Float, ly: Float, padded: Boolean): Boolean {

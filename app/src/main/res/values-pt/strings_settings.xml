@@ -17,6 +17,9 @@
     <string name="settings_size_large">Grande</string>
     <string name="settings_size_huge">Enorme</string>
     <string name="settings_bottom_nav">Navegação em Baixo</string>
+    <string name="settings_theme_scaling">Escala do tema</string>
+    <string name="settings_scaling_pixel_perfect">Píxeis exatos</string>
+    <string name="settings_scaling_fill">Preencher</string>
     <string name="settings_click_wheel">Roda de clique</string>
     <string name="settings_wheel_side">Lado da roda na horizontal</string>
     <string name="settings_side_right">Direita</string>

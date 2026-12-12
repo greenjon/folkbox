@@ -601,8 +601,15 @@ Anything new goes here in the same change that introduces it.
   - The wheel is hidden while TalkBack is on.
 - **Rockbox skins (`.wps`).** A `wps:` setting naming a skin file draws
   it as Rockbox does, into a virtual screen of the skin's size (from its
-  backdrop, its file name or its viewports), scaled up by a whole number
-  to fill the space above the click wheel, or the screen without it.
+  backdrop, its file name or its viewports), scaled to fill the space
+  above the click wheel, or the screen without it, and centred. Rockbox
+  draws 1:1 on its own LCD. Folkbox's Theme Scaling setting chooses how:
+  Fill (the default) scales by the largest factor that fits, keeping a
+  whole number when one is within 4%, and draws a fractional scale "sharp
+  bilinear" (nearest neighbour up to the next whole number, then filtered
+  down), so only the screen pixel at each LCD pixel's edge is blended;
+  Pixel Perfect scales by a whole number only. A screen smaller than the
+  theme is filtered down in both modes.
   Rockbox's own skin parser reads the file. Differences:
   - With the status bar showing on the While Playing Screen (`%we`, or the
     Status Bar setting when the skin has neither `%we` nor `%wd`), the skin

@@ -17,6 +17,9 @@
     <string name="settings_size_large">Grande</string>
     <string name="settings_size_huge">Enorme</string>
     <string name="settings_bottom_nav">Navigazione in Basso</string>
+    <string name="settings_theme_scaling">Scala del tema</string>
+    <string name="settings_scaling_pixel_perfect">Pixel esatti</string>
+    <string name="settings_scaling_fill">Riempi</string>
     <string name="settings_click_wheel">Rotella cliccabile</string>
     <string name="settings_wheel_side">Lato della rotella in orizzontale</string>
     <string name="settings_side_right">Destra</string>

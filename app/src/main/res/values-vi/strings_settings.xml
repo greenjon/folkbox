@@ -17,6 +17,9 @@
     <string name="settings_size_large">Lớn</string>
     <string name="settings_size_huge">Rất lớn</string>
     <string name="settings_bottom_nav">Điều hướng ở dưới</string>
+    <string name="settings_theme_scaling">Co giãn giao diện</string>
+    <string name="settings_scaling_pixel_perfect">Đúng điểm ảnh</string>
+    <string name="settings_scaling_fill">Lấp đầy</string>
     <string name="settings_click_wheel">Bánh xe bấm</string>
     <string name="settings_wheel_side">Phía đặt bánh xe khi xoay ngang</string>
     <string name="settings_side_right">Phải</string>

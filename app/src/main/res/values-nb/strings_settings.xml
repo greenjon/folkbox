@@ -17,6 +17,9 @@
     <string name="settings_size_large">Stor</string>
     <string name="settings_size_huge">Enorm</string>
     <string name="settings_bottom_nav">Navigasjon nederst</string>
+    <string name="settings_theme_scaling">Temaskalering</string>
+    <string name="settings_scaling_pixel_perfect">Pikselperfekt</string>
+    <string name="settings_scaling_fill">Fyll</string>
     <string name="settings_click_wheel">Klikkhjul</string>
     <string name="settings_wheel_side">Hjulets side i liggende modus</string>
     <string name="settings_side_right">Høyre</string>

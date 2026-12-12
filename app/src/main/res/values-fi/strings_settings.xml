@@ -17,6 +17,9 @@
     <string name="settings_size_large">Suuri</string>
     <string name="settings_size_huge">Valtava</string>
     <string name="settings_bottom_nav">Navigointi alhaalla</string>
+    <string name="settings_theme_scaling">Teeman skaalaus</string>
+    <string name="settings_scaling_pixel_perfect">Pikselintarkka</string>
+    <string name="settings_scaling_fill">Täytä</string>
     <string name="settings_click_wheel">Klikkauspyörä</string>
     <string name="settings_wheel_side">Pyörän puoli vaakatilassa</string>
     <string name="settings_side_right">Oikea</string>

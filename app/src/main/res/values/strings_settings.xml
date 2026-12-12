@@ -17,6 +17,9 @@
     <string name="settings_size_large">Large</string>
     <string name="settings_size_huge">Huge</string>
     <string name="settings_bottom_nav">Navigation at Bottom</string>
+    <string name="settings_theme_scaling">Theme Scaling</string>
+    <string name="settings_scaling_pixel_perfect">Pixel Perfect</string>
+    <string name="settings_scaling_fill">Fill</string>
     <string name="settings_click_wheel">Click Wheel</string>
     <string name="settings_wheel_side">Wheel Side in Landscape</string>
     <string name="settings_side_right">Right</string>
