@@ -210,21 +210,16 @@ object SkinLoader {
             is SkinParser.Result.Error -> throw SkinError(r.line, r.message)
             is SkinParser.Result.Ok -> r.viewports
         }
-        val bmpDir = File(file.parentFile, file.name.substringBeforeLast('.'))
-        fun bmpFile(name: String) = if (name.startsWith("/")) files.resolve(name) else File(bmpDir, name)
         fun readBmp(name: String, line: Int): RbBmp {
-            val f = bmpFile(name)
+            val f = bmpFile(file, files, name)
             if (!f.isFile) throw SkinError(line, "Couldn't load image: $name")
             return RbBmp.read(f.readBytes()) ?: throw SkinError(line, "Unsupported image: $name")
         }
 
         // The skin's own backdrop, which also gives the LCD size.
-        var backdropName: String? = null
-        walk(vps) { n -> if (n.tag == "X" && n.params.isNotEmpty() && !n.params[0].isDefault) backdropName = n.params[0].str }
+        val backdropName = backdropName(vps)
         val own = backdropName?.takeIf { it != "-" && it != "d" }?.let { readBmp(it, 0) }
-        val (lw, lh) = lcd ?: own?.let { it.width to it.height }
-            ?: SIZE_IN_NAME.find(file.name)?.let { it.groupValues[1].toInt() to it.groupValues[2].toInt() }
-            ?: extent(vps)
+        val (lw, lh) = lcd ?: lcdSize(file, vps, own?.let { it.width to it.height })
         // Without one (or with %X(d)), the "backdrop" setting's, when it fits the screen.
         val backdrop = own ?: if (backdropName == "-") null else defaultBackdrop?.trim()
             ?.takeIf { it.isNotEmpty() && it != "-" }?.let { files.resolve(it) }?.takeIf { it.isFile }
@@ -513,6 +508,29 @@ object SkinLoader {
         if (x < 0 || x >= lw || w + x > lw || y < 0 || y >= lh || h + y > lh)
             throw SkinError(n.line, "Viewport ($x,$y,$w,$h) is off the ${lw}x$lh screen")
         return Viewport(n, label, false, never, hideable, x, y, w, h, font)
+    }
+
+    /** An image a skin names: a path, or a name in the folder named after the skin. */
+    private fun bmpFile(skin: File, files: RbFiles, name: String) =
+        if (name.startsWith("/")) files.resolve(name) else File(File(skin.parentFile, skin.name.substringBeforeLast('.')), name)
+
+    private fun backdropName(vps: List<Node>): String? {
+        var name: String? = null
+        walk(vps) { n -> if (n.tag == "X" && n.params.isNotEmpty() && !n.params[0].isDefault) name = n.params[0].str }
+        return name
+    }
+
+    /** The LCD a skin is drawn for: its own backdrop's size, else the size in its file name, else its viewports'. */
+    private fun lcdSize(file: File, vps: List<Node>, backdrop: Pair<Int, Int>?): Pair<Int, Int> = backdrop
+        ?: SIZE_IN_NAME.find(file.name)?.let { it.groupValues[1].toInt() to it.groupValues[2].toInt() }
+        ?: extent(vps)
+
+    /** The LCD size [load] would give [file] (a .wps), without loading its images; null if it doesn't parse. */
+    fun size(file: File, files: RbFiles): Pair<Int, Int>? {
+        val r = runCatching { SkinParser.parse(file.readBytes()) }.getOrNull() as? SkinParser.Result.Ok ?: return null
+        val name = backdropName(r.viewports)?.takeIf { it != "-" && it != "d" }
+        val backdrop = name?.let { bmpFile(file, files, it) }?.takeIf { it.isFile }?.let { runCatching { RbBmp.read(it.readBytes()) }.getOrNull() }?.let { it.width to it.height }
+        return lcdSize(file, r.viewports, backdrop)
     }
 
     /** When nothing gives the LCD size: the viewports' extent, rounded up to a Rockbox LCD. */

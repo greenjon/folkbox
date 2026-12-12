@@ -30,6 +30,25 @@ object ThemeFiles {
         val values: List<Pair<String, String>> get() = text.lineSequence().map { it.trim() }
             .filter { it.isNotEmpty() && !it.startsWith("#") && ':' in it }
             .map { it.substringBefore(':').trim() to it.substringAfter(':').trim() }.toList()
+        /** The value the .cfg gives [cfg], or null. */
+        fun value(cfg: String): String? = values.lastOrNull { it.first == cfg }?.second
+        /**
+         * The name without a screen size ("cabbiev2 320x240" and "x.320x240x16" give "cabbiev2"
+         * and "x"): installed themes of one family are one theme in several sizes.
+         */
+        val family: String get() = SIZE_TOKEN.replace(name, "").trim(' ', '.', '_', '-').ifEmpty { name }
+    }
+
+    private val SIZE_TOKEN = Regex("""[ ._-]?\d{2,4}x\d{2,4}(x\d{1,2})?""")
+    private val sizes = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, Pair<Int, Int>?>>()
+
+    /** The LCD size [theme]'s skin is drawn for (see [SkinLoader.size]); null if it has none that loads. */
+    fun lcdSize(ctx: Context, theme: Theme): Pair<Int, Int>? {
+        val files = files(ctx)
+        val wps = skinFile(files, theme.value("wps") ?: return null)?.takeIf { it.isFile } ?: return null
+        val stamp = wps.lastModified()
+        sizes[wps.path]?.takeIf { it.first == stamp }?.let { return it.second }
+        return SkinLoader.size(wps, files).also { sizes[wps.path] = stamp to it }
     }
 
     /** What installing a package found, in the manner of Rockbox's checkwps. */

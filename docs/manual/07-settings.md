@@ -177,9 +177,16 @@ draws its own menus, and can draw a Rockbox theme's While Playing Screen
 Settings set the colours and layout.
 
 - **Browse Theme Files**: Folkbox's bundled themes, then the Rockbox themes:
-  cabbiev2 at five screen sizes and any you've installed. Tap one to load
-  it; the one in use is highlighted, and the list stays open so you can try
-  several.
+  cabbiev2 and any you've installed. Tap one to load it; the one in use is
+  highlighted, and the list stays open so you can try several. Each Rockbox
+  theme shows how it fits the screen just now: its scale and how much of
+  the screen it covers, such as "3× · 84%".
+
+  A theme made in several screen sizes (cabbiev2 comes in five) is one
+  line. Folkbox uses whichever size covers the most of the screen, and
+  changes size when you turn the phone or show or hide the click wheel.
+  Colours and the font you've changed since loading the theme stay as you
+  set them.
 
   | Theme | Look |
   |---|---|

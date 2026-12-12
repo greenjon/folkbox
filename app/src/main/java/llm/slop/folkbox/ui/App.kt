@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.media3.common.MediaItem
 import androidx.media3.session.MediaController
 
@@ -207,6 +208,8 @@ fun SlopApp(
         } }
         // With a theme on, its status bar and UI viewport take the place of the mini-player.
         val theme = rememberTheme()
+        FollowThemeSize()
+        Box(Modifier.fillMaxSize().onSizeChanged { ThemeArea.size = it }) {
         if (theme != null) ThemeFrame(theme, controller, nav, screen)
         else {
           // Rockbox's Status Bar setting places the mini-player: Off, Top or Bottom.
@@ -217,6 +220,7 @@ fun SlopApp(
             BottomNav.bar?.let { if (Cabbie.palette.bottomNav) it() }
             if (bar == 2) MiniPlayer(controller, nav, atTop = false)
           }
+        }
         }
       }
       }

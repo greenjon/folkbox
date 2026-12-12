@@ -363,6 +363,13 @@ class SettingsStore private constructor(private val context: Context, initial: R
     }
 
     /** Rockbox cfg_to_string(): the value as .cfg text. */
+    /** Whether the settings hold every value of [values] (a .cfg's), text settings included. */
+    fun holds(values: List<Pair<String, String>>): Boolean = values.all { (cfg, v) ->
+        val s = catalog.byCfg[cfg] ?: return@all true
+        if (s.isText) text(s).trim() == v.trim()
+        else s.fromCfg(v)?.let { int(s) == it } ?: false
+    }
+
     fun cfgText(s: RbSetting): String = if (s.isText) text(s) else s.toCfg(int(s))
 
     fun eqBand(band: Int): EqBand {

@@ -469,13 +469,35 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
             }
             is Page.Themes -> {
                 val themes = remember { BundledThemes.list(ctx) }
-                // Rockbox's /.rockbox/themes: bundled cabbiev2 sizes and installed packages.
-                val files = remember(themeFiles) { llm.slop.folkbox.skin.ThemeFiles.themes(ctx) }
-                val filesCurrent = remember(revision, files) { files.map { f -> themeMatches(store, f.values) } }
+                // Rockbox's /.rockbox/themes: bundled cabbiev2 and installed packages. A theme in
+                // several sizes is one row, shown and loaded at the size that suits the screen.
+                val all = remember(themeFiles) { llm.slop.folkbox.skin.ThemeFiles.themes(ctx) }
+                val families = remember(all) { all.groupBy { it.family }.values.toList() }
+                val area = ThemeArea.size
+                val fill = fillScaling
+                fun best(family: List<llm.slop.folkbox.skin.ThemeFiles.Theme>) =
+                    if (area.width <= 0 || family.size < 2) null
+                    else bestSize(ctx, family[0], all, area.width.toFloat(), area.height.toFloat(), fill)
+                // The size each family would use and how it fits ("3× · 84%"); worked out off the main thread.
+                val fits by androidx.compose.runtime.produceState(emptyList<Pair<llm.slop.folkbox.skin.ThemeFiles.Theme, String?>>(), families, area, fill) {
+                    value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        families.map { f ->
+                            val (t, size) = best(f) ?: (f[0] to llm.slop.folkbox.skin.ThemeFiles.lcdSize(ctx, f[0]))
+                            t to size?.takeIf { area.width > 0 }?.let { (lw, lh) -> fitLabel(lw, lh, area.width.toFloat(), area.height.toFloat(), fill) }
+                        }
+                    }
+                }
+                val files = families.indices.map { i -> fits.getOrNull(i)?.first ?: families[i][0] }
+                // The family whose skin is in use, though a colour or the font has changed since.
+                val filesCurrent = remember(revision, families) {
+                    val now = currentTheme(ctx, store, all)
+                    families.map { f -> now != null && f[0].family == now.family }
+                }
                 // A Rockbox theme names more settings (its skin and font) than Folkbox's colour themes, so when
-                // one matches it's the one in use, even if its colours are also a colour theme's.
-                val current = remember(revision, filesCurrent) {
-                    themes.map { it.matches(store) && true !in filesCurrent }
+                // one holds in full it's the one in use, even if its colours are also a colour theme's.
+                val current = remember(revision, all) {
+                    val file = all.any { store.holds(it.values) }
+                    themes.map { it.matches(store) && !file }
                 }
                 // Opens on the theme in use, as a choice list opens on its value; the wheel cursor starts there.
                 val inUse = remember { (current + filesCurrent).indexOf(true) }
@@ -487,7 +509,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                         }
                     }
                     itemsIndexed(files) { i, t ->
-                        RockRow(t.name, icon = G.Config, selected = filesCurrent[i],
+                        RockRow(if (families[i].size > 1) t.family else t.name, icon = G.Config, selected = filesCurrent[i],
+                            trailing = fits.getOrNull(i)?.second,
                             onLongClick = if (t.bundled) null else ({
                                 // Delete takes the whole package, so name it and the themes going with it.
                                 val pkg = llm.slop.folkbox.skin.ThemeFiles.packageOf(ctx, t)
@@ -498,7 +521,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                                 }
                             }),
                             longClickLabel = if (t.bundled) null else tr(R.string.settings_delete_theme)) {
-                            store.loadCfg(t.text)
+                            store.loadCfg((best(families[i])?.first ?: t).text)
                             toast(cat.str("LANG_SETTINGS_LOADED"))
                         }
                     }
@@ -576,13 +599,6 @@ private fun sleepTimerLabel(cat: llm.slop.folkbox.RbCatalog, store: SettingsStor
 }
 
 private val COLOUR_FUNCTIONS = setOf("set_color_func", "reset_color")
-
-/** Whether the settings hold every value a theme .cfg sets, text settings included. */
-private fun themeMatches(store: SettingsStore, values: List<Pair<String, String>>): Boolean = values.all { (cfg, v) ->
-    val s = store.catalog.byCfg[cfg] ?: return@all true
-    if (s.isText) store.text(s).trim() == v.trim()
-    else s.fromCfg(v)?.let { store.int(s) == it } ?: false
-}
 
 private sealed interface Page {
     val title: String

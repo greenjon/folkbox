@@ -1,6 +1,6 @@
 # Folkbox: fitting themes to the screen
 
-Status: F1 done 2026-12-12 (`ui/LcdScale.kt`), approved on the phone; Fill stays the default. F2 not started. Goes with `docs/skin-plan.md` ("Screen size: no fixed target").
+Status: F1 done 2026-12-12 (`ui/LcdScale.kt`), approved on the phone; Fill stays the default. F2: sizes of one theme and the picker's fit done (`ui/ThemeSizes.kt`); Landscape Theme next. Goes with `docs/skin-plan.md` ("Screen size: no fixed target").
 
 ## Problem
 

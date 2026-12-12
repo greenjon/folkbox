@@ -38,4 +38,25 @@ class LcdScaleTest {
         assertEquals(0f, at.x, 1e-3f)
         assertEquals((2000f - 240 * k) / 2f, at.y, 1e-3f)
     }
+
+    // cabbiev2's sizes, and a 1080-wide phone's space above the wheel (portrait) and beside it (landscape).
+    private val cabbie = listOf(240 to 320, 320 to 240, 320 to 480, 400 to 240, 480 to 272)
+
+    @Test fun bestFitPicksTheShapeThatCoversMost() {
+        assertEquals(240 to 320, cabbie[bestFit(cabbie, 1080f, 1440f, true)])
+        assertEquals(400 to 240, cabbie[bestFit(cabbie, 1380f, 900f, true)])
+    }
+
+    @Test fun bestFitAvoidsShrinkingWhenAnySizeFits() {
+        // 480x800 would cover more at 0.9x, but 240x320 fits at 1x.
+        val sizes = listOf(480 to 800, 240 to 320)
+        assertEquals(1, bestFit(sizes, 432f, 720f, false))
+        assertEquals(0, bestFit(listOf(480 to 800), 432f, 720f, false))
+    }
+
+    @Test fun labels() {
+        assertEquals("3× · 83%", fitLabel(360, 400, 1080f, 1440f, true))
+        assertEquals("1.79× · 80%", fitLabel(480, 800, 1080f, 1432f, true))
+        assertEquals("1× · 25%", fitLabel(480, 800, 1080f, 1432f, false))
+    }
 }

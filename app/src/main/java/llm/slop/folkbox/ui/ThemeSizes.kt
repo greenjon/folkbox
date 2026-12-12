@@ -1,0 +1,86 @@
+/*
+ * Folkbox - https://github.com/greenjon/folkbox
+ * Copyright (C) 2026 greenjon and the Folkbox contributors
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+package llm.slop.folkbox.ui
+
+import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import llm.slop.folkbox.SettingsStore
+import llm.slop.folkbox.skin.ThemeFiles
+
+/*
+ * One theme in several sizes (docs/theme-fit-plan.md, F2): installed .cfg files whose names
+ * differ only in a screen size ("cabbiev2 240x320", "cabbiev2 320x240") are one theme, and the
+ * size in use is the one that covers the most of the space it has, as that space changes
+ * (turning the phone, the click wheel).
+ */
+
+/** The .cfg in [themes] whose skin is the one in use, preferring one whose settings all still hold. */
+internal fun currentTheme(ctx: Context, store: SettingsStore, themes: List<ThemeFiles.Theme>): ThemeFiles.Theme? {
+    val files = ThemeFiles.files(ctx)
+    val wps = store.catalog.byCfg["wps"]?.let { store.text(it) }?.let { ThemeFiles.skinFile(files, it) } ?: return null
+    val same = themes.filter { t -> t.value("wps")?.let { ThemeFiles.skinFile(files, it) } == wps }
+    return same.firstOrNull { store.holds(it.values) } ?: same.firstOrNull()
+}
+
+/** [theme]'s family in [themes] (itself alone when it has no other sizes) with their LCD sizes. */
+internal fun sizesOf(ctx: Context, theme: ThemeFiles.Theme, themes: List<ThemeFiles.Theme>): List<Pair<ThemeFiles.Theme, Pair<Int, Int>>> =
+    themes.filter { it.family == theme.family }.mapNotNull { t -> ThemeFiles.lcdSize(ctx, t)?.let { t to it } }
+
+/** Of [theme]'s family, the size that suits a [w] x [h] space best. */
+internal fun bestSize(ctx: Context, theme: ThemeFiles.Theme, themes: List<ThemeFiles.Theme>, w: Float, h: Float, fill: Boolean): Pair<ThemeFiles.Theme, Pair<Int, Int>>? {
+    val sizes = sizesOf(ctx, theme, themes)
+    return sizes.getOrNull(bestFit(sizes.map { it.second }, w, h, fill))
+}
+
+/**
+ * The settings that move the theme from size [from] to [to]: [to]'s values, except where the
+ * settings no longer hold [from]'s (a colour or font changed since), which stay. The skin
+ * always changes, since it is the size.
+ */
+internal fun resizeCfg(store: SettingsStore, from: ThemeFiles.Theme, to: ThemeFiles.Theme): String =
+    to.values.filter { (cfg, _) ->
+        cfg == "wps" || from.value(cfg)?.let { store.holds(listOf(cfg to it)) } != false
+    }.joinToString("\n") { (cfg, v) -> "$cfg: $v" }
+
+/** Keeps the theme in use at the size that suits [ThemeArea], as that changes. */
+@Composable
+internal fun FollowThemeSize() {
+    val ctx = LocalContext.current
+    val store = remember { SettingsStore.get(ctx) }
+    var wps by remember { mutableStateOf(store.catalog.byCfg["wps"]?.let { store.text(it) }) }
+    DisposableEffect(store) {
+        val l: () -> Unit = { wps = store.catalog.byCfg["wps"]?.let { store.text(it) } }
+        store.addListener(l)
+        onDispose { store.removeListener(l) }
+    }
+    val area = ThemeArea.size
+    val fill = fillScaling
+    LaunchedEffect(area, fill, wps) {
+        if (area.width <= 0 || area.height <= 0 || WpsLayout.of(store) != WpsLayout.SKIN) return@LaunchedEffect
+        val cfg = withContext(Dispatchers.IO) {
+            val themes = ThemeFiles.themes(ctx)
+            val now = currentTheme(ctx, store, themes) ?: return@withContext null
+            val best = bestSize(ctx, now, themes, area.width.toFloat(), area.height.toFloat(), fill)?.first
+            if (best == null || best.file == now.file) null else resizeCfg(store, now, best)
+        }
+        if (cfg != null) store.loadCfg(cfg)
+    }
+}

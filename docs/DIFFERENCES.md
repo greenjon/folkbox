@@ -614,6 +614,13 @@ Anything new goes here in the same change that introduces it.
   down), so only the screen pixel at each LCD pixel's edge is blended;
   Pixel Perfect scales by a whole number only. A screen smaller than the
   theme is filtered down in both modes.
+  - Theme `.cfg` files whose names differ only in a screen size
+    ("cabbiev2 320x240", "x.240x320x16") are one theme, listed once in
+    Browse Theme Files with its scale and coverage. Folkbox uses the size
+    that covers the most of the space (one that needn't shrink, if any),
+    and switches when the space changes shape; the new size's settings
+    load except those changed since the old size loaded. A Rockbox player
+    has one screen and one size.
   Rockbox's own skin parser reads the file. Differences:
   - With the status bar showing on the While Playing Screen (`%we`, or the
     Status Bar setting when the skin has neither `%we` nor `%wd`), the skin

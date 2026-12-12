@@ -14,6 +14,8 @@ package llm.slop.folkbox.ui
 import android.graphics.Bitmap
 import android.graphics.Paint
 import android.graphics.Rect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
@@ -74,4 +76,31 @@ internal class LcdImage {
         scope.drawImage(image, IntOffset.Zero, IntSize(image.width, image.height), at, dst,
             filterQuality = FilterQuality.Low)
     }
+}
+
+/** The space a theme's LCD gets (the screen above the click wheel), in pixels; zero until laid out. */
+internal object ThemeArea {
+    var size by androidx.compose.runtime.mutableStateOf(IntSize.Zero)
+}
+
+/** How much of [w] x [h] an [lw] x [lh] LCD covers, 0..1, at the scale [fit] gives it. */
+internal fun coverage(lw: Int, lh: Int, w: Float, h: Float, fill: Boolean): Float {
+    val k = fit(lw, lh, w, h, fill).first
+    return (lw * k) * (lh * k) / (w * h)
+}
+
+/**
+ * Of LCD [sizes], the index of the one that covers the most of [w] x [h] (the first, on a tie),
+ * among those that fit without shrinking when any does; -1 for none.
+ */
+internal fun bestFit(sizes: List<Pair<Int, Int>>, w: Float, h: Float, fill: Boolean): Int {
+    val whole = sizes.indices.filter { i -> fit(sizes[i].first, sizes[i].second, w, h, fill).first >= 1f }
+    return whole.ifEmpty { sizes.indices.toList() }.maxByOrNull { i -> coverage(sizes[i].first, sizes[i].second, w, h, fill) } ?: -1
+}
+
+/** "3× · 84%", "1.79× · 79%": an [lw] x [lh] LCD's scale and coverage in [w] x [h]. */
+internal fun fitLabel(lw: Int, lh: Int, w: Float, h: Float, fill: Boolean): String {
+    val k = fit(lw, lh, w, h, fill).first
+    val scale = if (k == floor(k)) k.toInt().toString() else "%.2f".format(java.util.Locale.ROOT, k)
+    return "$scale× · ${(coverage(lw, lh, w, h, fill) * 100).roundToInt()}%"
 }
