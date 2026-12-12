@@ -24,12 +24,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.SettingsStore
 import llm.slop.folkbox.skin.ThemeFiles
+import java.io.File
 
 /*
- * One theme in several sizes (docs/theme-fit-plan.md, F2): installed .cfg files whose names
- * differ only in a screen size ("cabbiev2 240x320", "cabbiev2 320x240") are one theme, and the
- * size in use is the one that covers the most of the space it has, as that space changes
- * (turning the phone, the click wheel).
+ * Fitting the theme to the screen as it changes (docs/theme-fit-plan.md, F2). Installed .cfg
+ * files whose names differ only in a screen size ("cabbiev2 240x320", "cabbiev2 320x240") are
+ * one theme, and the size in use is the one that covers the most of the space it has (turning
+ * the phone, the click wheel). Landscape can also have theme settings of its own.
  */
 
 /** The .cfg in [themes] whose skin is the one in use, preferring one whose settings all still hold. */
@@ -60,21 +61,52 @@ internal fun resizeCfg(store: SettingsStore, from: ThemeFiles.Theme, to: ThemeFi
         cfg == "wps" || from.value(cfg)?.let { store.holds(listOf(cfg to it)) } != false
     }.joinToString("\n") { (cfg, v) -> "$cfg: $v" }
 
-/** Keeps the theme in use at the size that suits [ThemeArea], as that changes. */
+/**
+ * With Own Theme in Landscape on, the theme settings (Rockbox's theme group, what Save Theme
+ * Settings writes) are kept apart for portrait and landscape: turning the phone stores the
+ * outgoing orientation's and loads the incoming one's. Until landscape has one of its own, it
+ * starts as a copy. Returns whether settings were loaded.
+ */
+internal fun swapThemeSlot(ctx: Context, store: SettingsStore, landscape: Boolean): Boolean {
+    val last = File(ctx.filesDir, SLOT_FILE)
+    val now = if (landscape) LANDSCAPE else PORTRAIT
+    if (store.int(llm.slop.folkbox.FolkboxSettings.LANDSCAPE_THEME) == 0) { last.delete(); return false }
+    val was = last.takeIf { it.isFile }?.readText()?.trim()
+    last.writeText(now)
+    if (was == null || was == now) return false
+    File(ctx.filesDir, "theme-$was.cfg").writeText(store.toCfg(SettingsStore.SAVE_THEME))
+    val mine = File(ctx.filesDir, "theme-$now.cfg").takeIf { it.isFile } ?: return false
+    store.loadCfg(mine.readText())
+    return true
+}
+
+private const val SLOT_FILE = "theme-slot"
+private const val PORTRAIT = "portrait"
+private const val LANDSCAPE = "landscape"
+
+/**
+ * Keeps the theme in use suited to [ThemeArea] as it changes: first the orientation's own theme
+ * settings ([swapThemeSlot]), then the theme's size that suits the space best.
+ */
 @Composable
 internal fun FollowThemeSize() {
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
-    var wps by remember { mutableStateOf(store.catalog.byCfg["wps"]?.let { store.text(it) }) }
+    fun key() = store.catalog.byCfg["wps"]?.let { store.text(it) } to store.int(llm.slop.folkbox.FolkboxSettings.LANDSCAPE_THEME)
+    var watched by remember { mutableStateOf(key()) }
     DisposableEffect(store) {
-        val l: () -> Unit = { wps = store.catalog.byCfg["wps"]?.let { store.text(it) } }
+        val l: () -> Unit = { watched = key() }
         store.addListener(l)
         onDispose { store.removeListener(l) }
     }
     val area = ThemeArea.size
+    val landscape = ThemeArea.landscape
     val fill = fillScaling
-    LaunchedEffect(area, fill, wps) {
-        if (area.width <= 0 || area.height <= 0 || WpsLayout.of(store) != WpsLayout.SKIN) return@LaunchedEffect
+    LaunchedEffect(area, landscape, fill, watched) {
+        if (area.width <= 0 || area.height <= 0) return@LaunchedEffect
+        // A loaded slot changes the settings, which runs this again for the size.
+        if (swapThemeSlot(ctx, store, landscape)) return@LaunchedEffect
+        if (WpsLayout.of(store) != WpsLayout.SKIN) return@LaunchedEffect
         val cfg = withContext(Dispatchers.IO) {
             val themes = ThemeFiles.themes(ctx)
             val now = currentTheme(ctx, store, themes) ?: return@withContext null

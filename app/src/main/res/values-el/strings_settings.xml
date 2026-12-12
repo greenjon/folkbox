@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Κλιμάκωση θέματος</string>
     <string name="settings_scaling_pixel_perfect">Ακριβή pixel</string>
     <string name="settings_scaling_fill">Γέμισμα</string>
+    <string name="settings_landscape_theme">Δικό του θέμα σε οριζόντια</string>
     <string name="settings_click_wheel">Τροχός κλικ</string>
     <string name="settings_wheel_side">Πλευρά τροχού σε οριζόντιο προσανατολισμό</string>
     <string name="settings_side_right">Δεξιά</string>

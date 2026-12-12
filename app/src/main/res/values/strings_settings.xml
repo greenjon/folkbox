@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Theme Scaling</string>
     <string name="settings_scaling_pixel_perfect">Pixel Perfect</string>
     <string name="settings_scaling_fill">Fill</string>
+    <string name="settings_landscape_theme">Own Theme in Landscape</string>
     <string name="settings_click_wheel">Click Wheel</string>
     <string name="settings_wheel_side">Wheel Side in Landscape</string>
     <string name="settings_side_right">Right</string>

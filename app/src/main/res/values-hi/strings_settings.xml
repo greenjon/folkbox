@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">थीम स्केलिंग</string>
     <string name="settings_scaling_pixel_perfect">सटीक पिक्सेल</string>
     <string name="settings_scaling_fill">भरें</string>
+    <string name="settings_landscape_theme">लैंडस्केप में अलग थीम</string>
     <string name="settings_click_wheel">क्लिक व्हील</string>
     <string name="settings_wheel_side">लैंडस्केप में व्हील की तरफ़</string>
     <string name="settings_side_right">दाएँ</string>

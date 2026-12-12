@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Skalowanie motywu</string>
     <string name="settings_scaling_pixel_perfect">Dokładne piksele</string>
     <string name="settings_scaling_fill">Wypełnij</string>
+    <string name="settings_landscape_theme">Osobny motyw w poziomie</string>
     <string name="settings_click_wheel">Kółko klikające</string>
     <string name="settings_wheel_side">Strona kółka w poziomie</string>
     <string name="settings_side_right">Do prawej</string>

@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Tema Ölçekleme</string>
     <string name="settings_scaling_pixel_perfect">Piksel Kusursuz</string>
     <string name="settings_scaling_fill">Doldur</string>
+    <string name="settings_landscape_theme">Yatayda Ayrı Tema</string>
     <string name="settings_click_wheel">Tıklama Tekerleği</string>
     <string name="settings_wheel_side">Yatay Modda Tekerlek Tarafı</string>
     <string name="settings_side_right">Sağ</string>

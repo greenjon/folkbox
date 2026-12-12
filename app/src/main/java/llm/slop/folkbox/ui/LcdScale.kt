@@ -78,9 +78,13 @@ internal class LcdImage {
     }
 }
 
-/** The space a theme's LCD gets (the screen above the click wheel), in pixels; zero until laid out. */
+/**
+ * The space a theme's LCD gets (the screen above the click wheel), in pixels, zero until laid out;
+ * and whether the phone was in landscape when it was laid out (both change in the same layout).
+ */
 internal object ThemeArea {
     var size by androidx.compose.runtime.mutableStateOf(IntSize.Zero)
+    var landscape by androidx.compose.runtime.mutableStateOf(false)
 }
 
 /** How much of [w] x [h] an [lw] x [lh] LCD covers, 0..1, at the scale [fit] gives it. */

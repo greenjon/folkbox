@@ -209,7 +209,9 @@ fun SlopApp(
         // With a theme on, its status bar and UI viewport take the place of the mini-player.
         val theme = rememberTheme()
         FollowThemeSize()
-        Box(Modifier.fillMaxSize().onSizeChanged { ThemeArea.size = it }) {
+        val landscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation ==
+            android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        Box(Modifier.fillMaxSize().onSizeChanged { ThemeArea.landscape = landscape; ThemeArea.size = it }) {
         if (theme != null) ThemeFrame(theme, controller, nav, screen)
         else {
           // Rockbox's Status Bar setting places the mini-player: Off, Top or Bottom.

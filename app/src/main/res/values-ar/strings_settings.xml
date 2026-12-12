@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">تحجيم السمة</string>
     <string name="settings_scaling_pixel_perfect">دقة البكسل</string>
     <string name="settings_scaling_fill">ملء</string>
+    <string name="settings_landscape_theme">سمة خاصة للوضع الأفقي</string>
     <string name="settings_click_wheel">عجلة النقر</string>
     <string name="settings_wheel_side">جهة العجلة في الوضع الأفقي</string>
     <string name="settings_side_right">يمين</string>

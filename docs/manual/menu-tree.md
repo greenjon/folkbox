@@ -238,6 +238,7 @@ Folkbox adds a **Folkbox** menu at the end of Theme Settings:
   - Text Size
   - Navigation at Bottom
   - Theme Scaling
+  - Own Theme in Landscape
   - Click Wheel
   - Wheel Side in Landscape
   - Wheel Sensitivity

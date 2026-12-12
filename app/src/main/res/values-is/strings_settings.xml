@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Kvörðun þema</string>
     <string name="settings_scaling_pixel_perfect">Nákvæmir dílar</string>
     <string name="settings_scaling_fill">Fylla</string>
+    <string name="settings_landscape_theme">Sérþema í láréttri stöðu</string>
     <string name="settings_click_wheel">Smellihjól</string>
     <string name="settings_wheel_side">Hlið hjólsins í láréttri stöðu</string>
     <string name="settings_side_right">Hægri</string>

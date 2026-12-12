@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Theme-Skalierung</string>
     <string name="settings_scaling_pixel_perfect">Pixelgenau</string>
     <string name="settings_scaling_fill">Füllen</string>
+    <string name="settings_landscape_theme">Eigenes Theme im Querformat</string>
     <string name="settings_click_wheel">Klickrad</string>
     <string name="settings_wheel_side">Radseite im Querformat</string>
     <string name="settings_side_right">Rechts</string>

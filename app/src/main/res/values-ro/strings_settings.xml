@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Scalarea temei</string>
     <string name="settings_scaling_pixel_perfect">Pixeli exacți</string>
     <string name="settings_scaling_fill">Umple</string>
+    <string name="settings_landscape_theme">Temă proprie în peisaj</string>
     <string name="settings_click_wheel">Rotiță cu clic</string>
     <string name="settings_wheel_side">Partea rotiței în modul peisaj</string>
     <string name="settings_side_right">Dreapta</string>

@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Мащабиране на темата</string>
     <string name="settings_scaling_pixel_perfect">Точни пиксели</string>
     <string name="settings_scaling_fill">Запълване</string>
+    <string name="settings_landscape_theme">Собствена тема в хоризонтален режим</string>
     <string name="settings_click_wheel">Колело с щракане</string>
     <string name="settings_wheel_side">Страна на колелото в хоризонтален режим</string>
     <string name="settings_side_right">Дясно</string>

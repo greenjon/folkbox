@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">שינוי גודל ערכת הנושא</string>
     <string name="settings_scaling_pixel_perfect">פיקסלים מדויקים</string>
     <string name="settings_scaling_fill">מילוי</string>
+    <string name="settings_landscape_theme">ערכת נושא משלה לרוחב</string>
     <string name="settings_click_wheel">גלגל לחיצה</string>
     <string name="settings_wheel_side">צד הגלגל במצב לרוחב</string>
     <string name="settings_side_right">ימין</string>

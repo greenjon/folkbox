@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">การปรับขนาดธีม</string>
     <string name="settings_scaling_pixel_perfect">พิกเซลตรงตัว</string>
     <string name="settings_scaling_fill">เต็มจอ</string>
+    <string name="settings_landscape_theme">ธีมแยกสำหรับแนวนอน</string>
     <string name="settings_click_wheel">ล้อคลิก</string>
     <string name="settings_wheel_side">ด้านของล้อในแนวนอน</string>
     <string name="settings_side_right">ขวา</string>

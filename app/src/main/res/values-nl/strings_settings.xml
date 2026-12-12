@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Themaschaling</string>
     <string name="settings_scaling_pixel_perfect">Pixelperfect</string>
     <string name="settings_scaling_fill">Vullen</string>
+    <string name="settings_landscape_theme">Eigen thema in liggende stand</string>
     <string name="settings_click_wheel">Klikwiel</string>
     <string name="settings_wheel_side">Wielkant in liggende stand</string>
     <string name="settings_side_right">Rechts</string>

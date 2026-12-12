@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">テーマの拡大</string>
     <string name="settings_scaling_pixel_perfect">ピクセル単位</string>
     <string name="settings_scaling_fill">画面に合わせる</string>
+    <string name="settings_landscape_theme">横向き用のテーマ</string>
     <string name="settings_click_wheel">クリックホイール</string>
     <string name="settings_wheel_side">横向き時のホイールの位置</string>
     <string name="settings_side_right">右</string>

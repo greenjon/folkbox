@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Скалирање теме</string>
     <string name="settings_scaling_pixel_perfect">Тачни пиксели</string>
     <string name="settings_scaling_fill">Попуни</string>
+    <string name="settings_landscape_theme">Засебна тема у положеном режиму</string>
     <string name="settings_click_wheel">Точкић за клик</string>
     <string name="settings_wheel_side">Страна точкића у положеном режиму</string>
     <string name="settings_side_right">Десно</string>

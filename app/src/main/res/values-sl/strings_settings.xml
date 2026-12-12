@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Povečava teme</string>
     <string name="settings_scaling_pixel_perfect">Natančne slikovne pike</string>
     <string name="settings_scaling_fill">Zapolni</string>
+    <string name="settings_landscape_theme">Lastna tema v ležečem položaju</string>
     <string name="settings_click_wheel">Klikalno kolesce</string>
     <string name="settings_wheel_side">Stran kolesca v ležečem načinu</string>
     <string name="settings_side_right">Desno</string>

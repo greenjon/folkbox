@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Měřítko motivu</string>
     <string name="settings_scaling_pixel_perfect">Přesné pixely</string>
     <string name="settings_scaling_fill">Vyplnit</string>
+    <string name="settings_landscape_theme">Vlastní motiv na šířku</string>
     <string name="settings_click_wheel">Klikací kolečko</string>
     <string name="settings_wheel_side">Strana kolečka na šířku</string>
     <string name="settings_side_right">Vpravo</string>

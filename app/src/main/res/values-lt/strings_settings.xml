@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Temos mastelis</string>
     <string name="settings_scaling_pixel_perfect">Tikslūs pikseliai</string>
     <string name="settings_scaling_fill">Užpildyti</string>
+    <string name="settings_landscape_theme">Atskira tema gulsčiai</string>
     <string name="settings_click_wheel">Spaudžiamas ratukas</string>
     <string name="settings_wheel_side">Ratuko pusė gulsčiai</string>
     <string name="settings_side_right">Dešinėje</string>

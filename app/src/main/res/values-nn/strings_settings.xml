@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Temaskalering</string>
     <string name="settings_scaling_pixel_perfect">Pikselperfekt</string>
     <string name="settings_scaling_fill">Fyll</string>
+    <string name="settings_landscape_theme">Eige tema i liggjande</string>
     <string name="settings_click_wheel">Klikkhjul</string>
     <string name="settings_wheel_side">Sida til hjulet i liggjande modus</string>
     <string name="settings_side_right">Høgre</string>

@@ -1,6 +1,6 @@
 # Folkbox: fitting themes to the screen
 
-Status: F1 done 2026-12-12 (`ui/LcdScale.kt`), approved on the phone; Fill stays the default. F2: sizes of one theme and the picker's fit done (`ui/ThemeSizes.kt`); Landscape Theme next. Goes with `docs/skin-plan.md` ("Screen size: no fixed target").
+Status: F1 done 2026-12-12 (`ui/LcdScale.kt`), approved on the phone; Fill stays the default. F2 done (`ui/ThemeSizes.kt`): sizes of one theme, the fit in the picker, Own Theme in Landscape. Goes with `docs/skin-plan.md` ("Screen size: no fixed target").
 
 ## Problem
 
@@ -136,3 +136,8 @@ take the space a short theme leaves. The payoff is small, so this waits until F1
 
 - **Fill is the default** (2026-12-12), because people expect edge to edge. Pixel Perfect stays as an option.
   Most current phones are 400 dpi or more. If Fill looks bad on the on-device check, revisit this.
+- **Own Theme in Landscape** (2026-12-12, built): the "Landscape Theme" choice became an On/Off setting.
+  With it on, whatever theme or colours you choose while in landscape is landscape's; there's no
+  separate picker. The slots are Rockbox's theme group (what Save Theme Settings writes), stored as
+  `theme-portrait.cfg` and `theme-landscape.cfg` in the app's files. The slot swap runs before the size
+  pick in one effect, so a turn never stores the wrong size in a slot.

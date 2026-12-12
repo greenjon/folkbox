@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Escala do tema</string>
     <string name="settings_scaling_pixel_perfect">Pixels exatos</string>
     <string name="settings_scaling_fill">Preencher</string>
+    <string name="settings_landscape_theme">Tema próprio na horizontal</string>
     <string name="settings_click_wheel">Roda de clique</string>
     <string name="settings_wheel_side">Lado da roda na horizontal</string>
     <string name="settings_side_right">Direita</string>

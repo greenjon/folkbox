@@ -621,6 +621,13 @@ Anything new goes here in the same change that introduces it.
     and switches when the space changes shape; the new size's settings
     load except those changed since the old size loaded. A Rockbox player
     has one screen and one size.
+  - Theme Settings › Folkbox › Own Theme in Landscape (off by default)
+    keeps Rockbox's theme settings (those Save Theme Settings writes)
+    apart for portrait and landscape: turning the phone saves the
+    outgoing set and loads the other (filesDir/theme-portrait.cfg,
+    theme-landscape.cfg). Landscape starts as a copy of portrait. Turned
+    off, the settings in use stay; turned back on, each orientation's
+    last set comes back.
   Rockbox's own skin parser reads the file. Differences:
   - With the status bar showing on the While Playing Screen (`%we`, or the
     Status Bar setting when the skin has neither `%we` nor `%wd`), the skin

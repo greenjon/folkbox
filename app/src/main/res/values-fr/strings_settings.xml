@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Mise à l’échelle du thème</string>
     <string name="settings_scaling_pixel_perfect">Pixels exacts</string>
     <string name="settings_scaling_fill">Remplir</string>
+    <string name="settings_landscape_theme">Thème propre en paysage</string>
     <string name="settings_click_wheel">Molette cliquable</string>
     <string name="settings_wheel_side">Côté de la molette en paysage</string>
     <string name="settings_side_right">Droite</string>

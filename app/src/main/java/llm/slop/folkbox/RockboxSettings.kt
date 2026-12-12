@@ -572,6 +572,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.SWIPE_TRACKS, FolkboxSettings.SWIPE_PLAYLIST, FolkboxSettings.DOUBLE_TAP,
             FolkboxSettings.LONG_PRESS, FolkboxSettings.EDGE_VOLUME, FolkboxSettings.HAPTICS,
             FolkboxSettings.ART_ACCENT, "wps", FolkboxSettings.FLAT, FolkboxSettings.TEXT_SIZE, FolkboxSettings.BOTTOM_NAV,
+            FolkboxSettings.THEME_SCALING, FolkboxSettings.LANDSCAPE_THEME,
             FolkboxSettings.WHEEL, FolkboxSettings.WHEEL_SIDE, FolkboxSettings.WHEEL_SENSITIVITY, "list wraparound",
             FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT,
             FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED, FolkboxSettings.HEADSET_MULTI_PRESS,
@@ -629,6 +630,7 @@ object FolkboxSettings {
     const val TEXT_SIZE = "folkbox text size"
     const val BOTTOM_NAV = "folkbox navigation at bottom"
     const val THEME_SCALING = "folkbox theme scaling"
+    const val LANDSCAPE_THEME = "folkbox own landscape theme"
     const val WHEEL = "folkbox click wheel"
     const val WHEEL_SIDE = "folkbox wheel side"
     const val WHEEL_SENSITIVITY = "folkbox wheel sensitivity"
@@ -653,6 +655,8 @@ object FolkboxSettings {
         // How a theme's LCD fills the screen (ui/LcdScale.kt fit()).
         Choice(THEME_SCALING, R.string.settings_theme_scaling,
             listOf(R.string.settings_scaling_pixel_perfect, R.string.settings_scaling_fill), listOf("pixel perfect", "fill"), 1),
+        // Theme settings of their own in landscape (ui/ThemeSizes.kt).
+        Bool(LANDSCAPE_THEME, R.string.settings_landscape_theme, false),
         // The click wheel (ui/ClickWheel.kt); sensitivity indexes WheelMotion.STEP_DEGREES.
         Bool(WHEEL, R.string.settings_click_wheel, false),
         Choice(WHEEL_SIDE, R.string.settings_wheel_side,

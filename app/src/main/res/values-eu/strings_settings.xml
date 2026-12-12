@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">Gaiaren eskalatzea</string>
     <string name="settings_scaling_pixel_perfect">Pixel zehatzak</string>
     <string name="settings_scaling_fill">Bete</string>
+    <string name="settings_landscape_theme">Gai propioa horizontalean</string>
     <string name="settings_click_wheel">Klik-gurpila</string>
     <string name="settings_wheel_side">Gurpilaren aldea horizontalean</string>
     <string name="settings_side_right">Eskubia</string>

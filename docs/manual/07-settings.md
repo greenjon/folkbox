@@ -266,6 +266,11 @@ doesn't have:
   softening the pixel edges very slightly; **Pixel Perfect** enlarges it
   only by whole steps (2×, 3×…), so every pixel stays exact but more of the
   screen can be left empty.
+- **Own Theme in Landscape**: when on, landscape keeps theme settings of
+  its own: the theme, its colours, font and the rest of what *Save Theme
+  Settings* saves. Turn the phone and choose a theme or colours: the other
+  orientation keeps what it had. Landscape starts as a copy of portrait.
+  Off by default.
 - **Click Wheel**: shows a scroll wheel below the screen for one-thumb use,
   driven as Rockbox drives an iPod. Off by default. See [The click
   wheel](03-interface.md#the-click-wheel).

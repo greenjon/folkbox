@@ -21,6 +21,7 @@
     <string name="settings_theme_scaling">테마 크기 조정</string>
     <string name="settings_scaling_pixel_perfect">픽셀 단위</string>
     <string name="settings_scaling_fill">채우기</string>
+    <string name="settings_landscape_theme">가로 모드 전용 테마</string>
     <string name="settings_click_wheel">클릭 휠</string>
     <string name="settings_wheel_side">가로 모드에서 휠 위치</string>
     <string name="settings_side_right">오른쪽</string>
