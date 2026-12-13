@@ -138,7 +138,7 @@ object Rater {
         }
     }
 
-    fun stars(rating: Int) = (rating + 1) / 2
+    fun stars(rating: Int) = ((rating.coerceIn(0, 10) + 1) / 2)
     val StarColors = listOf(Color(0xFFC62828), Color(0xFFE65100), Color(0xFFF9A825), Color(0xFF7CB342), Color(0xFF2E7D32))
     /** The small word under each star key, as a string resource (0: none). */
     val StarWords = listOf(R.string.plugins_rater_remove, 0, R.string.plugins_rater_revisit, 0, R.string.plugins_rater_keep)

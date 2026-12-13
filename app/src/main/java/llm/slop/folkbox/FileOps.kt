@@ -25,6 +25,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.ui.Doc
 import llm.slop.folkbox.ui.MusicTree
+import java.io.File
+import java.io.IOException
 
 /**
  * Rockbox's file operations (apps/fileop.c) on the music folder, through the
@@ -44,18 +46,21 @@ object FileOps {
     /** A file or folder in [parentId]: id, name, folder?, size, modified. */
     class Child(val id: String, val name: String, val isDir: Boolean, val size: Long, val modified: Long)
 
-    fun children(ctx: Context, tree: Uri, parentId: String): List<Child> {
+    /** The folder's entries, or null when it can't be listed (a failed listing is not an empty folder). */
+    private fun listChildren(ctx: Context, tree: Uri, parentId: String): List<Child>? {
         val out = mutableListOf<Child>()
-        runCatching {
+        return runCatching {
             ctx.contentResolver.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, parentId), arrayOf(
                 Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE,
                 Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED), null, null, null)?.use { c ->
                 while (c.moveToNext()) out += Child(c.getString(0), c.getString(1) ?: "",
                     c.getString(2) == Document.MIME_TYPE_DIR, c.getLong(3), c.getLong(4))
+                out
             }
-        }
-        return out
+        }.getOrNull()
     }
+
+    fun children(ctx: Context, tree: Uri, parentId: String): List<Child> = listChildren(ctx, tree, parentId).orEmpty()
 
     fun info(ctx: Context, tree: Uri, id: String): Child? = runCatching {
         ctx.contentResolver.query(MusicTree.docUri(tree, id), arrayOf(
@@ -94,40 +99,103 @@ object FileOps {
     /**
      * Rockbox copy_move_fileobject(): paste the clipboard into [destId]. Moving
      * tries a plain move first, then copy + delete, as Rockbox tries rename
-     * first. [overwrite]: replace something of the same name (asked first).
+     * first. [overwrite]: replace something of the same name (asked first); a
+     * folder of the same name is merged into, as copy_move_directory() does
+     * with PASTE_OVERWRITE, and is never deleted.
      */
     suspend fun paste(ctx: Context, tree: Uri, destId: String, overwrite: Boolean): Boolean = withContext(Dispatchers.IO) {
         val src = Clipboard.doc ?: return@withContext false
         val srcParent = Clipboard.parentId ?: return@withContext false
         if (srcParent == destId) return@withContext true                                  // FORC_NOOP
-        if (src.isDir && (destId == src.id || destId.startsWith(src.id.trimEnd('/') + "/"))) return@withContext false
-        children(ctx, tree, destId).firstOrNull { it.name == src.name }?.let {
-            if (!overwrite || !delete(ctx, tree, it.id)) return@withContext false
-        }
-        val ok = if (Clipboard.cut) {
-            val moved = runCatching {
-                DocumentsContract.moveDocument(ctx.contentResolver, MusicTree.docUri(tree, src.id),
-                    MusicTree.docUri(tree, srcParent), MusicTree.docUri(tree, destId))
-            }.getOrNull() != null
-            moved || (copy(ctx, tree, src.id, src.name, src.isDir, destId) && delete(ctx, tree, src.id))
-        } else copy(ctx, tree, src.id, src.name, src.isDir, destId)
+        // relate() of the source and the final target (destination + name): refuse anything but "different".
+        if (related(src.id, destId.trimEnd('/') + "/" + src.name)) return@withContext false
+        val ok = transfer(ctx, tree, src.id, src.name, src.isDir, srcParent, destId, Clipboard.cut, overwrite)
         if (ok) Clipboard.clear()
         ok
     }
 
-    private fun copy(ctx: Context, tree: Uri, id: String, name: String, isDir: Boolean, destId: String): Boolean {
-        val r = ctx.contentResolver
+    /** Rockbox relate(): is [a] the same as, inside, or around [b]? (Document ids are paths.) */
+    internal fun related(a: String, b: String): Boolean {
+        val x = a.trimEnd('/'); val y = b.trimEnd('/')
+        return x == y || x.startsWith("$y/") || y.startsWith("$x/")
+    }
+
+    private fun transfer(ctx: Context, tree: Uri, id: String, name: String, isDir: Boolean, parentId: String,
+                         destId: String, cut: Boolean, overwrite: Boolean): Boolean {
+        val dest = listChildren(ctx, tree, destId) ?: return false
+        val existing = dest.firstOrNull { it.name == name }
+        if (existing != null && (!overwrite || existing.isDir != isDir)) return false
         if (isDir) {
-            val newDir = mkdir(ctx, tree, destId, name) ?: return false
-            return children(ctx, tree, id).all { copy(ctx, tree, it.id, it.name, it.isDir, newDir) }
+            if (existing == null && cut && move(ctx, tree, id, parentId, destId)) return true
+            val kids = listChildren(ctx, tree, id) ?: return false
+            val newDir = existing?.id ?: mkdir(ctx, tree, destId, name) ?: return false
+            if (!kids.all { transfer(ctx, tree, it.id, it.name, it.isDir, id, newDir, cut, overwrite) }) return false
+            return !cut || delete(ctx, tree, id)
         }
+        if (existing != null && !delete(ctx, tree, existing.id)) return false
+        return if (cut) move(ctx, tree, id, parentId, destId) || (copyFile(ctx, tree, id, name, destId) && delete(ctx, tree, id))
+        else copyFile(ctx, tree, id, name, destId)
+    }
+
+    private fun move(ctx: Context, tree: Uri, id: String, parentId: String, destId: String) = runCatching {
+        DocumentsContract.moveDocument(ctx.contentResolver, MusicTree.docUri(tree, id),
+            MusicTree.docUri(tree, parentId), MusicTree.docUri(tree, destId))
+    }.getOrNull() != null
+
+    private fun copyFile(ctx: Context, tree: Uri, id: String, name: String, destId: String): Boolean {
+        val r = ctx.contentResolver
         val mime = r.getType(MusicTree.docUri(tree, id)) ?: "application/octet-stream"
         val out = runCatching { DocumentsContract.createDocument(r, MusicTree.docUri(tree, destId), mime, name) }
             .getOrNull() ?: return false
-        return runCatching {
+        val ok = runCatching {
             r.openInputStream(MusicTree.docUri(tree, id))!!.use { i -> r.openOutputStream(out, "w")!!.use { o -> i.copyTo(o) } }
             true
         }.getOrDefault(false)
+        if (!ok) runCatching { DocumentsContract.deleteDocument(r, out) }      // Rockbox removes a failed copy
+        return ok
+    }
+
+    /**
+     * Replaces the contents of [file] without ever leaving it half-written: the bytes go to
+     * "[file].tmp", which is then renamed over it (atomic within one folder). Throws
+     * [java.io.IOException] if that fails; the old file is then intact and the temp file gone.
+     */
+    fun writeFileAtomic(file: File, bytes: ByteArray) {
+        val tmp = File(file.path + ".tmp")
+        try {
+            tmp.writeBytes(bytes)
+            if (!tmp.renameTo(file)) throw IOException("can't rename ${tmp.name} to ${file.name}")
+        } catch (e: Exception) {
+            tmp.delete()
+            throw if (e is IOException) e else IOException(e)
+        }
+    }
+
+    fun writeFileAtomic(file: File, text: String) = writeFileAtomic(file, text.toByteArray(Charsets.UTF_8))
+
+    /**
+     * The same for a document on the card: writes "name.tmp" beside [docId], then deletes the old
+     * document and renames the temp one to the old name. If anything fails before the delete, the
+     * old file is intact and the temp one removed; if the rename fails after it, the data stays
+     * in the temp file. Returns the document's id afterwards, or null if it failed.
+     */
+    fun replaceDocument(ctx: Context, tree: Uri, docId: String, bytes: ByteArray): String? {
+        val r = ctx.contentResolver
+        val parent = if ('/' in docId) docId.substringBeforeLast('/') else docId.substringBefore(':') + ":"
+        val name = info(ctx, tree, docId)?.name?.takeIf { it.isNotEmpty() } ?: docId.substringAfterLast('/').substringAfterLast(':')
+        val tmpName = "$name.tmp"
+        val siblings = listChildren(ctx, tree, parent) ?: return null
+        siblings.filter { it.name == tmpName }.forEach { delete(ctx, tree, it.id) }
+        val tmp = runCatching {
+            DocumentsContract.createDocument(r, MusicTree.docUri(tree, parent), "application/octet-stream", tmpName)
+        }.getOrNull() ?: return null
+        val wrote = runCatching { r.openOutputStream(tmp, "wt")!!.use { it.write(bytes) } }.isSuccess
+        if (!wrote || !delete(ctx, tree, docId)) {
+            runCatching { DocumentsContract.deleteDocument(r, tmp) }
+            return null
+        }
+        val renamed = runCatching { DocumentsContract.renameDocument(r, tmp, name) }.getOrNull() ?: return null
+        return DocumentsContract.getDocumentId(renamed)
     }
 
     /** Rockbox collect_dir_stats(): subfolders, files, bytes and audio files under a folder. */

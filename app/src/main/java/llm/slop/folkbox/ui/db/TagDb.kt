@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -130,6 +131,10 @@ object TagDb {
     var progress by mutableStateOf<String?>(null)
         private set
 
+    /** Set when the last scan stopped because a folder could not be read; cleared by the next scan. */
+    var scanFailed by mutableStateOf(false)
+        private set
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var scanJob: Job? = null
 
@@ -173,67 +178,106 @@ object TagDb {
         scanJob = scope.launch {
             running?.join()
             progress = building(0)
+            scanFailed = false
             try {
-                // Rockbox "Initialize Now" starts a new database (statistics too);
-                // "Update Now" keeps what it can.
-                val old = if (full) emptyMap() else tracks.associateBy { it.id }
-                val commit = if (full) 1 else commits + 1
-                val out = ArrayList<Track>(old.size)
-                var seen = 0
-                // Tags already read by a scan that was cut short.
-                val partialFile = File(app.filesDir, PARTIAL)
-                val fullMarker = File(app.filesDir, PARTIAL_FULL)
-                val cached = if (partialFile.exists()) runCatching { parse(partialFile)?.tracks }.getOrNull()
-                    .orEmpty().associateBy { it.id } else emptyMap()
-                if (full) fullMarker.writeText("") else fullMarker.delete()
-                var freshReads = 0
-                suspend fun walk(dirId: String, dirName: String, path: String) {
-                    for (e in children(app, tree, dirId)) {
-                        if (!isActive) return
-                        if (e.isDir) {
-                            walk(e.id, e.name, "$path/${e.name}")
-                            continue
-                        }
-                        seen++
-                        if (seen % 10 == 0) progress = building(seen)
-                        val prev = old[e.id]
-                        val done = cached[e.id]
-                        out += when {
-                            prev != null && prev.modified == e.modified && prev.size == e.size -> prev
-                            done != null && done.modified == e.modified && done.size == e.size -> done
-                            else -> {
-                                freshReads++
-                                readTags(app, tree, e, dirId, dirName, "$path/${e.name}", prev?.commitId ?: commit)
-                            }
-                        }
-                        // Save progress now and then, so closing the app doesn't lose it.
-                        if (freshReads > 0 && freshReads % CHECKPOINT == 0) {
-                            val ids = out.mapTo(HashSet()) { it.id }
-                            runCatching { write(partialFile, out + cached.values.filter { it.id !in ids }, commit) }
-                        }
-                    }
-                }
                 val rootId = MusicTree.rootId(tree)
-                walk(rootId, "", "")
-                if (!isActive) return@launch
-                synchronized(stats) {
-                    if (full) { stats.clear(); serial = 0 }
-                    else resurrect(old, out)
-                    stats.keys.retainAll(out.mapTo(HashSet()) { it.id })
-                }
-                tracks = out
-                commits = commit
-                write(File(app.filesDir, FILE))
-                partialFile.delete()
-                fullMarker.delete()
-                statsRevision++
+                scanCore(app.filesDir, full, rootId, onProgress = { progress = building(it) },
+                    list = { dirId -> children(app, tree, dirId) },
+                    read = { e, dirId, dirName, path, commit -> readTags(app, tree, e, dirId, dirName, path, commit) })
                 onStatsChanged?.invoke()
             } catch (e: Exception) {
-                Log.w(TAG, "scan failed", e)
+                // A failed listing lands here too: the old database and its statistics are untouched.
+                warn("scan failed", e)
+                if (e is ListingFailed) scanFailed = true
             } finally {
                 progress = null
             }
         }
+    }
+
+    /** A folder could not be listed (card unmounted, grant lost): the scan is abandoned, nothing is committed. */
+    internal class ListingFailed(dirId: String) : Exception("could not list $dirId")
+
+    /**
+     * The scan itself. [list] gives a folder's children, or null when it could
+     * not be read (never an empty list for that: an empty folder is empty);
+     * [read] reads one file's tags. Throws [ListingFailed] (leaving the
+     * database, the statistics and the partial file as they are) when any
+     * folder, the root included, cannot be listed.
+     */
+    internal suspend fun scanCore(
+        filesDir: File, full: Boolean, rootId: String,
+        list: (String) -> List<Child>?,
+        read: (Child, String, String, String, Int) -> Track,
+        onProgress: (Int) -> Unit = {},
+    ) {
+        // Rockbox "Initialize Now" starts a new database (statistics too);
+        // "Update Now" keeps what it can.
+        val old = if (full) emptyMap() else tracks.associateBy { it.id }
+        val commit = if (full) 1 else commits + 1
+        val out = ArrayList<Track>(old.size)
+        var seen = 0
+        // Tags already read by a scan that was cut short.
+        val partialFile = File(filesDir, PARTIAL)
+        val fullMarker = File(filesDir, PARTIAL_FULL)
+        val cached = if (partialFile.exists()) runCatching { parse(partialFile)?.tracks }.getOrNull()
+            .orEmpty().associateBy { it.id } else emptyMap()
+        if (full) fullMarker.writeText("") else fullMarker.delete()
+        var freshReads = 0
+        suspend fun walk(dirId: String, dirName: String, path: String) {
+            for (e in list(dirId) ?: throw ListingFailed(dirId)) {
+                if (!currentCoroutineContext().isActive) return
+                if (e.isDir) {
+                    walk(e.id, e.name, "$path/${e.name}")
+                    continue
+                }
+                seen++
+                if (seen % 10 == 0) onProgress(seen)
+                val prev = old[e.id]
+                val done = cached[e.id]
+                var fresh = false
+                out += when {
+                    prev != null && prev.modified == e.modified && prev.size == e.size -> prev
+                    done != null && done.modified == e.modified && done.size == e.size -> done
+                    else -> {
+                        fresh = true
+                        freshReads++
+                        read(e, dirId, dirName, "$path/${e.name}", prev?.commitId ?: commit)
+                    }
+                }
+                // Save progress now and then, so closing the app doesn't lose it.
+                if (fresh && freshReads % CHECKPOINT == 0) {
+                    val ids = out.mapTo(HashSet()) { it.id }
+                    runCatching { write(partialFile, out + cached.values.filter { it.id !in ids }, commit) }
+                }
+            }
+        }
+        walk(rootId, "", "")
+        if (!currentCoroutineContext().isActive) return
+        synchronized(stats) {
+            if (full) { stats.clear(); serial = 0 }
+            else resurrect(old, out)
+            stats.keys.retainAll(out.mapTo(HashSet()) { it.id })
+        }
+        tracks = out
+        commits = commit
+        write(File(filesDir, FILE))
+        partialFile.delete()
+        fullMarker.delete()
+        statsRevision++
+    }
+
+    private fun warn(msg: String, e: Throwable) {
+        // android.util.Log is not there in plain JVM tests.
+        runCatching { Log.w(TAG, msg, e) }
+    }
+
+    /** For tests: replace the database and its statistics as if loaded from the file. */
+    internal fun seed(list: List<Track>, st: Map<String, Stats>, commitsValue: Int = 1) {
+        synchronized(stats) { stats.clear(); stats.putAll(st) }
+        tracks = list
+        commits = commitsValue
+        loaded = true
     }
 
     /**
@@ -390,8 +434,9 @@ object TagDb {
                 if (st.dirty) continue
                 st.dirty = true
                 fun num(k: String) = tags[k]?.trim()?.toLongOrNull()?.takeIf { it >= 0 }
-                num("playcount")?.let { st.playcount = it.toInt() }
-                num("rating")?.let { st.rating = it.toInt() }
+                num("playcount")?.let { st.playcount = it.coerceAtMost(Int.MAX_VALUE.toLong()).toInt() }
+                // Rockbox ratings go 0..10 (setRating clamps the same way).
+                num("rating")?.let { st.rating = it.coerceAtMost(10L).toInt() }
                 num("playtime")?.let { st.playtime = it }
                 num("lastplayed")?.let { st.lastplayed = it; if (it >= serial) serial = it + 1 }
                 num("commitid")?.let { newCommits[t.id] = it.toInt() }
@@ -436,9 +481,10 @@ object TagDb {
         return out
     }
 
-    private class Child(val id: String, val name: String, val isDir: Boolean, val modified: Long, val size: Long)
+    internal class Child(val id: String, val name: String, val isDir: Boolean, val modified: Long, val size: Long)
 
-    private fun children(ctx: Context, tree: Uri, dirId: String): List<Child> {
+    /** A folder's audio files and subfolders, or null when it cannot be listed (not the same as empty). */
+    private fun children(ctx: Context, tree: Uri, dirId: String): List<Child>? {
         val out = mutableListOf<Child>()
         val cols = arrayOf(
             DocumentsContract.Document.COLUMN_DOCUMENT_ID,
@@ -448,9 +494,10 @@ object TagDb {
             DocumentsContract.Document.COLUMN_SIZE,
         )
         try {
-            ctx.contentResolver.query(
+            val cursor = ctx.contentResolver.query(
                 DocumentsContract.buildChildDocumentsUriUsingTree(tree, dirId), cols, null, null, null,
-            )?.use { c ->
+            ) ?: return null
+            cursor.use { c ->
                 while (c.moveToNext()) {
                     val name = c.getString(1) ?: continue
                     if (name.startsWith(".")) continue
@@ -462,6 +509,7 @@ object TagDb {
             }
         } catch (e: Exception) {
             Log.w(TAG, "list $dirId failed", e)
+            return null
         }
         out.sortWith(compareBy<Child>({ !it.isDir }, { it.name.lowercase() }))
         return out

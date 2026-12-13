@@ -352,7 +352,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
                 return@launch
             }
             val (folder, items) = found
-            trackFinished(entries.getOrNull(index), if (autoSkip) entries.getOrNull(index)?.durationMs ?: 0 else position, autoSkip)
+            // Auto-skip: advanceAfterEnd() already finished this track.
+            if (!autoSkip) trackFinished(entries.getOrNull(index), position, false)
             stopEngine()
             entries.clear()
             items.forEach { entries += Entry(nextUid++, it) }

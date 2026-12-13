@@ -84,6 +84,8 @@ class Level(
     val picks: List<String?>,
     val inputs: Map<Clause, String>,
     val title: String,
+    /** Rockbox's "All tracks (sorted by album)": the track list is ordered by album first. */
+    val byAlbum: Boolean = false,
 ) {
     val isTrackList: Boolean get() = step == entry.steps.lastIndex || entry.steps[step].tag in TRACK_TAGS
 
@@ -196,7 +198,10 @@ class Query(
             format(t, f) to t
         }
         val o = opts ?: return lines
-        var sorted = lines.sortedWith(compareBy(NaturalOrder) { it.first })
+        // tagtree.c compare_with_albums(): by album name, then by the line.
+        var sorted = if (level.byAlbum) lines.sortedWith(
+            compareBy<Pair<String, Track>, String>(NaturalOrder) { it.second.album }.thenBy(NaturalOrder) { it.first })
+        else lines.sortedWith(compareBy(NaturalOrder) { it.first })
         if (o.inverse) sorted = sorted.reversed()
         if (o.limit > 0) sorted = sorted.take(o.limit)
         if (o.strip > 0) sorted = sorted.map { (s, t) -> s.drop(o.strip) to t }
@@ -207,7 +212,7 @@ class Query(
     fun allTracks(level: Level): List<Track> {
         val last = level.entry.steps.lastIndex
         val picks = level.picks + List((last - level.picks.size).coerceAtLeast(0)) { null }
-        return trackLines(Level(level.entry, last, picks, level.inputs, level.title)).map { it.second }
+        return trackLines(Level(level.entry, last, picks, level.inputs, level.title, level.byAlbum)).map { it.second }
     }
 
     /** printf-ish, as tagtree.c's format_str(): %s, %d, %02d, %3d... one tag per conversion. */

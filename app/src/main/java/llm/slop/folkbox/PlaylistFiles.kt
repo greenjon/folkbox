@@ -91,14 +91,63 @@ object PlaylistFiles {
         return "/" + out.joinToString("/")
     }
 
-    /** Rockbox pl_save_playlist(): absolute paths, UTF-8 (BOM only for .m3u), no queued tracks. */
+    /** The bytes Rockbox pl_save_playlist() writes: absolute paths, UTF-8 (BOM only for .m3u). */
+    fun content(name: String, paths: List<String>): ByteArray {
+        val body = paths.joinToString("") { "$it\n" }.toByteArray(Charsets.UTF_8)
+        return if (name.lowercase().endsWith(".m3u8")) body else BOM + body
+    }
+
+    private val BOM = byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte())
+
+    /** The tree a document Uri (one built with [MusicTree.docUri]) belongs to. */
+    private fun treeOf(doc: Uri): Uri =
+        DocumentsContract.buildTreeDocumentUri(doc.authority, DocumentsContract.getTreeDocumentId(doc))
+
+    /**
+     * Rockbox pl_save_playlist(): saved through a temp file that replaces the old playlist
+     * (playlist.c does the same), so a failed save keeps the old file.
+     */
     fun write(ctx: Context, target: Uri, name: String, paths: List<String>): Boolean = runCatching {
-        ctx.contentResolver.openOutputStream(target, "wt")!!.use { o ->
-            if (!name.lowercase().endsWith(".m3u8")) o.write(byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()))
-            o.write(paths.joinToString("") { "$it\n" }.toByteArray(Charsets.UTF_8))
-        }
-        true
+        FileOps.replaceDocument(ctx, treeOf(target), DocumentsContract.getDocumentId(target), content(name, paths)) != null
     }.getOrDefault(false)
+
+    /**
+     * Rockbox catalog_insert_into() opens the playlist O_APPEND: [existing] stays byte for byte and
+     * [paths] follow it, in the file's own encoding (UTF-8 for .m3u8 or a BOM, else ISO-8859-1 when
+     * the names fit), line ending and path style (relative to the playlist, backslashes).
+     * [plPath] is the playlist's own path, for relative entries.
+     */
+    fun appended(existing: ByteArray, name: String, plPath: String, paths: List<String>): ByteArray {
+        if (existing.isEmpty()) return content(name, paths)
+        val bom = existing.size >= 3 && existing[0] == BOM[0] && existing[1] == BOM[1] && existing[2] == BOM[2]
+        val utf8 = bom || name.lowercase().endsWith(".m3u8")
+        val eol = if (existing.indexOf('\r'.code.toByte()) >= 0) "\r\n" else "\n"
+        val text = String(existing, if (utf8) Charsets.UTF_8 else Charsets.ISO_8859_1)
+        val first = text.split('\n', '\r').map { it.trim() }.firstOrNull { it.isNotEmpty() && !it.startsWith("#") }
+        val relative = first != null && !first.startsWith("/") && !first.startsWith("\\") &&
+            !(first.length >= 2 && first[1] == ':' && first[0].isLetter())
+        val backslash = first != null && '\\' in first
+        val plDir = plPath.substringBeforeLast('/', "")
+        val lines = paths.map { p ->
+            var l = if (relative) relativeTo(plDir, p) else p
+            if (backslash) l = l.replace('/', '\\')
+            l
+        }
+        val sb = StringBuilder()
+        if (existing.last() != '\n'.code.toByte() && existing.last() != '\r'.code.toByte()) sb.append(eol)
+        lines.forEach { sb.append(it).append(eol) }
+        val add = sb.toString()
+        val bytes = if (utf8 || add.any { it.code > 255 }) add.toByteArray(Charsets.UTF_8) else add.toByteArray(Charsets.ISO_8859_1)
+        return existing + bytes
+    }
+
+    internal fun relativeTo(dir: String, path: String): String {
+        val d = dir.split('/').filter { it.isNotEmpty() }
+        val p = path.split('/').filter { it.isNotEmpty() }
+        var i = 0
+        while (i < d.size && i < p.size - 1 && d[i] == p[i]) i++
+        return (List(d.size - i) { ".." } + p.drop(i)).joinToString("/")
+    }
 
     /** Can Folkbox write into the music folder (needed for the catalog)? */
     fun writable(ctx: Context, tree: Uri): Boolean =
@@ -181,11 +230,16 @@ object PlaylistFiles {
         return uri to DocumentsContract.getDocumentId(uri)
     }
 
-    /** Rockbox catalog_add_to_a_playlist(): append tracks to a playlist file. */
+    /**
+     * Rockbox catalog_add_to_a_playlist(): append tracks to a playlist file. The old bytes are read
+     * unchanged and written back with the new lines through a temp file; if they can't be read,
+     * nothing is written.
+     */
     suspend fun append(ctx: Context, tree: Uri, docId: String, name: String, paths: List<String>): Boolean =
         withContext(Dispatchers.IO) {
-            val existing = load(ctx, tree, docId, name).mapNotNull { it.requestMetadata.mediaUri }
-                .map { PlaybackMemory.pathOf(it) }
-            write(ctx, MusicTree.docUri(tree, docId), name, existing + paths)
+            runCatching {
+                val old = ctx.contentResolver.openInputStream(MusicTree.docUri(tree, docId))!!.use { it.readBytes() }
+                FileOps.replaceDocument(ctx, tree, docId, appended(old, name, pathOf(docId), paths)) != null
+            }.getOrDefault(false)
         }
 }

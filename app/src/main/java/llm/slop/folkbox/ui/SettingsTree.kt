@@ -200,8 +200,14 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
             "tagcache_rebuild_with_splash", "tagcache_update_with_splash" ->
                 if (tree == null) message = tr(R.string.settings_choose_music_folder_scan, cat.str("LANG_SELECT_DATABASE_DIRS"))
                 else {
-                    TagDb.scan(ctx, tree, full = item.function == "tagcache_rebuild_with_splash")
-                    toast(cat.str("LANG_TAGCACHE_FORCE_UPDATE_SPLASH"))
+                    val full = item.function == "tagcache_rebuild_with_splash"
+                    val go = {
+                        TagDb.scan(ctx, tree, full = full)
+                        toast(cat.str("LANG_TAGCACHE_FORCE_UPDATE_SPLASH"))
+                    }
+                    // Initialize Now erases every rating and play count, so it asks first.
+                    if (full) confirm = tr(R.string.browse_initialize_warning) + " " + cat.str("LANG_ARE_YOU_SURE") to go
+                    else go()
                 }
             "dirs_to_scan" -> pickRoot()
             null -> when (item.text) {

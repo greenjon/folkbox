@@ -150,8 +150,7 @@ Anything new goes here in the same change that introduces it.
   Rockbox uses the Default Codepage setting.
 - **Automatic Resume.** Resume points are kept per file in Folkbox. Rockbox
   keeps them in the database (`tagcache`), so there only database tracks get
-  them. "In custom directories only" behaves like "No", because there's no
-  directory list setting yet.
+  them.
 - **Resume.** The saved playlist is restored when the app starts, not at
   boot. Tracks opened with "Open with" from another app may be unreadable
   after a restart, because Android's temporary permission expires; they are
@@ -206,7 +205,11 @@ Anything new goes here in the same change that introduces it.
 - **Bookmark details.** The byte offset is written as 0, and Folkbox resumes
   by time. Pitch and speed are saved and restored as in Rockbox.
 - **Bookmark list actions.** Rockbox offers Resume or Delete from a context
-  menu. In Folkbox you tap to resume and hold to delete.
+  menu. In Folkbox you tap to resume and hold to delete; deleting asks first,
+  as Rockbox does.
+- **Long bookmark names.** A bookmark file is named after its folder's full
+  path. If that name is longer than 255 bytes, "Bookmark Failed" is shown;
+  Rockbox fails at its own path-length limit instead.
 - **"Ask" prompts.** They appear only when Folkbox's screen is connected to
   the player. Stopping from the notification or a headset doesn't ask.
 
@@ -309,7 +312,18 @@ Anything new goes here in the same change that introduces it.
   tries a direct move first and then copy and delete, as Rockbox tries rename
   first. There's no "Copying..." or "Deleting..." progress and no way to
   cancel. A failure shows "Paste Failed" (and so on) without Rockbox's error
-  number.
+  number. Pasting a folder over one with the same name merges into it, as in
+  Rockbox; a file being replaced is deleted before the new one is copied in.
+- **Safe saving.** Settings, shortcuts, bookmarks and theme files in Folkbox's
+  own storage are written to a temporary file that then replaces the old one,
+  as Rockbox does for `config.cfg`. Playlists and `.scrobbler.log` on the card
+  are written the same way through Android's storage framework, which has no
+  atomic replace: a crash between removing the old file and renaming the new
+  one leaves the new contents in `<name>.tmp`. Add to Existing Playlist keeps
+  the file's lines as they were and adds the new tracks at the end, in the
+  playlist's own line endings, encoding and path style.
+- **File View.** Only `.cfg`, `.cue` and `.bmark` files are opened, and only
+  their first 1 MiB is read.
 - **Names.** Rename and Create Directory use a text field rather than
   Rockbox's on-screen keyboard.
 - **Properties.** Selecting a line doesn't open it full screen. For a folder,
@@ -336,7 +350,15 @@ Anything new goes here in the same change that introduces it.
   finishes. A scan saves its progress every 250 newly read files; if
   Folkbox is closed mid-scan, the scan carries on at the next start without
   reading those files again. "Auto Update" updates the database each time
-  Folkbox starts (Rockbox: at boot).
+  Folkbox starts (Rockbox: at boot). If a folder can't be read (the card is
+  missing or the folder permission was lost), the scan stops and the old
+  database and its statistics are kept unchanged; the Database screen says
+  so.
+- **Initialize Now.** It asks before starting, with a warning that ratings and
+  play counts will be erased. Rockbox starts at once.
+- **All tracks sorted by album.** Album lists offer it as in Rockbox, but the
+  tracks use the track list's own format and order within each album, so
+  discs may not be grouped exactly as Rockbox groups them.
 - **Runtime data.** Play count, rating, play time and last played follow
   Rockbox's rules (Gather Runtime Data, the 15 s rule, autoscore, the
   last-played serial, kept on Update Now and lost on Initialize Now). A file
@@ -347,6 +369,7 @@ Anything new goes here in the same change that introduces it.
   to and read from the top of the music folder, not Rockbox's database
   directory. Its file names are storage paths (`/Music/...`), so a changelog
   from a Rockbox player matches when the music sits at the same path.
+  Imported ratings above 10 are lowered to 10.
   `comment` and `grouping` are written empty because Folkbox's database
   doesn't keep them, `lastoffset` is 0, and `lastelapsed` comes from
   Folkbox's Automatic Resume points (and goes back into them on import).

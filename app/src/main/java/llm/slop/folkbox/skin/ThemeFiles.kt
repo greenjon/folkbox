@@ -11,6 +11,7 @@
  */
 package llm.slop.folkbox.skin
 
+import llm.slop.folkbox.FileOps
 import android.content.Context
 import android.net.Uri
 import java.io.File
@@ -76,8 +77,6 @@ object ThemeFiles {
         runCatching { ctx.assets.open("$FONT_PACK/$name").use { it.readBytes() } }.getOrNull()
     }
 
-    /** Unpacks the bundled files when this install hasn't yet (they change only with the app). */
-    @Synchronized
     private fun stamp(ctx: Context) =
         runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).lastUpdateTime.toString() }.getOrDefault("0")
 
@@ -87,6 +86,11 @@ object ThemeFiles {
         return marker.isFile && marker.bufferedReader().use { it.readLine() } == stamp(ctx)
     }
 
+    /**
+     * Unpacks the bundled files when this install hasn't yet (they change only with the app).
+     * One thread at a time: the others wait, then find the marker and return.
+     */
+    @Synchronized
     fun ensureBundled(ctx: Context) {
         val root = root(ctx)
         val stamp = stamp(ctx)
@@ -99,7 +103,7 @@ object ThemeFiles {
                 val rel = asset.removePrefix("rockbox/")
                 val out = File(root, rel)
                 out.parentFile?.mkdirs()
-                ctx.assets.open(asset).use { i -> out.outputStream().use { i.copyTo(it) } }
+                FileOps.writeFileAtomic(out, ctx.assets.open(asset).use { it.readBytes() })
                 list += rel
             } else kids.forEach { copy("$asset/$it") }
         }
@@ -107,7 +111,7 @@ object ThemeFiles {
         // Files an earlier version bundled and this one doesn't (its fonts, now in the font pack).
         val earlier = if (marker.isFile) marker.readLines().drop(1) else emptyList()
         (earlier - list.toSet()).forEach { File(root, it).delete() }
-        marker.writeText((listOf(stamp) + list).joinToString("\n"))
+        FileOps.writeFileAtomic(marker, (listOf(stamp) + list).joinToString("\n"))
     }
 
     private fun bundledFiles(ctx: Context): Set<String> =
@@ -236,7 +240,7 @@ object ThemeFiles {
             } else themes += rel.removePrefix("themes/").removeSuffix(".cfg")
         }
         File(root, PACKAGES).mkdirs()
-        File(File(root, PACKAGES), name).writeText((written + broken.map { "broken $it" }).joinToString("\n"))
+        FileOps.writeFileAtomic(File(File(root, PACKAGES), name), (written + broken.map { "broken $it" }).joinToString("\n"))
         return Report(name, lines, themes, themes.isEmpty() && broken.isNotEmpty())
     }
 

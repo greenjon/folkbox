@@ -468,7 +468,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
 
     private fun changed() {
         try {
-            file.writeText(toCfg(SAVE_CHANGED))
+            FileOps.writeFileAtomic(file, toCfg(SAVE_CHANGED))
         } catch (e: Exception) {
             Log.w("Folkbox", "can't save config.cfg", e)
         }

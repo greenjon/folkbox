@@ -21,6 +21,8 @@
     <string name="browse_db_empty">The database is empty.</string>
     <string name="browse_choose_folder_first">Choose music folder first</string>
     <string name="browse_initialize_now">Initialize Now</string>
+    <string name="browse_initialize_warning">This erases all ratings and play counts.</string>
+    <string name="browse_scan_failed">The last database update stopped: a folder could not be read. Nothing was changed.</string>
     <string name="browse_initialize_sub">Re-read every file</string>
     <string name="browse_update_sub">Read new and changed files</string>
     <string name="browse_min_stars">Minimum Stars</string>

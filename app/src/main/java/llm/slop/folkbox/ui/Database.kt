@@ -200,6 +200,7 @@ fun DatabaseScreen(controller: MediaController?, nav: Nav, state: DatabaseState,
             NowPlayingButton(nav)
         }
         TagDb.progress?.let { ListNote(it) }
+        if (TagDb.scanFailed) ListNote(tr(R.string.browse_scan_failed))
         when {
             navi == null || !TagDb.loaded -> ListNote(tr(R.string.browse_loading))
             node == null -> ListNote(tr(R.string.browse_no_db_menus))
@@ -264,7 +265,7 @@ private fun LevelList(
     val playingTrack = playing(controller)
     val statsRev = TagDb.statsRevision
     val query = remember(tracks, navi, playingTrack?.id, statsRev) { Query(navi, tracks, TagDb.commits, playingTrack) }
-    val key = level.entry.label + "/" + level.step + "/" + level.picks.joinToString("\u0001")
+    val key = level.entry.label + "/" + level.step + (if (level.byAlbum) "/album" else "") + "/" + level.picks.joinToString("\u0001")
     val listState = rememberScroll(state, "level\u0001" + key)
 
     if (level.isTrackList) {
@@ -304,9 +305,22 @@ private fun LevelList(
     fun next(value: String?) = Level(
         level.entry, level.step + 1, level.picks + value, level.inputs, value ?: level.title,
     )
+    // tagtree.c: an album list also has "All tracks (sorted by album)" first.
+    val sortedByAlbum = level.entry.steps[level.step].tag == "album"
+    val special = if (sortedByAlbum) 3 else 2
     // Two lines ([All tracks], [Random]) come before the values.
-    RockList(Modifier.fillMaxSize(), state = listState, label = { i -> v.getOrNull((i - 2).coerceAtLeast(0))?.let(::initial) }) {
+    RockList(Modifier.fillMaxSize(), state = listState, label = { i -> v.getOrNull((i - special).coerceAtLeast(0))?.let(::initial) }) {
         // tagtree.c puts these first in every non-track list.
+        if (sortedByAlbum) item {
+            val label = llm.slop.folkbox.SettingsStore.get(ctx).catalog.str("LANG_TAGNAVI_ALL_TRACKS_SORTED_BY_ALBUM")
+            val last = level.entry.steps.lastIndex
+            fun byAlbum() = Level(level.entry, last, level.picks + List(last - level.picks.size) { null }, level.inputs, level.title, byAlbum = true)
+            RockRow(label, icon = G.TangoNote, selected = state.cursor[key] == -3,
+                onLongClick = { onMenu(level.title, query.allTracks(byAlbum())) }) {
+                state.cursor[key] = -3
+                state.stack += DatabaseState.Node.InLevel(byAlbum())
+            }
+        }
         item {
             RockRow(tr(R.string.browse_all_tracks), icon = G.TangoNote, selected = state.cursor[key] == -1,
                 onLongClick = { onMenu(level.title, query.allTracks(next(null))) }) {
@@ -370,15 +384,28 @@ private fun AskScreen(node: DatabaseState.Node.Ask, onDone: (Map<TagNavi.Clause,
     }
 }
 
+/** Initialize Now erases every rating and play count, so it asks first. */
+@Composable
+internal fun ConfirmInitialize(onAnswer: (Boolean) -> Unit) {
+    val cat = llm.slop.folkbox.SettingsStore.get(LocalContext.current).catalog
+    YesNo(cat.str("LANG_TAGCACHE_FORCE_UPDATE"), listOf(tr(R.string.browse_initialize_warning), cat.str("LANG_ARE_YOU_SURE")), onAnswer)
+}
+
 @Composable
 private fun EmptyDatabase(nav: Nav) {
     val ctx = LocalContext.current
+    var ask by remember { mutableStateOf(false) }
+    val askTree = MusicTree.root(ctx)
+    if (ask && askTree != null) {
+        ConfirmInitialize { yes -> ask = false; if (yes) TagDb.scan(ctx, askTree, full = true) }
+        return
+    }
     ListNote(tr(R.string.browse_db_empty))
     val tree = MusicTree.root(ctx)
     if (tree == null) {
         RockRow(tr(R.string.browse_choose_folder_first), icon = G.TangoFolder) { nav.toFiles() }
     } else {
-        RockRow(tr(R.string.browse_initialize_now), icon = G.Cursor, selected = true) { TagDb.scan(ctx, tree, full = true) }
+        RockRow(tr(R.string.browse_initialize_now), icon = G.Cursor, selected = true) { ask = true }
     }
 }
 
@@ -387,14 +414,20 @@ private fun EmptyDatabase(nav: Nav) {
 fun DatabaseSettings(onBack: () -> Unit, nav: Nav) {
     val ctx = LocalContext.current
     val tree = MusicTree.root(ctx)
+    var ask by remember { mutableStateOf(false) }
+    if (ask && tree != null) {
+        ConfirmInitialize { yes -> ask = false; if (yes) TagDb.scan(ctx, tree, full = true) }
+        return
+    }
     Column(Modifier.fillMaxSize()) {
         TitleBar(tr(R.string.browse_database), onBack = onBack)
         TagDb.progress?.let { ListNote(it) }
+        if (TagDb.scanFailed) ListNote(tr(R.string.browse_scan_failed))
         if (tree == null) {
             RockRow(tr(R.string.browse_choose_folder_first), icon = G.TangoFolder) { nav.toFiles() }
         } else {
             RockRow(tr(R.string.browse_initialize_now), sub = tr(R.string.browse_initialize_sub), icon = G.Cursor, enabled = !TagDb.scanning) {
-                TagDb.scan(ctx, tree, full = true)
+                ask = true
             }
             RockRow(llm.slop.folkbox.SettingsStore.get(LocalContext.current).catalog.str("LANG_TAGCACHE_UPDATE"), sub = tr(R.string.browse_update_sub), icon = G.Cursor, enabled = !TagDb.scanning) {
                 TagDb.scan(ctx, tree, full = false)

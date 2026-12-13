@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import llm.slop.folkbox.FileOps
 import llm.slop.folkbox.SettingsStore
 import llm.slop.folkbox.skin.ThemeFiles
 import java.io.File
@@ -72,9 +73,11 @@ internal fun swapThemeSlot(ctx: Context, store: SettingsStore, landscape: Boolea
     val now = if (landscape) LANDSCAPE else PORTRAIT
     if (store.int(llm.slop.folkbox.FolkboxSettings.LANDSCAPE_THEME) == 0) { last.delete(); return false }
     val was = last.takeIf { it.isFile }?.readText()?.trim()
-    last.writeText(now)
+    if (was == null) FileOps.writeFileAtomic(last, now)
     if (was == null || was == now) return false
-    File(ctx.filesDir, "theme-$was.cfg").writeText(store.toCfg(SettingsStore.SAVE_THEME))
+    // The outgoing slot's settings first, then the marker: a kill in between redoes the swap.
+    FileOps.writeFileAtomic(File(ctx.filesDir, "theme-$was.cfg"), store.toCfg(SettingsStore.SAVE_THEME))
+    FileOps.writeFileAtomic(last, now)
     val mine = File(ctx.filesDir, "theme-$now.cfg").takeIf { it.isFile } ?: return false
     store.loadCfg(mine.readText())
     return true

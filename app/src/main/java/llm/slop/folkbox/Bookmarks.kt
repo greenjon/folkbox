@@ -71,9 +71,13 @@ class Bookmarks(context: Context) {
     /** Rockbox write_bookmark(): to the playlist's file and/or the recent list. */
     fun write(b: String, toFile: Boolean, toRecent: Boolean, recentMode: Int): Boolean {
         val bm = parse(b) ?: return false
-        if (toRecent && recentMode != 0) add(recentFile, bm, recent = true, recentMode = recentMode)
-        if (toFile) add(fileFor(bm.playlist), bm, recent = false, recentMode = 0)
-        return true
+        // Rockbox generate_bookmark_file_name() fails when the name doesn't fit; so does a name the card refuses (255 bytes).
+        if (toFile && fileFor(bm.playlist).name.toByteArray().size + ".tmp".length > 255) return false
+        return runCatching {
+            if (toRecent && recentMode != 0) add(recentFile, bm, recent = true, recentMode = recentMode)
+            if (toFile) add(fileFor(bm.playlist), bm, recent = false, recentMode = 0)
+            true
+        }.getOrDefault(false)
     }
 
     /** Rockbox add_bookmark(): newest first; the recent list keeps 10 and, per
@@ -88,16 +92,15 @@ class Bookmarks(context: Context) {
             }
         }
         val lines = (listOf(bm) + old).let { if (recent) it.take(MAX_BOOKMARKS) else it }.map { it.line }
-        val tmp = File(f.path + ".tmp")
-        tmp.writeText(lines.joinToString("\n", postfix = "\n"))
-        tmp.renameTo(f)
+        FileOps.writeFileAtomic(f, lines.joinToString("\n", postfix = "\n"))
     }
 
     /** Rockbox delete_bookmark(). */
     fun delete(playlist: String?, bm: Bookmark) {
         val f = if (playlist == null) recentFile else fileFor(playlist)
         val left = read(f).filter { it.line != bm.line }
-        if (left.isEmpty()) f.delete() else f.writeText(left.joinToString("\n", postfix = "\n") { it.line })
+        if (left.isEmpty()) f.delete()
+        else runCatching { FileOps.writeFileAtomic(f, left.joinToString("\n", postfix = "\n") { it.line }) }
     }
 
     companion object {

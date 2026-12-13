@@ -400,10 +400,33 @@ private fun FileViewer(tree: Uri, doc: Doc, nav: Nav, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val st = llm.slop.folkbox.SettingsStore.get(ctx)
     val ext = doc.name.substringAfterLast('.', "").lowercase()
-    val bytes = remember(doc.id) {
-        runCatching { ctx.contentResolver.openInputStream(MusicTree.docUri(tree, doc.id))!!.use { it.readBytes() } }.getOrNull()
-    }
+    // Only cfg/cue/bmark are read, off the main thread and capped at 1 MiB
+    // (they are small text files); any other type is never opened.
+    val reads = ext == "cfg" || ext == "cue" || ext == "bmark"
+    var bytesState by remember(doc.id) { mutableStateOf<ByteArray?>(null) }
+    var loaded by remember(doc.id) { mutableStateOf(!reads) }
     androidx.compose.runtime.LaunchedEffect(doc.id) {
+        if (!reads) return@LaunchedEffect
+        bytesState = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                ctx.contentResolver.openInputStream(MusicTree.docUri(tree, doc.id))!!.use { s ->
+                    val buf = java.io.ByteArrayOutputStream()
+                    val chunk = ByteArray(8192)
+                    var left = 1 shl 20
+                    while (left > 0) {
+                        val n = s.read(chunk, 0, minOf(chunk.size, left))
+                        if (n <= 0) break
+                        buf.write(chunk, 0, n); left -= n
+                    }
+                    buf.toByteArray()
+                }
+            }.getOrNull()
+        }
+        loaded = true
+    }
+    val bytes = bytesState
+    androidx.compose.runtime.LaunchedEffect(doc.id, loaded) {
+        if (!loaded) return@LaunchedEffect
         when (ext) {
             "cfg" -> {
                 if (bytes != null) {
@@ -417,6 +440,7 @@ private fun FileViewer(tree: Uri, doc: Doc, nav: Nav, onBack: () -> Unit) {
             else -> onBack()
         }
     }
+    if (!loaded) return
     when (ext) {
         // display_cuesheet_content(): title, performer, then each track.
         "cue" -> {

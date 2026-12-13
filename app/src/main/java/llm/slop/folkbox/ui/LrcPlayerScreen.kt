@@ -148,7 +148,7 @@ private suspend fun findLyrics(ctx: Context, uri: Uri, title: String?, prefs: Lr
             val bytes = runCatching {
                 ctx.contentResolver.openInputStream(MusicTree.docUri(tree, found.first.id))!!.use { it.readBytes() }
             }.getOrNull()
-            if (bytes != null) return@withContext Lrc.load(bytes, found.second, cs)
+            if (bytes != null) return@withContext runCatching { Lrc.load(bytes, found.second, cs) }.getOrNull()
         }
     }
     // read_id3(): only MP3 files.
@@ -165,7 +165,7 @@ private suspend fun findLyrics(ctx: Context, uri: Uri, title: String?, prefs: Lr
             h + body.copyOf(n)
         }
     }.getOrNull() ?: return@withContext null
-    Lrc.fromId3(head, cs)
+    runCatching { Lrc.fromId3(head, cs) }.getOrNull()
 }
 
 /**

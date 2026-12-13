@@ -93,4 +93,27 @@ class LrcTest {
         assertEquals(listOf("Hi", "there"), l.lines.map { it.text })
         assertEquals(listOf(1500L, 3000L), l.lines.map { it.timeStart })
     }
+
+    @Test fun longDigitRunsDoNotCrash() {
+        val l = Lrc.parseLrc("[20240115123045]Title\n[00:01.00]<12345678901>word\n[99999999999:00.00]x")
+        assertEquals(listOf(1000L), l.lines.map { it.timeStart })
+    }
+
+    private fun id3(version: Int, flags: Int, body: ByteArray): ByteArray {
+        val n = body.size
+        val h = byteArrayOf('I'.code.toByte(), 'D'.code.toByte(), '3'.code.toByte(), version.toByte(), 0, flags.toByte(),
+            ((n shr 21) and 0x7f).toByte(), ((n shr 14) and 0x7f).toByte(), ((n shr 7) and 0x7f).toByte(), (n and 0x7f).toByte())
+        return h + body
+    }
+
+    @Test fun badId3ExtendedHeaderDoesNotCrash() {
+        val cs = Charsets.ISO_8859_1
+        // Flag set, no body at all.
+        assertEquals(null, Lrc.fromId3(id3(3, 0x40, ByteArray(0)), cs))
+        assertEquals(null, Lrc.fromId3(id3(4, 0x40, ByteArray(2)), cs))
+        // v2.3 size with the top bit set (negative as an Int).
+        assertEquals(null, Lrc.fromId3(id3(3, 0x40, ByteArray(20) { 0xff.toByte() }), cs))
+        // Size larger than the tag.
+        assertEquals(null, Lrc.fromId3(id3(4, 0x40, byteArrayOf(0, 0, 0x7f, 0x7f, 0, 0, 0, 0, 0, 0, 0, 0)), cs))
+    }
 }

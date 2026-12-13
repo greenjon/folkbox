@@ -71,7 +71,7 @@ object Lrc {
         fun digits(): Pair<Int, Int> {
             val s = i
             while (i < tag.length && tag[i].isDigit()) i++
-            return (if (i > s) tag.substring(s, i).toInt() else 0) to (i - s)
+            return (if (i > s) tag.substring(s, i).toIntOrNull() ?: 0 else 0) to (i - s)
         }
         val (mm, ml) = digits()
         if (ml < 1 || ml > 2 || i >= tag.length || tag[i] != ':') return TagResult(-10)
@@ -249,10 +249,12 @@ object Lrc {
         if (globalUnsync && version <= 3) tag = unsync(tag)
         var p = 0
         if (flags and 0x40 != 0 && version >= 3) {        // extended header
+            if (tag.size < 4) return null
             val ext = if (version == 3) ((tag[0].toInt() and 0xff) shl 24 or ((tag[1].toInt() and 0xff) shl 16) or
                 ((tag[2].toInt() and 0xff) shl 8) or (tag[3].toInt() and 0xff)) + 4
                 else (((tag[0].toInt() and 0x7f) shl 21) or ((tag[1].toInt() and 0x7f) shl 14) or
                 ((tag[2].toInt() and 0x7f) shl 7) or (tag[3].toInt() and 0x7f))
+            if (ext < 0 || ext > tag.size) return null
             p += ext
         }
         val idLen = if (version == 2) 3 else 4

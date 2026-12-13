@@ -332,25 +332,36 @@ fun SavePlaylistScreen(onDone: () -> Unit) {
         }
     }
     var name by remember { mutableStateOf(suggested) }
+    var askOverwrite by remember { mutableStateOf(false) }
+    fun save() {
+        if (tree == null || player == null) { onDone(); return }
+        val existing = PlaylistFiles.catalog(ctx, tree).firstOrNull { it.first.name.substringBeforeLast('.') == name.trim() }?.first
+        val target = existing?.let { MusicTree.docUri(tree, it.id) to it.id } ?: PlaylistFiles.create(ctx, tree, name.trim())
+        if (target == null) {
+            toast(ctx, tr(R.string.browse_cant_save))
+        } else {
+            val fileName = existing?.name ?: "${name.trim()}.m3u8"
+            val paths = player.playlistPaths()
+            if (PlaylistFiles.write(ctx, target.first, fileName, paths)) {
+                player.namePlaylist(PlaylistFiles.pathOf(target.second))
+                toast(ctx, str(ctx, "LANG_PLAYLIST_SAVE_COUNT").replace("%d", paths.size.toString()).replace("%s", ""))
+            } else toast(ctx, tr(R.string.browse_cant_save))
+        }
+        onDone()
+    }
+    if (askOverwrite) {
+        // catalog_pick_new_playlist_name(): an existing playlist other than the current one asks first.
+        YesNo(str(ctx, "LANG_REALLY_OVERWRITE")) { yes -> askOverwrite = false; if (yes) save() }
+        return
+    }
     Column(Modifier.fillMaxSize()) {
         TitleBar(str(ctx, "LANG_SAVE_DYNAMIC_PLAYLIST"), onBack = onDone)
         BasicTextField(name, { name = it }, singleLine = true, textStyle = Cabbie.body,
             cursorBrush = SolidColor(Cabbie.Text), modifier = Modifier.fillMaxWidth().padding(16.dp))
         RockRow(str(ctx, "LANG_SAVE"), icon = G.Cursor, selected = true) {
-            if (tree == null || player == null) { onDone(); return@RockRow }
-            val existing = PlaylistFiles.catalog(ctx, tree).firstOrNull { it.first.name.substringBeforeLast('.') == name.trim() }?.first
-            val target = existing?.let { MusicTree.docUri(tree, it.id) to it.id } ?: PlaylistFiles.create(ctx, tree, name.trim())
-            if (target == null) {
-                toast(ctx, tr(R.string.browse_cant_save))
-            } else {
-                val fileName = existing?.name ?: "${name.trim()}.m3u8"
-                val paths = player.playlistPaths()
-                if (PlaylistFiles.write(ctx, target.first, fileName, paths)) {
-                    player.namePlaylist(PlaylistFiles.pathOf(target.second))
-                    toast(ctx, str(ctx, "LANG_PLAYLIST_SAVE_COUNT").replace("%d", paths.size.toString()).replace("%s", ""))
-                }
-            }
-            onDone()
+            val existing = if (tree == null) null
+                else PlaylistFiles.catalog(ctx, tree).firstOrNull { it.first.name.substringBeforeLast('.') == name.trim() }?.first
+            if (existing != null && PlaylistFiles.pathOf(existing.id) != current) askOverwrite = true else save()
         }
     }
 }

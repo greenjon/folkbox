@@ -58,7 +58,7 @@ class Shortcuts(context: Context) {
     }
 
     fun save(list: List<Shortcut>) {
-        runCatching { file.writeText(format(list)) }.onFailure { Log.w("Shortcuts", "save failed", it) }
+        runCatching { FileOps.writeFileAtomic(file, format(list)) }.onFailure { Log.w("Shortcuts", "save failed", it) }
     }
 
     /** Rockbox shortcuts_add(): append one. */

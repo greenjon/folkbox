@@ -62,14 +62,16 @@ private fun playbackLogs(ctx: Context): List<File> {
 private fun export(ctx: Context, cfg: Scrobbler.Config): String {
     val tree = MusicTree.root(ctx) ?: return tr(R.string.plugins_choose_music_folder)
     val logs = playbackLogs(ctx)
-    val parsed = Scrobbler.parse(logs.map { runCatching { it.readText() }.getOrDefault("") }, cfg)
+    // Only logs that were read are deleted, and only if nothing was appended meanwhile.
+    val read = logs.mapNotNull { f -> runCatching { f.readBytes() }.getOrNull()?.let { f to it } }
+    fun deleteRead() { if (cfg.deleteLog) read.forEach { (f, b) -> if (f.length() == b.size.toLong()) f.delete() } }
+    val parsed = Scrobbler.parse(read.map { String(it.second, Charsets.UTF_8) }, cfg)
     // playback_old.log: what the plugin parsed, kept for reference as Rockbox does.
     runCatching {
         File(ctx.filesDir, "playback_old.log").writeText(
             "#Parsed Playback log tags: '#' comment, '!' too short, '@' duplicate\n" + parsed.lines.joinToString("") { "$it\n" })
     }
-    if (cfg.deleteLog) logs.forEach { it.delete() }
-    if (parsed.keep.isEmpty() && parsed.lines.none { !it.startsWith("#") }) return "0 ${str(ctx, "LANG_TRACKS")}"
+    if (parsed.keep.isEmpty() && parsed.lines.none { !it.startsWith("#") }) { deleteRead(); return "0 ${str(ctx, "LANG_TRACKS")}" }
     val sb = StringBuilder()
     var saved = 0
     var missing = 0
@@ -85,14 +87,22 @@ private fun export(ctx: Context, cfg: Scrobbler.Config): String {
         if (line == null) continue
         sb.append(line); saved++
     }
+    // The new .scrobbler.log is built whole (old content + new lines) and replaces the old one
+    // through a temp file; the playback logs go only after that worked.
     val ok = runCatching {
         val root = MusicTree.rootId(tree)
         val existing = FileOps.children(ctx, tree, root).firstOrNull { it.name == SCROBBLER_LOG }
-        val text = (if (existing == null) Scrobbler.header("Folkbox ${appVersion(ctx)}") else "") + sb
-        val uri = existing?.let { MusicTree.docUri(tree, it.id) }
-            ?: DocumentsContract.createDocument(ctx.contentResolver, MusicTree.docUri(tree, root), "application/octet-stream", SCROBBLER_LOG)!!
-        ctx.contentResolver.openOutputStream(uri, if (existing == null) "w" else "wa")!!.use { it.write(text.toByteArray()) }
+        if (existing == null) {
+            val text = Scrobbler.header("Folkbox ${appVersion(ctx)}") + sb
+            val uri = DocumentsContract.createDocument(ctx.contentResolver, MusicTree.docUri(tree, root), "application/octet-stream", SCROBBLER_LOG)!!
+            val wrote = runCatching { ctx.contentResolver.openOutputStream(uri, "w")!!.use { it.write(text.toByteArray()) } }.isSuccess
+            if (!wrote) { runCatching { DocumentsContract.deleteDocument(ctx.contentResolver, uri) }; error("write failed") }
+        } else {
+            val old = ctx.contentResolver.openInputStream(MusicTree.docUri(tree, existing.id))!!.use { it.readBytes() }
+            FileOps.replaceDocument(ctx, tree, existing.id, old + (if (old.isNotEmpty() && old.last() != '\n'.code.toByte()) "\n" else "").toByteArray() + sb.toString().toByteArray()) ?: error("write failed")
+        }
     }.isSuccess
+    if (ok) deleteRead()
     if (!ok) return tr(R.string.plugins_scrobbler_error_opening, SCROBBLER_LOG)
     val what = "$missing " + str(ctx, if (cfg.tracknfo == 1) "LANG_ID3_NO_INFO" else "LANG_DISPLAY_TRACK_NAME_ONLY")
     return str(ctx, "LANG_PLAYLIST_SAVE_COUNT").replace("%d", saved.toString()).replace("%s", what)

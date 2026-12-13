@@ -83,6 +83,14 @@ class PlaybackService : MediaSessionService() {
                     session: MediaSession,
                     controller: MediaSession.ControllerInfo,
                 ): MediaSession.ConnectionResult {
+                    // A-B and bookmark commands write files and change the
+                    // queue: only Folkbox's own controllers (same app) get them.
+                    val own = controller.packageName == packageName && controller.uid == android.os.Process.myUid()
+                    if (!own) {
+                        return MediaSession.ConnectionResult.AcceptedResultBuilder(session)
+                            .setAvailableSessionCommands(MediaSession.ConnectionResult.DEFAULT_SESSION_COMMANDS)
+                            .build()
+                    }
                     val commands = MediaSession.ConnectionResult.DEFAULT_SESSION_COMMANDS.buildUpon()
                         .add(SessionCommand(CMD_AB_SET_A, android.os.Bundle.EMPTY))
                         .add(SessionCommand(CMD_AB_SET_B, android.os.Bundle.EMPTY))
