@@ -46,25 +46,30 @@ LANES = {
         # Everything else that writes to the card or to app storage:
         P + "PlaylistFiles.kt", P + "PlaybackMemory.kt", P + "Bookmarks.kt", P + "RockboxSettings.kt",
         P + "Shortcuts.kt", UI + "db/TagDb.kt", P + "plugins/RandomFolderAdvance.kt", P + "plugins/Scrobbler.kt",
-        UI + "ScrobblerScreen.kt", UI + "SettingsTree.kt"]),
+        UI + "ScrobblerScreen.kt", UI + "SettingsTree.kt", UI + "LrcPlayerScreen.kt", UI + "ThemeSizes.kt",
+        P + "skin/ThemeFiles.kt"]),
     "A6": ("Plugins", [
         P + "plugins/*", UI + "PluginsUi.kt", UI + "LrcPlayerScreen.kt", UI + "ScrobblerScreen.kt",
         UI + "AlarmClockScreen.kt", T + "plugins/*"]),
     "A7": ("UI shell, themes, accessibility", [
         UI + "[A-Z]*", P + "MainActivity.kt", A + "themes/*", "app/src/main/res/drawable*",
         "app/src/main/res/mipmap*", "app/src/main/res/values/ic_launcher.xml", "app/src/main/ic_launcher-*",
-        T + "ColourCfgTest.kt", T + "ui/FileViewTest.kt"]),
+        T + "ColourCfgTest.kt", T + "ui/[A-Z]*", P + "skin/*", T + "skin/*", "app/src/test/resources/skin/*",
+        A + "rockbox/*", A + "rockbox_default_icons.bmp", "scripts/bundle_cabbiev2.sh",
+        "scripts/debrand_cabbiev2.py", "scripts/skin_fixtures.sh"]),
     "A8": ("Languages, text, speech", [
         "app/src/main/res/values*/strings*.xml", A + "langs/*", P + "Languages.kt", P + "Talk.kt",
         "settings-gen/gen_langs.py", T + "LanguagesTest.kt", UI + "A11y.kt"]),
     "A9": ("Permissions, privacy, licensing", [
-        "*AndroidManifest.xml", "LICENSE", "docs/manual/COPYING-MANUAL", "third_party/rockbox", ".gitmodules"]),
+        "*AndroidManifest.xml", "LICENSE", "docs/manual/COPYING-MANUAL", "third_party/rockbox", ".gitmodules",
+        A + "rockbox/*", "scripts/debrand_cabbiev2.py"]),
     "A10": ("Build, release, F-Droid", [
         "*build.gradle.kts", "settings.gradle.kts", "gradle/*", "gradlew*", "gradle.properties", ".github/*",
         "scripts/release.sh", "scripts/fdroid_check.sh", "docs/fdroid/*", "android-native/*",
         "app/src/main/cpp/CMakeLists.txt", ".gitignore", ".gitmodules"]),
     "A11": ("Docs, manual, store text", [
-        "README.md", "docs/*", "fastlane/metadata/*", "scripts/audit_scope.py", "scripts/manual_menu_tree.py"]),
+        "README.md", "docs/*", "fastlane/metadata/*", "scripts/audit_scope.py", "scripts/manual_menu_tree.py",
+        "website/*", "scripts/build_website.py", "scripts/publish_site.sh"]),
 }
 
 # Touching any of these needs a full audit: they can break every area.

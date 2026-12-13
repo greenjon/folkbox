@@ -209,7 +209,8 @@ Files: `plugins/*`, `PluginsUi.kt`, `LrcPlayerScreen.kt`, `ScrobblerScreen.kt`, 
 
 ### A7. UI shell, themes, accessibility
 
-Files: every file directly in `ui/`, `MainActivity.kt`, `assets/themes/*`, launcher resources, `ColourCfgTest`.
+Files: every file directly in `ui/`, `skin/*` (the Rockbox theme renderer), `MainActivity.kt`, `assets/themes/*`,
+`assets/rockbox/*` (the bundled cabbiev2 theme), launcher resources, and their tests.
 
 - All five bundled themes (Cabbie, Ocean, OLED Black, Light, High Contrast) and a custom colour from the colour
   picker have readable contrast on every changed screen. Check at least the main menu, a list, the playing screen
