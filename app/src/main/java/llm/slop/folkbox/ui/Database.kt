@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -33,6 +34,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -73,6 +75,8 @@ class DatabaseState {
     val stack = mutableStateListOf<Node>()
     /** Last line picked per list, for the selector bar. */
     val cursor = HashMap<String, Int>()
+    /** Scroll position per list, so going back returns to where you were. */
+    val scroll = HashMap<String, Pair<Int, Int>>()
 
     fun load(ctx: Context) {
         if (navi != null) return
@@ -97,6 +101,16 @@ private fun Track.toItem(ctx: Context): MediaItem? {
             .setAlbumTitle(album.ifEmpty { null })
             .build()
     ).build()
+}
+
+/** A list's scroll state, restored from and saved to [DatabaseState.scroll] under [key]. */
+@Composable
+private fun rememberScroll(state: DatabaseState, key: String): LazyListState {
+    val listState = remember(key) { state.scroll[key].let { LazyListState(it?.first ?: 0, it?.second ?: 0) } }
+    DisposableEffect(key) {
+        onDispose { state.scroll[key] = listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
+    }
+    return listState
 }
 
 private enum class DbAction { Play, InsertNext, InsertLast }
@@ -196,7 +210,7 @@ fun DatabaseScreen(controller: MediaController?, nav: Nav, state: DatabaseState,
             }
             node is DatabaseState.Node.InMenu -> {
                 val entries = node.menu.entries.filter { it !is TagNavi.Entry.Sub || navi.menu(it.menuId) != null }
-                RockList(Modifier.fillMaxSize()) {
+                RockList(Modifier.fillMaxSize(), state = rememberScroll(state, "menu\u0001" + node.menu.id)) {
                     itemsIndexed(entries) { i, e ->
                         RockRow(e.label, icon = G.TangoFolder, selected = state.cursor[node.menu.id] == i) {
                             state.cursor[node.menu.id] = i
@@ -251,6 +265,7 @@ private fun LevelList(
     val statsRev = TagDb.statsRevision
     val query = remember(tracks, navi, playingTrack?.id, statsRev) { Query(navi, tracks, TagDb.commits, playingTrack) }
     val key = level.entry.label + "/" + level.step + "/" + level.picks.joinToString("\u0001")
+    val listState = rememberScroll(state, "level\u0001" + key)
 
     if (level.isTrackList) {
         val lines by produceState<List<Pair<String, Track>>?>(null, query, key) {
@@ -260,7 +275,7 @@ private fun LevelList(
         when {
             l == null -> ListNote(tr(R.string.browse_loading))
             l.isEmpty() -> ListNote(tr(R.string.browse_no_tracks))
-            else -> RockList(Modifier.fillMaxSize()) {
+            else -> RockList(Modifier.fillMaxSize(), state = listState) {
                 itemsIndexed(l) { i, (label, t) ->
                     RockRow(
                         label, icon = if (t.id == playingTrack?.id) G.Cursor else G.TangoNote,
@@ -287,7 +302,7 @@ private fun LevelList(
         level.entry, level.step + 1, level.picks + value, level.inputs, value ?: level.title,
     )
     // Two lines ([All tracks], [Random]) come before the values.
-    RockList(Modifier.fillMaxSize(), label = { i -> v.getOrNull((i - 2).coerceAtLeast(0))?.let(::initial) }) {
+    RockList(Modifier.fillMaxSize(), state = listState, label = { i -> v.getOrNull((i - 2).coerceAtLeast(0))?.let(::initial) }) {
         // tagtree.c puts these first in every non-track list.
         item {
             RockRow(tr(R.string.browse_all_tracks), icon = G.TangoNote, selected = state.cursor[key] == -1,
