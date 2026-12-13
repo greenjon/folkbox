@@ -555,9 +555,10 @@ object SkinLoader {
         }
     }
 
-    /** Rockbox parse_color(): six hex digits. */
+    /** Rockbox parse_color() (hex_to_rgb()): six hex digits; anything after them is ignored, as there. */
     fun parseColour(s: String?): Int? {
         val t = s?.trim()?.removePrefix("#") ?: return null
-        return if (t.length == 6) t.toIntOrNull(16) else null
+        if (t.length < 6 || !t.take(6).all { it.isDigit() || it.lowercaseChar() in 'a'..'f' }) return null
+        return t.take(6).toInt(16)
     }
 }
