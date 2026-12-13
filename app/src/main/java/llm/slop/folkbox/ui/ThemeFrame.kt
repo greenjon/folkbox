@@ -51,6 +51,7 @@ import llm.slop.folkbox.skin.ListLook
 import llm.slop.folkbox.skin.RbBmp
 import llm.slop.folkbox.skin.Skin
 import llm.slop.folkbox.skin.SkinRenderer
+import llm.slop.folkbox.skin.SkinState
 import llm.slop.folkbox.skin.ThemeFiles
 import llm.slop.folkbox.skin.Viewport
 import java.io.File
@@ -118,15 +119,14 @@ internal fun rememberTheme(): Theme? {
     // The theme and the settings it was loaded with. The first load is before the first frame, so the
     // app doesn't open without its theme and then change; unless the bundled files need unpacking first.
     val loaded = remember {
-        mutableStateOf(if (ThemeFiles.isBundled(ctx)) key to loadTheme(ctx) else null)
+        // The app opens on the main menu (Nav).
+        mutableStateOf(if (ThemeFiles.isBundled(ctx)) key to loadTheme(ctx, SkinState(activity = 1)) else null)
     }
     androidx.compose.runtime.LaunchedEffect(key) {
         if (loaded.value?.first != key) {
             val k = key
-            val t = withContext(Dispatchers.IO) { loadTheme(ctx) }
-            // Until its status bar's first frame says where menus go, the old theme's place for
-            // them: without it the screen's list fills the whole frame for a frame, and jumps.
-            t?.ui = t?.renderer?.uiViewport() ?: loaded.value?.second?.ui
+            val was = loaded.value?.second?.renderer?.tokens?.state
+            val t = withContext(Dispatchers.IO) { loadTheme(ctx, was) }
             loaded.value = k to t
         }
     }
@@ -137,7 +137,8 @@ internal fun rememberTheme(): Theme? {
 private val THEME_SETTINGS = listOf("wps", "sbs", "statusbar", "ui viewport", "font", "backdrop",
     "foreground color", "background color", "iconset")
 
-private fun loadTheme(ctx: Context): Theme? {
+/** [state]: the screen's, for the first frame (%cs and the like), when a theme is on screen. */
+private fun loadTheme(ctx: Context, state: SkinState?): Theme? {
     val store = SettingsStore.get(ctx)
     if (WpsLayout.of(store) != WpsLayout.SKIN) return null
     val wpsFile = Skins.file(ctx, WpsLayout.value(store)) ?: return null
@@ -155,7 +156,16 @@ private fun loadTheme(ctx: Context): Theme? {
     val user = iconset.takeIf { it.isNotEmpty() && it != "-" }?.let { files.resolve(it) }?.takeIf { it.isFile }
         ?.let { runCatching { RbBmp.read(it.readBytes()) }.getOrNull() }
     val icons = user ?: runCatching { RbBmp.read(ctx.assets.open("rockbox_default_icons.bmp").use { it.readBytes() }) }.getOrNull()
-    return Theme(wpsFile, wps, sbs, Skins.renderer(ctx, sbs), icons, user == null)
+    return Theme(wpsFile, wps, sbs, Skins.renderer(ctx, sbs), icons, user == null).also { t ->
+        // The status bar's first frame, here rather than on screen: it says where menus go (%Vi is
+        // often in a conditional), and it's the slow one (a second on a slow phone), so until it
+        // was drawn menus filled the whole LCD.
+        state?.let { t.renderer.tokens.state = it }
+        runCatching { t.renderer.render(System.currentTimeMillis()) }
+        t.ui = t.renderer.uiViewport()
+        t.ui?.let { t.uiColours = t.renderer.colours(it) }
+        t.listCfg = t.renderer.listCfg
+    }
 }
 
 /** Rockbox sb_create_from_settings(): the inbuilt bar where the Status Bar setting puts it, and the UI viewport. */

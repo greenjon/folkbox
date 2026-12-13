@@ -170,7 +170,14 @@ internal fun SkinView(
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
     val skin = renderer.skin
-    val bitmap = remember(skin) { Bitmap.createBitmap(skin.width, skin.height, Bitmap.Config.ARGB_8888) }
+    // With the renderer's last frame, if it has drawn one (a theme's first, as it loads): the
+    // loop below may not get its turn for a while after the first frame on a slow phone.
+    val bitmap = remember(skin) {
+        val b = Bitmap.createBitmap(skin.width, skin.height, Bitmap.Config.ARGB_8888)
+        val lcd = renderer.lcd
+        if (lcd.any { it != 0 }) b.setPixels(IntArray(lcd.size) { lcd[it] or -0x1000000 }, 0, skin.width, 0, 0, skin.width, skin.height)
+        b
+    }
     val lcdImage = remember(bitmap) { LcdImage() }
     var frame by remember { mutableIntStateOf(0) }
     val current by rememberUpdatedState(state)
