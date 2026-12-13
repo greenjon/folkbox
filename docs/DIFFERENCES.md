@@ -436,9 +436,11 @@ Anything new goes here in the same change that introduces it.
   one (Line Padding Auto: a third of an inch). Differences: a long
   selected line is cut off rather than scrolled; a line with a second line
   (Now Playing's track, Track Info's label and value) draws both in one
-  item; the scroll bar and the screens that aren't lists (the While
-  Playing Screen's own layouts, dialogs, the Pitch and EQ screens) are
-  still Folkbox's. Folkbox's list icons stand for Rockbox's nearest
+  item; the screens that aren't lists (the While Playing Screen's own
+  layouts, dialogs, the Pitch and EQ screens) are still Folkbox's. The
+  scroll bar is Rockbox's, in the theme's pixels beside the lines; the
+  lines are narrowed for it even when the list doesn't scroll (Rockbox
+  then only indents them, on the left). Folkbox's list icons stand for Rockbox's nearest
   (folder, audio, playlist, wrench for submenus and config files, the
   menu-setting icon for other items), not each menu item's own. The title
   is the list's first line with the screen's menu icon, and tapping it goes
@@ -729,7 +731,8 @@ Anything new goes here in the same change that introduces it.
   Top), so a `.cfg` without a Status Bar line gives Bottom. The Files and
   Database title bars' ▶ button appears only with the Status Bar off.
 - **Scroll bar.** Scroll Bar (Off, Left, Right) and Scroll Bar Width work
-  on every list, with the width in dp (at least 4) rather than pixels. On
+  on every list, with the width in dp (at least 4) rather than pixels
+  outside a theme (a theme's are its own pixels). On
   a touchscreen the thumb can be dragged; a touch must start on the thumb,
   so taps elsewhere along the edge still reach the list. While dragging, a
   bubble shows the first letter of the top line in Files, the Database's

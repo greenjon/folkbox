@@ -40,6 +40,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -80,8 +81,11 @@ fun RockList(
     val labelFor by rememberUpdatedState(label)
     val scope = rememberCoroutineScope()
     var dragging by remember { mutableStateOf(false) }
-    // Rockbox's width is in pixels of a small screen; here it's dp, drawn at least 4 dp.
-    val barW = maxOf(width, 4).dp
+    // Rockbox's width is in pixels of a small screen; here it's dp, drawn at least 4 dp. In a theme
+    // it's the theme's pixels, as there, and the lines are narrowed to make room (list_draw()).
+    val lists = LocalThemeLists.current
+    val barW = if (lists != null) with(LocalDensity.current) { (maxOf(width, 1) * lists.scale).toDp() }
+        else maxOf(width, 4).dp
     val grabW = maxOf(barW, 32.dp)
     val left = side == 1
 
@@ -121,13 +125,30 @@ fun RockList(
     ) {
         // The click wheel's cursor for this list; it takes the wheel from the screen's.
         ProvideListCursor(state, cursorKey) {
-            LazyColumn(Modifier.fillMaxSize(), state = state) { IndexingScope(this).content() }
+            val room = if (lists == null || side == 0) Modifier
+                else Modifier.padding(start = if (left) barW else 0.dp, end = if (left) 0.dp else barW)
+            LazyColumn(Modifier.fillMaxSize().then(room), state = state) { IndexingScope(this).content() }
         }
         if (side != 0) {
             val thumb = Cabbie.gold
             val track = Cabbie.Separator.copy(alpha = 0.25f)
             Canvas(Modifier.fillMaxHeight().width(barW).align(if (left) Alignment.TopStart else Alignment.TopEnd)) {
                 val g = Geometry.of(state, size.height, 40.dp.toPx()) ?: return@Canvas
+                if (lists != null) {
+                    // gui_scrollbar_draw(): a theme pixel in from the lines, a one-pixel frame in the
+                    // UI viewport's foreground colour, the thumb filled in it on the background.
+                    val k = lists.scale
+                    val (fg, bg) = lists.theme.uiColours
+                    val x = if (left) 0f else k
+                    val w = size.width - k
+                    val inner = size.height - 2 * k
+                    if (w < 3 * k || inner <= 0f) return@Canvas
+                    drawRect(Color(fg or -0x1000000), Offset(x, 0f), Size(w, size.height))
+                    drawRect(Color(bg or -0x1000000), Offset(x + k, k), Size(w - 2 * k, inner))
+                    val f = inner / size.height
+                    drawRect(Color(fg or -0x1000000), Offset(x + k, k + g.top * f), Size(w - 2 * k, g.height * f))
+                    return@Canvas
+                }
                 val r = CornerRadius(size.width / 2, size.width / 2)
                 drawRoundRect(track, cornerRadius = r)
                 drawRoundRect(thumb, Offset(0f, g.top), Size(size.width, g.height), r)
