@@ -33,6 +33,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -214,9 +215,12 @@ fun TrackWheelSetting(host: WheelHost) {
  */
 @Composable
 fun WheelFrame(host: WheelHost, screen: @Composable () -> Unit) {
-    if (!host.on) { screen(); return }
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
+    // The screen moves between the layouts below (turning the phone, the wheel on or off) rather
+    // than starting again in each: a submenu, a list's place and the like stay as they were.
+    val current by rememberUpdatedState(screen)
+    val moving = remember { movableContentOf { current() } }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val w = maxWidth
         val h = maxHeight
@@ -224,14 +228,15 @@ fun WheelFrame(host: WheelHost, screen: @Composable () -> Unit) {
         val side = store.int(FolkboxSettings.WHEEL_SIDE) // 0 right, 1 left, 2 none
         val sens = WheelMotion.STEP_DEGREES.getOrElse(store.int(FolkboxSettings.WHEEL_SENSITIVITY)) { 15f }
         when {
+            !host.on -> moving()
             !landscape -> Column(Modifier.fillMaxSize()) {
-                Box(Modifier.weight(1f).fillMaxWidth()) { screen() }
+                Box(Modifier.weight(1f).fillMaxWidth()) { moving() }
                 val d = min(w * 0.8f, h * 0.42f)
                 Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
                     ClickWheelWithKeys(host, sens, Modifier.size(d))
                 }
             }
-            side == 2 -> screen()
+            side == 2 -> moving()
             else -> Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.Start) {
                 val d = min(h * 0.85f, w * 0.42f)
                 val wheel = @Composable {
@@ -240,7 +245,7 @@ fun WheelFrame(host: WheelHost, screen: @Composable () -> Unit) {
                     }
                 }
                 if (side == 1) wheel()
-                Box(Modifier.weight(1f).fillMaxHeight()) { screen() }
+                Box(Modifier.weight(1f).fillMaxHeight()) { moving() }
                 if (side == 0) wheel()
             }
         }
