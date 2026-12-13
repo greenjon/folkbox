@@ -1,0 +1,1 @@
+Experimental: Rockbox themes now theme the whole app, not just Now Playing: status bar, menus and lists, Quick Screen and messages. Theme Scaling fills the screen (or Pixel Perfect), a theme can use other sizes in landscape, and Font and Base Skin browsers are in Theme Settings. Fix: going back to a Database list returns you to your place in it.
