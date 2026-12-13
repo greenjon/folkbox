@@ -1,0 +1,1 @@
+Fix: going back to the Artist, Genre, Year, Composer or Album Artist list in the Database returns you to your place in it, as Album already did.
