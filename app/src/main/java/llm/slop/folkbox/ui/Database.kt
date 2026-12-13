@@ -268,10 +268,12 @@ private fun LevelList(
     val listState = rememberScroll(state, "level\u0001" + key)
 
     if (level.isTrackList) {
-        val lines by produceState<List<Pair<String, Track>>?>(null, query, key) {
-            value = withContext(Dispatchers.Default) { query.trackLines(level) }
+        // Tagged with their level: until this level's arrive, the last level's are still here, and the
+        // list mustn't show them (a short one would clamp the restored scroll position to the top).
+        val lines by produceState<Pair<String, List<Pair<String, Track>>>?>(null, query, key) {
+            value = key to withContext(Dispatchers.Default) { query.trackLines(level) }
         }
-        val l = lines
+        val l = lines?.takeIf { it.first == key }?.second
         when {
             l == null -> ListNote(tr(R.string.browse_loading))
             l.isEmpty() -> ListNote(tr(R.string.browse_no_tracks))
@@ -294,10 +296,11 @@ private fun LevelList(
         return
     }
 
-    val values by produceState<List<String>?>(null, query, key) {
-        value = withContext(Dispatchers.Default) { query.values(level) }
+    // Tagged with their level, as the track lines above.
+    val values by produceState<Pair<String, List<String>>?>(null, query, key) {
+        value = key to withContext(Dispatchers.Default) { query.values(level) }
     }
-    val v = values ?: run { ListNote(tr(R.string.browse_loading)); return }
+    val v = values?.takeIf { it.first == key }?.second ?: run { ListNote(tr(R.string.browse_loading)); return }
     fun next(value: String?) = Level(
         level.entry, level.step + 1, level.picks + value, level.inputs, value ?: level.title,
     )
