@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">ติดตั้ง %1$s ไม่สำเร็จ</string>
     <string name="settings_delete_theme">ลบธีม</string>
     <string name="settings_theme_deleted">ลบ %1$s แล้ว</string>
+    <string name="settings_theme_sizes">ขนาดธีมสำหรับหน้าจอนี้</string>
+    <string name="settings_theme_sizes_about">เว็บไซต์ธีมของ Rockbox แบ่งธีมตามเครื่องเล่น ขนาดที่เต็มหน้าจอนี้ได้ดีที่สุดในสภาพปัจจุบันจะแสดงก่อน: หันแบบนี้ และเปิดหรือปิดวงล้อคลิกอยู่</string>
+    <string name="settings_theme_count">ธีม: %1$d</string>
     <string name="settings_info_title">ข้อมูล Folkbox</string>
     <string name="settings_about_title">เกี่ยวกับ Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

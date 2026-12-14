@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">Asennus epäonnistui: %1$s</string>
     <string name="settings_delete_theme">Poista teema</string>
     <string name="settings_theme_deleted">Poistettu: %1$s</string>
+    <string name="settings_theme_sizes">Teemakoot tälle näytölle</string>
+    <string name="settings_theme_sizes_about">Rockboxin teemasivusto luokittelee teemat soittimen mukaan. Ensin ovat koot, jotka täyttävät tämän näytön parhaiten nykyisellään: näin käännettynä, klikkauspyörä päällä tai pois.</string>
+    <string name="settings_theme_count">Teemat: %1$d</string>
     <string name="settings_info_title">Folkboxin tiedot</string>
     <string name="settings_about_title">Tietoja: Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

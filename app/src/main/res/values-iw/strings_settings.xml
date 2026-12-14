@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">%1$s לא הותקן</string>
     <string name="settings_delete_theme">מחק ערכת נושא</string>
     <string name="settings_theme_deleted">%1$s נמחק</string>
+    <string name="settings_theme_sizes">גדלי ערכות נושא למסך הזה</string>
+    <string name="settings_theme_sizes_about">אתר ערכות הנושא של Rockbox ממיין ערכות לפי נגן. קודם מופיעים הגדלים שממלאים הכי טוב את המסך הזה כפי שהוא עכשיו: מסובב כך, עם גלגל הלחיצה מופעל או כבוי.</string>
+    <string name="settings_theme_count">ערכות נושא: %1$d</string>
     <string name="settings_info_title">מידע על Folkbox</string>
     <string name="settings_about_title">אודות Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

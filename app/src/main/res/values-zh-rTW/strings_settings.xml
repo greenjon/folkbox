@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">未能安裝 %1$s</string>
     <string name="settings_delete_theme">刪除主題</string>
     <string name="settings_theme_deleted">已刪除 %1$s</string>
+    <string name="settings_theme_sizes">適合此螢幕的主題尺寸</string>
+    <string name="settings_theme_sizes_about">Rockbox 主題網站依播放器列出主題。最能填滿目前螢幕(此方向、點按轉盤開或關)的尺寸排在前面。</string>
+    <string name="settings_theme_count">主題:%1$d 個</string>
     <string name="settings_info_title">Folkbox 資訊</string>
     <string name="settings_about_title">關於 Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

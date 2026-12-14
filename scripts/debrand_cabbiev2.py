@@ -8,13 +8,18 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = "/usr/share/fonts/dejavu-sans-fonts/DejaVuSansCondensed-Bold.ttf"
-# size: logo box (left, top, right, bottom), inclusive. 240x320 has no logo.
+# size: logo box (left, top, right, bottom), inclusive. 240x320 and 360x400 have no logo.
 BOXES = {
     "320x240": (7, 206, 85, 230),
     "400x240": (32, 206, 110, 230),
     "480x272": (10, 214, 126, 261),
     "320x480": (5, 438, 84, 463),
+    "240x400": (7, 337, 68, 357),
+    "360x640": (10, 599, 105, 631),
+    "480x800": (10, 741, 136, 782),
 }
+# Sizes whose skin draws its buttons over the logo's place: the logo is only taken out.
+NO_WORDMARK = {"360x640", "480x800"}
 
 out = Path(sys.argv[1])
 for size, (l, t, r, b) in BOXES.items():
@@ -26,6 +31,9 @@ for size, (l, t, r, b) in BOXES.items():
     for y in range(t, b + 1):
         for x in range(l, r + 1):
             px[x, y] = px[ref, y]
+    if size in NO_WORDMARK:
+        im.save(path)
+        continue
     # The wordmark: as wide as the logo was, baseline at its bottom.
     draw = ImageDraw.Draw(im)
     pt = 40

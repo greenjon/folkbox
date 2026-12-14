@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">%1$s не установлено</string>
     <string name="settings_delete_theme">Удалить тему</string>
     <string name="settings_theme_deleted">Удалено: %1$s</string>
+    <string name="settings_theme_sizes">Размеры тем для этого экрана</string>
+    <string name="settings_theme_sizes_about">Сайт тем Rockbox делит темы по плеерам. Сначала идут размеры, которые лучше всего заполняют экран в нынешнем виде: повёрнутый так, с колесом включённым или выключенным.</string>
+    <string name="settings_theme_count">Темы: %1$d</string>
     <string name="settings_info_title">Сведения о Folkbox</string>
     <string name="settings_about_title">О Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

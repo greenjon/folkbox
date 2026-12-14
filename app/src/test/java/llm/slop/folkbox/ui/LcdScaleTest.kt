@@ -40,7 +40,8 @@ class LcdScaleTest {
     }
 
     // cabbiev2's sizes, and a 1080-wide phone's space above the wheel (portrait) and beside it (landscape).
-    private val cabbie = listOf(240 to 320, 320 to 240, 320 to 480, 400 to 240, 480 to 272)
+    private val cabbie = listOf(240 to 320, 320 to 240, 240 to 400, 320 to 480, 360 to 400, 360 to 640,
+        400 to 240, 480 to 272, 480 to 800)
 
     @Test fun bestFitPicksTheShapeThatCoversMost() {
         assertEquals(240 to 320, cabbie[bestFit(cabbie, 1080f, 1440f, true)])

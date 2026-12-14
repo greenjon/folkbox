@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">Non se instalou %1$s</string>
     <string name="settings_delete_theme">Borrar tema</string>
     <string name="settings_theme_deleted">Borrouse %1$s</string>
+    <string name="settings_theme_sizes">Tamaños de tema para esta pantalla</string>
+    <string name="settings_theme_sizes_about">O sitio de temas de Rockbox clasifica os temas por reprodutor. Primeiro van os tamaños que mellor enchen esta pantalla tal como está agora: xirada así, coa roda activada ou desactivada.</string>
+    <string name="settings_theme_count">Temas: %1$d</string>
     <string name="settings_info_title">Información de Folkbox</string>
     <string name="settings_about_title">Acerca de Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

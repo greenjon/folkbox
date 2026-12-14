@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">%1$s ble ikke installert</string>
     <string name="settings_delete_theme">Slett tema</string>
     <string name="settings_theme_deleted">Slettet %1$s</string>
+    <string name="settings_theme_sizes">Temastørrelser for denne skjermen</string>
+    <string name="settings_theme_sizes_about">Rockbox sitt temanettsted sorterer temaer etter spiller. Størrelsene som fyller skjermen best kommer først, slik den er nå: snudd slik, med klikkhjulet på eller av.</string>
+    <string name="settings_theme_count">Temaer: %1$d</string>
     <string name="settings_info_title">Folkbox-info</string>
     <string name="settings_about_title">Om Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

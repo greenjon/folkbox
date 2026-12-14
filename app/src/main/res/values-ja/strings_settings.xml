@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">%1$sをインストールできませんでした</string>
     <string name="settings_delete_theme">テーマを削除</string>
     <string name="settings_theme_deleted">%1$sを削除しました</string>
+    <string name="settings_theme_sizes">この画面に合うテーマサイズ</string>
+    <string name="settings_theme_sizes_about">Rockbox のテーマサイトはテーマをプレーヤー別に並べています。今の画面(この向き、クリックホイールのオン/オフ)を最もよく埋めるサイズから順に表示します。</string>
+    <string name="settings_theme_count">テーマ数: %1$d</string>
     <string name="settings_info_title">Folkbox 情報</string>
     <string name="settings_about_title">Folkbox について</string>
     <string name="settings_about_version">Folkbox %1$s</string>

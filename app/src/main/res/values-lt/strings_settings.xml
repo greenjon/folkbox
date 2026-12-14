@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">%1$s neįdiegta</string>
     <string name="settings_delete_theme">Ištrinti temą</string>
     <string name="settings_theme_deleted">Ištrinta: %1$s</string>
+    <string name="settings_theme_sizes">Temų dydžiai šiam ekranui</string>
+    <string name="settings_theme_sizes_about">Rockbox temų svetainė temas skirsto pagal grotuvą. Pirmiausia rodomi dydžiai, kurie geriausiai užpildo šį ekraną tokį, koks jis dabar: taip pasuktą, su įjungtu ar išjungtu ratuku.</string>
+    <string name="settings_theme_count">Temos: %1$d</string>
     <string name="settings_info_title">Folkbox informacija</string>
     <string name="settings_about_title">Apie Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

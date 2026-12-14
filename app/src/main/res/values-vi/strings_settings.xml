@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">Chưa cài đặt được %1$s</string>
     <string name="settings_delete_theme">Xóa giao diện</string>
     <string name="settings_theme_deleted">Đã xóa %1$s</string>
+    <string name="settings_theme_sizes">Kích thước giao diện cho màn hình này</string>
+    <string name="settings_theme_sizes_about">Trang giao diện của Rockbox xếp giao diện theo máy nghe nhạc. Các kích thước lấp đầy màn hình này tốt nhất theo trạng thái hiện tại được xếp trước: xoay như thế này, bánh xe bấm bật hoặc tắt.</string>
+    <string name="settings_theme_count">Giao diện: %1$d</string>
     <string name="settings_info_title">Thông tin Folkbox</string>
     <string name="settings_about_title">Giới thiệu Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

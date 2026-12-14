@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">Hindi na-install ang %1$s</string>
     <string name="settings_delete_theme">Tanggalin ang theme</string>
     <string name="settings_theme_deleted">Natanggal ang %1$s</string>
+    <string name="settings_theme_sizes">Mga laki ng tema para sa screen na ito</string>
+    <string name="settings_theme_sizes_about">Inaayos ng theme site ng Rockbox ang mga tema ayon sa player. Nauuna ang mga laking pinakamahusay pumuno sa screen na ito sa kalagayan nito ngayon: nakaharap nang ganito, naka-on o naka-off ang click wheel.</string>
+    <string name="settings_theme_count">Mga tema: %1$d</string>
     <string name="settings_info_title">Impormasyon ng Folkbox</string>
     <string name="settings_about_title">Tungkol sa Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

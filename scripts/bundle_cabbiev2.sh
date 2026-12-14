@@ -15,21 +15,27 @@ out=app/src/main/assets/rockbox
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# The 16-bit sizes that suit a phone: landscape sizes above the click wheel, portrait ones without it.
-# size  main-font
+# The 16-bit sizes that suit a phone in one of its layouts (docs/theme-guide-plan.md): the app picks
+# the one that covers the most of the space the theme has. Not 480x720 (no phone layout it suits
+# better than 320x480 or 480x800) or 800x480 (only a tablet's): about 4 MB each, unpacked.
+# size  main-font  iconset
 sizes=(
-  "320x240 15-Adobe-Helvetica"
-  "240x320 18-Adobe-Helvetica"
-  "320x480 27-Adobe-Helvetica"
-  "400x240 15-Adobe-Helvetica"
-  "480x272 18-Adobe-Helvetica"
+  "320x240 15-Adobe-Helvetica 16x16"
+  "240x320 18-Adobe-Helvetica 16x16"
+  "240x400 16-Adobe-Helvetica 16x16"
+  "320x480 27-Adobe-Helvetica 24x24"
+  "360x400 18-Adobe-Helvetica 32x32"
+  "360x640 35-Adobe-Helvetica 32x32"
+  "400x240 15-Adobe-Helvetica 16x16"
+  "480x272 18-Adobe-Helvetica 18x18"
+  "480x800 35-Adobe-Helvetica 32x32"
 )
 
 rm -rf "$out"
 mkdir -p "$out/wps" "$out/themes" "$out/backdrops" "$out/icons"
 
 for entry in "${sizes[@]}"; do
-  read -r size main <<<"$entry"
+  read -r size main icons <<<"$entry"
   name="cabbiev2.${size}x16"
   cp "$rb/wps/$name.wps" "$out/wps/$name.wps"
   mkdir -p "$out/wps/$name"
@@ -56,8 +62,6 @@ for y in range(h):
 im.save(sys.argv[2])
 PY
   w=${size%x*}; h=${size#*x}
-  # WPSLIST's iconset for the size.
-  case $size in 320x480) icons=24x24 ;; 480x272) icons=18x18 ;; *) icons=16x16 ;; esac
   cp "$rb/icons/tango_icons.$icons.bmp" "$out/icons/"
   # As wpsbuild.pl writes it: "sbs: -" (cabbiev2 has none) puts back the inbuilt status bar.
   cat > "$out/themes/cabbiev2 ${w}x${h}.cfg" <<EOF

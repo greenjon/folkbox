@@ -53,7 +53,9 @@ class SkinRenderTest {
 
     @Test fun everyBundledSkinLoads() {
         val sizes = mapOf("320x240" to "15-Adobe-Helvetica", "240x320" to "18-Adobe-Helvetica",
-            "320x480" to "27-Adobe-Helvetica", "400x240" to "15-Adobe-Helvetica", "480x272" to "18-Adobe-Helvetica")
+            "240x400" to "16-Adobe-Helvetica", "320x480" to "27-Adobe-Helvetica", "360x400" to "18-Adobe-Helvetica",
+            "360x640" to "35-Adobe-Helvetica", "400x240" to "15-Adobe-Helvetica", "480x272" to "18-Adobe-Helvetica",
+            "480x800" to "35-Adobe-Helvetica")
         for ((size, font) in sizes) {
             val skin = load("cabbiev2.${size}x16", font)
             assertEquals(size, "${skin.width}x${skin.height}")

@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">%1$s nu a fost instalat</string>
     <string name="settings_delete_theme">Șterge tema</string>
     <string name="settings_theme_deleted">%1$s a fost șters</string>
+    <string name="settings_theme_sizes">Dimensiuni de temă pentru acest ecran</string>
+    <string name="settings_theme_sizes_about">Site-ul de teme Rockbox ordonează temele după player. Mai întâi vin dimensiunile care umplu cel mai bine acest ecran așa cum e acum: rotit așa, cu rotița pornită sau oprită.</string>
+    <string name="settings_theme_count">Teme: %1$d</string>
     <string name="settings_info_title">Informații Folkbox</string>
     <string name="settings_about_title">Despre Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

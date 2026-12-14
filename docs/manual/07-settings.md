@@ -180,7 +180,10 @@ Settings set the colours and layout.
   cabbiev2 and any you've installed. Tap one to load it; the one in use is
   highlighted, and the list stays open so you can try several. Each Rockbox
   theme shows how it fits the screen just now: its scale and how much of
-  the screen it covers, such as "3× · 84%".
+  the screen it covers, such as "3× · 84%". *Theme Sizes for This Screen*, near
+  the end, lists the Rockbox screen sizes that would fit best, with the
+  players that have them (see [Choosing a theme to
+  download](04-while-playing-screen.md#choosing-a-theme-to-download)).
 
   A theme made in several screen sizes (cabbiev2 comes in five) is one
   line. Folkbox uses whichever size covers the most of the screen, and

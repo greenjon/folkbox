@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">%1$s ei installitud</string>
     <string name="settings_delete_theme">Kustuta teema</string>
     <string name="settings_theme_deleted">Kustutatud: %1$s</string>
+    <string name="settings_theme_sizes">Selle ekraani teemasuurused</string>
+    <string name="settings_theme_sizes_about">Rockboxi teemade sait järjestab teemad mängija järgi. Esimesena on suurused, mis täidavad seda ekraani praegusel kujul kõige paremini: nii pööratud, klikiratas sees või väljas.</string>
+    <string name="settings_theme_count">Teemad: %1$d</string>
     <string name="settings_info_title">Folkboxi info</string>
     <string name="settings_about_title">Folkboxist</string>
     <string name="settings_about_version">Folkbox %1$s</string>

@@ -541,9 +541,12 @@ Anything new goes here in the same change that introduces it.
   draw, and a theme whose skin doesn't load isn't listed. Long press an
   installed theme to delete the package it came in (Rockbox has no delete);
   files another package also brought stay.
-- **Bundled cabbiev2.** cabbiev2 comes at 320×240, 400×240 and 480×272
-  (landscape, sized to sit above the click wheel) and 240×320 and 320×480.
-  The Rockbox logo in its backdrops is replaced by a "folkbox" wordmark.
+- **Bundled cabbiev2.** cabbiev2 comes in nine sizes: 240×320, 320×240,
+  240×400, 320×480, 360×400, 360×640, 400×240, 480×272 and 480×800, the
+  ones that best fill a phone in one of its layouts (portrait or
+  landscape, click wheel on or off). A Rockbox build installs one. The
+  Rockbox logo in its backdrops is replaced by a "folkbox" wordmark, or
+  just taken out where the skin draws over its place (360×640, 480×800).
 - **Theme colours.** Foreground, background, line selector start / end /
   text colour, list separator colour, Line Separator and Line Selector Type
   work and are read from `.cfg` files as Rockbox writes them (`rrggbb`).
@@ -665,6 +668,12 @@ Anything new goes here in the same change that introduces it.
     and switches when the space changes shape; the new size's settings
     load except those changed since the old size loaded. A Rockbox player
     has one screen and one size.
+  - Browse Theme Files › Theme Sizes for This Screen lists the screen
+    sizes Rockbox's theme site has players for (240 pixels each way or
+    more), ordered by how much of the theme's space each would cover just
+    now, with those players as the site names them and its theme count
+    (December 2026), to look for there.
+    Rockbox has no such list: a player takes its own size.
   - Theme Settings › Folkbox › Own Theme in Landscape (off by default)
     keeps Rockbox's theme settings (those Save Theme Settings writes)
     apart for portrait and landscape: turning the phone saves the

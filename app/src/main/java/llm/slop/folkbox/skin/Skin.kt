@@ -164,10 +164,6 @@ object SkinLoader {
     /** Rockbox's sysfont, from firmware/fonts. */
     const val SYSFONT = "08-Schumacher-Clean"
 
-    /** LCD sizes Rockbox has targets for, smallest first (to round a size up to). */
-    private val SIZES = listOf(96 to 96, 128 to 128, 132 to 80, 128 to 160, 160 to 128, 176 to 132,
-        176 to 220, 220 to 176, 240 to 240, 240 to 320, 320 to 240, 240 to 400, 400 to 240, 480 to 272,
-        320 to 480, 360 to 400, 480 to 640, 640 to 480, 360 to 640, 480 to 800, 800 to 480)
 
     /** Tags whose meaning Folkbox carries; any other draws nothing (and install lists it). */
     val SUPPORTED = setOf(
@@ -544,7 +540,7 @@ object SkinLoader {
             w = maxOf(w, pos(p[k]) + pos(p[k + 2]))
             h = maxOf(h, pos(p[k + 1]) + pos(p[k + 3]))
         }
-        return SIZES.firstOrNull { it.first >= w && it.second >= h } ?: (w to h)
+        return RockboxScreens.all.firstOrNull { it.w >= w && it.h >= h }?.let { it.w to it.h } ?: (w to h)
     }
 
     private fun walk(list: List<Node>, f: (Node) -> Unit) {

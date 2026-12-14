@@ -65,6 +65,10 @@
     <string name="settings_theme_install_failed">%1$s wasn\'t installed</string>
     <string name="settings_delete_theme">Delete Theme</string>
     <string name="settings_theme_deleted">Deleted %1$s</string>
+    <!-- Theme list: opens the Rockbox screen sizes that fit the phone best, with players that have each. -->
+    <string name="settings_theme_sizes">Theme Sizes for This Screen</string>
+    <string name="settings_theme_sizes_about">Rockbox\'s theme site lists themes by player. The sizes that fill this screen best come first, as it is now: turned this way, with the click wheel on or off.</string>
+    <string name="settings_theme_count">Themes: %1$d</string>
 
     <!-- System menu: Folkbox Info and About screens (ui/SystemMenu.kt). -->
     <string name="settings_info_title">Folkbox Info</string>

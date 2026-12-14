@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">%1$s non è stato installato</string>
     <string name="settings_delete_theme">Cancella tema</string>
     <string name="settings_theme_deleted">Cancellato %1$s</string>
+    <string name="settings_theme_sizes">Dimensioni dei temi per questo schermo</string>
+    <string name="settings_theme_sizes_about">Il sito dei temi di Rockbox elenca i temi per lettore. Prima vengono le dimensioni che riempiono meglio questo schermo così com\'è ora: girato così, con la ghiera attiva o no.</string>
+    <string name="settings_theme_count">Temi: %1$d</string>
     <string name="settings_info_title">Info su Folkbox</string>
     <string name="settings_about_title">Informazioni su Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

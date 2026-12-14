@@ -314,7 +314,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
     // Colours, the picker) stays readable whatever colours are chosen.
     fun leadsToColours(item: RbMenuItem, depth: Int): Boolean =
         item.function in COLOUR_FUNCTIONS || (depth > 0 && item.items.any { leadsToColours(it, depth - 1) })
-    val colourPage = page is Page.Colour || page is Page.Themes ||
+    val colourPage = page is Page.Colour || page is Page.Themes || page is Page.ThemeSizes ||
         (page is Page.Menu && page.item.items.any { leadsToColours(it, 2) })
     androidx.compose.runtime.SideEffect { Cabbie.safeMode = colourPage }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { Cabbie.safeMode = false } }
@@ -531,11 +531,32 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                             toast(cat.str("LANG_SETTINGS_LOADED"))
                         }
                     }
+                    // Which Rockbox players' themes would fit, to look for on Rockbox's theme site.
+                    if (area.width > 0) item { RockRow(tr(R.string.settings_theme_sizes), icon = G.Config) {
+                        stack += Page.ThemeSizes(tr(R.string.settings_theme_sizes))
+                    } }
                     item { RockRow(tr(R.string.settings_install_theme), icon = G.TangoFolder) {
                         installer.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"))
                     } }
                     // Theme files of your own, as saved by Save Theme Settings.
                     item { RockRow(tr(R.string.settings_other_theme_file), icon = G.TangoFolder) { loader.launch(arrayOf("*/*")) } }
+                }
+            }
+            is Page.ThemeSizes -> {
+                // Rockbox's screen sizes, best fit for the theme's space first (docs/theme-guide-plan.md):
+                // the space as it is now, so turning the phone or the click wheel updates it.
+                val area = ThemeArea.size
+                val fill = fillScaling
+                val w = area.width.toFloat(); val h = area.height.toFloat()
+                val screens = remember(area, fill) {
+                    if (area.width <= 0) emptyList() else llm.slop.folkbox.skin.RockboxScreens.forScreen { coverage(it.w, it.h, w, h, fill) }
+                }
+                RockList(Modifier.fillMaxSize()) {
+                    item { RockRow(tr(R.string.settings_theme_sizes_about), passive = true) }
+                    items(screens) { s ->
+                        RockRow(s.players, label = "${s.w}×${s.h} · " + fitLabel(s.w, s.h, w, h, fill) + " · " +
+                            tr(R.string.settings_theme_count, s.themes), passive = true)
+                    }
                 }
             }
             is Page.MainMenuCfg -> MainMenuConfig { stack.removeAt(stack.lastIndex) }
@@ -622,6 +643,7 @@ private sealed interface Page {
     /** A theme colour's picker; [which] is Rockbox's COLOR_* index. */
     data class Colour(override val title: String, val which: Int) : Page
     data class Themes(override val title: String) : Page
+    data class ThemeSizes(override val title: String) : Page
     data class Layouts(override val title: String) : Page
     data class Fonts(override val title: String) : Page
     data class BaseSkins(override val title: String) : Page

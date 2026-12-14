@@ -60,6 +60,9 @@
     <string name="settings_theme_install_failed">%1$s sa nenainštaloval</string>
     <string name="settings_delete_theme">Vymazať motív</string>
     <string name="settings_theme_deleted">Vymazané: %1$s</string>
+    <string name="settings_theme_sizes">Veľkosti motívov pre túto obrazovku</string>
+    <string name="settings_theme_sizes_about">Web s motívmi Rockboxu triedi motívy podľa prehrávača. Najprv sú veľkosti, ktoré túto obrazovku vyplnia najlepšie tak, ako je teraz: otočenú takto a s kolieskom zapnutým či vypnutým.</string>
+    <string name="settings_theme_count">Motívy: %1$d</string>
     <string name="settings_info_title">Informácie o Folkbox</string>
     <string name="settings_about_title">O aplikácii Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
