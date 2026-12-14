@@ -70,7 +70,7 @@ it out. Use `--since <rev>` to scope from somewhere else, such as a release tag.
 
 | Audit | Tag | Kind | Notes |
 |---|---|---|---|
-| | | | No audit yet. The first one is full. |
+| 2026-12-13 | `audit-2026-12-13` | full | First audit. 50 bug/wrong findings (47 distinct), all verified; fixed in 621b975 and c1574de except playback resumption (ROADMAP). Report: `.planning/audit-2026-12-13.md`. |
 
 ## Testing without touching the owner's library
 
