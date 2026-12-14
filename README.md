@@ -20,11 +20,12 @@ Vanderpol, Jerry Lange, Keith Perri, Mark Fawcus and Marianne Arnold (based on
 Cabbie by Yohann Misquitta).
 
 <p>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="19%" alt="Now Playing, Cabbie layout">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="19%" alt="Now Playing, Big Art layout">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="19%" alt="An album in the database, with the mini-player">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="19%" alt="Sound Settings">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="19%" alt="Graphical EQ">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="16%" alt="Now Playing, Cabbie layout">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="16%" alt="Now Playing, Big Art layout">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="16%" alt="An album in the database, with the mini-player">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="16%" alt="Sound Settings">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="16%" alt="Graphical EQ">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="16%" alt="Now Playing, drawn by a Rockbox theme (cabbiev2)">
 </p>
 
 ## Status
