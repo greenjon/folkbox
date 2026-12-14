@@ -30,7 +30,7 @@ class CorpusSurveyTest {
             frequency = 44100),
         next = SkinTrack(title = "Second Song", artist = "Some Artist"),
         elapsedMs = 61_000, status = 1, position = 3, count = 12, repeat = 1,
-        volume = 9, volumeMax = 15, battery = 80, now = 1_765_000_000_000,
+        volume = 9, volumeMax = 15, battery = 80, peakLeft = 20000, peakRight = 6000, now = 1_765_000_000_000,
     )
 
     private fun ppm(r: SkinRenderer, f: File) {

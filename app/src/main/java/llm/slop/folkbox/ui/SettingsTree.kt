@@ -210,6 +210,29 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                     else go()
                 }
             "dirs_to_scan" -> pickRoot()
+            // Display › Peak Meter (display_menu.c): Scale converts the range to the new one's units.
+            "peak_meter_scale" -> stack += Page.Value(item.text,
+                listOf(1 to cat.str("LANG_PM_DBFS"), 0 to cat.str("LANG_PM_LINEAR")), { store.int("peak meter dbfs") }, { v ->
+                    if (v != store.int("peak meter dbfs")) {
+                        val (min, max) = Skins.peakScale(store).convertedRange(v != 0)
+                        cat.byCfg["peak meter dbfs"]?.let { store.set(it, v) }
+                        cat.byCfg["peak meter min"]?.let { store.set(it, min) }
+                        cat.byCfg["peak meter max"]?.let { store.set(it, max) }
+                    }
+                })
+            "peak_meter_min", "peak_meter_max" -> {
+                val dbfs = store.int("peak meter dbfs") != 0
+                val cfg = if (item.function == "peak_meter_min") "peak meter min" else "peak meter max"
+                val min = store.int("peak meter min"); val max = store.int("peak meter max")
+                // dB: the setting is -dB, shown as dB; the minimum below the maximum, and the other way round.
+                val labels = when {
+                    dbfs && cfg == "peak meter min" -> (-89..-max).map { -it to "$it dB" }
+                    dbfs -> (-min..0).map { -it to "$it dB" }
+                    cfg == "peak meter min" -> (0 until max).map { it to "$it %" }
+                    else -> (min + 1..100).map { it to "$it %" }
+                }
+                stack += Page.Value(item.text, labels, { store.int(cfg) }, { v -> cat.byCfg[cfg]?.let { store.set(it, v) } })
+            }
             null -> when (item.text) {
                 // Database › Export / Import Modifications (tagtree_export / tagtree_import):
                 // Rockbox's database_changelog.txt, kept in the music folder.

@@ -109,6 +109,11 @@ object Skins {
         return (user ?: runCatching { llm.slop.folkbox.skin.RbBmp.read(ctx.assets.open("rockbox_default_icons.bmp").use { it.readBytes() }) }.getOrNull()) to (user == null)
     }
 
+    /** The Peak Meter settings (Rockbox settings_apply_pm_range(), peak_meter_init_times()). */
+    fun peakScale(store: SettingsStore) = llm.slop.folkbox.skin.PeakScale(
+        store.int("peak meter dbfs") != 0, store.int("peak meter min"), store.int("peak meter max"),
+        store.int("peak meter release"), store.int("peak meter hold"), store.int("peak meter clip hold"))
+
     fun renderer(ctx: Context, skin: Skin): SkinRenderer {
         val store = SettingsStore.get(ctx)
         return SkinRenderer(skin, SkinTokens(skin, { store.catalog.str(it) }, { name, limit -> settingValue(store, name, limit) },
@@ -238,8 +243,11 @@ internal fun SkinView(
             val now = System.currentTimeMillis()
             renderer.scroll = ScrollSettings(store.int("scroll speed"), store.int("scroll delay"),
                 store.int("scroll step").coerceAtLeast(1), store.int("bidir limit"))
+            // A skin with a peak meter reads the levels each frame (Rockbox peak_meter_peek()).
+            val peaks = if (skin.usesPeaks) llm.slop.folkbox.Engine.peaks() else 0
             renderer.tokens.state = current.copy(now = now, battery = battery.first, plugged = battery.second,
-                charging = battery.third, hasArt = artNow != null)
+                charging = battery.third, hasArt = artNow != null,
+                peakLeft = peaks ushr 16, peakRight = peaks and 0xFFFF, peakScale = Skins.peakScale(store))
             renderer.art = artNow
             renderer.under = sbs
             renderer.render(now)
@@ -248,7 +256,12 @@ internal fun SkinView(
             for (i in px.indices) px[i] = lcd[i] or -0x1000000
             bitmap.setPixels(px, 0, skin.width, 0, 0, skin.width, skin.height)
             frame++
-            delay(if (renderer.animating) 40 else 200)
+            // Rockbox redraws a peak meter PEAK_METER_FPS (10) times a second while it moves.
+            delay(when {
+                renderer.animating -> 40
+                skin.usesPeaks && current.status == 1 -> 100
+                else -> 200
+            })
         }
         }
     }

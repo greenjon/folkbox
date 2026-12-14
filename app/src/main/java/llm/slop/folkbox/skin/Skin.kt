@@ -128,6 +128,8 @@ class Skin(
     val hasTitle: Boolean = false,
     /** %QT: the status bar draws the quick screen, so the screen doesn't (quickscreen_set_skinned()). */
     val drawsQuickScreen: Boolean = false,
+    /** %pL, %pR or %pm: it shows the audio's level, so it's redrawn often while playing. */
+    val usesPeaks: Boolean = false,
 ) {
     companion object {
         /** Rockbox VP_DEFAULT_LABEL_STRING. */
@@ -176,7 +178,7 @@ object SkinLoader {
         "lh", "mh", "mr", "mm", "mp", "mv", "pb", "pv", "px", "pc", "pr", "pt", "Pt", "pp", "pe", "ps", "pS", "pE",
         "rp", "rr", "s", "t", "we", "wd", "Tp", "Tl", "T", "cs", "ss", "St", "Sx", "Sr", "Sp", "Ss",
         "V", "Vl", "Vi", "Vd", "Vf", "Vb", "Vs", "Vg", "Fl", "Cl", "Cd", "C", "xf", "rg", "vs", "vg", "vl",
-        "pn", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi", "Lb", "LT", "LI", "LN", "Lc", "LR", "LC",
+        "pn", "pL", "pR", "pm", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi", "Lb", "LT", "LI", "LN", "Lc", "LR", "LC",
         "QT", "Qt", "QR", "Qr", "QB", "Qb", "QL", "Ql",
         // A phone has no radio and Folkbox doesn't record: these are Rockbox's on a player without them.
         "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz",
@@ -237,6 +239,7 @@ object SkinLoader {
         var sbOnWps: Boolean? = null
         var hasTitle = false
         var drawsQuickScreen = false
+        var usesPeaks = false
         lateinit var cur: Viewport
 
         fun findImage(label: String) = images.firstOrNull { it.label == label }
@@ -299,6 +302,7 @@ object SkinLoader {
         fun tag(n: Node) {
             val t = n.tag ?: return
             if (t !in SUPPORTED) { unsupported += n.line to t; return }
+            if (t == "pL" || t == "pR" || t == "pm") usesPeaks = true
             val p = n.params
             when (t) {
                 // Only when the skin starts in the default viewport (skin_parser.c parse_statusbar_tags()).
@@ -353,7 +357,7 @@ object SkinLoader {
                     fontNames[id] = name
                 }
                 "pb" -> data[n] = bar(n)
-                "pv", "bl" -> if (p.isNotEmpty()) data[n] = bar(n)
+                "pv", "bl", "pL", "pR" -> if (p.isNotEmpty()) data[n] = bar(n)
                 "Cl" -> {
                     val x = pct(p[0], cur.width); val y = pct(p[1], cur.height)
                     val w = pct(p[2], cur.width).coerceAtLeast(0); val h = pct(p[3], cur.height).coerceAtLeast(0)
@@ -475,7 +479,7 @@ object SkinLoader {
             }
         }
         val ui = viewports.filter { it.neverVisible }.associateBy { it.label ?: Skin.UI_DEFAULT }
-        return Skin(lw, lh, viewports, images, backdrop, art, touch, data, unsupported, uiFont, sysFont, ui, sbOnWps, hasTitle, drawsQuickScreen)
+        return Skin(lw, lh, viewports, images, backdrop, art, touch, data, unsupported, uiFont, sysFont, ui, sbOnWps, hasTitle, drawsQuickScreen, usesPeaks)
     }
 
     val TOUCH_ACTIONS = setOf("none", "lock", "prev", "next", "hotkey", "select", "menu", "cancel", "contextmenu",

@@ -10,7 +10,7 @@ it on the Quick Screen or in Shortcuts (see [The
 interface](03-interface.md#context-menus)).
 
 **Dimmed settings** are ones Folkbox doesn't act on yet, mostly for screens
-and hardware Folkbox doesn't have (scrolling, peak meter, keyclick, voice,
+and hardware Folkbox doesn't have (scrolling, keyclick, voice,
 fonts). They can still be changed and are saved, so a `.cfg` file keeps
 them for a Rockbox player.
 
@@ -132,8 +132,10 @@ played: about a quarter of a second, or longer with crossfade on.
   Runtime Data*, *Export/Import Modifications* and *Select directories to
   scan* (which chooses your music folder). See [The
   database](06-database.md).
-- **Display**: only *Default Codepage* (for tags without a text encoding) is
-  used; the rest is for player screens.
+- **Display**: *Default Codepage* (for tags without a text encoding) and
+  *Peak Meter* (for themes that draw one: how fast it falls, how long it
+  holds peaks and clips, and its scale and range) are used; the rest is
+  for player screens.
 - **System**: *Limits* (*Max Entries in File Browser*, *Max Playlist Size*)
   and *Use Shortcuts Menu Instead of Quick Screen*.
 - **Startup/Shutdown**:

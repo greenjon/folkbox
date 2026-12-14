@@ -164,6 +164,29 @@ static void *decode_main(void *arg)
     return NULL;
 }
 
+/* Peak meters (Rockbox mixer_channel_calculate_peaks()): the loudest sample of
+ * each channel played since the app last asked, 0..32767, before volume. */
+static atomic_int peak_l, peak_r;
+
+static void note_peaks(const int16_t *pcm, int frames)
+{
+    int l = 0, r = 0;
+    for (int i = 0; i < frames; i++) {
+        int a = pcm[2 * i], b = pcm[2 * i + 1];
+        if (a < 0) a = -a;
+        if (b < 0) b = -b;
+        if (a > l) l = a;
+        if (b > r) r = b;
+    }
+    /* -32768 reads as 32767, Rockbox's full scale (MAX_PEAK - 1). */
+    if (l > 32767) l = 32767;
+    if (r > 32767) r = 32767;
+    int old = atomic_load(&peak_l);
+    while (l > old && !atomic_compare_exchange_weak(&peak_l, &old, l)) {}
+    old = atomic_load(&peak_r);
+    while (r > old && !atomic_compare_exchange_weak(&peak_r, &old, r)) {}
+}
+
 /* Fade on Stop/Pause: pause the stream once the fade-out has gone silent. */
 static atomic_bool pause_after_fade = false;
 
@@ -178,6 +201,7 @@ static void *output_main(void *arg)
             break;
         if (n == 0)
             continue;
+        note_peaks(buf, n);
         sb_output_process(buf, n);
         if (atomic_load(&pause_after_fade) && sb_fade_silent()) {
             atomic_store(&pause_after_fade, false);
@@ -592,6 +616,16 @@ Java_llm_slop_folkbox_Engine_nativeReadTags(JNIEnv *env, jobject thiz,
         (*env)->DeleteLocalRef(env, js);
     }
     return a;
+}
+
+/* The peaks since the last call, left << 16 | right; nothing played since, 0. */
+JNIEXPORT jint JNICALL
+Java_llm_slop_folkbox_Engine_nativePeaks(JNIEnv *env, jobject thiz)
+{
+    (void)env; (void)thiz;
+    int l = atomic_exchange(&peak_l, 0);
+    int r = atomic_exchange(&peak_r, 0);
+    return (jint)((l << 16) | r);
 }
 
 JNIEXPORT void JNICALL

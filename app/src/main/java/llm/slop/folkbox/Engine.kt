@@ -48,6 +48,11 @@ object Engine {
     fun queueNext(fd: Int, name: String, startMs: Long = 0): Int = nativeQueueNext(fd, name, startMs)
     /** Rockbox beep_play(): square wave mixed into the output. */
     fun beep(frequency: Int, durationMs: Int, amplitude: Int) = nativeBeep(frequency, durationMs, amplitude)
+    /**
+     * The loudest sample of each channel played since the last call, 0..32767 (before volume),
+     * as left shl 16 or right; 0 when nothing has played. For skins' peak meters.
+     */
+    fun peaks(): Int = nativePeaks()
     fun clearNext() = nativeClearNext()
     /** Serial of the file being heard now. */
     val trackSerial: Int get() = nativeTrackSerial()
@@ -145,6 +150,7 @@ object Engine {
     private external fun nativeQueueNext(fd: Int, name: String, startMs: Long): Int
     private external fun nativeBeep(freq: Int, ms: Int, amplitude: Int)
     private external fun nativeClearNext()
+    private external fun nativePeaks(): Int
     private external fun nativeTrackSerial(): Int
     private external fun nativeDecodeSerial(): Int
     private external fun nativeSetPaused(paused: Boolean, fade: Boolean)

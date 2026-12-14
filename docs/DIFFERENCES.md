@@ -706,8 +706,13 @@ Anything new goes here in the same change that introduces it.
     those of a player without them. `%VB` viewports draw on the backdrop,
     which later viewports' clears show, as in Rockbox; since Folkbox redraws
     the whole screen each time, what they drew is gone from the backdrop
-    once they're hidden. Peak meters
-    (`%pm`, `%pL`, `%pR`) and `%Vp` aren't drawn yet.
+    once they're hidden. `%Vp` isn't drawn yet.
+  - Peak meters (`%pm`, `%pL`, `%pR`) measure the decoded audio before
+    Folkbox's volume and before Android's output buffer, so they move a
+    little ahead of what you hear and don't drop when the volume is
+    turned down. A theme with a meter redraws 10 times a second while
+    playing. The bar's own hold-time mark isn't drawn on `%pL`/`%pR`
+    bars; `%pm` draws its peak hold and clip marks as Rockbox does.
   - A-B and cue markers aren't drawn on `%pb` bars.
   - `%bv` (battery voltage) and `%bt` (battery time) show "?"; `%lh` (disk
     LED) and `%mr` (remote hold) are always off.

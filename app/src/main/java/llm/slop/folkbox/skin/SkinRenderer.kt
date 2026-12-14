@@ -46,6 +46,7 @@ class SkinRenderer(
     private val altNext = IdentityHashMap<Node, Long>()
     private val display = IdentityHashMap<SkinImage, Int>()
     private var drawArt = false
+    private val peakMeter = PeakMeterDraw()
     private var visibilityChanged = false
 
     /** The album art, already scaled to fit %Cl's box (Rockbox scales it on load), or null. */
@@ -531,7 +532,7 @@ class SkinRenderer(
                     if (hidden[i]) { hidden[i] = false; visibilityChanged = true }
                 }
             }
-            "pb", "pv", "bl" -> {
+            "pb", "pv", "bl", "pL", "pR" -> {
                 val bar = data as? Bar ?: return c.tag == "pb"
                 if (l.refresh) drawBar(bar, l.number)
             }
@@ -551,6 +552,16 @@ class SkinRenderer(
                 }
             }
             "Cd" -> if (l.refresh) drawArt = true
+            // draw_peakmeters(): the line's height, across the viewport, if it fits.
+            "pm" -> if (l.refresh) {
+                val h = (cv.font ?: skin.uiFont).height
+                val y = l.number * h
+                if (y + h <= cv.y + cv.height) {
+                    val s = tokens.state
+                    peakMeter.draw(s.peakScale, s.peakLeft, s.peakRight, now, 0, y, cv.width, minOf(h, cv.y + cv.height - y))
+                        { x, yy, w, hh, on -> if (on) fill(x, yy, w, hh, fg[cvi]) else clear(x, yy, w, hh) }
+                }
+            }
             "dr" -> (data as? DrawRect)?.let { r ->
                 if (!l.refresh) return true
                 // gradient_fillrect(): top to bottom.
@@ -590,6 +601,10 @@ class SkinRenderer(
         var end: Long = 0
         when (pb.type) {
             "pv" -> { length = 1000; end = 1000L * s.volume / s.volumeMax.coerceAtLeast(1) }
+            "pL", "pR" -> {
+                length = PeakScale.MAX_PEAK.toLong()
+                end = s.peakScale.scale(if (pb.type == "pL") s.peakLeft else s.peakRight, length)
+            }
             "bl" -> { length = 100; end = s.battery.coerceAtLeast(0).toLong() }
             else -> s.track?.let { if (it.lengthMs > 0) { length = it.lengthMs; end = s.elapsedMs } }
         }

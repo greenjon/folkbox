@@ -600,6 +600,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             "foreground color", "background color", "line selector start color", "line selector end color",
             "line selector text color", "list separator color", "list separator height", "selector type",
             "scrollbar", "scrollbar width",
+            "peak meter release", "peak meter hold", "peak meter clip hold", "peak meter dbfs",
             FolkboxSettings.SWIPE_TRACKS, FolkboxSettings.SWIPE_PLAYLIST, FolkboxSettings.DOUBLE_TAP,
             FolkboxSettings.LONG_PRESS, FolkboxSettings.EDGE_VOLUME, FolkboxSettings.HAPTICS,
             FolkboxSettings.ART_ACCENT, "wps", FolkboxSettings.FLAT, FolkboxSettings.TEXT_SIZE, FolkboxSettings.BOTTOM_NAV,

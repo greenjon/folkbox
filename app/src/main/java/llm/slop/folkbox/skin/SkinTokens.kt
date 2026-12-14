@@ -75,6 +75,11 @@ data class SkinState(
     val quick: Map<Char, Pair<String, String>> = emptyMap(),
     /** The list's selected item, for %LT %LI %LN outside an item (null: no themed list). */
     val listItem: ListItem? = null,
+    /** The loudest sample of each channel since the last frame, 0..32767 (Engine.peaks()). */
+    val peakLeft: Int = 0,
+    val peakRight: Int = 0,
+    /** The peak meter settings. */
+    val peakScale: PeakScale = PeakScale(),
     val now: Long = System.currentTimeMillis(),
 )
 
@@ -178,6 +183,12 @@ class SkinTokens(
                     else -> ((lim - 3) * (v - 1) / (s.volumeMax - 1).coerceAtLeast(1) + 2).coerceIn(2, (lim - 1).coerceAtLeast(2))
                 }
                 return TokenValue(text, iv)
+            }
+            // The level on a scale of the conditional's options (or 0..MAX_PEAK); 0 is silence.
+            "pL", "pR" -> {
+                val v = s.peakScale.scale(if (t == "pL") s.peakLeft else s.peakRight,
+                    if (limit == null || limit == 1) PeakScale.MAX_PEAK.toLong() else limit.toLong()).toInt()
+                return num(v.toString(), v, limit)
             }
             "C" -> return TokenValue(if (skin.albumArt != null && s.hasArt) "C" else null, -1)
             "bl" -> {

@@ -1,0 +1,8 @@
+# Peak meters: %pL and %pR as bars, %pm as Rockbox's meter, and %?pL as a level picking an option.
+%V(0,0,100,10,-)
+%pL(0,0,100,4)
+%pR(0,5,100,4)
+%V(0,10,100,20,-)
+%pm
+%V(0,30,100,10,-)
+%?pL<a|b|c|d>
