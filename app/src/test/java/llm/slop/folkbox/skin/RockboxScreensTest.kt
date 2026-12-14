@@ -29,4 +29,11 @@ class RockboxScreensTest {
         // Same cover: the bigger first.
         assertEquals("480x800", "${sizes[0].w}x${sizes[0].h}")
     }
+
+    @Test fun roundsUpToTheSmallestThatHolds() {
+        // A 360x640 theme without a backdrop: its viewports' extent. 480x640 holds it too but is bigger.
+        assertEquals(360 to 640, RockboxScreens.holding(340, 630))
+        assertEquals(320 to 240, RockboxScreens.holding(300, 200))
+        assertEquals(1000 to 1000, RockboxScreens.holding(1000, 1000))
+    }
 }

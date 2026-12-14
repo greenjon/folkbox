@@ -540,7 +540,7 @@ object SkinLoader {
             w = maxOf(w, pos(p[k]) + pos(p[k + 2]))
             h = maxOf(h, pos(p[k + 1]) + pos(p[k + 3]))
         }
-        return RockboxScreens.all.firstOrNull { it.w >= w && it.h >= h }?.let { it.w to it.h } ?: (w to h)
+        return RockboxScreens.holding(w, h)
     }
 
     private fun walk(list: List<Node>, f: (Node) -> Unit) {

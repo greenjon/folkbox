@@ -24,7 +24,7 @@ object RockboxScreens {
      */
     class Screen(val w: Int, val h: Int, val players: String, val themes: Int = 0)
 
-    /** Smallest first, so a skin's size rounds up to the first that holds it. */
+    /** Smallest first, roughly. */
     val all = listOf(
         // Below 240 pixels: not checked on the site; the names are Rockbox's (MODEL_NAME).
         Screen(96, 96, "Sansa Zip"),
@@ -52,6 +52,10 @@ object RockboxScreens {
         Screen(480, 800, "Hiby R1", 12),
         Screen(800, 480, ""),
     )
+
+    /** The smallest size that holds [w] x [h] (by area: 360x640 before 480x640), or [w] x [h] itself if none does. */
+    fun holding(w: Int, h: Int): Pair<Int, Int> =
+        all.filter { it.w >= w && it.h >= h }.minByOrNull { it.w * it.h }?.let { it.w to it.h } ?: (w to h)
 
     /**
      * The sizes worth looking for to fill a [cover] of the space, best first: the ones the theme
