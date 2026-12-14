@@ -499,16 +499,18 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
             is Page.Themes -> {
                 val themes = remember { BundledThemes.list(ctx) }
                 // Rockbox's /.rockbox/themes: bundled cabbiev2 and installed packages. A theme in
-                // several sizes is one row, shown and loaded at the size that suits the screen.
+                // several sizes is one row, shown and loaded at the size Folkbox picks ([pickSize]).
                 val all = remember(themeFiles) { llm.slop.folkbox.skin.ThemeFiles.themes(ctx) }
                 val families = remember(all) { all.groupBy { it.family }.values.toList() }
                 val area = ThemeArea.size
+                val panel = ThemeArea.panel
                 val fill = fillScaling
+                @Suppress("UNUSED_EXPRESSION") ThemeSizeChoice.revision
                 fun best(family: List<llm.slop.folkbox.skin.ThemeFiles.Theme>) =
                     if (area.width <= 0 || family.size < 2) null
-                    else bestSize(ctx, family[0], all, area.width.toFloat(), area.height.toFloat(), fill)
+                    else bestSize(ctx, family[0], all, area.width.toFloat(), area.height.toFloat(), fill, panel)
                 // The size each family would use and how it fits ("3× · 84%"); worked out off the main thread.
-                val fits by androidx.compose.runtime.produceState(emptyList<Pair<llm.slop.folkbox.skin.ThemeFiles.Theme, String?>>(), families, area, fill) {
+                val fits by androidx.compose.runtime.produceState(emptyList<Pair<llm.slop.folkbox.skin.ThemeFiles.Theme, String?>>(), families, area, fill, panel, ThemeSizeChoice.revision) {
                     value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                         families.map { f ->
                             val (t, size) = best(f) ?: (f[0] to llm.slop.folkbox.skin.ThemeFiles.lcdSize(ctx, f[0]))
@@ -540,10 +542,15 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                     itemsIndexed(files) { i, t ->
                         RockRow(if (families[i].size > 1) t.family else t.name, icon = G.Config, selected = filesCurrent[i],
                             trailing = fits.getOrNull(i)?.second,
-                            onLongClick = if (t.bundled) null else ({
-                                stack += Page.Value(t.name, listOf(0 to tr(R.string.settings_theme_screen_size),
-                                    1 to tr(R.string.settings_delete_theme)), { -1 }, onPick = { pick ->
-                                    if (pick == 0) stack += screenSizePage(ctx, t, ::toast) { themeFiles++ }
+                            // Size for a theme in several sizes; Screen Size and Delete for an installed one.
+                            onLongClick = if (t.bundled && families[i].size < 2) null else ({
+                                val title = if (families[i].size > 1) t.family else t.name
+                                stack += Page.Value(title, listOfNotNull(
+                                    if (families[i].size > 1) 2 to tr(R.string.settings_theme_size) else null,
+                                    if (t.bundled) null else 0 to tr(R.string.settings_theme_screen_size),
+                                    if (t.bundled) null else 1 to tr(R.string.settings_delete_theme)), { -1 }, onPick = { pick ->
+                                    if (pick == 2) stack += themeSizePage(ctx, families[i], area, fill)
+                                    else if (pick == 0) stack += screenSizePage(ctx, t, ::toast) { themeFiles++ }
                                     else {
                                         // Delete takes the whole package, so name it and the themes going with it.
                                         val pkg = llm.slop.folkbox.skin.ThemeFiles.packageOf(ctx, t)
@@ -652,6 +659,24 @@ private fun sleepTimerLabel(cat: llm.slop.folkbox.RbCatalog, store: SettingsStor
     val minutes = if (sec > 0) (sec + 10) / 60 else store.int("sleeptimer duration")
     val time = if (minutes > 0) "%d:%02d".format(minutes / 60, minutes % 60) else cat.str("LANG_OFF")
     return "%s (%s)".format(cat.str(if (sec > 0) "LANG_SLEEP_TIMER_CANCEL_CURRENT" else "LANG_SLEEP_TIMER_START_CURRENT"), time)
+}
+
+/**
+ * Folkbox: which of [family]'s sizes to use upright with a panel ([ThemeSizeChoice]), each with how
+ * it fits [area]; Automatic is the one [pickSize] gives with no choice.
+ */
+private fun themeSizePage(ctx: android.content.Context, family: List<llm.slop.folkbox.skin.ThemeFiles.Theme>,
+                          area: androidx.compose.ui.unit.IntSize, fill: Boolean): Page {
+    val name = family[0].family
+    val sizes = family.mapNotNull { t -> llm.slop.folkbox.skin.ThemeFiles.lcdSize(ctx, t) }.distinct()
+    val w = area.width.toFloat(); val h = area.height.toFloat()
+    fun label(s: Pair<Int, Int>) = "${s.first}×${s.second}" + if (area.width > 0) " · " + fitLabel(s.first, s.second, w, h, fill) else ""
+    val auto = sizes.getOrNull(pickSize(sizes, null, true, w, h, fill))?.let { "${it.first}×${it.second}" } ?: "?"
+    return Page.Value(tr(R.string.settings_theme_size),
+        listOf(0 to tr(R.string.settings_theme_size_auto, auto)) + sizes.mapIndexed { i, s -> i + 1 to label(s) },
+        { ThemeSizeChoice.get(ctx, name)?.let { sizes.indexOf(it) + 1 } ?: 0 },
+        { v -> ThemeSizeChoice.set(ctx, name, sizes.getOrNull(v - 1)) },
+        note = tr(R.string.settings_theme_size_about))
 }
 
 /**

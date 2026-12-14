@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Píxeles exactos</string>
     <string name="settings_scaling_fill">Rellenar</string>
     <string name="settings_landscape_theme">Tema propio en horizontal</string>
+    <string name="settings_panels">Paneles</string>
     <string name="settings_click_wheel">Rueda de clic</string>
-    <string name="settings_wheel_side">Lado de la rueda en horizontal</string>
+    <string name="settings_panel_playlist">Lista de reproducción</string>
+    <string name="settings_wheel_side">Lado del panel en horizontal</string>
     <string name="settings_side_right">Derecha</string>
     <string name="settings_side_left">Izquierda</string>
     <string name="settings_side_none">Ninguno</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">El sitio de temas de Rockbox clasifica los temas por reproductor. Primero van los tamaños que mejor llenan esta pantalla tal como está ahora: girada así, con la rueda activada o desactivada.</string>
     <string name="settings_theme_count">Temas: %1$d</string>
     <string name="settings_theme_screen_size">Tamaño de pantalla</string>
+    <string name="settings_theme_size">Tamaño</string>
+    <string name="settings_theme_size_about">El tamaño que usa este tema en vertical, con un panel debajo. Un tamaño más ancho deja más espacio para el panel.</string>
     <string name="settings_theme_size_auto">Automático (%1$s)</string>
     <string name="settings_theme_screen_size_about">La pantalla para la que se hizo este tema. Elígela si el tema se ve de un tamaño incorrecto: el tamaño o reproductor que indica su página en el sitio de temas de Rockbox.</string>
     <string name="settings_info_title">Información de Folkbox</string>

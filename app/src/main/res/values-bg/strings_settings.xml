@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Точни пиксели</string>
     <string name="settings_scaling_fill">Запълване</string>
     <string name="settings_landscape_theme">Собствена тема в хоризонтален режим</string>
+    <string name="settings_panels">Панели</string>
     <string name="settings_click_wheel">Колело с щракане</string>
-    <string name="settings_wheel_side">Страна на колелото в хоризонтален режим</string>
+    <string name="settings_panel_playlist">Плейлист</string>
+    <string name="settings_wheel_side">Страна на панела в хоризонтален режим</string>
     <string name="settings_side_right">Дясно</string>
     <string name="settings_side_left">Ляво</string>
     <string name="settings_side_none">Без</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Сайтът с теми на Rockbox подрежда темите по плейър. Първи са размерите, които запълват най-добре този екран в сегашния му вид: обърнат така, с колелото включено или изключено.</string>
     <string name="settings_theme_count">Теми: %1$d</string>
     <string name="settings_theme_screen_size">Размер на екрана</string>
+    <string name="settings_theme_size">Размер</string>
+    <string name="settings_theme_size_about">Размерът, който тази тема използва изправена, с панел под нея. По-широк размер оставя повече място за панела.</string>
     <string name="settings_theme_size_auto">Автоматично (%1$s)</string>
     <string name="settings_theme_screen_size_about">Екранът, за който е направена темата. Изберете го, ако темата изглежда с грешен размер: размерът или плейърът от страницата ѝ в сайта с теми на Rockbox.</string>
     <string name="settings_info_title">Информация за Folkbox</string>

@@ -549,7 +549,7 @@ Anything new goes here in the same change that introduces it.
 - **Bundled cabbiev2.** cabbiev2 comes in nine sizes: 240×320, 320×240,
   240×400, 320×480, 360×400, 360×640, 400×240, 480×272 and 480×800, the
   ones that best fill a phone in one of its layouts (portrait or
-  landscape, click wheel on or off). A Rockbox build installs one. The
+  landscape, with a panel or without). A Rockbox build installs one. The
   Rockbox logo in its backdrops is replaced by a "folkbox" wordmark, or
   just taken out where the skin draws over its place (360×640, 480×800).
 - **Theme colours.** Foreground, background, line selector start / end /
@@ -601,14 +601,20 @@ Anything new goes here in the same change that introduces it.
   too). With the click wheel it also ticks for each step of the wheel and
   each button press, in place of Rockbox's Keyclick, which Folkbox doesn't
   play.
-- **Click wheel.** A Folkbox addition (Theme Settings › Folkbox › Click
-  Wheel, off by default): an on-screen scroll wheel driven as Rockbox
+- **Panels.** A Folkbox addition (Theme Settings › Folkbox › Panels): a
+  panel below the screen, beside it in landscape, holding the click wheel
+  or the current playlist (Playlist, off by default). With both ticked the
+  While Playing Screen switches between them with a strip of dots; other
+  screens show only the wheel. The Playlist panel plays a track on a tap
+  and stays; a long press opens Rockbox's playlist viewer on its menu.
+- **Click wheel.** A Folkbox addition (Theme Settings › Folkbox › Panels ›
+  Click Wheel, off by default): an on-screen scroll wheel driven as Rockbox
   drives an iPod. The buttons follow Rockbox's iPod keymap
   (`keymap-ipod.c`) and its action lookup, including the pre-button rules,
   so a short press and a hold do different things. Presses repeat at
   Rockbox's timing. Scrolling steps every 15° as the iPod's driver does,
   and lists accelerate on fast turns with its curve. Wheel Sensitivity
-  changes the step: Low is 22.5° (the iPod nano's), High 10°. Wheel Side in
+  changes the step: Low is 22.5° (the iPod nano's), High 10°. Panel Side in
   Landscape puts the wheel right, left or nowhere. Where it differs:
   - The wheel can't be clicked, so a touch on a button counts as a press
     once it has stayed still for a moment (0.12 s, 0.06 s for Select) or is
@@ -657,7 +663,11 @@ Anything new goes here in the same change that introduces it.
   package's name (`Snappy-Touch-480x800`) that holds what it draws, else
   the smallest Rockbox screen that holds its viewports, its `%x` images and
   the theme's "ui viewport". It's scaled to fill the space
-  above the click wheel, or the screen without it, and centred. Rockbox
+  beside the panel, or the screen without one, and centred. Upright with a
+  panel, the theme takes the screen's width at its own shape and the
+  panel the rest, down to a smallest panel that keeps the click wheel's
+  keys at 48 dp; of a theme in several sizes, Folkbox uses the one chosen
+  with Size, else 320×240. Rockbox
   draws 1:1 on its own LCD. Folkbox's Theme Scaling setting chooses how:
   Fill (the default) scales by the largest factor that fits, keeping a
   whole number when one is within 4%, and draws a fractional scale "sharp

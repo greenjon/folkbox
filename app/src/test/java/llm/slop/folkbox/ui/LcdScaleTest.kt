@@ -60,4 +60,19 @@ class LcdScaleTest {
         assertEquals("1.79× · 80%", fitLabel(480, 800, 1080f, 1432f, true))
         assertEquals("1× · 25%", fitLabel(480, 800, 1080f, 1432f, false))
     }
+
+    private val family = listOf(240 to 320, 240 to 400, 320 to 240, 360 to 400)
+
+    @Test fun withAPanelTheChosenSizeThen320x240() {
+        assertEquals(3, pickSize(family, 360 to 400, true, 1080f, 1400f, true))
+        assertEquals(2, pickSize(family, null, true, 1080f, 1400f, true))
+        // A choice the theme no longer has is ignored.
+        assertEquals(2, pickSize(family, 480 to 800, true, 1080f, 1400f, true))
+    }
+
+    @Test fun withoutAPanelOrWithout320x240TheBestFit() {
+        assertEquals(bestFit(family, 1080f, 1400f, true), pickSize(family, 360 to 400, false, 1080f, 1400f, true))
+        val tall = listOf(240 to 320, 360 to 400)
+        assertEquals(bestFit(tall, 1080f, 1400f, true), pickSize(tall, null, true, 1080f, 1400f, true))
+    }
 }

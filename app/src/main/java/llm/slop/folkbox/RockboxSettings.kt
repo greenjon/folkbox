@@ -605,7 +605,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.LONG_PRESS, FolkboxSettings.EDGE_VOLUME, FolkboxSettings.HAPTICS,
             FolkboxSettings.ART_ACCENT, "wps", FolkboxSettings.FLAT, FolkboxSettings.TEXT_SIZE, FolkboxSettings.BOTTOM_NAV,
             FolkboxSettings.THEME_SCALING, FolkboxSettings.LANDSCAPE_THEME,
-            FolkboxSettings.WHEEL, FolkboxSettings.WHEEL_SIDE, FolkboxSettings.WHEEL_SENSITIVITY, "list wraparound",
+            FolkboxSettings.WHEEL, FolkboxSettings.PANEL_PLAYLIST, FolkboxSettings.WHEEL_SIDE, FolkboxSettings.WHEEL_SENSITIVITY, "list wraparound",
             FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT,
             FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED, FolkboxSettings.HEADSET_MULTI_PRESS,
         )
@@ -664,6 +664,7 @@ object FolkboxSettings {
     const val THEME_SCALING = "folkbox theme scaling"
     const val LANDSCAPE_THEME = "folkbox own landscape theme"
     const val WHEEL = "folkbox click wheel"
+    const val PANEL_PLAYLIST = "folkbox panel playlist"
     const val WHEEL_SIDE = "folkbox wheel side"
     const val WHEEL_SENSITIVITY = "folkbox wheel sensitivity"
     const val RATER_SKIP_RATED = "folkbox rater skip rated"
@@ -689,8 +690,10 @@ object FolkboxSettings {
             listOf(R.string.settings_scaling_pixel_perfect, R.string.settings_scaling_fill), listOf("pixel perfect", "fill"), 1),
         // Theme settings of their own in landscape (ui/ThemeSizes.kt).
         Bool(LANDSCAPE_THEME, R.string.settings_landscape_theme, false),
-        // The click wheel (ui/ClickWheel.kt); sensitivity indexes WheelMotion.STEP_DEGREES.
+        // The panels (ui/Panels.kt): these four are the Panels menu. Click Wheel ticks the wheel
+        // panel (ui/ClickWheel.kt); the side is for any panel; sensitivity indexes WheelMotion.STEP_DEGREES.
         Bool(WHEEL, R.string.settings_click_wheel, false),
+        Bool(PANEL_PLAYLIST, R.string.settings_panel_playlist, false),
         Choice(WHEEL_SIDE, R.string.settings_wheel_side,
             listOf(R.string.settings_side_right, R.string.settings_side_left, R.string.settings_side_none), listOf("right", "left", "none"), 0),
         Choice(WHEEL_SENSITIVITY, R.string.settings_wheel_sensitivity,
@@ -712,6 +715,9 @@ object FolkboxSettings {
     private const val GESTURES = 5
     /** The last [PLAYBACK] of [ALL] go at the end of Playback Settings. */
     private const val PLAYBACK = 3
+    /** Where in [ALL] the Panels menu's [PANEL_ITEMS] settings start. */
+    private val PANELS = ALL.indexOfFirst { it.cfg == WHEEL }
+    private const val PANEL_ITEMS = 4
 
     /** Theme Settings gets a Folkbox menu holding a Now Playing Gestures menu; Playback Settings gets the rating filter and Headset Multi-Press Time. */
     fun addMenu(root: RbMenuItem, lang: Map<String, String>, first: Int): RbMenuItem {
@@ -719,8 +725,11 @@ object FolkboxSettings {
         fun item(i: Int) = RbMenuItem(RbMenuItem.MT_SETTING, tr(ALL[i].title), first + i, null, null, emptyList())
         val gestures = RbMenuItem(RbMenuItem.MT_MENU, tr(R.string.settings_now_playing_gestures), -1, null, null,
             (0 until GESTURES).map(::item))
+        val panels = RbMenuItem(RbMenuItem.MT_MENU, tr(R.string.settings_panels), -1, null, null,
+            (PANELS until PANELS + PANEL_ITEMS).map(::item))
         val folkbox = RbMenuItem(RbMenuItem.MT_MENU, "Folkbox", -1, null, null,
-            listOf(gestures) + (GESTURES until ALL.size - PLAYBACK).map(::item))
+            listOf(gestures) + (GESTURES until PANELS).map(::item) + panels +
+                (PANELS + PANEL_ITEMS until ALL.size - PLAYBACK).map(::item))
         val playback = lang["LANG_PLAYBACK"] ?: "Playback Settings"
         val playbackItems = (ALL.size - PLAYBACK until ALL.size).map(::item)
         return RbMenuItem(root.type, root.text, root.setting, root.function, root.param,

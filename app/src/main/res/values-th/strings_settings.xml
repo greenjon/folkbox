@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">พิกเซลตรงตัว</string>
     <string name="settings_scaling_fill">เต็มจอ</string>
     <string name="settings_landscape_theme">ธีมแยกสำหรับแนวนอน</string>
+    <string name="settings_panels">แผง</string>
     <string name="settings_click_wheel">ล้อคลิก</string>
-    <string name="settings_wheel_side">ด้านของล้อในแนวนอน</string>
+    <string name="settings_panel_playlist">รายการเพลง</string>
+    <string name="settings_wheel_side">ด้านของแผงในแนวนอน</string>
     <string name="settings_side_right">ขวา</string>
     <string name="settings_side_left">ซ้าย</string>
     <string name="settings_side_none">ไม่มี</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">เว็บไซต์ธีมของ Rockbox แบ่งธีมตามเครื่องเล่น ขนาดที่เต็มหน้าจอนี้ได้ดีที่สุดในสภาพปัจจุบันจะแสดงก่อน: หันแบบนี้ และเปิดหรือปิดวงล้อคลิกอยู่</string>
     <string name="settings_theme_count">ธีม: %1$d</string>
     <string name="settings_theme_screen_size">ขนาดหน้าจอ</string>
+    <string name="settings_theme_size">ขนาด</string>
+    <string name="settings_theme_size_about">ขนาดที่ธีมนี้ใช้ในแนวตั้ง โดยมีแผงอยู่ด้านล่าง ขนาดที่กว้างกว่าจะเหลือพื้นที่ให้แผงมากขึ้น</string>
     <string name="settings_theme_size_auto">อัตโนมัติ (%1$s)</string>
     <string name="settings_theme_screen_size_about">หน้าจอที่ธีมนี้ถูกสร้างมา เลือกเมื่อธีมดูผิดขนาด: ขนาดหรือเครื่องเล่นจากหน้าของธีมในเว็บไซต์ธีมของ Rockbox</string>
     <string name="settings_info_title">ข้อมูล Folkbox</string>

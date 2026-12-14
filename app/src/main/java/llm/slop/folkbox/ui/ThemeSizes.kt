@@ -30,8 +30,9 @@ import java.io.File
 /*
  * Fitting the theme to the screen as it changes (docs/theme-fit-plan.md, F2). Installed .cfg
  * files whose names differ only in a screen size ("cabbiev2 240x320", "cabbiev2 320x240") are
- * one theme, and the size in use is the one that covers the most of the space it has (turning
- * the phone, the click wheel). Landscape can also have theme settings of its own.
+ * one theme. The size in use is the one that covers the most of the space it has (turning the
+ * phone, the panels), except upright with a panel, where the theme's size sets the panel's: there
+ * it's the size the user chose, else 320x240 ([pickSize]). Landscape can have theme settings of its own.
  */
 
 /** The .cfg in [themes] whose skin is the one in use, preferring one whose settings all still hold. */
@@ -46,10 +47,25 @@ internal fun currentTheme(ctx: Context, store: SettingsStore, themes: List<Theme
 internal fun sizesOf(ctx: Context, theme: ThemeFiles.Theme, themes: List<ThemeFiles.Theme>): List<Pair<ThemeFiles.Theme, Pair<Int, Int>>> =
     themes.filter { it.family == theme.family }.mapNotNull { t -> ThemeFiles.lcdSize(ctx, t)?.let { t to it } }
 
-/** Of [theme]'s family, the size that suits a [w] x [h] space best. */
-internal fun bestSize(ctx: Context, theme: ThemeFiles.Theme, themes: List<ThemeFiles.Theme>, w: Float, h: Float, fill: Boolean): Pair<ThemeFiles.Theme, Pair<Int, Int>>? {
+/** Of [theme]'s family, the size to use in a [w] x [h] space ([pickSize]); [panel], as [ThemeArea.panel]. */
+internal fun bestSize(ctx: Context, theme: ThemeFiles.Theme, themes: List<ThemeFiles.Theme>, w: Float, h: Float, fill: Boolean, panel: Boolean): Pair<ThemeFiles.Theme, Pair<Int, Int>>? {
     val sizes = sizesOf(ctx, theme, themes)
-    return sizes.getOrNull(bestFit(sizes.map { it.second }, w, h, fill))
+    return sizes.getOrNull(pickSize(sizes.map { it.second }, ThemeSizeChoice.get(ctx, theme.family), panel, w, h, fill))
+}
+
+/** The size the user chose for each theme family, for portrait with a panel ([pickSize]); app state, not a setting. */
+internal object ThemeSizeChoice {
+    /** Changes with every choice, for whatever follows them. */
+    var revision by mutableStateOf(0)
+        private set
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("theme_size", Context.MODE_PRIVATE)
+    fun get(ctx: Context, family: String): Pair<Int, Int>? = prefs(ctx).getString(family, null)?.split('x')
+        ?.let { p -> p.getOrNull(0)?.toIntOrNull()?.let { w -> p.getOrNull(1)?.toIntOrNull()?.let { h -> w to h } } }
+    /** [size] null: Automatic. */
+    fun set(ctx: Context, family: String, size: Pair<Int, Int>?) {
+        prefs(ctx).edit().apply { if (size == null) remove(family) else putString(family, "${size.first}x${size.second}") }.apply()
+        revision++
+    }
 }
 
 /**
@@ -104,8 +120,10 @@ internal fun FollowThemeSize() {
     }
     val area = ThemeArea.size
     val landscape = ThemeArea.landscape
+    val panel = ThemeArea.panel
     val fill = fillScaling
-    LaunchedEffect(area, landscape, fill, watched) {
+    val chosen = ThemeSizeChoice.revision
+    LaunchedEffect(area, landscape, panel, fill, watched, chosen) {
         if (area.width <= 0 || area.height <= 0) return@LaunchedEffect
         // A loaded slot changes the settings, which runs this again for the size.
         if (swapThemeSlot(ctx, store, landscape)) return@LaunchedEffect
@@ -113,7 +131,7 @@ internal fun FollowThemeSize() {
         val cfg = withContext(Dispatchers.IO) {
             val themes = ThemeFiles.themes(ctx)
             val now = currentTheme(ctx, store, themes) ?: return@withContext null
-            val best = bestSize(ctx, now, themes, area.width.toFloat(), area.height.toFloat(), fill)?.first
+            val best = bestSize(ctx, now, themes, area.width.toFloat(), area.height.toFloat(), fill, panel)?.first
             if (best == null || best.file == now.file) null else resizeCfg(store, now, best)
         }
         if (cfg != null) store.loadCfg(cfg)

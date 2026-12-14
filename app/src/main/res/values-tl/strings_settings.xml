@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Eksaktong Pixel</string>
     <string name="settings_scaling_fill">Punuin</string>
     <string name="settings_landscape_theme">Sariling Tema sa Landscape</string>
+    <string name="settings_panels">Mga Panel</string>
     <string name="settings_click_wheel">Click Wheel</string>
-    <string name="settings_wheel_side">Gilid ng Wheel sa Landscape</string>
+    <string name="settings_panel_playlist">Playlist</string>
+    <string name="settings_wheel_side">Gilid ng Panel sa Landscape</string>
     <string name="settings_side_right">Kanan</string>
     <string name="settings_side_left">Kaliwa</string>
     <string name="settings_side_none">Wala</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Inaayos ng theme site ng Rockbox ang mga tema ayon sa player. Nauuna ang mga laking pinakamahusay pumuno sa screen na ito sa kalagayan nito ngayon: nakaharap nang ganito, naka-on o naka-off ang click wheel.</string>
     <string name="settings_theme_count">Mga tema: %1$d</string>
     <string name="settings_theme_screen_size">Laki ng Screen</string>
+    <string name="settings_theme_size">Laki</string>
+    <string name="settings_theme_size_about">Ang laking ginagamit ng theme na ito kapag patayo, na may panel sa ibaba nito. Mas malaking puwang ang natitira sa panel kapag mas malapad ang laki.</string>
     <string name="settings_theme_size_auto">Awtomatiko (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ang screen na ginawan ng theme na ito. Piliin ito kapag mukhang mali ang laki ng theme: ang laki o player sa pahina nito sa theme site ng Rockbox.</string>
     <string name="settings_info_title">Impormasyon ng Folkbox</string>

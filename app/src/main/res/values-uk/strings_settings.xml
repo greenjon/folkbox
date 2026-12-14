@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Точні пікселі</string>
     <string name="settings_scaling_fill">Заповнити</string>
     <string name="settings_landscape_theme">Окрема тема в альбомній орієнтації</string>
+    <string name="settings_panels">Панелі</string>
     <string name="settings_click_wheel">Колесо прокрутки</string>
-    <string name="settings_wheel_side">Бік колеса в альбомній орієнтації</string>
+    <string name="settings_panel_playlist">Список відтворення</string>
+    <string name="settings_wheel_side">Бік панелі в альбомній орієнтації</string>
     <string name="settings_side_right">Справа</string>
     <string name="settings_side_left">Зліва</string>
     <string name="settings_side_none">Немає</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Сайт тем Rockbox поділяє теми за плеєрами. Спершу йдуть розміри, що найкраще заповнюють екран у теперішньому вигляді: повернутий так, з колесом увімкненим чи вимкненим.</string>
     <string name="settings_theme_count">Теми: %1$d</string>
     <string name="settings_theme_screen_size">Розмір екрана</string>
+    <string name="settings_theme_size">Розмір</string>
+    <string name="settings_theme_size_about">Розмір, який ця тема використовує в книжковій орієнтації з панеллю під нею. Ширший розмір залишає панелі більше місця.</string>
     <string name="settings_theme_size_auto">Автоматично (%1$s)</string>
     <string name="settings_theme_screen_size_about">Екран, для якого зроблено тему. Виберіть його, якщо тема має неправильний розмір: розмір або плеєр зі сторінки теми на сайті тем Rockbox.</string>
     <string name="settings_info_title">Відомості про Folkbox</string>

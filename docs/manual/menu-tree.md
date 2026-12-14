@@ -239,8 +239,10 @@ Folkbox adds a **Folkbox** menu at the end of Theme Settings:
   - Navigation at Bottom
   - Theme Scaling
   - Own Theme in Landscape
-  - Click Wheel
-  - Wheel Side in Landscape
-  - Wheel Sensitivity
+  - **Panels**
+    - Click Wheel
+    - Playlist
+    - Panel Side in Landscape
+    - Wheel Sensitivity
   - Rater: Skip Rated Tracks
   - Rater: Next Track After Rating

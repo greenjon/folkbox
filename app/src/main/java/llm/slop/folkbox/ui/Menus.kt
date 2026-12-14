@@ -77,25 +77,45 @@ import llm.slop.folkbox.Engine
 
 // ---- Playlist viewer -------------------------------------------------------
 
+/** The current playlist as the viewer and the Playlist panel show it, rebuilt as the player's timeline changes. */
+private class QueueView {
+    /** Bumped on each change: the lines are rebuilt. */
+    var version by mutableIntStateOf(0)
+    var current by mutableIntStateOf(0)
+    fun changed() { version++ }
+}
+
+@Composable
+private fun rememberQueueView(controller: MediaController?): QueueView {
+    val q = remember { QueueView() }
+    androidx.compose.runtime.DisposableEffect(controller) {
+        val c = controller ?: return@DisposableEffect onDispose {}
+        q.current = c.currentMediaItemIndex
+        val l = object : Player.Listener {
+            override fun onEvents(player: Player, events: Player.Events) {
+                q.current = player.currentMediaItemIndex
+                // Not only our own edits: Rockbox's menus, the Rater and the like change it too.
+                if (events.contains(Player.EVENT_TIMELINE_CHANGED)) q.changed()
+            }
+        }
+        c.addListener(l)
+        onDispose { c.removeListener(l) }
+    }
+    return q
+}
+
+/** A track menu to open when the viewer next opens (from a long press in the Playlist panel). */
+private var viewerMenuAt: Int? = null
+
 @Composable
 fun PlaylistScreen(controller: MediaController?, nav: Nav) {
-    var version by remember { mutableIntStateOf(0) }
-    var current by remember { mutableIntStateOf(controller?.currentMediaItemIndex ?: 0) }
-    var menuFor by remember { mutableStateOf<Int?>(null) }
+    val q = rememberQueueView(controller)
+    var menuFor by remember { mutableStateOf(viewerMenuAt.also { viewerMenuAt = null }) }
     // Rockbox playlist viewer Move: pick a track, then where it goes.
     var moving by remember { mutableStateOf<Int?>(null) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val store = remember { llm.slop.folkbox.SettingsStore.get(ctx) }
-    val showIcons = store.int("playlist viewer icons") != 0
-    val items: List<MediaItem> = remember(controller, version) {
-        controller?.let { c -> (0 until c.mediaItemCount).map { c.getMediaItemAt(it) } } ?: emptyList()
-    }
-    LaunchedEffect(controller) {
-        while (controller != null) {
-            current = controller.currentMediaItemIndex
-            delay(500)
-        }
-    }
+    val items = rememberQueueItems(controller, q)
 
     var saving by remember { mutableStateOf(false) }
     BackHandler(enabled = menuFor != null || saving) { menuFor = null; saving = false }
@@ -105,18 +125,78 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
     menuFor?.let { i ->
         val item = items.getOrNull(i) ?: run { menuFor = null; return }
         ViewerTrackMenu(item, nav,
-            onBack = { menuFor = null; version++ },
-            onRemove = { controller?.removeMediaItem(i); menuFor = null; version++ },
+            onBack = { menuFor = null; q.changed() },
+            onRemove = { controller?.removeMediaItem(i); menuFor = null; q.changed() },
             onMove = { moving = i; menuFor = null },
-            onShuffle = { llm.slop.folkbox.SlopPlayer.current?.reshuffle(); menuFor = null; version++ },
+            onShuffle = { llm.slop.folkbox.SlopPlayer.current?.reshuffle(); menuFor = null; q.changed() },
             onSave = { menuFor = null; saving = true },
-            onSort = { menuFor = null; version++ },
+            onSort = { menuFor = null; q.changed() },
         )
         return
     }
 
-    val listState = rememberLazyListState((current - 3).coerceAtLeast(0))
-    // Folkbox: swipe a line left to remove it (with Undo); drag its ≡ handle to move it.
+    val listState = rememberLazyListState((q.current - 3).coerceAtLeast(0))
+    Column(Modifier.fillMaxSize()) {
+        TitleBar(if (moving != null) store.catalog.str("LANG_MOVE") else tr(R.string.browse_playlist_title, items.size),
+            onBack = { if (moving != null) moving = null else nav.pop() })
+        if (items.isEmpty()) ListNote(tr(R.string.browse_playlist_empty))
+        PlaylistLines(controller, q, items, listState, moving, Modifier.fillMaxSize(),
+            onMenu = { menuFor = it }) { i ->
+            val m = moving
+            if (m != null) {
+                controller?.moveMediaItem(m, i)
+                moving = null
+                q.changed()
+            } else {
+                controller?.run { seekTo(i, 0); play() }
+                nav.pop()
+            }
+        }
+    }
+}
+
+/**
+ * The Playlist panel: the playlist's lines in Folkbox's colours. A tap plays a track and stays;
+ * a long press opens the viewer on its menu. Follows the track playing while it's in view.
+ */
+@Composable
+fun PlaylistPanel(controller: MediaController?, nav: Nav, modifier: Modifier) {
+    val q = rememberQueueView(controller)
+    val items = rememberQueueItems(controller, q)
+    val listState = rememberLazyListState((q.current - 1).coerceAtLeast(0))
+    var shown by remember { mutableIntStateOf(q.current) }
+    LaunchedEffect(q.current) {
+        val was = shown
+        shown = q.current
+        // Left alone when the user has scrolled away from the track that was playing.
+        if (was != q.current && listState.layoutInfo.visibleItemsInfo.any { it.index == was })
+            listState.animateScrollToItem((q.current - 1).coerceAtLeast(0))
+    }
+    if (items.isEmpty()) Box(modifier) { ListNote(tr(R.string.browse_playlist_empty)) }
+    else PlaylistLines(controller, q, items, listState, null, modifier,
+        onMenu = { i -> viewerMenuAt = i; nav.push(Screen.Playlist) }) { i -> controller?.run { seekTo(i, 0); play() } }
+}
+
+@Composable
+private fun rememberQueueItems(controller: MediaController?, q: QueueView): List<MediaItem> =
+    remember(controller, q.version) {
+        controller?.let { c -> (0 until c.mediaItemCount).map { c.getMediaItemAt(it) } } ?: emptyList()
+    }
+
+/**
+ * The playlist's lines: [onTap] and [onMenu] (long press) on a line; swipe one left to remove it,
+ * with Undo; drag its ≡ handle to move it. [moving], the track a Move is placing.
+ */
+@Composable
+private fun PlaylistLines(
+    controller: MediaController?, q: QueueView, items: List<MediaItem>, listState: androidx.compose.foundation.lazy.LazyListState,
+    moving: Int?, modifier: Modifier, onMenu: (Int) -> Unit, onTap: (Int) -> Unit,
+) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val store = remember { llm.slop.folkbox.SettingsStore.get(ctx) }
+    val showIcons = store.int("playlist viewer icons") != 0
+    val current = q.current
+    val version = q.version
     var undo by remember { mutableStateOf<Pair<Int, MediaItem>?>(null) }
     LaunchedEffect(undo) { if (undo != null) { delay(5000); undo = null } }
     var dragFrom by remember { mutableStateOf<Int?>(null) }
@@ -124,11 +204,7 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
     var rowPx by remember { mutableIntStateOf(1) }
     val haptics = rememberHaptics()
     val say = rememberSay()
-    Box(Modifier.fillMaxSize()) {
-    Column(Modifier.fillMaxSize()) {
-        TitleBar(if (moving != null) store.catalog.str("LANG_MOVE") else tr(R.string.browse_playlist_title, items.size),
-            onBack = { if (moving != null) moving = null else nav.pop() })
-        if (items.isEmpty()) ListNote(tr(R.string.browse_playlist_empty))
+    Box(modifier) {
         RockList(Modifier.fillMaxSize(), state = listState) {
             itemsIndexed(items, key = { i, it -> "${it.mediaId}#$i#$version" }) { i, item ->
                 var dx by remember { mutableStateOf(0f) }
@@ -149,7 +225,7 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
                                         haptics.press()
                                         undo = i to item
                                         controller.removeMediaItem(i)
-                                        version++
+                                        q.changed()
                                     }
                                     dx = 0f
                                 },
@@ -161,30 +237,20 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
                         trackLabel(ctx, item, i),
                         icon = if (!showIcons) null else if (i == current) G.Cursor else G.TangoNote,
                         selected = lifted || (if (moving != null) i == moving else i == current),
-                        onLongClick = { menuFor = i },
+                        onLongClick = { onMenu(i) },
                         // TalkBack can't swipe a line away or drag its handle.
                         actions = if (controller == null || moving != null) emptyList() else listOfNotNull(
                             CustomAccessibilityAction(say.remove) {
-                                undo = i to item; controller.removeMediaItem(i); version++; true
+                                undo = i to item; controller.removeMediaItem(i); q.changed(); true
                             },
                             if (i > 0) CustomAccessibilityAction(say.moveUp) {
-                                controller.moveMediaItem(i, i - 1); version++; true
+                                controller.moveMediaItem(i, i - 1); q.changed(); true
                             } else null,
                             if (i < items.lastIndex) CustomAccessibilityAction(say.moveDown) {
-                                controller.moveMediaItem(i, i + 1); version++; true
+                                controller.moveMediaItem(i, i + 1); q.changed(); true
                             } else null,
                         ),
-                    ) {
-                        val m = moving
-                        if (m != null) {
-                            controller?.moveMediaItem(m, i)
-                            moving = null
-                            version++
-                        } else {
-                            controller?.run { seekTo(i, 0); play() }
-                            nav.pop()
-                        }
-                    }
+                    ) { onTap(i) }
                     // The move handle (TalkBack has Move Item Up and Down instead).
                     Box(
                         Modifier.align(Alignment.CenterEnd).width(52.dp).fillMaxHeight()
@@ -196,7 +262,7 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
                                         val from = dragFrom
                                         if (from != null && controller != null) {
                                             val to = (from + (dragDy / rowPx).roundToInt()).coerceIn(0, items.lastIndex)
-                                            if (to != from) { controller.moveMediaItem(from, to); version++ }
+                                            if (to != from) { controller.moveMediaItem(from, to); q.changed() }
                                         }
                                         dragFrom = null; dragDy = 0f
                                     },
@@ -216,7 +282,6 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
                 }
             }
         }
-    }
     undo?.let { (at, item) ->
         Row(
             Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth().height(52.dp)
@@ -230,7 +295,7 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
             BasicText(tr(R.string.browse_undo), Modifier.clickable(role = Role.Button) {
                 controller?.addMediaItem(at.coerceAtMost(controller.mediaItemCount), item)
                 undo = null
-                version++
+                q.changed()
             }.padding(8.dp), style = Cabbie.body.copy(color = Cabbie.Gold, fontWeight = FontWeight.Bold))
         }
     }

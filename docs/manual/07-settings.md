@@ -187,11 +187,13 @@ Settings set the colours and layout.
   players that have them (see [Choosing a theme to
   download](04-while-playing-screen.md#choosing-a-theme-to-download)).
 
-  A theme made in several screen sizes (cabbiev2 comes in five) is one
-  line. Folkbox uses whichever size covers the most of the screen, and
-  changes size when you turn the phone or show or hide the click wheel.
-  Colours and the font you've changed since loading the theme stay as you
-  set them.
+  A theme made in several screen sizes (cabbiev2 comes in nine) is one
+  line. Upright with a panel, Folkbox uses the size you chose (long press
+  the theme, then **Size**), else 320×240 if the theme has it; the theme's
+  shape then sets how much room the panel gets. Otherwise it uses whichever
+  size covers the most of the screen, and changes size when you turn the
+  phone or show or hide the panels. Colours and the font you've changed
+  since loading the theme stay as you set them.
 
   | Theme | Look |
   |---|---|
@@ -277,11 +279,16 @@ doesn't have:
   Settings* saves. Turn the phone and choose a theme or colours: the other
   orientation keeps what it had. Landscape starts as a copy of portrait.
   Off by default.
-- **Click Wheel**: shows a scroll wheel below the screen for one-thumb use,
-  driven as Rockbox drives an iPod. Off by default. See [The click
-  wheel](03-interface.md#the-click-wheel).
-- **Wheel Side in Landscape**: Right, Left, or None (no wheel in landscape).
-- **Wheel Sensitivity**: how far to turn for each step: Low, Normal or High.
+- **Panels**: what goes below the screen (beside it in landscape). See
+  [Panels](03-interface.md#panels).
+  - **Click Wheel**: a scroll wheel for one-thumb use, driven as Rockbox
+    drives an iPod. Off by default. See [The click
+    wheel](03-interface.md#the-click-wheel).
+  - **Playlist**: the current playlist. Off by default.
+  - **Panel Side in Landscape**: Right, Left, or None (no panel in
+    landscape).
+  - **Wheel Sensitivity**: how far to turn the wheel for each step: Low,
+    Normal or High.
 - **Rater: Skip Rated Tracks**, **Rater: Next Track After Rating**: the
   [Rater layout](04-while-playing-screen.md#the-rater-layout)'s two
   settings, also in its context menu. On by default.

@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Pikselperfekt</string>
     <string name="settings_scaling_fill">Fyll</string>
     <string name="settings_landscape_theme">Eige tema i liggjande</string>
+    <string name="settings_panels">Panel</string>
     <string name="settings_click_wheel">Klikkhjul</string>
-    <string name="settings_wheel_side">Sida til hjulet i liggjande modus</string>
+    <string name="settings_panel_playlist">Speleliste</string>
+    <string name="settings_wheel_side">Sida til panelet i liggjande modus</string>
     <string name="settings_side_right">Høgre</string>
     <string name="settings_side_left">Venstre</string>
     <string name="settings_side_none">Ingen</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Temanettstaden til Rockbox sorterer tema etter spelar. Storleikane som fyller skjermen best kjem først, slik han er no: snudd slik, med klikkhjulet på eller av.</string>
     <string name="settings_theme_count">Tema: %1$d</string>
     <string name="settings_theme_screen_size">Skjermstorleik</string>
+    <string name="settings_theme_size">Storleik</string>
+    <string name="settings_theme_size_about">Storleiken dette temaet brukar ståande, med eit panel under. Ein breiare storleik gjev meir plass til panelet.</string>
     <string name="settings_theme_size_auto">Automatisk (%1$s)</string>
     <string name="settings_theme_screen_size_about">Skjermen temaet er laga for. Vel han om temaet ser ut til å ha feil storleik: storleiken eller spelaren frå sida på temanettstaden til Rockbox.</string>
     <string name="settings_info_title">Folkbox-info</string>

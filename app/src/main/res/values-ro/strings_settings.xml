@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Pixeli exacți</string>
     <string name="settings_scaling_fill">Umple</string>
     <string name="settings_landscape_theme">Temă proprie în peisaj</string>
+    <string name="settings_panels">Panouri</string>
     <string name="settings_click_wheel">Rotiță cu clic</string>
-    <string name="settings_wheel_side">Partea rotiței în modul peisaj</string>
+    <string name="settings_panel_playlist">Listă de redare</string>
+    <string name="settings_wheel_side">Partea panoului în modul peisaj</string>
     <string name="settings_side_right">Dreapta</string>
     <string name="settings_side_left">Stânga</string>
     <string name="settings_side_none">Niciuna</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Site-ul de teme Rockbox ordonează temele după player. Mai întâi vin dimensiunile care umplu cel mai bine acest ecran așa cum e acum: rotit așa, cu rotița pornită sau oprită.</string>
     <string name="settings_theme_count">Teme: %1$d</string>
     <string name="settings_theme_screen_size">Dimensiunea ecranului</string>
+    <string name="settings_theme_size">Dimensiune</string>
+    <string name="settings_theme_size_about">Dimensiunea folosită de această temă în portret, cu un panou dedesubt. O dimensiune mai lată lasă mai mult loc pentru panou.</string>
     <string name="settings_theme_size_auto">Automat (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ecranul pentru care a fost făcută tema. Alegeți-l dacă tema pare de mărime greșită: dimensiunea sau playerul de pe pagina ei din site-ul de teme Rockbox.</string>
     <string name="settings_info_title">Informații Folkbox</string>

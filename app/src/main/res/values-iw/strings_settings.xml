@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">פיקסלים מדויקים</string>
     <string name="settings_scaling_fill">מילוי</string>
     <string name="settings_landscape_theme">ערכת נושא משלה לרוחב</string>
+    <string name="settings_panels">לוחות</string>
     <string name="settings_click_wheel">גלגל לחיצה</string>
-    <string name="settings_wheel_side">צד הגלגל במצב לרוחב</string>
+    <string name="settings_panel_playlist">רשימת שירים</string>
+    <string name="settings_wheel_side">צד הלוח במצב לרוחב</string>
     <string name="settings_side_right">ימין</string>
     <string name="settings_side_left">שמאל</string>
     <string name="settings_side_none">ללא</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">אתר ערכות הנושא של Rockbox ממיין ערכות לפי נגן. קודם מופיעים הגדלים שממלאים הכי טוב את המסך הזה כפי שהוא עכשיו: מסובב כך, עם גלגל הלחיצה מופעל או כבוי.</string>
     <string name="settings_theme_count">ערכות נושא: %1$d</string>
     <string name="settings_theme_screen_size">גודל מסך</string>
+    <string name="settings_theme_size">גודל</string>
+    <string name="settings_theme_size_about">הגודל שבו ערכת הנושא הזו משתמשת לאורך, עם לוח מתחתיה. גודל רחב יותר משאיר יותר מקום ללוח.</string>
     <string name="settings_theme_size_auto">אוטומטי (%1$s)</string>
     <string name="settings_theme_screen_size_about">המסך שעבורו נוצר ערכת הנושא. בחרו בו אם ערכת הנושא נראית בגודל שגוי: הגודל או הנגן שמופיעים בדף שלה באתר ערכות הנושא של Rockbox.</string>
     <string name="settings_info_title">מידע על Folkbox</string>

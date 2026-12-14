@@ -56,11 +56,35 @@ Every menu and browser is a list.
 - **Dimmed lines** in the Settings menu are settings Folkbox doesn't act on
   yet. You can still change them and they're saved.
 
+## Panels
+
+*Settings › Theme Settings › Folkbox › Panels* puts a panel below the
+screen (beside it in landscape, on the side *Panel Side in Landscape*
+picks). Tick the panels you want:
+
+- **Click Wheel**: see [The click wheel](#the-click-wheel) below.
+- **Playlist**: the current playlist. Tap a track to play it; long press
+  for its menu in the playlist viewer. Swipe a line left to remove it, or
+  drag its ≡ handle to move it, as in the viewer. It follows the track
+  playing, unless you've scrolled away.
+
+With both ticked, a strip of dots sits between the screen and the panel on
+the While Playing Screen: tap a dot or swipe the strip to switch. Folkbox
+remembers the one you chose. Other screens show the click wheel if it's
+ticked, otherwise no panel.
+
+With a Rockbox theme upright, the theme takes the full width at its own
+shape and the panel gets what's left, so a wide theme leaves a big panel
+and a tall one a smaller panel (never so small that the click wheel's
+keys get hard to hit). For a theme that comes in several sizes, long press
+it in *Browse Theme Files* and choose **Size**: Folkbox starts with
+320×240, the iPod Video's size, if the theme has it.
+
 ## The click wheel
 
-*Settings › Theme Settings › Folkbox › Click Wheel* puts a scroll wheel
-below the screen (beside it in landscape), worked as Rockbox works an iPod.
-Touch still works everywhere.
+*Settings › Theme Settings › Folkbox › Panels › Click Wheel* puts a scroll
+wheel below the screen (beside it in landscape), worked as Rockbox works an
+iPod. Touch still works everywhere.
 
 - **Turn the ring** to move the cursor through a list. Turn fast and it
   speeds up. On the While Playing Screen the ring sets the volume.

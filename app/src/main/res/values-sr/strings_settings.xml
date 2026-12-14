@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Тачни пиксели</string>
     <string name="settings_scaling_fill">Попуни</string>
     <string name="settings_landscape_theme">Засебна тема у положеном режиму</string>
+    <string name="settings_panels">Панели</string>
     <string name="settings_click_wheel">Точкић за клик</string>
-    <string name="settings_wheel_side">Страна точкића у положеном режиму</string>
+    <string name="settings_panel_playlist">Плејлиста</string>
+    <string name="settings_wheel_side">Страна панела у положеном режиму</string>
     <string name="settings_side_right">Десно</string>
     <string name="settings_side_left">Лево</string>
     <string name="settings_side_none">Ниједна</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Rockbox сајт са темама разврстава теме по плејеру. Прво долазе величине које најбоље попуњавају овај екран какав је сада: овако окренут, са точкићем укљученим или искљученим.</string>
     <string name="settings_theme_count">Теме: %1$d</string>
     <string name="settings_theme_screen_size">Величина екрана</string>
+    <string name="settings_theme_size">Величина</string>
+    <string name="settings_theme_size_about">Величина коју ова тема користи усправно, са панелом испод ње. Шира величина оставља више места за панел.</string>
     <string name="settings_theme_size_auto">Аутоматски (%1$s)</string>
     <string name="settings_theme_screen_size_about">Екран за који је тема направљена. Изаберите га ако тема изгледа погрешне величине: величина или плејер са њене странице на Rockbox сајту тема.</string>
     <string name="settings_info_title">Подаци о Folkbox-у</string>

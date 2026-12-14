@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Ĝustaj rastrumeroj</string>
     <string name="settings_scaling_fill">Plenigi</string>
     <string name="settings_landscape_theme">Propra etoso horizontale</string>
+    <string name="settings_panels">Paneloj</string>
     <string name="settings_click_wheel">Klakrado</string>
-    <string name="settings_wheel_side">Flanko de la rado horizontale</string>
+    <string name="settings_panel_playlist">Leglisto</string>
+    <string name="settings_wheel_side">Flanko de la panelo horizontale</string>
     <string name="settings_side_right">Dekstre</string>
     <string name="settings_side_left">Maldekstre</string>
     <string name="settings_side_none">Neniu</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">La etosa retejo de Rockbox listigas etosojn laŭ ludilo. Unue venas la grandoj, kiuj plej bone plenigas ĉi tiun ekranon, kiel ĝi estas nun: turnita tiel, kun la klakrado ŝaltita aŭ malŝaltita.</string>
     <string name="settings_theme_count">Etosoj: %1$d</string>
     <string name="settings_theme_screen_size">Ekrangrando</string>
+    <string name="settings_theme_size">Grando</string>
+    <string name="settings_theme_size_about">La grando, kiun ĉi tiu etoso uzas vertikale, kun panelo sub ĝi. Pli larĝa grando lasas pli da spaco por la panelo.</string>
     <string name="settings_theme_size_auto">Aŭtomata (%1$s)</string>
     <string name="settings_theme_screen_size_about">La ekrano por kiu ĉi tiu etoso estis farita. Elektu ĝin, se la etoso ŝajnas malĝustagranda: la grando aŭ ludilo el ĝia paĝo en la etosa retejo de Rockbox.</string>
     <string name="settings_info_title">Informoj pri Folkbox</string>

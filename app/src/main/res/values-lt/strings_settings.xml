@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Tikslūs pikseliai</string>
     <string name="settings_scaling_fill">Užpildyti</string>
     <string name="settings_landscape_theme">Atskira tema gulsčiai</string>
+    <string name="settings_panels">Skydeliai</string>
     <string name="settings_click_wheel">Spaudžiamas ratukas</string>
-    <string name="settings_wheel_side">Ratuko pusė gulsčiai</string>
+    <string name="settings_panel_playlist">Grojaraštis</string>
+    <string name="settings_wheel_side">Skydelio pusė gulsčiai</string>
     <string name="settings_side_right">Dešinėje</string>
     <string name="settings_side_left">Kairėje</string>
     <string name="settings_side_none">Nėra</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Rockbox temų svetainė temas skirsto pagal grotuvą. Pirmiausia rodomi dydžiai, kurie geriausiai užpildo šį ekraną tokį, koks jis dabar: taip pasuktą, su įjungtu ar išjungtu ratuku.</string>
     <string name="settings_theme_count">Temos: %1$d</string>
     <string name="settings_theme_screen_size">Ekrano dydis</string>
+    <string name="settings_theme_size">Dydis</string>
+    <string name="settings_theme_size_about">Dydis, kurį ši tema naudoja stačiai, kai po ja yra skydelis. Platesnis dydis palieka daugiau vietos skydeliui.</string>
     <string name="settings_theme_size_auto">Automatiškai (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ekranas, kuriam sukurta ši tema. Pasirinkite jį, jei tema atrodo netinkamo dydžio: dydis ar grotuvas iš jos puslapio Rockbox temų svetainėje.</string>
     <string name="settings_info_title">Folkbox informacija</string>

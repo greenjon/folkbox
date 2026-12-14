@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">دقة البكسل</string>
     <string name="settings_scaling_fill">ملء</string>
     <string name="settings_landscape_theme">سمة خاصة للوضع الأفقي</string>
+    <string name="settings_panels">اللوحات</string>
     <string name="settings_click_wheel">عجلة النقر</string>
-    <string name="settings_wheel_side">جهة العجلة في الوضع الأفقي</string>
+    <string name="settings_panel_playlist">قائمة التشغيل</string>
+    <string name="settings_wheel_side">جهة اللوحة في الوضع الأفقي</string>
     <string name="settings_side_right">يمين</string>
     <string name="settings_side_left">يسار</string>
     <string name="settings_side_none">لا شيء</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">يعرض موقع سمات Rockbox السمات حسب المشغّل. تأتي أولًا الأحجام التي تملأ هذه الشاشة أكثر، كما هي الآن: بهذا الاتجاه، ومع عجلة النقر مفعّلة أو معطّلة.</string>
     <string name="settings_theme_count">السمات: %1$d</string>
     <string name="settings_theme_screen_size">حجم الشاشة</string>
+    <string name="settings_theme_size">الحجم</string>
+    <string name="settings_theme_size_about">الحجم الذي تستخدمه هذه السمة في الوضع العمودي، مع لوحة أسفلها. الحجم الأعرض يترك مساحة أكبر للوحة.</string>
     <string name="settings_theme_size_auto">تلقائي (%1$s)</string>
     <string name="settings_theme_screen_size_about">الشاشة التي صُمم لها هذا السمة. اخترها إذا بدا السمة بحجم خاطئ: الحجم أو المشغل المذكور في صفحته على موقع سمات Rockbox.</string>
     <string name="settings_info_title">معلومات Folkbox</string>

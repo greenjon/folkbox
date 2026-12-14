@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">像素精确</string>
     <string name="settings_scaling_fill">填满</string>
     <string name="settings_landscape_theme">横屏使用独立主题</string>
+    <string name="settings_panels">面板</string>
     <string name="settings_click_wheel">点按式转盘</string>
-    <string name="settings_wheel_side">横屏时转盘位置</string>
+    <string name="settings_panel_playlist">播放列表</string>
+    <string name="settings_wheel_side">横屏时面板位置</string>
     <string name="settings_side_right">右对齐</string>
     <string name="settings_side_left">左对齐</string>
     <string name="settings_side_none">无</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Rockbox 主题网站按播放器列出主题。最能填满当前屏幕(此方向、点击轮开或关)的尺寸排在前面。</string>
     <string name="settings_theme_count">主题:%1$d 个</string>
     <string name="settings_theme_screen_size">屏幕尺寸</string>
+    <string name="settings_theme_size">尺寸</string>
+    <string name="settings_theme_size_about">竖屏且下方有面板时，此主题使用的尺寸。较宽的尺寸能给面板留出更多空间。</string>
     <string name="settings_theme_size_auto">自动 (%1$s)</string>
     <string name="settings_theme_screen_size_about">此主题所针对的屏幕。主题大小看起来不对时选择它：即该主题在 Rockbox 主题网站页面上给出的尺寸或播放器。</string>
     <string name="settings_info_title">Folkbox 信息</string>

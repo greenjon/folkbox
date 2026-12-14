@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Pixelpontos</string>
     <string name="settings_scaling_fill">Kitöltés</string>
     <string name="settings_landscape_theme">Saját téma fekvő helyzetben</string>
+    <string name="settings_panels">Panelek</string>
     <string name="settings_click_wheel">Kattintókerék</string>
-    <string name="settings_wheel_side">A kerék oldala fekvő módban</string>
+    <string name="settings_panel_playlist">Lejátszási lista</string>
+    <string name="settings_wheel_side">A panel oldala fekvő módban</string>
     <string name="settings_side_right">Jobbra</string>
     <string name="settings_side_left">Balra</string>
     <string name="settings_side_none">Nincs</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">A Rockbox témaoldala lejátszók szerint sorolja a témákat. Elöl azok a méretek állnak, amelyek a legjobban kitöltik ezt a képernyőt a mostani állapotában: így elforgatva, a kattintókerékkel be- vagy kikapcsolva.</string>
     <string name="settings_theme_count">Témák: %1$d</string>
     <string name="settings_theme_screen_size">Képernyőméret</string>
+    <string name="settings_theme_size">Méret</string>
+    <string name="settings_theme_size_about">Az a méret, amelyet ez a téma álló helyzetben használ, alatta egy panellel. A szélesebb méret több helyet hagy a panelnek.</string>
     <string name="settings_theme_size_auto">Automatikus (%1$s)</string>
     <string name="settings_theme_screen_size_about">A képernyő, amelyre a téma készült. Válassza ki, ha a téma rossz méretűnek tűnik: a méret vagy lejátszó a téma oldaláról a Rockbox témaoldalán.</string>
     <string name="settings_info_title">Folkbox információ</string>

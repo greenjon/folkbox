@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Pixels exacts</string>
     <string name="settings_scaling_fill">Remplir</string>
     <string name="settings_landscape_theme">Thème propre en paysage</string>
+    <string name="settings_panels">Panneaux</string>
     <string name="settings_click_wheel">Molette cliquable</string>
-    <string name="settings_wheel_side">Côté de la molette en paysage</string>
+    <string name="settings_panel_playlist">Liste de lecture</string>
+    <string name="settings_wheel_side">Côté du panneau en paysage</string>
     <string name="settings_side_right">Droite</string>
     <string name="settings_side_left">Gauche</string>
     <string name="settings_side_none">Aucun</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Le site de thèmes de Rockbox classe les thèmes par baladeur. Les tailles qui remplissent le mieux cet écran viennent en premier, tel qu\'il est maintenant : tourné ainsi, avec la molette activée ou non.</string>
     <string name="settings_theme_count">Thèmes : %1$d</string>
     <string name="settings_theme_screen_size">Taille d\'écran</string>
+    <string name="settings_theme_size">Taille</string>
+    <string name="settings_theme_size_about">La taille que ce thème utilise en portrait, avec un panneau en dessous. Une taille plus large laisse plus de place au panneau.</string>
     <string name="settings_theme_size_auto">Automatique (%1$s)</string>
     <string name="settings_theme_screen_size_about">L\'écran pour lequel ce thème a été fait. Choisissez-le si le thème semble de la mauvaise taille : la taille ou le baladeur indiqué sur sa page du site de thèmes de Rockbox.</string>
     <string name="settings_info_title">Infos Folkbox</string>

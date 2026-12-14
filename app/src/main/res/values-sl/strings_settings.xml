@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Natančne slikovne pike</string>
     <string name="settings_scaling_fill">Zapolni</string>
     <string name="settings_landscape_theme">Lastna tema v ležečem položaju</string>
+    <string name="settings_panels">Plošče</string>
     <string name="settings_click_wheel">Klikalno kolesce</string>
-    <string name="settings_wheel_side">Stran kolesca v ležečem načinu</string>
+    <string name="settings_panel_playlist">Seznam predvajanja</string>
+    <string name="settings_wheel_side">Stran plošče v ležečem načinu</string>
     <string name="settings_side_right">Desno</string>
     <string name="settings_side_left">Levo</string>
     <string name="settings_side_none">Brez</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Spletna stran s temami Rockbox razvršča teme po predvajalniku. Najprej so velikosti, ki najbolje zapolnijo ta zaslon, kakršen je zdaj: tako obrnjen, s kolescem vklopljenim ali izklopljenim.</string>
     <string name="settings_theme_count">Teme: %1$d</string>
     <string name="settings_theme_screen_size">Velikost zaslona</string>
+    <string name="settings_theme_size">Velikost</string>
+    <string name="settings_theme_size_about">Velikost, ki jo ta tema uporablja pokonci, s ploščo pod njo. Širša velikost pusti plošči več prostora.</string>
     <string name="settings_theme_size_auto">Samodejno (%1$s)</string>
     <string name="settings_theme_screen_size_about">Zaslon, za katerega je bila tema narejena. Izberite ga, če je tema videti napačne velikosti: velikost ali predvajalnik z njene strani na Rockboxovi spletni strani tem.</string>
     <string name="settings_info_title">Podatki o Folkbox</string>

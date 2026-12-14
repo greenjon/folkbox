@@ -16,39 +16,20 @@
 package llm.slop.folkbox.ui
 
 import android.content.Context
-import android.view.accessibility.AccessibilityManager
 import androidx.activity.OnBackPressedDispatcher
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.min
 import androidx.media3.session.MediaController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import llm.slop.folkbox.FolkboxSettings
 import llm.slop.folkbox.SettingsStore
 import llm.slop.folkbox.Talk
 
@@ -61,7 +42,7 @@ class WheelHandler(val context: RbContext, var onAction: (act: Act, data: Int) -
  * for screens that don't handle an action themselves.
  */
 class WheelHost {
-    /** The Click Wheel setting, with TalkBack off (TalkBack has its own way round the screen). */
+    /** Whether the wheel is showing now ([PanelFrame] sets it): the Click Wheel panel, never with TalkBack. */
     var on by mutableStateOf(false)
         internal set
 
@@ -185,69 +166,6 @@ fun ProvideWheel(host: WheelHost, depth: Int, screen: Screen, content: @Composab
         snapshotFlow { Triple(cursor.version, cursor.child, cursor.child?.version) }.collect {
             androidx.compose.runtime.withFrameNanos { }
             cursor.active.place()
-        }
-    }
-}
-
-/** Keeps [WheelHost.on] in step with the Click Wheel setting and TalkBack. */
-@Composable
-fun TrackWheelSetting(host: WheelHost) {
-    val ctx = LocalContext.current
-    var setting by remember { mutableIntStateOf(SettingsStore.get(ctx).int(FolkboxSettings.WHEEL)) }
-    var talkBack by remember { mutableStateOf(false) }
-    DisposableEffect(Unit) {
-        val store = SettingsStore.get(ctx)
-        val l: () -> Unit = { setting = store.int(FolkboxSettings.WHEEL) }
-        store.addListener(l)
-        val am = ctx.getSystemService(AccessibilityManager::class.java)
-        talkBack = am.isTouchExplorationEnabled
-        val t = AccessibilityManager.TouchExplorationStateChangeListener { talkBack = it }
-        am.addTouchExplorationStateChangeListener(t)
-        onDispose { store.removeListener(l); am.removeTouchExplorationStateChangeListener(t) }
-    }
-    host.on = setting != 0 && !talkBack
-}
-
-/**
- * The screen and the wheel: the wheel below in portrait; in landscape at the
- * side Wheel Side in Landscape picks, or not at all. [screen] is one piece
- * with its own size, so a theme can take it over later (docs/skin-plan.md).
- */
-@Composable
-fun WheelFrame(host: WheelHost, screen: @Composable () -> Unit) {
-    val ctx = LocalContext.current
-    val store = remember { SettingsStore.get(ctx) }
-    // The screen moves between the layouts below (turning the phone, the wheel on or off) rather
-    // than starting again in each: a submenu, a list's place and the like stay as they were.
-    val current by rememberUpdatedState(screen)
-    val moving = remember { movableContentOf { current() } }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val w = maxWidth
-        val h = maxHeight
-        val landscape = w > h
-        val side = store.int(FolkboxSettings.WHEEL_SIDE) // 0 right, 1 left, 2 none
-        val sens = WheelMotion.STEP_DEGREES.getOrElse(store.int(FolkboxSettings.WHEEL_SENSITIVITY)) { 15f }
-        when {
-            !host.on -> moving()
-            !landscape -> Column(Modifier.fillMaxSize()) {
-                Box(Modifier.weight(1f).fillMaxWidth()) { moving() }
-                val d = min(w * 0.8f, h * 0.42f)
-                Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
-                    ClickWheelWithKeys(host, sens, Modifier.size(d))
-                }
-            }
-            side == 2 -> moving()
-            else -> Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.Start) {
-                val d = min(h * 0.85f, w * 0.42f)
-                val wheel = @Composable {
-                    Box(Modifier.fillMaxHeight().padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                        ClickWheelWithKeys(host, sens, Modifier.size(d))
-                    }
-                }
-                if (side == 1) wheel()
-                Box(Modifier.weight(1f).fillMaxHeight()) { moving() }
-                if (side == 0) wheel()
-            }
         }
     }
 }

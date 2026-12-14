@@ -79,12 +79,14 @@ internal class LcdImage {
 }
 
 /**
- * The space a theme's LCD gets (the screen above the click wheel), in pixels, zero until laid out;
- * and whether the phone was in landscape when it was laid out (both change in the same layout).
+ * The most space a theme's LCD can have, in pixels, zero until laid out ([PanelFrame]: the screen
+ * less the panel as the While Playing Screen has it); whether that was in landscape; and whether
+ * a panel is below it in portrait, where the theme's size sets the panel's (all change together).
  */
 internal object ThemeArea {
     var size by androidx.compose.runtime.mutableStateOf(IntSize.Zero)
     var landscape by androidx.compose.runtime.mutableStateOf(false)
+    var panel by androidx.compose.runtime.mutableStateOf(false)
 }
 
 /** How much of [w] x [h] an [lw] x [lh] LCD covers, 0..1, at the scale [fit] gives it. */
@@ -100,6 +102,19 @@ internal fun coverage(lw: Int, lh: Int, w: Float, h: Float, fill: Boolean): Floa
 internal fun bestFit(sizes: List<Pair<Int, Int>>, w: Float, h: Float, fill: Boolean): Int {
     val whole = sizes.indices.filter { i -> fit(sizes[i].first, sizes[i].second, w, h, fill).first >= 1f }
     return whole.ifEmpty { sizes.indices.toList() }.maxByOrNull { i -> coverage(sizes[i].first, sizes[i].second, w, h, fill) } ?: -1
+}
+
+/**
+ * Of a theme's LCD [sizes], the index of the one to use: with a [panel] below it in portrait,
+ * the user's [chosen] size, else 320x240 (the iPod Video's, the size most themes are made for);
+ * otherwise, or when the theme has neither, the one that suits [w] x [h] best ([bestFit]).
+ */
+internal fun pickSize(sizes: List<Pair<Int, Int>>, chosen: Pair<Int, Int>?, panel: Boolean, w: Float, h: Float, fill: Boolean): Int {
+    if (panel) {
+        chosen?.let { sizes.indexOf(it) }?.takeIf { it >= 0 }?.let { return it }
+        sizes.indexOf(320 to 240).takeIf { it >= 0 }?.let { return it }
+    }
+    return bestFit(sizes, w, h, fill)
 }
 
 /** "3× · 84%", "1.79× · 79%": an [lw] x [lh] LCD's scale and coverage in [w] x [h]. */

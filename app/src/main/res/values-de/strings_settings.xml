@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Pixelgenau</string>
     <string name="settings_scaling_fill">Füllen</string>
     <string name="settings_landscape_theme">Eigenes Theme im Querformat</string>
+    <string name="settings_panels">Bereiche</string>
     <string name="settings_click_wheel">Klickrad</string>
-    <string name="settings_wheel_side">Radseite im Querformat</string>
+    <string name="settings_panel_playlist">Wiedergabeliste</string>
+    <string name="settings_wheel_side">Bereichsseite im Querformat</string>
     <string name="settings_side_right">Rechts</string>
     <string name="settings_side_left">Links</string>
     <string name="settings_side_none">Keine</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Die Themen-Website von Rockbox ordnet Themen nach Player. Zuerst kommen die Größen, die diesen Bildschirm am besten füllen, so wie er gerade ist: so gedreht, mit Klickrad an oder aus.</string>
     <string name="settings_theme_count">Themen: %1$d</string>
     <string name="settings_theme_screen_size">Bildschirmgröße</string>
+    <string name="settings_theme_size">Größe</string>
+    <string name="settings_theme_size_about">Die Größe, die dieses Theme im Hochformat mit einem Bereich darunter verwendet. Eine breitere Größe lässt dem Bereich mehr Platz.</string>
     <string name="settings_theme_size_auto">Automatisch (%1$s)</string>
     <string name="settings_theme_screen_size_about">Der Bildschirm, für den dieses Theme gemacht ist. Wähle ihn, wenn das Theme falsch groß aussieht: die Größe oder der Player auf seiner Seite der Rockbox-Theme-Seite.</string>
     <string name="settings_info_title">Folkbox-Info</string>

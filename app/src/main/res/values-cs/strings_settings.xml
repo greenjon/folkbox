@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Přesné pixely</string>
     <string name="settings_scaling_fill">Vyplnit</string>
     <string name="settings_landscape_theme">Vlastní motiv na šířku</string>
+    <string name="settings_panels">Panely</string>
     <string name="settings_click_wheel">Klikací kolečko</string>
-    <string name="settings_wheel_side">Strana kolečka na šířku</string>
+    <string name="settings_panel_playlist">Playlist</string>
+    <string name="settings_wheel_side">Strana panelu na šířku</string>
     <string name="settings_side_right">Vpravo</string>
     <string name="settings_side_left">Vlevo</string>
     <string name="settings_side_none">Žádná</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Web s motivy Rockboxu řadí motivy podle přehrávače. Nejprve jsou velikosti, které tuto obrazovku vyplní nejlépe tak, jak je teď: otočenou takto a s kolečkem zapnutým či vypnutým.</string>
     <string name="settings_theme_count">Motivy: %1$d</string>
     <string name="settings_theme_screen_size">Velikost obrazovky</string>
+    <string name="settings_theme_size">Velikost</string>
+    <string name="settings_theme_size_about">Velikost, kterou tento motiv používá na výšku s panelem pod ním. Širší velikost nechá panelu více místa.</string>
     <string name="settings_theme_size_auto">Automaticky (%1$s)</string>
     <string name="settings_theme_screen_size_about">Obrazovka, pro kterou byl motiv vytvořen. Vyberte ji, když má motiv špatnou velikost: velikost nebo přehrávač z jeho stránky na webu motivů Rockboxu.</string>
     <string name="settings_info_title">Informace o Folkbox</string>

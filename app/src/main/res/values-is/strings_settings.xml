@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Nákvæmir dílar</string>
     <string name="settings_scaling_fill">Fylla</string>
     <string name="settings_landscape_theme">Sérþema í láréttri stöðu</string>
+    <string name="settings_panels">Spjöld</string>
     <string name="settings_click_wheel">Smellihjól</string>
-    <string name="settings_wheel_side">Hlið hjólsins í láréttri stöðu</string>
+    <string name="settings_panel_playlist">Lagalisti</string>
+    <string name="settings_wheel_side">Hlið spjaldsins í láréttri stöðu</string>
     <string name="settings_side_right">Hægri</string>
     <string name="settings_side_left">Vinstri</string>
     <string name="settings_side_none">Ekkert</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Þemavefur Rockbox flokkar þemu eftir spilara. Fyrst koma stærðirnar sem fylla þennan skjá best eins og hann er núna: snúinn svona, með smellihjólið á eða af.</string>
     <string name="settings_theme_count">Þemu: %1$d</string>
     <string name="settings_theme_screen_size">Skjástærð</string>
+    <string name="settings_theme_size">Stærð</string>
+    <string name="settings_theme_size_about">Stærðin sem þetta þema notar upprétt, með spjaldi fyrir neðan. Breiðari stærð skilur eftir meira pláss fyrir spjaldið.</string>
     <string name="settings_theme_size_auto">Sjálfvirkt (%1$s)</string>
     <string name="settings_theme_screen_size_about">Skjárinn sem þemað var gert fyrir. Veldu hann ef þemað virðist í rangri stærð: stærðin eða spilarinn af síðu þess á þemavef Rockbox.</string>
     <string name="settings_info_title">Upplýsingar um Folkbox</string>

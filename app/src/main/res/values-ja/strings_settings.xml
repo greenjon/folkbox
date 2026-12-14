@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">ピクセル単位</string>
     <string name="settings_scaling_fill">画面に合わせる</string>
     <string name="settings_landscape_theme">横向き用のテーマ</string>
+    <string name="settings_panels">パネル</string>
     <string name="settings_click_wheel">クリックホイール</string>
-    <string name="settings_wheel_side">横向き時のホイールの位置</string>
+    <string name="settings_panel_playlist">プレイリスト</string>
+    <string name="settings_wheel_side">横向き時のパネルの位置</string>
     <string name="settings_side_right">右</string>
     <string name="settings_side_left">左</string>
     <string name="settings_side_none">なし</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Rockbox のテーマサイトはテーマをプレーヤー別に並べています。今の画面(この向き、クリックホイールのオン/オフ)を最もよく埋めるサイズから順に表示します。</string>
     <string name="settings_theme_count">テーマ数: %1$d</string>
     <string name="settings_theme_screen_size">画面サイズ</string>
+    <string name="settings_theme_size">サイズ</string>
+    <string name="settings_theme_size_about">縦向きで下にパネルを置くときに、このテーマが使うサイズです。幅の広いサイズほどパネルの場所が広くなります。</string>
     <string name="settings_theme_size_auto">自動 (%1$s)</string>
     <string name="settings_theme_screen_size_about">このテーマが作られた画面。テーマの大きさがおかしいときに選びます。Rockbox のテーマサイトのページにあるサイズまたはプレーヤーです。</string>
     <string name="settings_info_title">Folkbox 情報</string>

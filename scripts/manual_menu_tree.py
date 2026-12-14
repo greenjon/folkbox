@@ -69,7 +69,11 @@ walk(d["menu"], 0)
 # Folkbox's own menu, added under Theme Settings in the app.
 out += ["", "Folkbox adds a **Folkbox** menu at the end of Theme Settings:", "",
         "- **Folkbox**", "  - **Now Playing Gestures**"]
-for n, (c, t) in enumerate(c_t for c_t in items if c_t[0] not in RATING):
-    out.append(("    - " if n < 5 else "  - ") + t)
+# The five gestures are a submenu, and so are the four settings from WHEEL on (FolkboxSettings.addMenu).
+own = [c_t for c_t in items if c_t[0] not in RATING]
+panels = next(n for n, (c, _) in enumerate(own) if c == "WHEEL")
+for n, (c, t) in enumerate(own):
+    if n == panels: out.append("  - **" + res["settings_panels"] + "**")
+    out.append(("    - " if n < 5 or panels <= n < panels + 4 else "  - ") + t)
 open(os.path.join(root, "docs/manual/menu-tree.md"), "w").write("\n".join(out) + "\n")
 print("wrote docs/manual/menu-tree.md")

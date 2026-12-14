@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Pixelperfekt</string>
     <string name="settings_scaling_fill">Udfyld</string>
     <string name="settings_landscape_theme">Eget tema i liggende</string>
+    <string name="settings_panels">Paneler</string>
     <string name="settings_click_wheel">Klikhjul</string>
-    <string name="settings_wheel_side">Hjulets side i liggende format</string>
+    <string name="settings_panel_playlist">Sætliste</string>
+    <string name="settings_wheel_side">Panelets side i liggende format</string>
     <string name="settings_side_right">Højre</string>
     <string name="settings_side_left">Venstre</string>
     <string name="settings_side_none">Ingen</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Rockbox\' temaside sorterer temaer efter afspiller. De størrelser, der fylder skærmen bedst, kommer først, sådan som den er nu: vendt sådan, med klikhjulet til eller fra.</string>
     <string name="settings_theme_count">Temaer: %1$d</string>
     <string name="settings_theme_screen_size">Skærmstørrelse</string>
+    <string name="settings_theme_size">Størrelse</string>
+    <string name="settings_theme_size_about">Den størrelse, temaet bruger i stående format, med et panel nedenunder. En bredere størrelse giver mere plads til panelet.</string>
     <string name="settings_theme_size_auto">Automatisk (%1$s)</string>
     <string name="settings_theme_screen_size_about">Den skærm temaet er lavet til. Vælg den, hvis temaet ser ud til at have forkert størrelse: størrelsen eller afspilleren fra dets side på Rockbox\' temaside.</string>
     <string name="settings_info_title">Folkbox-info</string>

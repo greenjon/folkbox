@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Pixels egzaks</string>
     <string name="settings_scaling_fill">Rimpli</string>
     <string name="settings_landscape_theme">Tinme da sinne e coûtchî</string>
+    <string name="settings_panels">Panneas</string>
     <string name="settings_click_wheel">Rowe a clitchî</string>
-    <string name="settings_wheel_side">Costé del rowe e houte</string>
+    <string name="settings_panel_playlist">Djivêye di boket</string>
+    <string name="settings_wheel_side">Costé do pannea e houte</string>
     <string name="settings_side_right">Droete</string>
     <string name="settings_side_left">Hintche</string>
     <string name="settings_side_none">Nole</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Li waibe des tinmes di Rockbox les rindjeye pa djouweu. Les grandeurs ki rimplixhèt l\' mia cist waitroûle ci vnèt d\' prumi, come ele est ouy: toûrnêye insi, avou l\' rowe en alaedje ou dischaedjeye.</string>
     <string name="settings_theme_count">Tinmes: %1$d</string>
     <string name="settings_theme_screen_size">Grandeu del waitroûle</string>
+    <string name="settings_theme_size">Grandeu</string>
+    <string name="settings_theme_size_about">Li grandeu eployeye pa ci tinme ci tot dreut, avou on pannea pa dzo. Ene grandeu pus lådje lait pus di plaece pol pannea.</string>
     <string name="settings_theme_size_auto">Otomatike (%1$s)</string>
     <string name="settings_theme_screen_size_about">Li waitroûle po kéne ci tinme ci a stî fwait. Tchoezixhoz-l si l\' tinme a l\' air d\' aveur ene måle grandeu: li grandeu ou l\' djouweu di s\' pådje sol waibe des tinmes da Rockbox.</string>
     <string name="settings_info_title">Infôrmåcions so Folkbox</string>

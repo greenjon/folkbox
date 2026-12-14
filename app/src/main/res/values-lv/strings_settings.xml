@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Precīzi pikseļi</string>
     <string name="settings_scaling_fill">Aizpildīt</string>
     <string name="settings_landscape_theme">Sava tēma ainavas režīmā</string>
+    <string name="settings_panels">Paneļi</string>
     <string name="settings_click_wheel">Klikšķa ritenis</string>
-    <string name="settings_wheel_side">Riteņa puse ainavas režīmā</string>
+    <string name="settings_panel_playlist">Atskaņošanas saraksts</string>
+    <string name="settings_wheel_side">Paneļa puse ainavas režīmā</string>
     <string name="settings_side_right">Pa labi</string>
     <string name="settings_side_left">Pa kreisi</string>
     <string name="settings_side_none">Nav</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Rockbox tēmu vietne kārto tēmas pēc atskaņotāja. Vispirms ir izmēri, kas vislabāk aizpilda šo ekrānu tādu, kāds tas ir tagad: šādi pagrieztu, ar ieslēgtu vai izslēgtu klikšķu ripu.</string>
     <string name="settings_theme_count">Tēmas: %1$d</string>
     <string name="settings_theme_screen_size">Ekrāna izmērs</string>
+    <string name="settings_theme_size">Izmērs</string>
+    <string name="settings_theme_size_about">Izmērs, ko šī tēma izmanto portreta režīmā, ja zem tās ir panelis. Platāks izmērs atstāj vairāk vietas panelim.</string>
     <string name="settings_theme_size_auto">Automātiski (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ekrāns, kuram šī tēma veidota. Izvēlieties to, ja tēma izskatās nepareizā izmērā: izmērs vai atskaņotājs no tās lapas Rockbox tēmu vietnē.</string>
     <string name="settings_info_title">Folkbox informācija</string>

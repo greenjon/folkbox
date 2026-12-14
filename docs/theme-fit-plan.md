@@ -128,6 +128,9 @@ that `lineHeight·k` is a whole number of pixels in Fill mode. That costs at mos
 
 ## Later, maybe: the wheel gives way
 
+Settled for portrait in `docs/panels-plan.md` (2026-12-14): the theme takes the width at its own shape and the
+panel the rest. Landscape is unchanged.
+
 In landscape with the wheel, a fill-scaled theme could take a little more width if the wheel shrank toward a
 minimum (320×240: 96% → 100%, wheel 918 → 854 px). In portrait the wheel is limited by the screen width, so it can't
 take the space a short theme leaves. The payoff is small, so this waits until F1 and F2 are in use.

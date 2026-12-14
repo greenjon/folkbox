@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Pikslitäpne</string>
     <string name="settings_scaling_fill">Täida</string>
     <string name="settings_landscape_theme">Eraldi teema rõhtpaigutuses</string>
+    <string name="settings_panels">Paneelid</string>
     <string name="settings_click_wheel">Klikiratas</string>
-    <string name="settings_wheel_side">Ratta pool rõhtpaigutuses</string>
+    <string name="settings_panel_playlist">Playlist</string>
+    <string name="settings_wheel_side">Paneeli pool rõhtpaigutuses</string>
     <string name="settings_side_right">Parem</string>
     <string name="settings_side_left">Vasak</string>
     <string name="settings_side_none">Puudub</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Rockboxi teemade sait järjestab teemad mängija järgi. Esimesena on suurused, mis täidavad seda ekraani praegusel kujul kõige paremini: nii pööratud, klikiratas sees või väljas.</string>
     <string name="settings_theme_count">Teemad: %1$d</string>
     <string name="settings_theme_screen_size">Ekraani suurus</string>
+    <string name="settings_theme_size">Suurus</string>
+    <string name="settings_theme_size_about">Suurus, mida see teema kasutab püstpaigutuses, kui selle all on paneel. Laiem suurus jätab paneelile rohkem ruumi.</string>
     <string name="settings_theme_size_auto">Automaatne (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ekraan, mille jaoks see teema tehti. Vali see, kui teema tundub vale suurusega: suurus või mängija selle lehelt Rockboxi teemade saidil.</string>
     <string name="settings_info_title">Folkboxi info</string>

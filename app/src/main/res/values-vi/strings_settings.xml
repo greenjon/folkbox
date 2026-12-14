@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Đúng điểm ảnh</string>
     <string name="settings_scaling_fill">Lấp đầy</string>
     <string name="settings_landscape_theme">Giao diện riêng khi xoay ngang</string>
+    <string name="settings_panels">Bảng</string>
     <string name="settings_click_wheel">Bánh xe bấm</string>
-    <string name="settings_wheel_side">Phía đặt bánh xe khi xoay ngang</string>
+    <string name="settings_panel_playlist">Danh sách phát</string>
+    <string name="settings_wheel_side">Phía đặt bảng khi xoay ngang</string>
     <string name="settings_side_right">Phải</string>
     <string name="settings_side_left">Trái</string>
     <string name="settings_side_none">Không có</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Trang giao diện của Rockbox xếp giao diện theo máy nghe nhạc. Các kích thước lấp đầy màn hình này tốt nhất theo trạng thái hiện tại được xếp trước: xoay như thế này, bánh xe bấm bật hoặc tắt.</string>
     <string name="settings_theme_count">Giao diện: %1$d</string>
     <string name="settings_theme_screen_size">Kích thước màn hình</string>
+    <string name="settings_theme_size">Kích thước</string>
+    <string name="settings_theme_size_about">Kích thước mà giao diện này dùng khi xoay dọc, có một bảng ở bên dưới. Kích thước rộng hơn sẽ chừa nhiều chỗ hơn cho bảng.</string>
     <string name="settings_theme_size_auto">Tự động (%1$s)</string>
     <string name="settings_theme_screen_size_about">Màn hình mà giao diện này được làm cho. Chọn nó khi giao diện có vẻ sai kích thước: kích thước hoặc máy nghe nhạc trên trang của nó ở trang giao diện Rockbox.</string>
     <string name="settings_info_title">Thông tin Folkbox</string>

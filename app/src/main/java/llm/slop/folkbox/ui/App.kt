@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.media3.common.MediaItem
 import androidx.media3.session.MediaController
 
@@ -158,9 +157,8 @@ fun SlopApp(
         store.addListener(l)
         onDispose { store.removeListener(l) }
     }
-    // The click wheel (Theme Settings › Folkbox › Click Wheel).
+    // The click wheel (Theme Settings › Folkbox › Panels › Click Wheel).
     val wheel = androidx.compose.runtime.remember { WheelHost() }
-    TrackWheelSetting(wheel)
     wheel.ctx = ctx
     wheel.nav = nav
     wheel.controller = controller
@@ -169,7 +167,10 @@ fun SlopApp(
     Backdrop {
       androidx.compose.runtime.CompositionLocalProvider(LocalWheelHost provides wheel) {
       Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-      WheelFrame(wheel) {
+      // With a theme on, its status bar and UI viewport take the place of the mini-player.
+      val theme = rememberTheme()
+      FollowThemeSize()
+      PanelFrame(wheel, controller, nav, theme?.let { androidx.compose.ui.unit.IntSize(it.sbs.width, it.sbs.height) }) {
         // Movable: turning a theme on or off moves the screen without losing where it was.
         // The controller is read through state: it's replaced when the app comes back to the front.
         val currentController = androidx.compose.runtime.rememberUpdatedState(controller)
@@ -206,12 +207,7 @@ fun SlopApp(
             }
            }
         } }
-        // With a theme on, its status bar and UI viewport take the place of the mini-player.
-        val theme = rememberTheme()
-        FollowThemeSize()
-        val landscape = androidx.compose.ui.platform.LocalConfiguration.current.orientation ==
-            android.content.res.Configuration.ORIENTATION_LANDSCAPE
-        Box(Modifier.fillMaxSize().onSizeChanged { ThemeArea.landscape = landscape; ThemeArea.size = it }) {
+        Box(Modifier.fillMaxSize()) {
         if (theme != null) ThemeFrame(theme, controller, nav, screen)
         else {
           // Rockbox's Status Bar setting places the mini-player: Off, Top or Bottom.

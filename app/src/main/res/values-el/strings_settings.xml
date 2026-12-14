@@ -22,8 +22,10 @@
     <string name="settings_scaling_pixel_perfect">Ακριβή pixel</string>
     <string name="settings_scaling_fill">Γέμισμα</string>
     <string name="settings_landscape_theme">Δικό του θέμα σε οριζόντια</string>
+    <string name="settings_panels">Πλαίσια</string>
     <string name="settings_click_wheel">Τροχός κλικ</string>
-    <string name="settings_wheel_side">Πλευρά τροχού σε οριζόντιο προσανατολισμό</string>
+    <string name="settings_panel_playlist">Λίστα αναπαραγωγής</string>
+    <string name="settings_wheel_side">Πλευρά πλαισίου σε οριζόντιο προσανατολισμό</string>
     <string name="settings_side_right">Δεξιά</string>
     <string name="settings_side_left">Αριστερά</string>
     <string name="settings_side_none">Καμία</string>
@@ -64,6 +66,8 @@
     <string name="settings_theme_sizes_about">Ο ιστότοπος θεμάτων του Rockbox ταξινομεί τα θέματα ανά συσκευή. Πρώτα έρχονται τα μεγέθη που γεμίζουν καλύτερα αυτή την οθόνη όπως είναι τώρα: στραμμένη έτσι, με τον τροχό ενεργό ή ανενεργό.</string>
     <string name="settings_theme_count">Θέματα: %1$d</string>
     <string name="settings_theme_screen_size">Μέγεθος οθόνης</string>
+    <string name="settings_theme_size">Μέγεθος</string>
+    <string name="settings_theme_size_about">Το μέγεθος που χρησιμοποιεί αυτό το θέμα σε κατακόρυφη θέση, με ένα πλαίσιο από κάτω. Ένα πιο πλατύ μέγεθος αφήνει περισσότερο χώρο για το πλαίσιο.</string>
     <string name="settings_theme_size_auto">Αυτόματο (%1$s)</string>
     <string name="settings_theme_screen_size_about">Η οθόνη για την οποία φτιάχτηκε το θέμα. Επιλέξτε την αν το θέμα φαίνεται σε λάθος μέγεθος: το μέγεθος ή η συσκευή από τη σελίδα του στον ιστότοπο θεμάτων του Rockbox.</string>
     <string name="settings_info_title">Πληροφορίες Folkbox</string>
