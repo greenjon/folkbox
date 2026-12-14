@@ -143,6 +143,9 @@ part of the screen and leaves the theme the rest, so it fits `WheelFrame`'s patt
 via `ThemeArea`, follows for free). Open questions: does it replace the wheel or stack with it; tap a line to
 jump to it; what it shows in landscape. Not designed yet.
 
+Related, done 2026-12-14: themes' own `%Vp` playlist viewers now draw (Terminal, retroTape_G, BigInfoAA), with
+the tracks' tags read as they're shown (`Playback.peek` in `NowPlaying.kt`). A native queue could share that.
+
 ## Order
 
 T1, T2 and T3 are done. Decide on T4 only after T2 and T3 have been used on the phone; T5 is separate.

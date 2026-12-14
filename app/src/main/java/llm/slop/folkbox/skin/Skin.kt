@@ -178,7 +178,7 @@ object SkinLoader {
         "lh", "mh", "mr", "mm", "mp", "mv", "pb", "pv", "px", "pc", "pr", "pt", "Pt", "pp", "pe", "ps", "pS", "pE",
         "rp", "rr", "s", "t", "we", "wd", "Tp", "Tl", "T", "cs", "ss", "St", "Sx", "Sr", "Sp", "Ss",
         "V", "Vl", "Vi", "Vd", "Vf", "Vb", "Vs", "Vg", "Fl", "Cl", "Cd", "C", "xf", "rg", "vs", "vg", "vl",
-        "pn", "pL", "pR", "pm", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi", "Lb", "LT", "LI", "LN", "Lc", "LR", "LC",
+        "pn", "pL", "pR", "pm", "Vp", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi", "Lb", "LT", "LI", "LN", "Lc", "LR", "LC",
         "QT", "Qt", "QR", "Qr", "QB", "Qb", "QL", "Ql",
         // A phone has no radio and Folkbox doesn't record: these are Rockbox's on a player without them.
         "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz",

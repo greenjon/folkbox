@@ -332,6 +332,12 @@ class SkinRenderer(
         var needsUpdate = false
         var style = LineStyle()
         var number = 0
+
+        /** A new line's parts (its number and style carry on). */
+        fun reset() {
+            left = StringBuilder(); center = null; right = null; cur = left!!
+            noBreak = false; scrolls = false; needsUpdate = false
+        }
     }
 
     private fun renderViewport(vp: Viewport, refresh: Boolean) {
@@ -340,8 +346,7 @@ class SkinRenderer(
         val font = vp.font ?: skin.uiFont
         val l = Line(refresh)
         for (line in vp.lines) {
-            l.left = StringBuilder(); l.center = null; l.right = null; l.cur = l.left!!
-            l.noBreak = false; l.scrolls = false; l.needsUpdate = false
+            l.reset()
             if (l.style.style and LineStyle.GRADIENT != 0) {
                 l.style = l.style.copy(line = l.style.line + 1)
                 if (l.style.line > l.style.nlines) l.style = LineStyle()
@@ -552,6 +557,7 @@ class SkinRenderer(
                 }
             }
             "Cd" -> if (l.refresh) drawArt = true
+            "Vp" -> if (l.refresh) playlistViewer(c)
             // draw_peakmeters(): the line's height, across the viewport, if it fits.
             "pm" -> if (l.refresh) {
                 val h = (cv.font ?: skin.uiFont).height
@@ -581,6 +587,31 @@ class SkinRenderer(
             else -> return false
         }
         return true
+    }
+
+    /**
+     * skin_render_playlistviewer(): the code once per playlist track from the current one plus
+     * the offset, a line each from the viewport's top, as many as fit.
+     */
+    private fun playlistViewer(c: Node) {
+        val start = c.params.getOrNull(0)?.num ?: 0
+        val line = c.params.getOrNull(1)?.code?.firstOrNull() ?: return
+        val font = cv.font ?: skin.uiFont
+        val s = tokens.state
+        var item = maxOf(0, s.position + start)
+        val max = minOf(s.count + 1, item + cv.height / font.height)
+        val l = Line(true)
+        val outer = tokens.offset
+        tokens.offset = start
+        while (item < max) {
+            l.reset()
+            val upd = if (line.type == Node.LINE_ALTERNATOR) alternator(line, l) else renderLine(line, l)
+            if (upd) writeLine(font, l)
+            l.number++
+            tokens.offset++
+            item++
+        }
+        tokens.offset = outer
     }
 
     // ---- bars, art and text ----

@@ -855,6 +855,43 @@ internal class Playback {
     val nextTitle get() = nextTags.title.ifEmpty { s.next?.mediaMetadata?.title?.toString().orEmpty() }
 
     private var volMax = 0
+
+    /** For %Vp: the controller, and the playlist's tracks a theme has shown, by media ID. */
+    var controller: MediaController? = null
+    private val peeked = object : LinkedHashMap<String, llm.slop.folkbox.skin.SkinTrack>(64, 0.75f, true) {
+        override fun removeEldestEntry(e: MutableMap.MutableEntry<String, llm.slop.folkbox.skin.SkinTrack>) = size > 64
+    }
+    private val reading = HashSet<String>()
+    private val toRead = kotlinx.coroutines.channels.Channel<MediaItem>(kotlinx.coroutines.channels.Channel.UNLIMITED)
+
+    /** playlist_peek(): the track [offset] places on, its file's tags once read (on the main thread). */
+    private fun peek(offset: Int): llm.slop.folkbox.skin.SkinTrack? {
+        val c = controller ?: return null
+        val i = s.index + offset
+        if (i !in 0 until c.mediaItemCount) return null
+        val item = c.getMediaItemAt(i)
+        peeked[item.mediaId]?.let { return it }
+        if (reading.add(item.mediaId)) toRead.trySend(item)
+        val md = item.mediaMetadata
+        return skinTrack(item, Tags(), md.title?.toString().orEmpty(), md.artist?.toString().orEmpty(),
+            md.albumTitle?.toString().orEmpty(), 0L, "", 0, 0L, 0, 0)
+    }
+
+    /** Reads the tags [peek] asks for, one file at a time. */
+    suspend fun readPeeked(ctx: Context) {
+        for (item in toRead) {
+            val uri = item.requestMetadata.mediaUri ?: item.localConfiguration?.uri
+            val r = uri?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                llm.slop.folkbox.RockboxTagFile.read(ctx, it) } }?.tags
+            val t = r?.let { TagReader.tags(it) } ?: Tags()
+            val md = item.mediaMetadata
+            val stats = llm.slop.folkbox.ui.db.TagDb.statsOf(item.mediaId)
+            peeked[item.mediaId] = skinTrack(item, t, t.title.ifEmpty { md.title?.toString().orEmpty() },
+                t.artist.ifEmpty { t.albumArtist }, t.album, r?.lengthMs ?: 0L, r?.codec.orEmpty(), r?.bitrate ?: 0,
+                r?.frequency ?: 0L, stats?.playcount ?: 0, stats?.rating ?: 0)
+            reading.remove(item.mediaId)
+        }
+    }
     private var infoFor: Pair<String?, Long>? = null
     private var info: Engine.TrackInfo? = null
 
@@ -881,6 +918,7 @@ internal class Playback {
             volumeMax = volMax,
             volumeChangedAt = volumeAt,
             clock24 = store.int("time format") == 0,
+            peek = ::peek,
         )
     }
 }
@@ -893,6 +931,8 @@ internal val LocalPlayback = androidx.compose.runtime.staticCompositionLocalOf<P
 internal fun rememberPlayback(controller: MediaController?): Playback {
     val ctx = LocalContext.current
     val pb = remember { Playback() }
+    pb.controller = controller
+    LaunchedEffect(pb) { pb.readPeeked(ctx) }
     LaunchedEffect(controller) {
         var lastVol = -1f
         while (controller != null) {

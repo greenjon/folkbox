@@ -80,6 +80,8 @@ data class SkinState(
     val peakRight: Int = 0,
     /** The peak meter settings. */
     val peakScale: PeakScale = PeakScale(),
+    /** The track [Int] places on from the current one in the playlist, for %Vp; null past its ends. */
+    val peek: (Int) -> SkinTrack? = { null },
     val now: Long = System.currentTimeMillis(),
 )
 
@@ -102,6 +104,8 @@ class SkinTokens(
     var state = SkinState()
     /** The item being drawn by a %Lb viewport, or null outside one. */
     var item: ListItem? = null
+    /** The playlist line a %Vp viewer is drawing, from the current track (Rockbox's offset). */
+    var offset = 0
     /** The %Tl regions' last press, and the touch lock (%mh's "t"). */
     var lastTouch = 0L
     var touchLocked = false
@@ -136,7 +140,7 @@ class SkinTokens(
         val t = n.tag ?: return TokenValue(null, -1)
         val s = state
         val next = t.length >= 2 && (t[0] == 'I' || t[0] == 'F' || t == "Pt" || t == "D")
-        val id3 = if (next) s.next else s.track
+        val id3 = if (next) s.next else trackAt(offset)
         val lim = limit ?: TOKEN_VALUE_ONLY
         when (t) {
             "if" -> return TokenValue(logicalIf(skin.data[n] as? LogicalIf ?: return TokenValue(null, -1)), -1)
@@ -168,7 +172,7 @@ class SkinTokens(
             "Sr" -> return TokenValue(if (rtl) "r" else null, -1)
             "St" -> return settingValue(n.params.firstOrNull()?.str ?: "", limit) ?: TokenValue(null, -1)
             "pe" -> return num(s.count.toString(), s.count, limit)
-            "pp" -> return num(s.position.toString(), s.position, limit)
+            "pp" -> (s.position + offset).let { return num(it.toString(), it, limit) }
             "pn" -> return TokenValue(s.playlistName, -1)
             "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz" -> return TokenValue(null, -1)
             "ps" -> return TokenValue(if (s.shuffle) "s" else null, -1)
@@ -277,6 +281,13 @@ class SkinTokens(
         return id3Token(key, id3, limit)
     }
 
+    /** get_mp3entry_from_offset(): the current track, the next, or the playlist's. */
+    private fun trackAt(offset: Int): SkinTrack? = when (offset) {
+        0 -> state.track
+        1 -> state.next
+        else -> state.peek(offset)
+    }
+
     private fun id3Token(key: String, id3: SkinTrack?, limit: Int?): TokenValue {
         val s = state
         if (id3 == null) {
@@ -330,7 +341,7 @@ class SkinTokens(
 
     /** %d(n) / %D(n): the n'th folder up from the file. */
     fun directory(n: Node): TokenValue {
-        val id3 = if (n.tag == "D") state.next else state.track
+        val id3 = if (n.tag == "D") state.next else trackAt(offset)
         return TokenValue(id3?.let { dir(it.path, n.params.firstOrNull()?.num ?: 1) }, -1)
     }
 

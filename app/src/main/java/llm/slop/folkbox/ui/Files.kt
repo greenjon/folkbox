@@ -173,18 +173,20 @@ object TagReader {
             2 -> folderArt(ctx, item, uri) ?: r?.art?.let { decode(it) }
             else -> r?.art?.let { decode(it) } ?: folderArt(ctx, item, uri)
         }
-        val t = r?.tags ?: return@withContext Tags(art = art)
-        Tags(
-            title = t.title.trim(),
-            artist = t.artist.trim(),
-            album = t.album.trim(),
-            albumArtist = t.albumArtist.trim(),
-            year = if (t.yearNum > 0) t.yearNum.toString() else t.year.trim(),
-            genre = t.genre.trim(),
-            trackNo = t.track.trim().ifEmpty { if (t.trackNum > 0) t.trackNum.toString() else "" },
-            art = art,
-        )
+        r?.tags?.let { tags(it, art) } ?: Tags(art = art)
     }
+
+    /** What the WPS shows of the engine's [t]. */
+    fun tags(t: llm.slop.folkbox.Engine.RockboxTags, art: ImageBitmap? = null) = Tags(
+        title = t.title.trim(),
+        artist = t.artist.trim(),
+        album = t.album.trim(),
+        albumArtist = t.albumArtist.trim(),
+        year = if (t.yearNum > 0) t.yearNum.toString() else t.year.trim(),
+        genre = t.genre.trim(),
+        trackNo = t.track.trim().ifEmpty { if (t.trackNum > 0) t.trackNum.toString() else "" },
+        art = art,
+    )
 
     // Rockbox looks for cover/folder images next to the track as well.
     private val ART_NAMES = listOf("cover.jpg", "cover.jpeg", "cover.png", "folder.jpg", "folder.jpeg",

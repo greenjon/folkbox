@@ -1,0 +1,3 @@
+# A playlist viewer (%Vp): from the track before the current one, a line each.
+%V(0,0,100,-,-)
+%Vp(-1,%pp %?it<%it|%fn>)

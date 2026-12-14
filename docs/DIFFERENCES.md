@@ -706,7 +706,13 @@ Anything new goes here in the same change that introduces it.
     those of a player without them. `%VB` viewports draw on the backdrop,
     which later viewports' clears show, as in Rockbox; since Folkbox redraws
     the whole screen each time, what they drew is gone from the backdrop
-    once they're hidden. `%Vp` isn't drawn yet.
+    once they're hidden.
+  - `%Vp` (the playlist viewer) lists tracks in playlist order. With
+    Repeat One, Rockbox shows the current track on every line; Folkbox
+    shows the playlist. The line after the current track is the next one
+    Folkbox will play, which skips tracks below *Minimum Stars*. Until a
+    listed file's tags have been read, its line shows what the playlist
+    knows (title and path).
   - Peak meters (`%pm`, `%pL`, `%pR`) measure the decoded audio before
     Folkbox's volume and before Android's output buffer, so they move a
     little ahead of what you hear and don't drop when the volume is
