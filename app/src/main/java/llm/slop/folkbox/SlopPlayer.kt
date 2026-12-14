@@ -230,9 +230,12 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     private fun savePlaylist() {
         lastSavedAt = android.os.SystemClock.uptimeMillis()
         if (entries.isEmpty()) { memory.clearPlaylist(); return }
+        // One pass, not a search per track: playlists run to thousands.
+        val at = HashMap<Long, Int>(entries.size * 2)
+        entries.forEachIndexed { i, e -> at[e.uid] = i }
         memory.savePlaylist(
             entries.map { it.item },
-            original.map { e -> entries.indexOfFirst { it === e } }.filter { it >= 0 },
+            original.mapNotNull { at[it.uid] },
             shuffled, index, position,
             queued = entries.map { it.queued }, inserted = entries.map { it.inserted },
             lastInsertPos = lastInsertPos, playlistModified = playlistModified,
@@ -958,6 +961,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     override fun handleRelease(): ListenableFuture<*> {
         if (current === this) { current = null; Pitch.onChange = null }
         savePlaylist()
+        memory.flush()
         if (engineActive) trackFinished(entries.getOrNull(index), position, autoSkip = false)
         folderJob?.cancel()
         store.removeListener(settingsListener)

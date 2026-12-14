@@ -1,0 +1,1 @@
+Skipping tracks in a long playlist no longer stutters: the resume point is now saved in the background, with much less work.

@@ -25,6 +25,7 @@ import androidx.media3.common.MediaMetadata
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.util.concurrent.Executors
 
 /**
  * What playback remembers between runs, as Rockbox does:
@@ -54,45 +55,74 @@ class PlaybackMemory(private val context: Context) {
 
     private val playlistFile = File(context.filesDir, "resume_playlist.json")
 
+    /**
+     * Saves the queue on a background thread, in call order: it happens at
+     * every track change, and a long playlist is a megabyte of JSON. The lists
+     * must be the caller's own copies.
+     */
     fun savePlaylist(
         items: List<MediaItem>, original: List<Int>, shuffled: Boolean, index: Int, positionMs: Long,
         queued: List<Boolean> = emptyList(), inserted: List<Boolean> = emptyList(),
         lastInsertPos: Int = -1, playlistModified: Boolean = false,
-    ) {
+    ) = writer.execute {
         try {
-            val arr = JSONArray()
-            for ((i, item) in items.withIndex()) {
-                val o = JSONObject()
-                if (queued.getOrNull(i) == true) o.put("queued", true)
-                if (inserted.getOrNull(i) == true) o.put("inserted", true)
-                o.put("id", item.mediaId)
-                (item.localConfiguration?.uri ?: item.requestMetadata.mediaUri)?.let { o.put("uri", it.toString()) }
-                item.mediaMetadata.title?.let { o.put("title", it.toString()) }
-                item.mediaMetadata.artist?.let { o.put("artist", it.toString()) }
-                item.requestMetadata.extras?.let { b ->
-                    val ex = JSONObject()
-                    for (k in b.keySet()) b.getString(k)?.let { ex.put(k, it) }
-                    o.put("extras", ex)
-                }
-                arr.put(o)
-            }
-            val root = JSONObject()
-                .put("items", arr)
+            val rest = JSONObject()
                 .put("original", JSONArray(original))
                 .put("shuffled", shuffled)
                 .put("index", index)
                 .put("position", positionMs)
                 .put("lastInsertPos", lastInsertPos)
                 .put("modified", playlistModified)
-            val tmp = File(playlistFile.path + ".tmp")
-            tmp.writeText(root.toString())
-            tmp.renameTo(playlistFile)
+                .toString()
+            val json = "{\"items\":" + itemsJson(items, queued, inserted) + "," + rest.substring(1)
+            FileOps.writeFileAtomic(playlistFile, json)
         } catch (e: Exception) {
             Log.w(TAG, "can't save resume info", e)
         }
     }
 
+    // The "items" array of the last save, reused while the queue's tracks are the same (writer thread only).
+    private var savedItems: List<MediaItem> = emptyList()
+    private var savedQueued: List<Boolean> = emptyList()
+    private var savedInserted: List<Boolean> = emptyList()
+    private var savedJson: String? = null
+
+    private fun itemsJson(items: List<MediaItem>, queued: List<Boolean>, inserted: List<Boolean>): String {
+        savedJson?.let { json ->
+            if (items.size == savedItems.size && items.indices.all { items[it] === savedItems[it] } &&
+                queued == savedQueued && inserted == savedInserted) return json
+        }
+        val arr = JSONArray()
+        for ((i, item) in items.withIndex()) {
+            val o = JSONObject()
+            if (queued.getOrNull(i) == true) o.put("queued", true)
+            if (inserted.getOrNull(i) == true) o.put("inserted", true)
+            o.put("id", item.mediaId)
+            (item.localConfiguration?.uri ?: item.requestMetadata.mediaUri)?.let { o.put("uri", it.toString()) }
+            item.mediaMetadata.title?.let { o.put("title", it.toString()) }
+            item.mediaMetadata.artist?.let { o.put("artist", it.toString()) }
+            item.requestMetadata.extras?.let { b ->
+                val ex = JSONObject()
+                for (k in b.keySet()) b.getString(k)?.let { ex.put(k, it) }
+                o.put("extras", ex)
+            }
+            arr.put(o)
+        }
+        return arr.toString().also {
+            savedItems = items
+            savedQueued = queued
+            savedInserted = inserted
+            savedJson = it
+        }
+    }
+
+    /** Waits until every save asked for so far is on disk. */
+    fun flush() {
+        writer.submit {}.get()
+    }
+
     fun loadPlaylist(): Saved? = try {
+        flush()   // the service can be recreated while a save is still queued
         if (!playlistFile.exists()) null else {
             val root = JSONObject(playlistFile.readText())
             val arr = root.getJSONArray("items")
@@ -127,7 +157,7 @@ class PlaybackMemory(private val context: Context) {
         null
     }
 
-    fun clearPlaylist() { playlistFile.delete() }
+    fun clearPlaylist() = writer.execute { playlistFile.delete() }
 
     // ---- Automatic Resume (per track) ---------------------------------------
 
@@ -178,6 +208,8 @@ class PlaybackMemory(private val context: Context) {
     companion object {
         private const val TAG = "PlaybackMemory"
         @Volatile private var logStarted = false
+        /** One per process, so saves stay in order across service restarts. */
+        private val writer = Executors.newSingleThreadExecutor { Thread(it, "resume-writer") }
         private const val LOG_MAX_BYTES = 511L shl 10
         private const val LOG_MIN_ELAPSED_MS = 500L
 
