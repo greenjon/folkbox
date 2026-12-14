@@ -1,0 +1,1 @@
+Rockbox themes: Theme Sizes for This Screen shows which player sizes to look for on the theme site, and cabbiev2 now comes in nine sizes. Themes with peak meters or a playlist now draw them. Folkbox guesses a theme's screen size better, and if it still gets one wrong, long press the theme and choose Screen Size.
