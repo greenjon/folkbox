@@ -793,6 +793,9 @@ Anything new goes here in the same change that introduces it.
   estimate. Running Time counts while Folkbox's playback service is running,
   not while the phone is on; it resets when the charger is unplugged, as in
   Rockbox.
+- **About screen links.** About Folkbox has two lines Rockbox's doesn't: Website
+  (folkbox.greenjon.com) and Donate (the maintainer's PayPal page). Each opens
+  the link in the browser; nothing else in Folkbox goes online.
 - **Quick Screen.** It shows Rockbox's four configurable items and uses
   Rockbox's touchscreen rule (a tap in the top, left, right or bottom third
   changes that item; anywhere else leaves), drawn as text rather than with

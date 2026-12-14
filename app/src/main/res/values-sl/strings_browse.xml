@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Najprej izberite mapo z glasbo</string>
     <string name="browse_initialize_now">Inicializiraj zdaj</string>
     <string name="browse_initialize_sub">Znova preberi vse datoteke</string>
+    <string name="browse_initialize_warning">S tem izbrišete vse ocene in števce predvajanj.</string>
+    <string name="browse_scan_failed">Zadnja posodobitev zbirke podatkov se je ustavila: mape ni bilo mogoče prebrati. Nič ni bilo spremenjeno.</string>
     <string name="browse_update_sub">Preberi nove in spremenjene datoteke</string>
     <string name="browse_min_stars">Najmanj zvezdic</string>
     <string name="browse_skip_rated">Preskoči ocenjene skladbe</string>

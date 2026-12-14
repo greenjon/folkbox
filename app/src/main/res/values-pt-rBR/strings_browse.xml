@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Escolha primeiro a pasta de música</string>
     <string name="browse_initialize_now">Inicializar Agora</string>
     <string name="browse_initialize_sub">Reler todos os arquivos</string>
+    <string name="browse_initialize_warning">Isto apaga todas as classificações e contagens de reprodução.</string>
+    <string name="browse_scan_failed">A última atualização da base de dados parou: não foi possível ler uma pasta. Nada foi alterado.</string>
     <string name="browse_update_sub">Ler arquivos novos e alterados</string>
     <string name="browse_min_stars">Mínimo de Estrelas</string>
     <string name="browse_skip_rated">Pular Faixas Classificadas</string>

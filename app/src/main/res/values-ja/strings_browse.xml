@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">先にミュージックフォルダを選択してください</string>
     <string name="browse_initialize_now">初期化する</string>
     <string name="browse_initialize_sub">すべてのファイルを再読み込み</string>
+    <string name="browse_initialize_warning">すべての評価と再生回数が消去されます。</string>
+    <string name="browse_scan_failed">前回のデータベース更新は中断されました。フォルダを読み込めませんでした。変更はありません。</string>
     <string name="browse_update_sub">新規・変更されたファイルを読み込み</string>
     <string name="browse_min_stars">最小の星数</string>
     <string name="browse_skip_rated">評価済みトラックをスキップ</string>

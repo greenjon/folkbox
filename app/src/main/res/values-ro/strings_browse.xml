@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Alegeți mai întâi dosarul cu muzică</string>
     <string name="browse_initialize_now">Inițializează acum</string>
     <string name="browse_initialize_sub">Citește din nou toate fișierele</string>
+    <string name="browse_initialize_warning">Aceasta șterge toate evaluările și contoarele de redare.</string>
+    <string name="browse_scan_failed">Ultima actualizare a bazei de date s-a oprit: un dosar nu a putut fi citit. Nu s-a modificat nimic.</string>
     <string name="browse_update_sub">Citește fișierele noi și modificate</string>
     <string name="browse_min_stars">Stele minime</string>
     <string name="browse_skip_rated">Sari peste piesele evaluate</string>

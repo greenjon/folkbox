@@ -39,7 +39,7 @@ plugin offers to turn it on. Its menu:
   track count once, keeping the longest); All (each track once, keeping the
   longest play).
 - **Delete playback log** after reading it (recommended, since exports are
-  appended).
+  appended). The log is deleted only after `.scrobbler.log` has been written.
 - **Threshold**: how much of a track must play for it to count as listened.
 - **Minimum elapsed**: plays shorter than this aren't logged.
 - **Track Info**: All, Skip if Missing (drop tracks without tags), or Track

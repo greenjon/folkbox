@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">请先选择音乐文件夹</string>
     <string name="browse_initialize_now">初始化媒体库</string>
     <string name="browse_initialize_sub">重新读取所有文件</string>
+    <string name="browse_initialize_warning">此操作将清除所有评分和播放次数。</string>
+    <string name="browse_scan_failed">上次数据库更新已中止：无法读取某个文件夹。未做任何更改。</string>
     <string name="browse_update_sub">读取新增和已更改的文件</string>
     <string name="browse_min_stars">最低星级</string>
     <string name="browse_skip_rated">跳过已评分曲目</string>

@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Vali kõigepealt muusikakaust</string>
     <string name="browse_initialize_now">Lähtesta kohe</string>
     <string name="browse_initialize_sub">Loe kõik failid uuesti</string>
+    <string name="browse_initialize_warning">See kustutab kõik hinnangud ja esituste arvud.</string>
+    <string name="browse_scan_failed">Viimane andmebaasi uuendamine peatus: kausta ei õnnestunud lugeda. Midagi ei muudetud.</string>
     <string name="browse_update_sub">Loe uued ja muutunud failid</string>
     <string name="browse_min_stars">Tähti vähemalt</string>
     <string name="browse_skip_rated">Jäta hinnatud lood vahele</string>

@@ -30,10 +30,27 @@ Builds:
       - sdkmanager 'cmake;3.31.6'
       - ANDROID_NDK_HOME=$$NDK$$ ../android-native/build_rockbox.sh
     ndk: 29.0.14206865
+  - versionName: 1.7.1
+    versionCode: 16
+    commit: c6367731de1d1f86aaa36f877d4c8e24a923d3a3
+    subdir: app
+    submodules: true
+    sudo:
+      - apt-get update
+      - apt-get install -y make gcc libc6-dev
+    gradle:
+      - yes
+    scandelete:
+      - third_party/rockbox/firmware/drivers/libertas/firmware
+      - third_party/rockbox/apps/plugins/puzzles/fonts.zip
+    build:
+      - sdkmanager 'cmake;3.31.6'
+      - ANDROID_NDK_HOME=$$NDK$$ ../android-native/build_rockbox.sh
+    ndk: 29.0.14206865
 
 AllowedAPKSigningKeys: 5ca143e80a64d427230436eb331187cfbd7e3a1e301c4989238b713a18bbe463
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 1.3.3
-CurrentVersionCode: 10
+CurrentVersion: 1.7.1
+CurrentVersionCode: 16

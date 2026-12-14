@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Escolle primeiro o cartafol de música</string>
     <string name="browse_initialize_now">Inicializar agora</string>
     <string name="browse_initialize_sub">Ler de novo todos os ficheiros</string>
+    <string name="browse_initialize_warning">Isto borra todas as puntuacións e os contadores de reprodución.</string>
+    <string name="browse_scan_failed">A última actualización da base de datos detívose: non se puido ler un cartafol. Non se cambiou nada.</string>
     <string name="browse_update_sub">Ler os ficheiros novos e os modificados</string>
     <string name="browse_min_stars">Estrelas mínimas</string>
     <string name="browse_skip_rated">Saltar as pistas puntuadas</string>

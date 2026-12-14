@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Aukeratu lehenik musika karpeta</string>
     <string name="browse_initialize_now">Hasieratu Orain</string>
     <string name="browse_initialize_sub">Fitxategi guztiak berriro irakurri</string>
+    <string name="browse_initialize_warning">Honek balorazio eta erreprodukzio-kontagailu guztiak ezabatzen ditu.</string>
+    <string name="browse_scan_failed">Datubasearen azken eguneratzea gelditu da: karpeta bat ezin izan da irakurri. Ez da ezer aldatu.</string>
     <string name="browse_update_sub">Fitxategi berriak eta aldatuak irakurri</string>
     <string name="browse_min_stars">Gutxieneko Izarrak</string>
     <string name="browse_skip_rated">Saltatu Baloratutako Pistak</string>

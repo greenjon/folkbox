@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Сначала выберите папку с музыкой</string>
     <string name="browse_initialize_now">Создать сейчас</string>
     <string name="browse_initialize_sub">Перечитать все файлы</string>
+    <string name="browse_initialize_warning">Это удалит все оценки и счётчики воспроизведений.</string>
+    <string name="browse_scan_failed">Последнее обновление базы данных остановлено: не удалось прочитать папку. Ничего не изменено.</string>
     <string name="browse_update_sub">Прочитать новые и изменённые файлы</string>
     <string name="browse_min_stars">Минимум звёзд</string>
     <string name="browse_skip_rated">Пропускать оценённые треки</string>

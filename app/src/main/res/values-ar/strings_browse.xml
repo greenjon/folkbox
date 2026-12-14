@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">اختر مجلد الموسيقى أولًا</string>
     <string name="browse_initialize_now">تهيئة الآن</string>
     <string name="browse_initialize_sub">إعادة قراءة كل الملفات</string>
+    <string name="browse_initialize_warning">هذا يمحو جميع التقييمات وعدد مرات التشغيل.</string>
+    <string name="browse_scan_failed">توقف آخر تحديث لقاعدة البيانات: تعذّرت قراءة مجلد. لم يتغير شيء.</string>
     <string name="browse_update_sub">قراءة الملفات الجديدة والمتغيرة</string>
     <string name="browse_min_stars">الحد الأدنى للنجوم</string>
     <string name="browse_skip_rated">تخطي المقاطع المقيَّمة</string>

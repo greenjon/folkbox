@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Kies eerst de muziekmap</string>
     <string name="browse_initialize_now">Nu initialiseren</string>
     <string name="browse_initialize_sub">Alle bestanden opnieuw lezen</string>
+    <string name="browse_initialize_warning">Dit wist alle beoordelingen en afspeeltellers.</string>
+    <string name="browse_scan_failed">De laatste update van de databank is gestopt: een map kon niet worden gelezen. Er is niets gewijzigd.</string>
     <string name="browse_update_sub">Nieuwe en gewijzigde bestanden lezen</string>
     <string name="browse_min_stars">Minimum aantal sterren</string>
     <string name="browse_skip_rated">Beoordeelde nummers overslaan</string>

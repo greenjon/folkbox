@@ -210,16 +210,26 @@ Files: `plugins/*`, `PluginsUi.kt`, `LrcPlayerScreen.kt`, `ScrobblerScreen.kt`, 
 ### A7. UI shell, themes, accessibility
 
 Files: every file directly in `ui/`, `skin/*` (the Rockbox theme renderer), `MainActivity.kt`, `assets/themes/*`,
-`assets/rockbox/*` (the bundled cabbiev2 theme), launcher resources, and their tests.
+`assets/rockbox/*` (the bundled cabbiev2 theme), launcher resources, and their tests. Also `ui/ThemeFrame.kt`,
+`ui/SkinWps.kt`, `ui/LcdScale.kt`, `ui/ThemeSizes.kt` and `docs/theme-fit-plan.md`.
 
-- All five bundled themes (Cabbie, Ocean, OLED Black, Light, High Contrast) and a custom colour from the colour
-  picker have readable contrast on every changed screen. Check at least the main menu, a list, the playing screen
-  in each layout, the mini-player and a dialog.
+- The five bundled colour themes (Cabbie, Ocean, OLED Black, Light, High Contrast), cabbiev2 as a whole-app theme
+  (each of its five sizes, plus one installed theme from the corpus) in Fill and Pixel Perfect scaling, and a custom
+  colour from the colour picker have readable contrast on every changed screen, in portrait and landscape. Check at
+  least the main menu, a list, the playing screen in each layout, the mini-player and a dialog.
 - TalkBack: every control has a label, and the playing-screen gestures have accessible actions (`A11y.kt`).
-  Icon-only buttons have a `contentDescription`.
-- Font scale at 200%, a small screen (360 dp) and landscape: nothing clips or overlaps. Rotation keeps the current
-  screen and list position (`configChanges` is set, so check nothing depends on recreation).
-- Long lists (thousands of items) scroll smoothly, and the draggable scroll bar maps to the right position.
+  Icon-only buttons have a `contentDescription`. With a whole-app theme: the skin WPS has its merged description
+  and custom actions (`NowPlaying.kt`), themed list lines carry semantics (`themedLine`), and the splash is a live
+  region (`ThemeFrame`).
+- Font scale at 200% with the theme off, a small screen (360 dp) and landscape: nothing clips or overlaps. With a
+  whole-app theme the text is bitmap and ignores the font scale (documented): check touch targets and the Fill
+  scale on 360 dp instead. Rotation keeps the current screen and list position. `configChanges` covers rotation
+  and size only: fontScale, uiMode, locale and density still recreate the activity, so check the screen is kept.
+- Long lists (thousands of items) scroll smoothly, and the draggable scroll bar maps to the right position. With a
+  theme: its own scroll bar (drawn in LCD pixels, `ThemeLists`) and its `%T` touch regions work, including after
+  Home and back to the app, and the skin render loop stops in the background.
+- Theme scaling: Fill and Pixel Perfect at 1x, 2x and fractional scales. Own Theme in Landscape keeps separate
+  settings after rotation. Installing a broken theme package gives a readable report.
 - Haptics follow the setting.
 
 ### A8. Languages, text, speech
@@ -243,12 +253,14 @@ since the baseline.
 
 - The merged release manifest
   (`app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml`) asks for no
-  permission beyond the four in `app/src/main/AndroidManifest.xml`. In particular there is no `INTERNET`: Folkbox
-  makes no network connections, and a dependency that adds one is a **bug**.
-- Each permission is used. `POST_NOTIFICATIONS` is there "for later". Whether to keep it is a **decision**.
+  permission beyond the three in `app/src/main/AndroidManifest.xml` (`FOREGROUND_SERVICE`,
+  `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK`) and the two that dependencies add and are expected:
+  `ACCESS_NETWORK_STATE` (media3) and `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (AndroidX, a signature
+  permission). Anything else is a **bug**. In particular there is no `INTERNET`: Folkbox makes no network
+  connections, and a dependency that adds one is a **bug**.
+- Each permission is used.
 - Exported components: `PlaybackService` is exported for media controllers. Check what a foreign controller can do
   (browse, play, nothing that writes files).
-- `allowBackup="true"` with no backup rules: check that backing up and restoring app data is intended.
 - Every new source file has the GPL-2.0-or-later header. A file that ports or derives from Rockbox names the
   Rockbox files and their copyright holders.
 - Branding: the app name, icon, store text and manual never present Folkbox as Rockbox. Naming Rockbox as the base,
@@ -282,8 +294,9 @@ Files: `README.md`, `docs/*`, `fastlane/metadata/**`.
 
 - Every deviation from Rockbox introduced since the baseline is in `docs/DIFFERENCES.md` (the owner's rule: the
   entry goes in with the change). Walk the commits since the baseline and check each behaviour change against it.
-  Entries for gaps that have since closed are removed.
-- The manual describes the current UI and menus. Its version line ("For Folkbox 1.1") is current, and
+  Entries for gaps that have since closed are removed. `DIFFERENCES.md` doesn't contradict itself (no entry says
+  something another entry or the manual says the opposite of).
+- The manual describes the current UI and menus. Its version line ("For Folkbox 1.7") is current, and
   `menu-tree.md` is regenerated (A3).
 - `README.md`: the feature list, the layout table and the build steps still work as written.
 - Every user-visible commit since the baseline is in the next changelog.

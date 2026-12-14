@@ -56,7 +56,8 @@ folder.
 ### Building the database
 
 To browse by artist, album, genre and so on, Folkbox needs to read your
-tags. Open **Database** from the main menu and tap **Initialize Now**. The
+tags. Open **Database** from the main menu and tap **Initialize Now** (it asks first, since it
+erases ratings and play counts). The
 first scan reads every file. It shows its progress, keeps going if you leave
 the screen, and carries on where it stopped if Folkbox is closed. A library
 of about 5,600 tracks on an SD card takes a few minutes. After that, use

@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Unue elektu la muzikan dosierujon</string>
     <string name="browse_initialize_now">Pravalorizi nun</string>
     <string name="browse_initialize_sub">Relegi ĉiujn dosierojn</string>
+    <string name="browse_initialize_warning">Ĉi tio forigas ĉiujn taksojn kaj ludnombrojn.</string>
+    <string name="browse_scan_failed">La lasta ĝisdatigo de la datumbazo haltis: dosierujo ne legeblis. Nenio ŝanĝiĝis.</string>
     <string name="browse_update_sub">Legi novajn kaj ŝanĝitajn dosierojn</string>
     <string name="browse_min_stars">Minimuma nombro de steloj</string>
     <string name="browse_skip_rated">Preterpasi taksitajn kantojn</string>

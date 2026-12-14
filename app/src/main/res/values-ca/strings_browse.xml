@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Trieu primer la carpeta de música</string>
     <string name="browse_initialize_now">Inicialitza ara</string>
     <string name="browse_initialize_sub">Torna a llegir tots els fitxers</string>
+    <string name="browse_initialize_warning">Això esborra totes les puntuacions i els recomptes de reproduccions.</string>
+    <string name="browse_scan_failed">L\'última actualització de la base de dades s\'ha aturat: no s\'ha pogut llegir una carpeta. No s\'ha canviat res.</string>
     <string name="browse_update_sub">Llegeix els fitxers nous i modificats</string>
     <string name="browse_min_stars">Estrelles mínimes</string>
     <string name="browse_skip_rated">Omet les pistes puntuades</string>

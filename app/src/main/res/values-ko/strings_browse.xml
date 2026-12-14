@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">먼저 음악 폴더를 선택하세요</string>
     <string name="browse_initialize_now">지금 초기화</string>
     <string name="browse_initialize_sub">모든 파일 다시 읽기</string>
+    <string name="browse_initialize_warning">모든 평가와 재생 횟수가 삭제됩니다.</string>
+    <string name="browse_scan_failed">마지막 데이터베이스 업데이트가 중단되었습니다. 폴더를 읽을 수 없었습니다. 변경된 내용은 없습니다.</string>
     <string name="browse_update_sub">새 파일과 변경된 파일 읽기</string>
     <string name="browse_min_stars">최소 별점</string>
     <string name="browse_skip_rated">평가한 트랙 건너뛰기</string>

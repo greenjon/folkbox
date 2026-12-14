@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Hãy chọn thư mục nhạc trước</string>
     <string name="browse_initialize_now">Khởi tạo ngay</string>
     <string name="browse_initialize_sub">Đọc lại mọi tệp</string>
+    <string name="browse_initialize_warning">Thao tác này xóa mọi xếp hạng và số lần phát.</string>
+    <string name="browse_scan_failed">Lần cập nhật cơ sở dữ liệu gần nhất đã dừng: không đọc được một thư mục. Không có gì bị thay đổi.</string>
     <string name="browse_update_sub">Đọc các tệp mới và đã thay đổi</string>
     <string name="browse_min_stars">Số sao tối thiểu</string>
     <string name="browse_skip_rated">Bỏ qua bài đã chấm</string>

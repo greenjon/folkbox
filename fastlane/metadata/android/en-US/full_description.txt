@@ -14,12 +14,14 @@ Folkbox is a derivative work (a fork) of Rockbox. It is not made, endorsed or su
 <li>File browser and a tag database (Artist, Album, Genre, Year…) with play counts and ratings</li>
 <li>Playlists (.m3u/.m3u8), a playlist catalogue, bookmarks, cuesheets and A-B repeat</li>
 <li>Rater layout for rating tracks a tap at a time; minimum-stars filter</li>
+<li>An optional on-screen click wheel</li>
 </ul>
 
 <b>Extras</b>
 <ul>
 <li>Sleep timer, alarm clock, random folder advance, lyrics (.lrc) and a Last.fm scrobbler log file</li>
 <li>Settings saved in a plain config.cfg file</li>
+<li>Rockbox themes (experimental): load a theme's .cfg and Folkbox draws its playing screen, status bar and menus</li>
 <li>Menus in 48 languages; works with TalkBack</li>
 </ul>
 

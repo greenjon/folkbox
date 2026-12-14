@@ -27,7 +27,7 @@ update that adds it ("Check once a day for new versions? Yes / No"), and a setti
 ## Design sketch
 
 - **Source:** a static `version.json` on folkbox.greenjon.com, written by `scripts/release.sh`, e.g.
-  `{"versionCode": 14, "versionName": "1.7.0", "url": "https://github.com/greenjon/folkbox/releases/tag/v1.7.0", "notes": "..."}`.
+  `{"versionCode": 15, "versionName": "1.7.0", "url": "https://github.com/greenjon/folkbox/releases/tag/v1.7.0", "notes": "..."}`.
   Hosting it on our own site means no GitHub API rate limit, it survives a repo rename, and GitHub doesn't see our
   users. Fallback: `https://api.github.com/repos/<owner>/<repo>/releases/latest`.
 - **Compare** `versionCode` (an integer), not version strings.

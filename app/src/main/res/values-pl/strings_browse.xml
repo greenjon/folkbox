@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Najpierw wybierz katalog z muzyką</string>
     <string name="browse_initialize_now">Zainicjuj teraz</string>
     <string name="browse_initialize_sub">Wczytaj ponownie wszystkie pliki</string>
+    <string name="browse_initialize_warning">To usunie wszystkie oceny i liczniki odtworzeń.</string>
+    <string name="browse_scan_failed">Ostatnia aktualizacja biblioteki została zatrzymana: nie udało się odczytać katalogu. Nic nie zostało zmienione.</string>
     <string name="browse_update_sub">Wczytaj nowe i zmienione pliki</string>
     <string name="browse_min_stars">Minimum gwiazdek</string>
     <string name="browse_skip_rated">Pomijaj ocenione utwory</string>

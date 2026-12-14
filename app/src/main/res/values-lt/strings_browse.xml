@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Pirmiausia pasirinkite muzikos aplanką</string>
     <string name="browse_initialize_now">Įkrauti dabar</string>
     <string name="browse_initialize_sub">Iš naujo perskaityti visus failus</string>
+    <string name="browse_initialize_warning">Tai ištrins visus įvertinimus ir grojimų skaičių.</string>
+    <string name="browse_scan_failed">Paskutinis duomenų bazės atnaujinimas sustojo: nepavyko perskaityti aplanko. Niekas nepakeista.</string>
     <string name="browse_update_sub">Skaityti naujus ir pakeistus failus</string>
     <string name="browse_min_stars">Mažiausias žvaigždučių skaičius</string>
     <string name="browse_skip_rated">Praleisti įvertintus takelius</string>

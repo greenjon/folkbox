@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Piliin muna ang folder ng musika</string>
     <string name="browse_initialize_now">I-initialize Ngayon</string>
     <string name="browse_initialize_sub">Basahin muli ang bawat file</string>
+    <string name="browse_initialize_warning">Buburahin nito ang lahat ng rating at bilang ng pagtugtog.</string>
+    <string name="browse_scan_failed">Huminto ang huling pag-update ng database: hindi nabasa ang isang folder. Walang binago.</string>
     <string name="browse_update_sub">Basahin ang mga bago at binagong file</string>
     <string name="browse_min_stars">Pinakamababang Bituin</string>
     <string name="browse_skip_rated">Laktawan ang mga Na-rate na Track</string>

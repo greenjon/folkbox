@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Valitse ensin musiikkikansio</string>
     <string name="browse_initialize_now">Alusta</string>
     <string name="browse_initialize_sub">Lue kaikki tiedostot uudelleen</string>
+    <string name="browse_initialize_warning">Tämä poistaa kaikki arvostelut ja toistokerrat.</string>
+    <string name="browse_scan_failed">Viimeisin tietokannan päivitys keskeytyi: kansiota ei voitu lukea. Mitään ei muutettu.</string>
     <string name="browse_update_sub">Lue uudet ja muuttuneet tiedostot</string>
     <string name="browse_min_stars">Tähtiä vähintään</string>
     <string name="browse_skip_rated">Ohita arvostellut kappaleet</string>

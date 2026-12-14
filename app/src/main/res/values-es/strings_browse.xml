@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Elige primero la carpeta de música</string>
     <string name="browse_initialize_now">Inicializar ahora</string>
     <string name="browse_initialize_sub">Releer todos los archivos</string>
+    <string name="browse_initialize_warning">Esto borra todas las valoraciones y los contadores de reproducciones.</string>
+    <string name="browse_scan_failed">La última actualización de la base de datos se detuvo: no se pudo leer una carpeta. No se cambió nada.</string>
     <string name="browse_update_sub">Leer los archivos nuevos y modificados</string>
     <string name="browse_min_stars">Estrellas mínimas</string>
     <string name="browse_skip_rated">Omitir pistas valoradas</string>

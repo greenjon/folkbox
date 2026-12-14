@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Спершу оберіть теку з музикою</string>
     <string name="browse_initialize_now">Створити зараз</string>
     <string name="browse_initialize_sub">Перечитати всі файли</string>
+    <string name="browse_initialize_warning">Це видалить усі оцінки та лічильники відтворень.</string>
+    <string name="browse_scan_failed">Останнє оновлення бази даних зупинилося: не вдалося прочитати теку. Нічого не змінено.</string>
     <string name="browse_update_sub">Прочитати нові та змінені файли</string>
     <string name="browse_min_stars">Мінімум зірок</string>
     <string name="browse_skip_rated">Пропускати оцінені треки</string>

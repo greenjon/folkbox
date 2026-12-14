@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Vispirms izvēlieties mūzikas mapi</string>
     <string name="browse_initialize_now">Inicializēt tagad</string>
     <string name="browse_initialize_sub">Pārlasīt visus failus</string>
+    <string name="browse_initialize_warning">Tas izdzēsīs visus vērtējumus un atskaņošanas skaitītājus.</string>
+    <string name="browse_scan_failed">Pēdējais datubāzes atjauninājums apstājās: mapi neizdevās nolasīt. Nekas netika mainīts.</string>
     <string name="browse_update_sub">Nolasīt jaunos un mainītos failus</string>
     <string name="browse_min_stars">Minimālais zvaigžņu skaits</string>
     <string name="browse_skip_rated">Izlaist novērtētās dziesmas</string>

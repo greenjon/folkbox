@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Prvo odaberite mapu s glazbom</string>
     <string name="browse_initialize_now">Pokreni sad</string>
     <string name="browse_initialize_sub">Ponovno pročitaj sve datoteke</string>
+    <string name="browse_initialize_warning">Ovo briše sve ocjene i brojače reprodukcija.</string>
+    <string name="browse_scan_failed">Zadnje ažuriranje baze podataka je zaustavljeno: mapa se nije mogla pročitati. Ništa nije promijenjeno.</string>
     <string name="browse_update_sub">Pročitaj nove i promijenjene datoteke</string>
     <string name="browse_min_stars">Najmanje zvjezdica</string>
     <string name="browse_skip_rated">Preskoči ocijenjene pjesme</string>

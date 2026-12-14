@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Önce müzik klasörünü seçin</string>
     <string name="browse_initialize_now">Şimdi Başlat</string>
     <string name="browse_initialize_sub">Tüm dosyaları yeniden oku</string>
+    <string name="browse_initialize_warning">Bu işlem tüm derecelendirmeleri ve çalma sayılarını siler.</string>
+    <string name="browse_scan_failed">Son veritabanı güncellemesi durdu: bir klasör okunamadı. Hiçbir şey değiştirilmedi.</string>
     <string name="browse_update_sub">Yeni ve değişen dosyaları oku</string>
     <string name="browse_min_stars">En Az Yıldız</string>
     <string name="browse_skip_rated">Puanlanmış Parçaları Atla</string>

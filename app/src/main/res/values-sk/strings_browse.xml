@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Najprv vyberte priečinok s hudbou</string>
     <string name="browse_initialize_now">Inicializovať teraz</string>
     <string name="browse_initialize_sub">Znova načítať všetky súbory</string>
+    <string name="browse_initialize_warning">Týmto sa vymažú všetky hodnotenia a počty prehratí.</string>
+    <string name="browse_scan_failed">Posledná aktualizácia databázy sa zastavila: priečinok sa nepodarilo prečítať. Nič sa nezmenilo.</string>
     <string name="browse_update_sub">Načítať nové a zmenené súbory</string>
     <string name="browse_min_stars">Minimum hviezdičiek</string>
     <string name="browse_skip_rated">Preskakovať hodnotené stopy</string>

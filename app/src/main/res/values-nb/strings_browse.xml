@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Velg musikkmappen først</string>
     <string name="browse_initialize_now">Generer nå</string>
     <string name="browse_initialize_sub">Les alle filer på nytt</string>
+    <string name="browse_initialize_warning">Dette sletter alle vurderinger og avspillingstellere.</string>
+    <string name="browse_scan_failed">Siste databaseoppdatering stoppet: en mappe kunne ikke leses. Ingenting er endret.</string>
     <string name="browse_update_sub">Les nye og endrede filer</string>
     <string name="browse_min_stars">Minimum stjerner</string>
     <string name="browse_skip_rated">Hopp over vurderte spor</string>

@@ -118,13 +118,15 @@ again in *General Settings › Database › Select directories to scan*.
 
 *Current Playlist › Save Current Playlist* in the WPS context menu (or the
 catalogue's menu) asks for a name and saves the playlist into the catalogue
-as an `.m3u8` file. Queued tracks aren't saved.
+as an `.m3u8` file. If a playlist with that name exists it asks before
+replacing it. Queued tracks aren't saved.
 
 ### Adding to a saved playlist
 
 *Add to Playlist…* in a track's or folder's context menu adds it to a
 playlist in the catalogue (including its subfolders), or to a new one,
-without touching what's playing.
+without touching what's playing. Adding to an existing playlist appends to
+the file and leaves the rest of it as it was.
 
 ### Playlist files
 
@@ -150,7 +152,7 @@ back to an audiobook or a long mix later.
 - **Use one:** *Recent Bookmarks* in the main menu (with *Maintain a List of
   Recent Bookmarks?* on), *Bookmarks* in a folder's or playlist's context
   menu, or tapping a `.bmark` file. Tap a bookmark to resume it and hold it
-  to delete it.
+  to delete it (it asks first).
 - *Load Last Bookmark* asks whether to resume the last bookmark when you
   play a folder or playlist that has one. Choosing *Play* in a playlist's
   track list checks for a bookmark; tapping a track plays that track.

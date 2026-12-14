@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Először válassza ki a zenemappát</string>
     <string name="browse_initialize_now">Indítás most</string>
     <string name="browse_initialize_sub">Minden fájl újraolvasása</string>
+    <string name="browse_initialize_warning">Ez törli az összes értékelést és lejátszásszámlálót.</string>
+    <string name="browse_scan_failed">Az utolsó adatbázis-frissítés leállt: egy mappát nem sikerült beolvasni. Semmi sem változott.</string>
     <string name="browse_update_sub">Új és módosult fájlok beolvasása</string>
     <string name="browse_min_stars">Minimum csillag</string>
     <string name="browse_skip_rated">Értékelt számok kihagyása</string>

@@ -20,7 +20,10 @@ Folkbox reads every audio file in your music folder. The scan:
 Afterwards, **Update Now** reads only new and changed files and drops
 missing ones. Turn on **Auto Update** to update the database each time
 Folkbox starts. **Initialize Now** starts again from nothing and loses the
-runtime data (below); Update Now keeps it.
+runtime data (below), so it asks for confirmation first; Update Now keeps
+it. If a folder can't be read during a scan (for example the card was
+removed), the scan stops, the old database is kept and the Database screen
+says so.
 
 ## Browsing
 
@@ -38,7 +41,8 @@ The Database menu is Rockbox's:
   track**.
 
 At the top of every list of values are **[All tracks]** (everything in the
-list) and **[Random]** (a random value). Tap a track to play the list it's
+list) and **[Random]** (a random value). Album lists also have **All
+tracks sorted by album**. Tap a track to play the list it's
 in from there. Hold anything for its context menu, including *Playing
 Next…* to add a whole artist or album to the current playlist, and *Show in
 Files*.

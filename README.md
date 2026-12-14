@@ -42,7 +42,8 @@ music plugins Random Folder Advance, LRC Player, Last.fm Logger and Alarm
 Clock. The interface is built for touch: a
 mini-player on every list, gestures on the playing screen, a draggable scroll
 bar, five playing-screen layouts (one of them, Rater, for rating tracks a tap at a time), and Rockbox's theme colours with a colour
-picker and bundled themes. Playback runs in a Media3 session service, so it keeps playing with
+picker and bundled themes. An on-screen click wheel is optional, and Rockbox
+themes (`.cfg`, `.wps`, `.sbs`) can restyle the whole app (experimental). Playback runs in a Media3 session service, so it keeps playing with
 the screen off, shows a media notification, answers
 headset/Bluetooth/lock-screen buttons, handles audio focus and pauses when
 headphones are unplugged.

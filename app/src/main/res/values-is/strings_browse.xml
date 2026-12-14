@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Veldu tónlistarmöppu fyrst</string>
     <string name="browse_initialize_now">Frumstilla núna</string>
     <string name="browse_initialize_sub">Lesa allar skrár aftur</string>
+    <string name="browse_initialize_warning">Þetta eyðir öllu mati og spilunarfjölda.</string>
+    <string name="browse_scan_failed">Síðasta uppfærsla gagnagrunnsins stöðvaðist: ekki tókst að lesa möppu. Engu var breytt.</string>
     <string name="browse_update_sub">Lesa nýjar og breyttar skrár</string>
     <string name="browse_min_stars">Lágmarksstjörnur</string>
     <string name="browse_skip_rated">Sleppa metnum lögum</string>

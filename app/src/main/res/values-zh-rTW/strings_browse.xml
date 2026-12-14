@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">請先選擇音樂資料夾</string>
     <string name="browse_initialize_now">即刻初始化</string>
     <string name="browse_initialize_sub">重新讀取所有檔案</string>
+    <string name="browse_initialize_warning">這會清除所有評分和播放次數。</string>
+    <string name="browse_scan_failed">上次資料庫更新已中止：無法讀取某個資料夾。未做任何變更。</string>
     <string name="browse_update_sub">讀取新增和已變更的檔案</string>
     <string name="browse_min_stars">最低星級</string>
     <string name="browse_skip_rated">略過已評分曲目</string>

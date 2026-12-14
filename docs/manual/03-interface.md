@@ -97,7 +97,8 @@ Other screens follow their Rockbox keys:
   and Right nudge it while held (with Timestretch on they make it slower
   and faster instead), Play switches between percent and semitones, hold
   Select to reset, Select or Menu leaves.
-- **Bookmarks**: hold Menu to delete the bookmark under the cursor.
+- **Bookmarks**: hold Menu to delete the bookmark under the cursor (it asks
+  first).
 - **Playlist viewer**: hold Select on a track for Remove and Move; after
   Move, Select drops the track at the cursor and Left cancels.
 - **Alarm Clock**: the ring and Play change the hours or minutes, Left and
@@ -184,6 +185,9 @@ Hold any track, folder or playlist to open its context menu, Rockbox's
 - **Open With…** hands the file to another Android app.
 - **Set As…** Start Directory or Playlist Directory
 - **Add to Shortcuts**
+
+Pasting a folder onto one with the same name merges the two, as in Rockbox;
+it won't paste a folder into itself.
 
 Not every item appears for every kind of file, as in Rockbox.
 

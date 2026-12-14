@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Scegli prima la cartella della musica</string>
     <string name="browse_initialize_now">Inizializza ora</string>
     <string name="browse_initialize_sub">Rileggi tutti i file</string>
+    <string name="browse_initialize_warning">Questo cancella tutte le valutazioni e i conteggi di riproduzione.</string>
+    <string name="browse_scan_failed">L\'ultimo aggiornamento del database si è interrotto: non è stato possibile leggere una cartella. Non è stato modificato nulla.</string>
     <string name="browse_update_sub">Leggi i file nuovi e modificati</string>
     <string name="browse_min_stars">Stelle minime</string>
     <string name="browse_skip_rated">Salta le tracce valutate</string>

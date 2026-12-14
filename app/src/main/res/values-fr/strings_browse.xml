@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Choisissez d\'abord le dossier de musique</string>
     <string name="browse_initialize_now">Initialiser maintenant</string>
     <string name="browse_initialize_sub">Relire tous les fichiers</string>
+    <string name="browse_initialize_warning">Cela efface toutes les notes et tous les compteurs de lecture.</string>
+    <string name="browse_scan_failed">La dernière mise à jour de la base de données s\'est arrêtée : un dossier n\'a pas pu être lu. Rien n\'a été modifié.</string>
     <string name="browse_update_sub">Lire les fichiers nouveaux et modifiés</string>
     <string name="browse_min_stars">Étoiles minimum</string>
     <string name="browse_skip_rated">Ignorer les pistes notées</string>

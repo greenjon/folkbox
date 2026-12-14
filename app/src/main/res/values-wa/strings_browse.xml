@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Tchoezixhoz d\' abord l\' ridant di musike</string>
     <string name="browse_initialize_now">Inicialijhî asteure</string>
     <string name="browse_initialize_sub">Relî tos les fitchîs</string>
+    <string name="browse_initialize_warning">Çoula efaice tos les notes et les compteus di djouwaedje.</string>
+    <string name="browse_scan_failed">Li dierinne metaedje a djoû del båze di dnêyes s\' a arestêye: on ridant n\' a nén polou esse lét. Rén n\' a stî candjî.</string>
     <string name="browse_update_sub">Lére les nouveas fitchîs et ls candjîs</string>
     <string name="browse_min_stars">Minimom d\' sitoeles</string>
     <string name="browse_skip_rated">Passer les bokets notés</string>

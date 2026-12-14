@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Zuerst Musikordner wählen</string>
     <string name="browse_initialize_now">Neu generieren</string>
     <string name="browse_initialize_sub">Alle Dateien neu einlesen</string>
+    <string name="browse_initialize_warning">Dies löscht alle Bewertungen und Wiedergabezähler.</string>
+    <string name="browse_scan_failed">Die letzte Datenbankaktualisierung wurde abgebrochen: Ein Ordner konnte nicht gelesen werden. Es wurde nichts geändert.</string>
     <string name="browse_update_sub">Neue und geänderte Dateien einlesen</string>
     <string name="browse_min_stars">Mindeststerne</string>
     <string name="browse_skip_rated">Bewertete Titel überspringen</string>

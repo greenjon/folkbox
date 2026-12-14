@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Επιλέξτε πρώτα τον φάκελο μουσικής</string>
     <string name="browse_initialize_now">Εκκίνηση τώρα</string>
     <string name="browse_initialize_sub">Επανανάγνωση όλων των αρχείων</string>
+    <string name="browse_initialize_warning">Αυτό διαγράφει όλες τις βαθμολογίες και τους μετρητές αναπαραγωγής.</string>
+    <string name="browse_scan_failed">Η τελευταία ενημέρωση της βάσης δεδομένων σταμάτησε: δεν ήταν δυνατή η ανάγνωση ενός φακέλου. Δεν άλλαξε τίποτα.</string>
     <string name="browse_update_sub">Ανάγνωση νέων και αλλαγμένων αρχείων</string>
     <string name="browse_min_stars">Ελάχιστα αστέρια</string>
     <string name="browse_skip_rated">Παράλειψη κομματιών με βαθμολογία</string>

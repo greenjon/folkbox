@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Välj musikmapp först</string>
     <string name="browse_initialize_now">Initiera nu</string>
     <string name="browse_initialize_sub">Läs om alla filer</string>
+    <string name="browse_initialize_warning">Detta raderar alla betyg och uppspelningsräknare.</string>
+    <string name="browse_scan_failed">Den senaste databasuppdateringen stoppades: en mapp kunde inte läsas. Inget har ändrats.</string>
     <string name="browse_update_sub">Läs nya och ändrade filer</string>
     <string name="browse_min_stars">Minsta antal stjärnor</string>
     <string name="browse_skip_rated">Hoppa över betygsatta spår</string>

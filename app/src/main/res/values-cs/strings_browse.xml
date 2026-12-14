@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Nejprve vyberte složku s hudbou</string>
     <string name="browse_initialize_now">Inicializovat nyní</string>
     <string name="browse_initialize_sub">Znovu načíst všechny soubory</string>
+    <string name="browse_initialize_warning">Tím se smažou všechna hodnocení a počty přehrání.</string>
+    <string name="browse_scan_failed">Poslední aktualizace databáze se zastavila: složku se nepodařilo přečíst. Nic se nezměnilo.</string>
     <string name="browse_update_sub">Načíst nové a změněné soubory</string>
     <string name="browse_min_stars">Minimum hvězdiček</string>
     <string name="browse_skip_rated">Přeskakovat hodnocené skladby</string>

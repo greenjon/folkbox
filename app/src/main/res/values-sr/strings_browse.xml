@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">Прво изаберите директоријум са музиком</string>
     <string name="browse_initialize_now">Иницијализуј одмах</string>
     <string name="browse_initialize_sub">Поново прочитај све фајлове</string>
+    <string name="browse_initialize_warning">Ово брише све оцене и бројаче пуштања.</string>
+    <string name="browse_scan_failed">Последње ажурирање базе података је заустављено: директоријум се није могао прочитати. Ништа није промењено.</string>
     <string name="browse_update_sub">Прочитај нове и измењене фајлове</string>
     <string name="browse_min_stars">Минимум звездица</string>
     <string name="browse_skip_rated">Прескочи оцењене нумере</string>

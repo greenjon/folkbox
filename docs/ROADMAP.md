@@ -20,13 +20,14 @@
 - ~~Voice (Rockbox's talk support): TalkBack for the screens, Android's
   text-to-speech for announcements~~ (1.3.0).
 - ~~Languages other than English (Rockbox's `.lang` files)~~ (1.3.0).
-- Reviewed translations of Folkbox's own text (1.3.0 has machine drafts).
+- Reviewed translations of Folkbox's own text (1.3.0 has machine drafts; still open).
 - Faster database scans (5,648 tracks scan acceptably for 1.0).
 - More music plugins: metronome, VU meter / oscilloscope / FFT, pitch
   detector, cue_playlist, vbrfix.
 - Home-screen widget and Quick Settings tile (docs/ui-plan.md step 16).
-- Sort the playing queue by artist, album, year or title, keeping the
-  current track (the old Track Rater's Order, as a playlist feature).
+- ~~Sort the playing queue by artist, album, year or title, keeping the
+  current track (the old Track Rater's Order, as a playlist feature)~~
+  (1.2.0).
 
 ## From the 2026-12-13 audit
 

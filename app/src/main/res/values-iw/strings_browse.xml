@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">בחרו תחילה את תיקיית המוזיקה</string>
     <string name="browse_initialize_now">אתחול עכשיו</string>
     <string name="browse_initialize_sub">קריאה מחדש של כל הקבצים</string>
+    <string name="browse_initialize_warning">פעולה זו מוחקת את כל הדירוגים ומוני ההשמעה.</string>
+    <string name="browse_scan_failed">העדכון האחרון של מסד הנתונים נעצר: לא ניתן היה לקרוא תיקייה. דבר לא שונה.</string>
     <string name="browse_update_sub">קריאת קבצים חדשים ושהשתנו</string>
     <string name="browse_min_stars">מינימום כוכבים</string>
     <string name="browse_skip_rated">דילוג על שירים מדורגים</string>

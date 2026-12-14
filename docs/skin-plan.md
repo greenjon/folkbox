@@ -1,6 +1,6 @@
 # Folkbox: Rockbox themes with the click wheel
 
-Status: S1 and S2 done 2026-12-12 (see the notes under each); S3 not started. Goes with `docs/wheel-plan.md`, which comes first and is written to leave
+Status: S1 and S2 done 2026-12-12 (see the notes under each); S3 done (status bar, themed lists, `%Lb`, other screens; whole-app themes shipped in 1.7.0). Goes with `docs/wheel-plan.md`, which comes first and is written to leave
 room for this.
 
 ## Goal

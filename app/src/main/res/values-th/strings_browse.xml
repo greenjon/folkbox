@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">เลือกโฟลเดอร์เพลงก่อน</string>
     <string name="browse_initialize_now">สร้างขึ้นใหม่เดี๋ยวนี้</string>
     <string name="browse_initialize_sub">อ่านทุกไฟล์ใหม่</string>
+    <string name="browse_initialize_warning">การดำเนินการนี้จะลบการให้คะแนนและจำนวนการเล่นทั้งหมด</string>
+    <string name="browse_scan_failed">การอัปเดตฐานข้อมูลครั้งล่าสุดหยุดลง: อ่านโฟลเดอร์ไม่ได้ ไม่มีการเปลี่ยนแปลงใด ๆ</string>
     <string name="browse_update_sub">อ่านไฟล์ใหม่และไฟล์ที่เปลี่ยนแปลง</string>
     <string name="browse_min_stars">ดาวขั้นต่ำ</string>
     <string name="browse_skip_rated">ข้ามเพลงที่ให้คะแนนแล้ว</string>

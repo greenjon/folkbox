@@ -21,6 +21,8 @@
     <string name="browse_choose_folder_first">पहले संगीत फ़ोल्डर चुनें</string>
     <string name="browse_initialize_now">अभी इनिशियलाइज़ करें</string>
     <string name="browse_initialize_sub">हर फ़ाइल दोबारा पढ़ें</string>
+    <string name="browse_initialize_warning">इससे सभी रेटिंग और प्ले काउंट मिट जाएँगे।</string>
+    <string name="browse_scan_failed">डेटाबेस का पिछला अपडेट रुक गया: एक फ़ोल्डर पढ़ा नहीं जा सका। कुछ नहीं बदला गया।</string>
     <string name="browse_update_sub">नई और बदली हुई फ़ाइलें पढ़ें</string>
     <string name="browse_min_stars">न्यूनतम स्टार</string>
     <string name="browse_skip_rated">रेटिंग वाले ट्रैक छोड़ें</string>
