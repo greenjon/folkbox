@@ -124,12 +124,13 @@ object ThemeFiles {
      */
     fun skinFile(files: RbFiles, value: String, ext: String = "wps"): File? {
         if (value.isBlank() || value == "-") return null
-        return files.resolve(if ('/' in value) value else "/.rockbox/wps/$value")
-            .let { if (it.name.endsWith(".$ext")) it else File(it.path + ".$ext") }
+        val path = if ('/' in value) value else "/.rockbox/wps/$value"
+        return files.resolve(if (path.endsWith(".$ext", ignoreCase = true)) path else "$path.$ext")
     }
 
     fun files(ctx: Context) = RbFiles(root(ctx)) { name ->
-        runCatching { ctx.assets.open("$FONT_PACK/$name").use { it.readBytes() } }.getOrNull()
+        ctx.assets.list(FONT_PACK)?.firstOrNull { it.equals(name, ignoreCase = true) }
+            ?.let { found -> ctx.assets.open("$FONT_PACK/$found").use { it.readBytes() } }
     }
 
     private fun stamp(ctx: Context) =
@@ -228,7 +229,7 @@ object ThemeFiles {
                     while (true) {
                         val e = zip.nextEntry ?: break
                         val path = e.name.replace('\\', '/')
-                        val at = path.indexOf(".rockbox/")
+                        val at = path.indexOf(".rockbox/", ignoreCase = true)
                         if (at < 0 || e.isDirectory) continue
                         val rel = path.substring(at + ".rockbox/".length)
                         if (rel.isEmpty() || rel.startsWith(".")) continue
@@ -236,7 +237,9 @@ object ThemeFiles {
                         // Nothing may land outside the folder (a "../" in the zip).
                         if (!out.path.startsWith(canon.path + File.separator)) throw SecurityException("Unsafe path in package: $path")
                         if (written.size >= MAX_FILES) throw IllegalStateException("Package has too many files")
-                        val relCanon = out.path.removePrefix(canon.path + File.separator)
+                        // Into the folders and over the files already there, whatever their case, as on FAT.
+                        val relCanon = files(ctx).find(canon, out.path.removePrefix(canon.path + File.separator))
+                            .relativeTo(canon).path
                         if (relCanon in bundled) { lines += "Skipped $relCanon: Folkbox's own copy is kept."; continue }
                         val staged = File(stage, relCanon)
                         staged.parentFile?.mkdirs()
@@ -254,10 +257,12 @@ object ThemeFiles {
                     }
                 }
             } ?: throw IllegalStateException("Couldn't open the file")
-            for (rel in written) {
-                val out = File(root, rel)
+            // Looked up again as each lands: names within the package can differ only by case too.
+            written.replaceAll { rel ->
+                val out = files(ctx).find(root, rel)
                 out.parentFile?.mkdirs()
                 File(stage, rel).copyTo(out, overwrite = true)
+                out.relativeTo(root).path
             }
         } catch (e: Exception) {
             return Report(name, listOf(e.message ?: e.toString()), emptyList(), true)
@@ -268,7 +273,7 @@ object ThemeFiles {
 
         File(root, PACKAGES).mkdirs()
         val listing = File(File(root, PACKAGES), name)
-        FileOps.writeFileAtomic(listing, written.joinToString("\n"))
+        FileOps.writeFileAtomic(listing, written.distinct().joinToString("\n"))
         // Check each skin, and each theme's skin.
         val cfgs = written.filter { it.startsWith("themes/") && it.endsWith(".cfg") }
         fun setting(cfg: String, key: String) = File(root, cfg).readLines().map { it.trim() }

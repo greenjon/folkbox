@@ -403,7 +403,9 @@ class SkinRenderer(
         return update
     }
 
-    private fun branch(c: Node, i: Int): Node? = c.children.getOrNull(i)?.firstOrNull()
+    // %?ft with nothing to read is a comment to Rockbox: neither branch shows.
+    private fun branch(c: Node, i: Int): Node? =
+        if (c.tag == "ft" && skin.data[c] == null) null else c.children.getOrNull(i)?.firstOrNull()
 
     /** evaluate_conditional(). */
     private fun evaluate(c: Node): Int {

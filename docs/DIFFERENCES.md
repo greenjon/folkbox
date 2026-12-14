@@ -543,6 +543,9 @@ Anything new goes here in the same change that introduces it.
   files another package also brought stay. The same menu's *Screen Size*
   sets the screen a theme is drawn for, where Folkbox's guess is wrong
   (Rockbox needs none: a theme is drawn on the player's own screen).
+- **Theme preference files.** A skin reads them (`%ft`) as in Rockbox, but
+  they're in the app's own storage, where you can't edit them: a theme shows
+  its author's choices.
 - **Bundled cabbiev2.** cabbiev2 comes in nine sizes: 240×320, 320×240,
   240×400, 320×480, 360×400, 360×640, 400×240, 480×272 and 480×800, the
   ones that best fill a phone in one of its layouts (portrait or

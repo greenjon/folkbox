@@ -48,7 +48,8 @@ class CorpusSurveyTest {
         val pack = File("build/generated/fontAssets/rbfonts")
         val report = StringBuilder()
         for (theme in dir.listFiles { f -> File(f, ".rockbox").isDirectory }.orEmpty().sortedBy { it.name }) {
-            val files = RbFiles(File(theme, ".rockbox")) { File(pack, it).takeIf { f -> f.isFile }?.readBytes() }
+            val files = RbFiles(File(theme, ".rockbox")) { name ->
+                pack.listFiles()?.firstOrNull { it.name.equals(name, ignoreCase = true) }?.readBytes() }
             for (cfg in File(files.root, "themes").listFiles { f -> f.name.endsWith(".cfg") }.orEmpty().sortedBy { it.name }) {
                 val kv = cfg.readLines().map { it.trim() }.filter { !it.startsWith("#") && ':' in it }
                     .associate { it.substringBefore(':').trim() to it.substringAfter(':').trim() }

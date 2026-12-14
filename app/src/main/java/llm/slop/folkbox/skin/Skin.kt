@@ -146,16 +146,21 @@ class RbFiles(val root: File, private val fontPack: ((String) -> ByteArray?)? = 
     /** A path as a theme writes it ("/.rockbox/wps/x.wps") to the file. */
     fun resolve(path: String): File {
         val p = path.trim()
-        return when {
-            p.startsWith("/.rockbox/") -> File(root, p.removePrefix("/.rockbox/"))
-            p.startsWith("/") -> File(root, p.removePrefix("/"))
-            else -> File(root, p)
-        }
+        return find(root, if (p.startsWith("/.rockbox/", ignoreCase = true)) p.substring("/.rockbox/".length) else p)
+    }
+
+    /**
+     * [path] under [dir], whatever the case of its names: themes are written for Rockbox's FAT
+     * disks, and Android's storage tells "BG.bmp" from "bg.bmp". A name that isn't there stays as written.
+     */
+    fun find(dir: File, path: String): File = path.split('/').filter { it.isNotEmpty() }.fold(dir) { d, name ->
+        File(d, name).takeIf { it.exists() }
+            ?: File(d, d.list()?.firstOrNull { it.equals(name, ignoreCase = true) } ?: name)
     }
 
     fun font(name: String): RbFont? {
         val n = name.trim().substringAfterLast('/').let { if (it.endsWith(".fnt")) it else "$it.fnt" }
-        val bytes = File(root, "fonts/$n").takeIf { it.isFile }?.readBytes() ?: fontPack?.invoke(n)
+        val bytes = find(root, "fonts/$n").takeIf { it.isFile }?.readBytes() ?: fontPack?.invoke(n)
         return bytes?.let { RbFont.read(it) }
     }
 }
@@ -182,6 +187,12 @@ object SkinLoader {
     const val SYSFONT = "08-Schumacher-Clean"
 
 
+    /** A phone has no radio and Folkbox doesn't record: these are Rockbox's on a player without them. */
+    val NO_HARDWARE = setOf(
+        "tp", "tt", "tm", "ts", "ta", "tb", "tf", "tr", "tl", "th", "Ti", "Tn", "Tf", "Tc", "tx", "ty", "tz",
+        "Rp", "Rr", "Rf", "Re", "Rb", "Rm", "Rs", "Rn", "Rh", "RS", "RP", "Rc", "Rt", "Rw", "Ri", "Rg",
+    )
+
     /** Tags whose meaning Folkbox carries; any other draws nothing (and install lists it). */
     val SUPPORTED = setOf(
         "ac", "al", "aL", "ar", "aR", "ax", "if", "and", "or",
@@ -195,9 +206,8 @@ object SkinLoader {
         "V", "Vl", "Vi", "Vd", "Vf", "Vb", "Vs", "Vg", "Fl", "Cl", "Cd", "C", "xf", "rg", "vs", "vg", "vl",
         "pn", "pL", "pR", "pm", "Vp", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi", "Lb", "LT", "LI", "LN", "Lc", "LR", "LC",
         "QT", "Qt", "QR", "Qr", "QB", "Qb", "QL", "Ql",
-        // A phone has no radio and Folkbox doesn't record: these are Rockbox's on a player without them.
-        "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz",
-    )
+        "ft",
+    ) + NO_HARDWARE
 
     private val SIZE_IN_NAME = Regex("""\.(\d+)x(\d+)x\d+""")
 
@@ -415,6 +425,8 @@ object SkinLoader {
                     if (s == null || e == null) throw SkinError(n.line, "Invalid colour in %Vg")
                     data[n] = Gradient(s, e, p.getOrNull(2)?.let { parseColour(it.str) } ?: cur.baseFg)
                 }
+                // Read once, as the skin loads; nothing there leaves no data.
+                "ft" -> fileText(files, p)?.let { data[n] = if (n.type == Node.CONDITIONAL) it.first.take(1) else it.second }
                 "Sx" -> data[n] = englishToText(p[0].str ?: "") ?: (p[0].str ?: "")
                 "if" -> data[n] = LogicalIf(p[0].code!!.first(), p[1].str ?: "", p[2], p.getOrNull(3)?.num)
                 "T" -> {
@@ -443,7 +455,10 @@ object SkinLoader {
                     }
                     // An action Folkbox hasn't (the radio's) leaves the region doing nothing, where Rockbox
                     // refuses the skin: themes for players without a touchscreen carry them unused.
-                    if (action !in TOUCH_ACTIONS) { unsupported += n.line to "T:$action"; action = "none" }
+                    if (action !in TOUCH_ACTIONS) {
+                        if (action !in RADIO_ACTIONS) unsupported += n.line to "T:$action"
+                        action = "none"
+                    }
                     var setting: String? = null; var value: String? = null
                     if (action.startsWith("setting_")) {
                         setting = p.getOrNull(q++)?.str ?: throw SkinError(n.line, "Touch region needs a setting")
@@ -467,7 +482,7 @@ object SkinLoader {
                     Node.TAG -> tag(n)
                     Node.CONDITIONAL -> {
                         if (n.tag != null && n.tag !in SUPPORTED) unsupported += n.line to n.tag
-                        if (n.tag == "if") tag(n)
+                        if (n.tag == "if" || n.tag == "ft") tag(n)
                     }
                 }
                 for (q in n.params) q.code?.let { visit(it) }
@@ -498,6 +513,31 @@ object SkinLoader {
         val ui = viewports.filter { it.neverVisible }.associateBy { it.label ?: Skin.UI_DEFAULT }
         return Skin(lw, lh, viewports, images, backdrop, art, touch, data, unsupported, uiFont, sysFont, ui, sbOnWps, hasTitle, drawsQuickScreen, usesPeaks)
     }
+
+    /**
+     * parse_filetext(): the line of a file under /.rockbox that %ft(file[,line or start of line]) names,
+     * whole and without what was searched for. Null where Rockbox drops the tag: no file, no such line.
+     */
+    private fun fileText(files: RbFiles, p: List<Param>): Pair<String, String>? {
+        val f = files.find(files.root, p[0].str?.trimStart('/') ?: return null)
+        // Themes are strangers' files: nothing outside the folder is read.
+        if (!f.isFile || !f.canonicalPath.startsWith(files.root.canonicalPath + File.separator)) return null
+        val search = p.getOrNull(1)?.str
+        val number = if (search == null) p.getOrNull(1)?.num ?: 0 else 0
+        if (number !in 0..FT_LAST_LINE) return null
+        val line = f.bufferedReader().useLines { lines ->
+            val first = lines.take(FT_LAST_LINE + 1)
+            if (search == null) first.elementAtOrNull(number)
+            else first.map { it.removePrefix("\uFEFF") }.firstOrNull { it.startsWith(search, ignoreCase = true) }
+        }?.removePrefix("\uFEFF")?.take(FT_LINE_CHARS) ?: return null
+        return line to line.drop(search?.length ?: 0)
+    }
+
+    private const val FT_LAST_LINE = 0x3FF
+    private const val FT_LINE_CHARS = 259
+
+    // The radio's, which Rockbox only knows on a player with one.
+    private val RADIO_ACTIONS = setOf("mode", "record", "presets")
 
     val TOUCH_ACTIONS = setOf("none", "lock", "prev", "next", "hotkey", "select", "menu", "cancel", "contextmenu",
         "quickscreen", "resumeplayback", "voldown", "volup", "mute", "setting_inc", "setting_dec", "setting_set",
@@ -535,7 +575,7 @@ object SkinLoader {
 
     /** An image a skin names: a path, or a name in the folder named after the skin. */
     private fun bmpFile(skin: File, files: RbFiles, name: String) =
-        if (name.startsWith("/")) files.resolve(name) else File(File(skin.parentFile, skin.name.substringBeforeLast('.')), name)
+        if (name.startsWith("/")) files.resolve(name) else files.find(skin.parentFile!!, "${skin.name.substringBeforeLast('.')}/$name")
 
     private fun backdropName(vps: List<Node>): String? {
         var name: String? = null

@@ -1,0 +1,9 @@
+%V(0,0,-,-,-)
+%ft(themes/t.preferences,art: )
+%ft(themes/t.preferences,1)
+%?ft(themes/t.preferences,ART:)<yes|no>
+%?ft(themes/t.preferences,nothing:)<yes|no>
+%?if(%ft(themes/t.preferences,art: ),=,on)<yes|no>
+%ft(../outside.txt)
+%ft(themes/none.preferences)
+%?ta<radio|none>%?Rf<rec|none>

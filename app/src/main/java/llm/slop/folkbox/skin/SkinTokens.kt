@@ -168,13 +168,13 @@ class SkinTokens(
                     (out.takeWhile { it.isDigit() }.toIntOrNull() ?: 0) + 1 else -1
                 return TokenValue(out, iv)
             }
-            "Sx" -> return TokenValue(skin.data[n] as? String, -1)
+            "Sx", "ft" -> return TokenValue(skin.data[n] as? String, -1)
             "Sr" -> return TokenValue(if (rtl) "r" else null, -1)
             "St" -> return settingValue(n.params.firstOrNull()?.str ?: "", limit) ?: TokenValue(null, -1)
             "pe" -> return num(s.count.toString(), s.count, limit)
             "pp" -> (s.position + offset).let { return num(it.toString(), it, limit) }
             "pn" -> return TokenValue(s.playlistName, -1)
-            "tp", "Rp", "tt", "tm", "ts", "tf", "tr", "Ti", "Tn", "ty", "tz" -> return TokenValue(null, -1)
+            in SkinLoader.NO_HARDWARE -> return TokenValue(null, -1)
             "ps" -> return TokenValue(if (s.shuffle) "s" else null, -1)
             "pv" -> {
                 val v = s.volume
