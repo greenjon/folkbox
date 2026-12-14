@@ -46,6 +46,10 @@ object PowerMgmt {
     private var context: Context? = null
     private var sleepEndMs = 0L
     private var lastEventMs = SystemClock.elapsedRealtime()
+    /** Minutes the timer was last set to (Rockbox sleeptimer_duration), for "Key Press Restarts Sleep Timer". */
+    private var lastSleepMinutes = 0
+    /** "Boot" happened in this process (the service comes and goes, the process is Rockbox's boot). */
+    private var booted = false
 
     private fun setting(cfg: String) = context?.let { SettingsStore.get(it).int(cfg) } ?: 0
 
@@ -55,7 +59,10 @@ object PowerMgmt {
         target = t
         lastEventMs = SystemClock.elapsedRealtime()
         // "Start Sleep Timer on Boot" (settings.c settings_apply).
-        if (setting("sleeptimer on startup") != 0) setSleepTimer(setting("sleeptimer duration"))
+        if (!booted) {
+            booted = true
+            if (setting("sleeptimer on startup") != 0) setSleepTimer(setting("sleeptimer duration"))
+        }
         handler.removeCallbacks(tick)
         handler.postDelayed(tick, TICK_MS)
     }
@@ -69,6 +76,7 @@ object PowerMgmt {
 
     /** Rockbox set_sleeptimer_duration(): 0 cancels. */
     fun setSleepTimer(minutes: Int) {
+        if (minutes > 0) lastSleepMinutes = minutes
         sleepEndMs = if (minutes > 0) SystemClock.elapsedRealtime() + minutes * 60_000L else 0L
     }
 
@@ -94,7 +102,7 @@ object PowerMgmt {
     fun userActivity() {
         lastEventMs = SystemClock.elapsedRealtime()
         if (sleepEndMs != 0L && setting("keypress restarts sleeptimer") != 0) {
-            setSleepTimer(setting("sleeptimer duration"))
+            setSleepTimer(lastSleepMinutes.takeIf { it > 0 } ?: setting("sleeptimer duration"))
         }
     }
 
@@ -112,11 +120,13 @@ object PowerMgmt {
             val timeoutMs = setting("idle poweroff") * 60_000L
             if (timeoutMs > 0 && !t.isPlaying && now - lastEventMs > timeoutMs) {
                 t.powerOff()
+                lastEventMs = now // once; the service may stay up while the app's screen is open
+                handler.postDelayed(this, TICK_MS)
                 return
             }
             if (sleepEndMs != 0L && now >= sleepEndMs) {
                 sleepEndMs = 0L
-                if (charging) t.sleepPause() else { t.powerOff(); return }
+                if (charging) t.sleepPause() else t.powerOff()
             }
             handler.postDelayed(this, TICK_MS)
         }

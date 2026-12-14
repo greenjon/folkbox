@@ -16,6 +16,12 @@
  *     -F MS                    start a fade-out (Fade on Stop/Pause) after MS
  *     -M MS                    after MS of output, skip to the next file
  *                              manually (like pressing Next)
+ *     -P MS:SEEK               pause the output at MS (the output thread stops
+ *                              reading, as a paused AAudio stream does), seek
+ *                              to SEEK ms, and report where playback is
+ *                              0.5 s later (SEEK if the seek was acted on)
+ *     -H                       store a stop before the first file starts
+ *                              (it must produce no audio)
  *     -X M:ID:IL:OD:OL:MIX     crossfade: mode (0-5), fade-in delay/duration,
  *                              fade-out delay/duration (s), mix (0/1)
  *
@@ -42,6 +48,8 @@ static long start_ms = 0;
 static long fade_at_ms = -1;
 static long skip_at_ms = -1;
 static volatile bool skipped;
+static bool stop_first;
+static long pause_at_ms = -1, pause_seek_ms;
 
 static void put_le32(uint8_t *p, uint32_t v)
 { p[0] = v; p[1] = v >> 8; p[2] = v >> 16; p[3] = v >> 24; }
@@ -85,6 +93,15 @@ static void *output_thread(void *arg)
             sb_stop();
             skip_at_ms = -1;
         }
+        if (pause_at_ms >= 0 && frames_out >= (uint32_t)(pause_at_ms * (long)sb_output_rate() / 1000)) {
+            pause_at_ms = -1;
+            usleep(300000); /* the decoder fills the buffer and parks */
+            sb_seek_ms(pause_seek_ms);
+            usleep(500000);
+            fprintf(stderr, "paused at %lu ms, seek to %ld ms: heard position %ld ms\n",
+                    (unsigned long)(frames_out * 1000ull / sb_output_rate()),
+                    pause_seek_ms, sb_elapsed_ms());
+        }
         sb_output_process(buf, n);
         fwrite(buf, 4, n, out);  /* host is little-endian */
         frames_out += n;
@@ -113,7 +130,7 @@ int main(int argc, char **argv)
         }
         return 0;
     }
-    while ((opt = getopt(argc, argv, "e:p:x:t:r:v:s:o:F:X:M:")) != -1) {
+    while ((opt = getopt(argc, argv, "e:p:x:t:r:v:s:o:F:X:M:P:H")) != -1) {
         switch (opt) {
         case 'e': {
             int b, ty, hz, q, g;
@@ -137,6 +154,10 @@ int main(int argc, char **argv)
             break;
         }
         case 's': start_ms = atol(optarg); break;
+        case 'P':
+            if (sscanf(optarg, "%ld:%ld", &pause_at_ms, &pause_seek_ms) != 2) return 2;
+            break;
+        case 'H': stop_first = true; break;
         case 'F': fade_at_ms = atol(optarg); break;
         case 'M': skip_at_ms = atol(optarg); break;
         case 'X': {
@@ -171,6 +192,10 @@ int main(int argc, char **argv)
     for (int i = optind; i < argc - 1 && ret == 0; i++) {
         /* Each file follows the last as an automatic track change, unless -M
          * cut the previous one short (then it's a manual skip). */
+        if (stop_first && i == optind)
+            sb_stop();
+        else
+            sb_engine_clear_command();
         ret = sb_play_file(argv[i], i == optind ? start_ms : 0, i - optind + 1, !manual, &info);
         manual = skipped;
         skipped = false;

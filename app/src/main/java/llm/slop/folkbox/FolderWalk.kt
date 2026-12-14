@@ -36,10 +36,12 @@ object FolderWalk {
     ): Pair<Doc, List<MediaItem>>? {
         // Every folder, depth first in browser order, with its own tracks.
         val folders = mutableListOf<Pair<Doc, List<Doc>>>()
+        // Previous: Rockbox get_next_dir(-1) reverses the sort order and searches
+        // forwards, so the walk lists the children backwards.
         suspend fun walk(dir: Doc) {
             val children = MusicTree.list(ctx, tree, dir.id)
             folders += dir to children.filter { it.isTrack }
-            for (c in children) if (c.isDir) walk(c)
+            for (c in orderChildren(children, direction)) if (c.isDir) walk(c)
         }
         walk(Doc(MusicTree.rootId(tree), "/", true))
 
@@ -59,10 +61,17 @@ object FolderWalk {
             if (at < 0) return null
             // Search onwards (wrapping) for a folder that has tracks.
             val n = folders.size
-            (1 until n).map { folders[((at + direction * it) % n + n) % n] }
-                .firstOrNull { it.second.isNotEmpty() } ?: return null
+            nextWithMusic(at, n) { folders[it].second.isNotEmpty() }?.let { folders[it] } ?: return null
         }
         val (dir, files) = pick
         return dir to files.map { MusicTree.item(tree, it, dir) }
     }
+
+    /** Children in the order the walk visits them: backwards for Previous. */
+    fun <T> orderChildren(children: List<T>, direction: Int): List<T> =
+        if (direction < 0) children.asReversed() else children
+
+    /** The first folder after [at] in the (wrapping) walk order that has music. */
+    fun nextWithMusic(at: Int, n: Int, hasMusic: (Int) -> Boolean): Int? =
+        (1 until n).map { (at + it) % n }.firstOrNull(hasMusic)
 }

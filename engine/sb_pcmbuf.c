@@ -284,6 +284,11 @@ bool sb_pcmbuf_write(const int16_t *pcm, int frames, int serial, long elapsed_ms
         }
         int64_t target = fill_target();
         if (wpos - rpos >= target) {
+            /* A seek or stop is waiting for the codec to notice it; it
+             * can't while we sit here (the output may be paused), and the
+             * rest of this block is discarded by it anyway. */
+            if (sb_engine_command_pending())
+                break;
             pthread_cond_wait(&space_cv, &lock);
             continue;
         }
@@ -330,6 +335,25 @@ void sb_pcmbuf_flush(int serial, long elapsed_ms)
     play_elapsed = elapsed_ms;
     pthread_cond_broadcast(&space_cv);
     pthread_mutex_unlock(&lock);
+}
+
+void sb_pcmbuf_kick(void)
+{
+    /* Lock and unlock so a writer between its check and its wait sees the
+     * command (stored before this call) or gets the broadcast. */
+    pthread_mutex_lock(&lock);
+    pthread_cond_broadcast(&space_cv);
+    pthread_mutex_unlock(&lock);
+}
+
+bool sb_pcmbuf_revive(void)
+{
+    pthread_mutex_lock(&lock);
+    bool ok = eos && !aborted && wpos - rpos > 0;
+    if (ok)
+        eos = false;
+    pthread_mutex_unlock(&lock);
+    return ok;
 }
 
 void sb_pcmbuf_end_of_stream(void)

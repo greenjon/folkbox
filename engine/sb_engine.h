@@ -91,6 +91,11 @@ int sb_read_embedded_cue(int fd, const char *name, struct sb_embedded_cue *out);
 /* These may be called from any thread while a file plays. */
 void sb_stop(void);
 void sb_seek_ms(long ms);
+/* Drop a stop or seek nobody read; call when a new decode starts, before the
+ * next command can arrive (sb_play_fd no longer clears them itself). */
+void sb_engine_clear_command(void);
+/* A seek was posted and no codec has read it (the decode ended first). */
+bool sb_engine_seek_pending(long *ms);
 /* What the listener hears now (not what's being decoded). */
 long sb_elapsed_ms(void);
 int sb_playing_serial(void);

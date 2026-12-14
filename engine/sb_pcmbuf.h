@@ -27,6 +27,14 @@ bool sb_pcmbuf_write(const int16_t *pcm, int frames, int serial, long elapsed_ms
 /* Seek: drop what's queued. */
 void sb_pcmbuf_flush(int serial, long elapsed_ms);
 void sb_pcmbuf_end_of_stream(void);
+/* The engine has a command (seek/stop) pending: wake a writer waiting for
+ * space so the codec gets to read it. Needs sb_engine_command_pending(). */
+void sb_pcmbuf_kick(void);
+/* After end_of_stream, if unplayed audio is left: take the end back so a new
+ * decode can follow it. False if the output has already finished. */
+bool sb_pcmbuf_revive(void);
+/* Provided by the engine: a codec command has been stored and not yet read. */
+bool sb_engine_command_pending(void);
 
 /* Output side. Returns frames read, 0 on timeout, -1 when finished/aborted. */
 int sb_pcmbuf_read(int16_t *dst, int max_frames, int timeout_ms);

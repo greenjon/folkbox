@@ -123,9 +123,14 @@ int sb_rb_open(const char *path, int flags, ...)
 }
 
 /* Rockbox set_codepage(): the "Default Codepage" for tags without an encoding. */
+/* Rockbox's unicode.c locks nothing (its cp_lock_* are empty here), so every
+ * use of its tables is serialised by metadata_lock (below). */
+static pthread_mutex_t metadata_lock = PTHREAD_MUTEX_INITIALIZER;
 void sb_set_codepage(int cp)
 {
+    pthread_mutex_lock(&metadata_lock);
     set_codepage(cp);
+    pthread_mutex_unlock(&metadata_lock);
 }
 
 off_t ffilesize(int fd)
@@ -578,7 +583,6 @@ static void copy_str(char *dst, size_t n, const char *src)
 }
 
 /* get_metadata() isn't known to be reentrant; one parse at a time. */
-static pthread_mutex_t metadata_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static bool read_metadata(struct mp3entry *id3, int fd, const char *name)
 {
@@ -667,6 +671,8 @@ int sb_read_embedded_cue(int fd, const char *name, struct sb_embedded_cue *out)
             out->size = id3.embedded_cuesheet.size;
             out->encoding = enc;
             if (enc >= CHAR_ENC_MP4_CHPL) {
+                /* Chapter titles go through the codepage tables too. */
+                pthread_mutex_lock(&metadata_lock);
                 lseek(fd, id3.embedded_cuesheet.pos, SEEK_SET);
                 if (enc == CHAR_ENC_ID3V23_CHAP || enc == CHAR_ENC_ID3V24_CHAP)
                     id3_read_chapters(fd, out->size, enc == CHAR_ENC_ID3V24_CHAP,
@@ -674,6 +680,7 @@ int sb_read_embedded_cue(int fd, const char *name, struct sb_embedded_cue *out)
                 else
                     mp4_read_chapters(fd, out->size, enc == CHAR_ENC_MP4_CHPL,
                                       add_chapter, out);
+                pthread_mutex_unlock(&metadata_lock);
                 /* One chapter gives nothing to skip between. */
                 out->kind = out->count > 1 ? 2 : 0;
             } else {
@@ -713,15 +720,22 @@ int sb_play_fd(int fd, const char *name, long start_ms, int serial,
     input_fd = fd;
     cur_serial = serial;
     halted = false;
-    initial_seek = start_ms > 0;
-    atomic_store(&codec_action, CODEC_ACTION_NULL);
+    initial_seek = false;
+    /* The caller cleared any command left from before when it took this job
+     * (under its lock), so a stop or seek that arrived since is kept. */
     atomic_store(&elapsed_ms, 0);
     /* Join to what's queued: gapless, crossfade, or a clean cut. */
     sb_pcmbuf_begin_track(serial, auto_skip, start_ms > 0 ? start_ms : 0);
     if (start_ms > 0) {
-        /* The codec sees this on its first get_command, before decoding. */
-        atomic_store(&codec_action_param, start_ms);
-        atomic_store(&codec_action, CODEC_ACTION_SEEK_TIME);
+        /* The codec sees this on its first get_command, before decoding;
+         * a command that already arrived (a stop) wins. */
+        long none = CODEC_ACTION_NULL;
+        if (atomic_load(&codec_action) == CODEC_ACTION_NULL) {
+            atomic_store(&codec_action_param, start_ms);
+            if (atomic_compare_exchange_strong(&codec_action, &none,
+                                               CODEC_ACTION_SEEK_TIME))
+                initial_seek = true;
+        }
         atomic_store(&elapsed_ms, start_ms);
     }
 
@@ -784,15 +798,35 @@ int sb_play_file(const char *path, long start_ms, int serial, bool auto_skip,
     return ret;
 }
 
+bool sb_engine_command_pending(void)
+{
+    return atomic_load(&codec_action) != CODEC_ACTION_NULL;
+}
+
+void sb_engine_clear_command(void)
+{
+    atomic_store(&codec_action, CODEC_ACTION_NULL);
+}
+
 void sb_stop(void)
 {
     atomic_store(&codec_action, CODEC_ACTION_HALT);
+    sb_pcmbuf_kick();
 }
 
 void sb_seek_ms(long ms)
 {
     atomic_store(&codec_action_param, ms);
     atomic_store(&codec_action, CODEC_ACTION_SEEK_TIME);
+    sb_pcmbuf_kick();
+}
+
+bool sb_engine_seek_pending(long *ms)
+{
+    if (atomic_load(&codec_action) != CODEC_ACTION_SEEK_TIME)
+        return false;
+    *ms = atomic_load(&codec_action_param);
+    return true;
 }
 
 long sb_elapsed_ms(void)

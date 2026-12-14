@@ -142,7 +142,7 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
                             translationY = if (lifted) dragDy else 0f
                             alpha = if (dx < 0) (1f + dx / size.width).coerceIn(0.3f, 1f) else 1f
                         }
-                        .pointerInput(i, version) {
+                        .pointerInput(i, version, controller) {
                             detectHorizontalDragGestures(
                                 onDragEnd = {
                                     if (dx < -size.width * 0.35f && controller != null && moving == null) {
@@ -189,7 +189,7 @@ fun PlaylistScreen(controller: MediaController?, nav: Nav) {
                     Box(
                         Modifier.align(Alignment.CenterEnd).width(52.dp).fillMaxHeight()
                             .clearAndSetSemantics {}
-                            .pointerInput(i, version) {
+                            .pointerInput(i, version, controller) {
                                 detectDragGestures(
                                     onDragStart = { dragFrom = i; dragDy = 0f; haptics.press() },
                                     onDragEnd = {

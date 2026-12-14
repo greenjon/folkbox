@@ -100,6 +100,13 @@ Anything new goes here in the same change that introduces it.
   written to `.cfg` files but don't change anything yet.
 - **`.cfg` header.** Saved files say they were created by Folkbox, and give
   the Rockbox revision the settings were taken from.
+- **`.cfg` values.** Numbers are clamped to each setting's range and unknown
+  choice names are ignored, as in Rockbox. Folkbox also clamps sound
+  settings, which Rockbox doesn't, and leaves a setting alone when its
+  number can't be read (Rockbox stores 0). Picking a Rockbox theme from
+  Theme Settings resets the theme settings first, as Rockbox does for files
+  in its themes folder; a theme `.cfg` opened with Browse .cfg Files is
+  loaded on top of the current settings.
 
 - **File View.** Sorting, Show Files, Show Filename Extensions, Show Path,
   Follow Playlist and Always Remember Last Folder work as in Rockbox.
@@ -127,7 +134,8 @@ Anything new goes here in the same change that introduces it.
   touch screen has none for it. In Folkbox, with Repeat set to A-B, a row of
   A, B and A-B ✕ (clear) buttons appears above the controls. The markers are
   drawn on the progress bar as Rockbox does. The B marker is checked every
-  50 ms against Rockbox's 200 ms window.
+  50 ms against Rockbox's 200 ms window. Previous on the first track beeps
+  instead of replaying it.
 - **Party Mode.** Rockbox's playing screen also refuses Play while paused.
   Folkbox lets a paused player resume, and locks pause, stop, seek and skip
   only while music plays. Playing from the database or a playlist file
@@ -141,6 +149,8 @@ Anything new goes here in the same change that introduces it.
   the Random Folder Advance plugin, as in Rockbox; without it, it moves to
   the next folder. A "folder playlist"
   means every track came from the same folder (Rockbox's `dirplay` flag).
+  Next folder wraps round the whole music folder, so it can reach folders
+  Rockbox's search never visits.
 - **FF/RW.** The acceleration follows Rockbox's `ffwd_rew()`, but steps
   repeat every 150 ms of holding (the UI's rate), not at Rockbox's button
   repeat rate.
@@ -185,6 +195,9 @@ Anything new goes here in the same change that introduces it.
   Folkbox does what the clean shutdown does to playback: stop (with the stop
   fade), save the resume point and end the playback service, which removes
   the notification. The app's screen, if open, stays.
+- **Boot.** What Rockbox does at boot (the "Started" line in the playback
+  log, Start Sleep Timer on Boot) happens once each time the app's process
+  starts.
 - **On the charger.** Rockbox checks for USB and the charger. Folkbox asks
   Android whether the phone is charging (USB charging counts).
 - **Key presses.** For the sleep timer and Idle Poweroff, any player command
@@ -403,7 +416,9 @@ Anything new goes here in the same change that introduces it.
   separate lastfm_scrobbler_viewer plugin.
 - **Alarm Clock.** It counts down only while its screen is showing, so it
   keeps the phone's screen on while it waits (a Rockbox player sits in the
-  plugin the same way). Touch uses the plugin library's 3x3 grid.
+  plugin the same way). If the screen is turned off, Android may stop the
+  app before the alarm time, and the alarm then doesn't sound. Touch uses
+  the plugin library's 3x3 grid.
 
 ## Interface
 
@@ -639,6 +654,10 @@ Anything new goes here in the same change that introduces it.
   down), so only the screen pixel at each LCD pixel's edge is blended;
   Pixel Perfect scales by a whole number only. A screen smaller than the
   theme is filtered down in both modes.
+  - Text in a skin is drawn with the theme's bitmap font at the theme's
+    scale, as on a Rockbox player, so Android's font size setting doesn't
+    change it; Fill scaling is the way to make it bigger. TalkBack still
+    reads every line.
   - Theme `.cfg` files whose names differ only in a screen size
     ("cabbiev2 320x240", "x.240x320x16") are one theme, listed once in
     Browse Theme Files with its scale and coverage. Folkbox uses the size

@@ -11,6 +11,8 @@
  */
 package llm.slop.folkbox
 
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Color
@@ -195,6 +197,16 @@ class MainActivity : ComponentActivity() {
         return super.dispatchTouchEvent(ev)
     }
 
+    /**
+     * Font size, dark mode, density, language and layout direction are handled here (see the manifest),
+     * so the screen the user is on stays. Folkbox has its own theme; only the language, which follows the
+     * phone's when none is chosen, needs a look.
+     */
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        SettingsStore.get(this).applyLanguage()
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleIntent(intent)
@@ -228,20 +240,29 @@ class MainActivity : ComponentActivity() {
 
     private fun playUris(uris: List<Uri>) {
         val c = controller ?: return
-        val items = uris.map { uri ->
-            MediaItem.Builder()
-                .setUri(uri)
-                .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(uri).build())
-                .setMediaMetadata(MediaMetadata.Builder().setTitle(displayName(uri).substringBeforeLast('.')).build())
-                .build()
+        // The name query goes to the sender's provider: off the main thread.
+        lifecycleScope.launch {
+            val names = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { uris.map { displayName(it) } }
+            val items = uris.mapIndexed { i, uri ->
+                MediaItem.Builder()
+                    .setUri(uri)
+                    .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(uri).build())
+                    .setMediaMetadata(MediaMetadata.Builder().setTitle(names[i].substringBeforeLast('.')).build())
+                    .build()
+            }
+            // The controller may have been released while the names loaded.
+            if (controller === c) {
+                Queue.play(c, items, 0)
+                nav.toNowPlaying()
+            }
         }
-        Queue.play(c, items, 0)
-        nav.toNowPlaying()
     }
 
+    /** The shown name for [uri]. A provider may refuse the query (SecurityException, no read grant), so fall back. */
     private fun displayName(uri: Uri): String =
-        if (uri.scheme == "file") File(uri.path!!).name
-        else contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-            ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
-            ?: uri.lastPathSegment ?: tr(R.string.settings_unknown_file)
+        if (uri.scheme == "file") File(uri.path ?: "").name
+        else runCatching {
+            contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+        }.getOrNull() ?: uri.lastPathSegment ?: tr(R.string.settings_unknown_file)
 }

@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -184,6 +186,8 @@ internal fun SkinView(
     val sbs by rememberUpdatedState(under)
     val after by rememberUpdatedState(afterRender)
     val miss by rememberUpdatedState(onMiss)
+    // The gesture block below outlives a recreated controller, so it calls the current callback.
+    val touchNow by rememberUpdatedState(onTouch)
 
     // The art, scaled to fit %Cl's box as Rockbox does when it loads it.
     val scaledArt = remember(art, skin) {
@@ -203,13 +207,19 @@ internal fun SkinView(
     }
     val artNow by rememberUpdatedState(scaledArt)
     var battery by remember { mutableStateOf(Triple(-1, false, false)) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            battery = withContext(Dispatchers.IO) { batteryState(ctx) }
-            delay(15_000)
+    // Both loops run only while the app is on screen: a theme's skin is composed for the whole app,
+    // and music plays for hours with it in the background.
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                battery = withContext(Dispatchers.IO) { batteryState(ctx) }
+                delay(15_000)
+            }
         }
     }
-    LaunchedEffect(renderer) {
+    LaunchedEffect(renderer, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
         val px = IntArray(skin.width * skin.height)
         while (true) {
             val now = System.currentTimeMillis()
@@ -226,6 +236,7 @@ internal fun SkinView(
             bitmap.setPixels(px, 0, skin.width, 0, 0, skin.width, skin.height)
             frame++
             delay(if (renderer.animating) 40 else 200)
+        }
         }
     }
 
@@ -245,14 +256,14 @@ internal fun SkinView(
                 down.consume()
                 bar.label?.let { renderer.tokens.lastPress[it] = System.currentTimeMillis() }
                 renderer.tokens.lastTouch = System.currentTimeMillis()
-                onTouch(bar.action, bar, SkinTouch.DRAG, fraction(bar, lx, ly))
+                touchNow(bar.action, bar, SkinTouch.DRAG, fraction(bar, lx, ly))
                 while (true) {
                     val ev = awaitPointerEvent()
                     val c = ev.changes.firstOrNull { it.id == down.id } ?: break
                     val (x, y) = lcd(c.position)
                     c.consume()
-                    if (!c.pressed) { onTouch(bar.action, bar, SkinTouch.RELEASE, fraction(bar, x, y)); break }
-                    onTouch(bar.action, bar, SkinTouch.DRAG, fraction(bar, x, y))
+                    if (!c.pressed) { touchNow(bar.action, bar, SkinTouch.RELEASE, fraction(bar, x, y)); break }
+                    touchNow(bar.action, bar, SkinTouch.DRAG, fraction(bar, x, y))
                 }
                 return@awaitEachGesture
             }
@@ -270,7 +281,7 @@ internal fun SkinView(
                     pressed(it)
                     // Rockbox ACTION_TOUCH_SOFTLOCK: the skin's own touch lock (%mh shows it).
                     if (it.action == "lock") renderer.tokens.touchLocked = !renderer.tokens.touchLocked
-                    else onTouch(it.action, it, SkinTouch.TAP, 0f)
+                    else touchNow(it.action, it, SkinTouch.TAP, 0f)
                 } ?: miss?.invoke(lx, ly)
                 return@awaitEachGesture
             }
@@ -283,20 +294,20 @@ internal fun SkinView(
             }
             pressed(held)
             if (held.press == "long_press") {
-                onTouch(held.action, held, SkinTouch.LONG, 0f)
+                touchNow(held.action, held, SkinTouch.LONG, 0f)
                 while (awaitPointerEvent().changes.any { it.id == down.id && it.pressed }) Unit
                 return@awaitEachGesture
             }
             // repeat_press: again and again while held, then the release.
             while (true) {
-                onTouch(held.action, held, SkinTouch.HOLD, 0f)
+                touchNow(held.action, held, SkinTouch.HOLD, 0f)
                 val released = withTimeoutOrNull(100) {
                     while (awaitPointerEvent().changes.any { it.id == down.id && it.pressed }) Unit
                     true
                 }
                 if (released == true) break
             }
-            onTouch(held.action, held, SkinTouch.RELEASE, 0f)
+            touchNow(held.action, held, SkinTouch.RELEASE, 0f)
         }
     }
     Box(modifier.background(bg)) {

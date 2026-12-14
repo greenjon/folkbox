@@ -45,15 +45,26 @@ class PlaybackMemory(private val context: Context) {
         val shuffled: Boolean,
         val index: Int,
         val positionMs: Long,
+        /** Per item, as saved; empty in files from before these were kept. */
+        val queued: List<Boolean> = emptyList(),
+        val inserted: List<Boolean> = emptyList(),
+        val lastInsertPos: Int = -1,
+        val playlistModified: Boolean = false,
     )
 
     private val playlistFile = File(context.filesDir, "resume_playlist.json")
 
-    fun savePlaylist(items: List<MediaItem>, original: List<Int>, shuffled: Boolean, index: Int, positionMs: Long) {
+    fun savePlaylist(
+        items: List<MediaItem>, original: List<Int>, shuffled: Boolean, index: Int, positionMs: Long,
+        queued: List<Boolean> = emptyList(), inserted: List<Boolean> = emptyList(),
+        lastInsertPos: Int = -1, playlistModified: Boolean = false,
+    ) {
         try {
             val arr = JSONArray()
-            for (item in items) {
+            for ((i, item) in items.withIndex()) {
                 val o = JSONObject()
+                if (queued.getOrNull(i) == true) o.put("queued", true)
+                if (inserted.getOrNull(i) == true) o.put("inserted", true)
                 o.put("id", item.mediaId)
                 (item.localConfiguration?.uri ?: item.requestMetadata.mediaUri)?.let { o.put("uri", it.toString()) }
                 item.mediaMetadata.title?.let { o.put("title", it.toString()) }
@@ -71,6 +82,8 @@ class PlaybackMemory(private val context: Context) {
                 .put("shuffled", shuffled)
                 .put("index", index)
                 .put("position", positionMs)
+                .put("lastInsertPos", lastInsertPos)
+                .put("modified", playlistModified)
             val tmp = File(playlistFile.path + ".tmp")
             tmp.writeText(root.toString())
             tmp.renameTo(playlistFile)
@@ -83,8 +96,12 @@ class PlaybackMemory(private val context: Context) {
         if (!playlistFile.exists()) null else {
             val root = JSONObject(playlistFile.readText())
             val arr = root.getJSONArray("items")
+            val queued = ArrayList<Boolean>()
+            val inserted = ArrayList<Boolean>()
             val items = (0 until arr.length()).map { i ->
                 val o = arr.getJSONObject(i)
+                queued += o.optBoolean("queued")
+                inserted += o.optBoolean("inserted")
                 val uri = o.optString("uri").takeIf { it.isNotEmpty() }?.let(Uri::parse)
                 val extras = o.optJSONObject("extras")?.let { ex ->
                     Bundle().apply { ex.keys().forEach { k -> putString(k, ex.getString(k)) } }
@@ -102,7 +119,8 @@ class PlaybackMemory(private val context: Context) {
             val orig = root.optJSONArray("original")?.let { a -> (0 until a.length()).map { a.getInt(it) } }
                 ?: items.indices.toList()
             if (items.isEmpty()) null
-            else Saved(items, orig, root.optBoolean("shuffled"), root.optInt("index"), root.optLong("position"))
+            else Saved(items, orig, root.optBoolean("shuffled"), root.optInt("index"), root.optLong("position"),
+                queued, inserted, root.optInt("lastInsertPos", -1), root.optBoolean("modified"))
         }
     } catch (e: Exception) {
         Log.w(TAG, "can't read resume info", e)
@@ -127,6 +145,9 @@ class PlaybackMemory(private val context: Context) {
 
     /** Rockbox allocate_playback_log(): rotate past 512 KB, mark the start. */
     fun startLog() {
+        // Once per process: the service is recreated whenever the app is reopened.
+        if (logStarted) return
+        logStarted = true
         try {
             if (logFile.exists() && logFile.length() > LOG_MAX_BYTES) {
                 var n = 1
@@ -156,6 +177,7 @@ class PlaybackMemory(private val context: Context) {
 
     companion object {
         private const val TAG = "PlaybackMemory"
+        @Volatile private var logStarted = false
         private const val LOG_MAX_BYTES = 511L shl 10
         private const val LOG_MIN_ELAPSED_MS = 500L
 

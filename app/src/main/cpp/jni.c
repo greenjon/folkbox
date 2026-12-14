@@ -34,6 +34,12 @@ static atomic_bool decoding = false;    /* decode thread still taking files */
 static atomic_bool paused = false;
 static atomic_int last_result = 0;
 static atomic_int decode_serial = 0;
+/* A copy of the last decoded file, so a seek after the decoder finished
+ * can decode it again from the new position (player_lock). */
+static int last_fd = -1;
+static int last_serial = 0;
+static char last_name[512];
+static bool decode_joined = false;      /* decode_thread already joined */
 static int next_serial = 0;
 static atomic_bool stop_requested = false;
 static bool skip_requested = false;     /* player_lock */
@@ -43,6 +49,7 @@ struct play_job {
     long start_ms;
     int serial;
     bool auto_skip;
+    bool reuse;     /* same serial again (a seek after the end): keep its info */
     char name[512];
 };
 
@@ -76,6 +83,34 @@ static void free_job(struct play_job *job)
     free(job);
 }
 
+static void forget_last(void)
+{
+    if (last_fd >= 0)
+        close(last_fd);
+    last_fd = -1;
+}
+
+/* A job that decodes the last file again from ms. player_lock held. */
+static struct play_job *restart_job(long ms)
+{
+    if (last_fd < 0)
+        return NULL;
+    int fd = dup(last_fd);
+    struct play_job *job = fd < 0 ? NULL : calloc(1, sizeof(*job));
+    if (!job) {
+        if (fd >= 0)
+            close(fd);
+        return NULL;
+    }
+    job->fd = fd;
+    job->start_ms = ms;
+    job->serial = last_serial;
+    job->auto_skip = false;
+    job->reuse = true;
+    snprintf(job->name, sizeof(job->name), "%s", last_name);
+    return job;
+}
+
 static void *decode_main(void *arg)
 {
     struct play_job *job = arg;
@@ -84,24 +119,40 @@ static void *decode_main(void *arg)
         atomic_store(&decode_serial, job->serial);
         /* sb_play_fd fills the info as soon as it has read the tags. */
         int slot = job->serial % INFO_SLOTS;
-        pthread_mutex_lock(&info_lock);
-        infos[slot].serial = job->serial;
-        memset(&infos[slot].info, 0, sizeof(infos[slot].info));
-        pthread_mutex_unlock(&info_lock);
+        if (!job->reuse) {
+            pthread_mutex_lock(&info_lock);
+            infos[slot].serial = job->serial;
+            memset(&infos[slot].info, 0, sizeof(infos[slot].info));
+            pthread_mutex_unlock(&info_lock);
+        }
         ret = sb_play_fd(job->fd, job->name, job->start_ms, job->serial,
-                         job->auto_skip, &infos[slot].info);
+                         job->auto_skip, job->reuse ? NULL : &infos[slot].info);
         LOG("decoded %s (serial %d): %d", job->name, job->serial, ret);
+        pthread_mutex_lock(&player_lock);
+        forget_last();
+        last_fd = dup(job->fd);
+        last_serial = job->serial;
+        snprintf(last_name, sizeof(last_name), "%s", job->name);
         free_job(job);
         job = NULL;
-        pthread_mutex_lock(&player_lock);
         if (skip_requested) {
             /* sb_stop() ended this track early for a skip. */
             skip_requested = false;
             ret = 0;
         }
-        if ((ret == 0 || next_job) && !atomic_load(&stop_requested)) {
+        long seek_ms;
+        if (ret == 0 && !next_job && !atomic_load(&stop_requested)
+                && sb_engine_seek_pending(&seek_ms)) {
+            /* The last file ended with a seek the codec never saw: decode
+             * again from there instead of letting it vanish. */
+            job = restart_job(seek_ms);
+            sb_engine_clear_command();
+        } else if ((ret == 0 || next_job) && !atomic_load(&stop_requested)) {
             job = next_job;
             next_job = NULL;
+            /* Whatever was stored for the track that just ended is stale;
+             * commands from here on belong to this one. */
+            sb_engine_clear_command();
         }
         if (!job)
             atomic_store(&decoding, false);
@@ -131,9 +182,19 @@ static void *output_main(void *arg)
         if (atomic_load(&pause_after_fade) && sb_fade_silent()) {
             atomic_store(&pause_after_fade, false);
             sb_aaudio_set_paused(out, true);
+            /* A resume that came in between must win. */
+            if (!atomic_load(&paused))
+                sb_aaudio_set_paused(out, false);
         }
-        if (!sb_aaudio_write(out, buf, n))
+        if (!sb_aaudio_write(out, buf, n)) {
+            if (!atomic_load(&stop_requested)) {
+                /* The audio device failed; that is not the end of the track. */
+                LOG("output failed");
+                atomic_store(&last_result, -20);
+                sb_pcmbuf_abort(); /* let the decoder go */
+            }
             break;
+        }
         int x = sb_aaudio_xruns(out);
         if (x != xruns) {
             LOG("output underruns: %d", x);
@@ -151,6 +212,7 @@ static void stop_locked(void)
     free_job(next_job);
     next_job = NULL;
     skip_requested = false;
+    forget_last();
     if (!threads_running)
         return;
     atomic_store(&stop_requested, true);
@@ -160,11 +222,14 @@ static void stop_locked(void)
         sb_aaudio_abort(out);
     /* The decode thread takes player_lock between files; let it. */
     pthread_mutex_unlock(&player_lock);
-    pthread_join(decode_thread, NULL);
+    if (!decode_joined)
+        pthread_join(decode_thread, NULL);
     pthread_join(output_thread, NULL);
     pthread_mutex_lock(&player_lock);
     free_job(next_job);
     next_job = NULL;
+    /* The decode thread may have kept a new last file while we waited. */
+    forget_last();
     threads_running = false;
     atomic_store(&decoding, false);
     atomic_store(&playing, false);
@@ -247,6 +312,8 @@ Java_llm_slop_folkbox_Engine_nativePlayFd(JNIEnv *env, jobject thiz,
     atomic_store(&decoding, true);
     atomic_store(&last_result, 0);
     atomic_store(&decode_serial, serial);
+    sb_engine_clear_command(); /* a stop left by the previous playback */
+    decode_joined = false;
     bool ok = pthread_create(&output_thread, NULL, output_main, NULL) == 0;
     if (ok && pthread_create(&decode_thread, NULL, decode_main, job) != 0) {
         sb_pcmbuf_abort();
@@ -340,7 +407,34 @@ JNIEXPORT void JNICALL
 Java_llm_slop_folkbox_Engine_nativeSeekMs(JNIEnv *env, jobject thiz,
                                                   jlong ms)
 {
+    pthread_mutex_lock(&player_lock);
+    if (threads_running && !atomic_load(&decoding) && !decode_joined
+            && !atomic_load(&stop_requested) && last_fd >= 0) {
+        /* The decoder has finished the last file; the output is still
+         * playing out the end of it. Decode that file again from ms. */
+        pthread_join(decode_thread, NULL);
+        decode_joined = true;
+        bool revived = sb_pcmbuf_revive();
+        struct play_job *job = revived ? restart_job((long)ms) : NULL;
+        if (job) {
+            sb_engine_clear_command();
+            atomic_store(&decoding, true);
+            atomic_store(&decode_serial, job->serial);
+            if (pthread_create(&decode_thread, NULL, decode_main, job) == 0) {
+                decode_joined = false;
+            } else {
+                atomic_store(&decoding, false);
+                free_job(job);
+                sb_pcmbuf_end_of_stream();
+            }
+        } else if (revived) {
+            sb_pcmbuf_end_of_stream(); /* couldn't restart: end as before */
+        }
+        pthread_mutex_unlock(&player_lock);
+        return;
+    }
     sb_seek_ms((long)ms);
+    pthread_mutex_unlock(&player_lock);
 }
 
 /* [title, artist, album, codec, lengthMs, frequency, bitrate] of what's heard */

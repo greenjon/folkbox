@@ -41,6 +41,8 @@ object RbFlags {
     const val F_TABLE_SETTING = 0x2000L
     const val F_ALLOW_ARBITRARY_VALS = 0x4000L
     const val F_TIME_SETTING = 0x10000L
+    const val F_THEMERESET = 0x80000L
+    const val F_INT_SETTING = 0x80L
     const val F_THEMESETTING = 0x800000L
     const val F_EQSETTING = 0x2000000L
     const val F_SOUNDSETTING = 0x4000000L
@@ -62,6 +64,9 @@ class RbSetting(
     /** Symbolic .cfg values; the i'th maps to value i (or table value i). */
     val cfgVals: List<String>?,
     val tableValues: List<Int>?,
+    /** Rockbox int_setting / sound range, when it has one (string_to_cfg() clamps a .cfg value to it). */
+    val intMin: Int? = null,
+    val intMax: Int? = null,
 ) {
     val isCustom get() = kind == "custom"
     /**
@@ -96,13 +101,28 @@ class RbSetting(
         val t = text.trim()
         // Rockbox hex_to_rgb(): six hex digits.
         if (flags and RbFlags.F_RGB != 0L) return t.takeIf { it.length == 6 }?.toIntOrNull(16)
-        cfgVals?.indexOf(t)?.takeIf { it >= 0 }?.let { i ->
-            return tableValues?.getOrNull(i) ?: i
+        if (cfgVals != null) {
+            cfgVals.indexOf(t).takeIf { it >= 0 }?.let { i -> return tableValues?.getOrNull(i) ?: i }
+            if (flags and RbFlags.F_T_MASK == RbFlags.F_T_BOOL) {
+                return when (t.lowercase()) { "on", "yes", "true" -> 1; "off", "no", "false" -> 0; else -> null }
+            }
+            // Rockbox string_to_cfg(): a number is taken only for an arbitrary-value setting; a table
+            // setting takes a number that is in its table and else its default; anything else is refused.
+            if (has(RbFlags.F_ALLOW_ARBITRARY_VALS)) return t.toIntOrNull()
+            if (tableValues != null || has(RbFlags.F_TABLE_SETTING)) {
+                val n = t.toIntOrNull() ?: 0
+                return if (tableValues?.contains(n) == true) n else defaultInt
+            }
+            return null
         }
         if (flags and RbFlags.F_T_MASK == RbFlags.F_T_BOOL) {
             return when (t.lowercase()) { "on", "yes", "true" -> 1; "off", "no", "false" -> 0; else -> null }
         }
-        return t.toIntOrNull()
+        val v = t.toIntOrNull() ?: return null
+        // A hand-edited .cfg isn't trusted (Rockbox commit 86a3bb0678): clamp to the declared range,
+        // which some settings declare high to low.
+        if (intMin != null && intMax != null) return v.coerceIn(minOf(intMin, intMax), maxOf(intMin, intMax))
+        return v
     }
 }
 
@@ -252,6 +272,8 @@ class RbCatalog(
                     labels = labels,
                     cfgVals = cfgVals,
                     tableValues = sub?.optJSONArray("values")?.let { a -> (0 until a.length()).map { a.getInt(it) } },
+                    intMin = sub?.takeIf { (kind == "int" && o.getLong("flags") and RbFlags.F_INT_SETTING != 0L || kind == "sound") && it.has("min") && it.has("max") }?.getInt("min"),
+                    intMax = sub?.takeIf { (kind == "int" && o.getLong("flags") and RbFlags.F_INT_SETTING != 0L || kind == "sound") && it.has("min") && it.has("max") }?.getInt("max"),
                 )
             }
 
@@ -387,6 +409,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
         texts.clear()
         applyAllToEngine()
         changed()
+        applyLanguage()
     }
 
     fun resetEq() {
@@ -416,8 +439,16 @@ class SettingsStore private constructor(private val context: Context, initial: R
     }
 
     /** Rockbox settings_load_config(): unknown names are ignored. Returns how many were applied. */
-    fun loadCfg(text: String, save: Boolean = true): Int {
+    fun loadCfg(text: String, save: Boolean = true, resetTheme: Boolean = false): Int {
         var n = 0
+        // Rockbox settings_load_config() for a file in the themes folder: first reset every theme setting
+        // so none is kept from the previous theme (the backdrop, F_THEMERESET, goes to "-").
+        if (resetTheme) for (s in catalog.settings) {
+            val cfg = s.cfg ?: continue
+            if (!s.has(RbFlags.F_THEMESETTING)) continue
+            if (s.has(RbFlags.F_THEMERESET)) { if (s.isText) texts[cfg] = "-" }
+            else { ints.remove(cfg); texts.remove(cfg) }
+        }
         for (raw in text.lineSequence()) {
             val line = raw.trim()
             if (line.isEmpty() || line.startsWith("#")) continue

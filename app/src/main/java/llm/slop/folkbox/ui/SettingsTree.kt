@@ -527,7 +527,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                                 }
                             }),
                             longClickLabel = if (t.bundled) null else tr(R.string.settings_delete_theme)) {
-                            store.loadCfg((best(families[i])?.first ?: t).text)
+                            store.loadCfg((best(families[i])?.first ?: t).text, resetTheme = true)
                             toast(cat.str("LANG_SETTINGS_LOADED"))
                         }
                     }

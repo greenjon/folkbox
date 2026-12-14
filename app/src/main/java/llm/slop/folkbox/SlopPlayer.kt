@@ -57,7 +57,7 @@ import kotlinx.coroutines.launch
 @UnstableApi
 class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMainLooper()) {
 
-    private class Entry(val uid: Long, var item: MediaItem) {
+    private class Entry(val uid: Long, var item: MediaItem) : PlaylistRules.Slot {
         var metadata: MediaMetadata? = null
         var durationMs: Long = C.TIME_UNSET
         /** Rockbox tags, read on demand (Single Mode compares them). */
@@ -65,9 +65,9 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         var tagsRead = false
         /** Rockbox cuesheet for this file, if Cuesheet Support found one. */
         /** Rockbox PLAYLIST_QUEUED: played once, then taken out of the playlist. */
-        var queued = false
+        override var queued = false
         /** Added by an insert (Rockbox PLAYLIST_INSERT_TYPE_INSERT). */
-        var inserted = false
+        override var inserted = false
         var cue: Cuesheet? = null
         var cueLoaded = false
         var cueTrack = -1
@@ -115,10 +115,43 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     /** The playlist order before shuffling, restored when shuffle goes off. */
     private val original = mutableListOf<Entry>()
     private var shuffled = false
+    // These are set by restorePlaylist() in init, so they're declared before it.
+    /** Rockbox last_insert_pos: where the next "Add" goes after earlier ones. */
+    private var lastInsertPos = -1
+    /** Rockbox playlist_modified(): inserted into, removed from or reordered. */
+    var playlistModified = false
+        private set
+    /** The restored position still waiting for Rewind Before Resume, and its entry. */
+    private var rewindAt = -1L
+    private var rewindEntry: Entry? = null
 
     private val memory = PlaybackMemory(context)
     private val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main + kotlinx.coroutines.SupervisorJob())
     private var folderJob: kotlinx.coroutines.Job? = null
+
+    /** Album art for the media session: the current entry's, loaded off the main thread ([SessionArt]). */
+    private var artUid = -1L
+    private var artBytes: ByteArray? = null
+    private var artBase: MediaMetadata? = null
+    private var artOut: MediaMetadata? = null
+    private fun withArt(e: Entry, base: MediaMetadata): MediaMetadata {
+        if (entries.getOrNull(index) !== e) return base
+        if (artUid != e.uid) {
+            artUid = e.uid
+            artBytes = null
+            artBase = null
+            val uid = e.uid
+            scope.launch {
+                val bytes = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { SessionArt.load(context, e.item) }
+                if (artUid == uid && bytes != null) { artBytes = bytes; artBase = null; invalidateState() }
+            }
+        }
+        val bytes = artBytes ?: return base
+        if (artBase == base) artOut?.let { return it }
+        return base.buildUpon().setArtworkData(bytes, MediaMetadata.PICTURE_TYPE_FRONT_COVER).build()
+            .also { artBase = base; artOut = it }
+    }
+
     /** Rockbox party mode: no pausing, stopping, seeking or skipping while music
      *  plays (see docs/DIFFERENCES.md for resuming from a pause). */
     private val partyLocked get() = setting("party mode") != 0 && engineActive && playWhenReady
@@ -135,9 +168,12 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     /** A bookmark is being loaded (or the user asked which): don't start the queue meanwhile. */
     private var holdStart = false
 
+    /** playBookmark() is writing Repeat and Shuffle itself, in the order it has already decided. */
+    private var loadingBookmark = false
+
     private val settingsListener: () -> Unit = {
         val want = setting("shuffle") != 0
-        if (want != shuffled) applyShuffle(want, keepCurrentFirst = true)
+        if (!loadingBookmark && want != shuffled) applyShuffle(want, keepCurrentFirst = true)
         Engine.setShuffle(shuffled)
         queueFollowing()
         invalidateState()
@@ -162,17 +198,33 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         entries.clear()
         saved.items.forEach { entries += Entry(nextUid++, it) }
         original.clear()
+        saved.queued.forEachIndexed { i, q -> entries.getOrNull(i)?.queued = q }
+        saved.inserted.forEachIndexed { i, q -> entries.getOrNull(i)?.inserted = q }
+        lastInsertPos = saved.lastInsertPos.takeIf { it in entries.indices } ?: -1
+        playlistModified = saved.playlistModified
         saved.original.mapNotNull { entries.getOrNull(it) }.forEach { original += it }
         if (original.size != entries.size) { original.clear(); original += entries }
         shuffled = saved.shuffled
         Engine.setShuffle(shuffled)
         index = saved.index.coerceIn(0, entries.size - 1)
-        heldPositionMs = (saved.positionMs - setting("resume rewind") * 1000L).coerceAtLeast(0)
+        // Rockbox applies Rewind Before Resume when the codec starts, not when the
+        // playlist is loaded: keep the saved point, and rewind it in heldStart().
+        heldPositionMs = saved.positionMs
+        rewindAt = saved.positionMs
+        rewindEntry = entries[index]
         playbackState = Player.STATE_READY
         playWhenReady = false
         if (setting("start in screen") == START_SCREEN_RESUME_PLAYBACK) {
             handler.post { setPlaying(true); invalidateState() }
         }
+    }
+
+    /** Where a paused, restored track starts: the held position less Rewind Before Resume, once. */
+    private fun heldStart(): Long {
+        val rewinding = rewindAt >= 0 && heldPositionMs == rewindAt && rewindEntry === entries.getOrNull(index)
+        rewindAt = -1
+        rewindEntry = null
+        return if (rewinding) (heldPositionMs - setting("resume rewind") * 1000L).coerceAtLeast(0) else heldPositionMs
     }
 
     private fun savePlaylist() {
@@ -182,6 +234,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             entries.map { it.item },
             original.map { e -> entries.indexOfFirst { it === e } }.filter { it >= 0 },
             shuffled, index, position,
+            queued = entries.map { it.queued }, inserted = entries.map { it.inserted },
+            lastInsertPos = lastInsertPos, playlistModified = playlistModified,
         )
     }
 
@@ -385,11 +439,11 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     /** Rockbox playlist_randomise() / playlist_sort(): reorder the queue itself. */
     private fun applyShuffle(on: Boolean, keepCurrentFirst: Boolean) {
         val current = entries.getOrNull(index)
+        lastInsertPos = -1   // Rockbox randomise_playlist_unlocked()
         if (on) {
-            val rest = entries.filter { it !== current || !keepCurrentFirst }.shuffled()
+            val order = PlaylistRules.shuffledOrder(entries.toList(), current, keepCurrentFirst, kotlin.random.Random.Default)
             entries.clear()
-            if (keepCurrentFirst && current != null) entries += current
-            entries += rest
+            entries += order
             index = if (current != null) entries.indexOf(current) else 0
         } else {
             val restored = original.filter { e -> entries.any { it === e } }
@@ -410,12 +464,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     }
 
     /** Index that follows [from] on an automatic track change. */
-    private fun followingIndex(from: Int = index): Int? = when {
-        entries.isEmpty() || from < 0 -> null
-        repeat == 2 -> from                        // One
-        else -> playableFrom(from + 1)
-            ?: if (repeat == 1) playableFrom(0) else null   // All; Off, A-B; Shuffle reshuffles at the end
-    }
+    private fun followingIndex(from: Int = index, failed: Boolean = false): Int? =
+        PlaylistRules.following(repeat, from, entries.size, failed, ::playableFrom)
 
     /**
      * Folkbox rating filter (Minimum Stars, or the Rater layout's Skip Rated):
@@ -438,6 +488,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
     private var hasFocus = false
     private var resumeOnFocusGain = false
+    /** Focus was lost for a moment (a call, a prompt) and hasn't come back. */
+    private var transientLoss = false
     private val focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
         .setAudioAttributes(
             AudioAttributes.Builder()
@@ -450,9 +502,10 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         .build()
 
     private fun requestFocus(): Boolean {
-        if (!hasFocus) {
+        if (!hasFocus || transientLoss) {
             hasFocus = audioManager.requestAudioFocus(focusRequest) ==
                 AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+            if (hasFocus) transientLoss = false
         }
         return hasFocus
     }
@@ -460,6 +513,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     private fun abandonFocus() {
         if (hasFocus) audioManager.abandonAudioFocusRequest(focusRequest)
         hasFocus = false
+        transientLoss = false
         resumeOnFocusGain = false
     }
 
@@ -467,16 +521,19 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         when (change) {
             AudioManager.AUDIOFOCUS_LOSS -> {
                 hasFocus = false
+                transientLoss = false
                 resumeOnFocusGain = false
                 setPlaying(false)
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+                transientLoss = true
                 resumeOnFocusGain = playWhenReady
                 setPlaying(false)
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> Engine.setDuck(true)
             AudioManager.AUDIOFOCUS_GAIN -> {
                 hasFocus = true
+                transientLoss = false
                 Engine.setDuck(false)
                 if (resumeOnFocusGain) setPlaying(true)
                 resumeOnFocusGain = false
@@ -516,7 +573,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
                 seekWithin((position - rewind * 1000L).coerceAtLeast(0))
             }
         } else if (play && playbackState == Player.STATE_READY && entries.isNotEmpty() && !holdStart) {
-            startCurrent(heldPositionMs)
+            startCurrent(heldStart())
         }
         updateHolds()
     }
@@ -551,7 +608,11 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
                 endOfPlaylist()
                 return
             }
-            advanceAfterEnd(failed = true)
+            // One retry per main-thread turn, so a long playlist of missing files
+            // (a removed card) can't freeze the UI.
+            handler.removeCallbacks(retryNext)
+            retryEntry = entry
+            handler.post(retryNext)
             return
         }
         failedInARow = 0
@@ -602,7 +663,18 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         }
     }
 
+    private var retryEntry: Entry? = null
+    private val retryNext = Runnable {
+        val e = retryEntry
+        retryEntry = null
+        // Only if nothing else has moved playback on since the failure.
+        if (e != null && !engineActive && entries.getOrNull(index) === e) advanceAfterEnd(failed = true)
+    }
+
     private fun stopEngine() {
+        handler.removeCallbacks(retryNext)
+        retryEntry = null
+        failedInARow = 0
         queuedNext = null
         serialEntries.clear()
         decodeEntry = null
@@ -642,7 +714,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             invalidateState()
             return
         }
-        val n = followingIndex()
+        val n = followingIndex(failed = failed)
         if (n == null && repeat == 3 && entries.isNotEmpty()) {
             // Repeat: Shuffle -- reshuffle the whole playlist and go again.
             applyShuffle(true, keepCurrentFirst = false)
@@ -720,7 +792,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
                 if (seekTarget < 0 && before >= 0) invalidateState()
             }
             val entry = entries.getOrNull(index)
-            if (entry != null && entry.metadata == null) {
+            // Only the entry being heard: right after a skip the engine still describes the old track.
+            if (entry != null && entry.metadata == null && serialEntries[Engine.trackSerial] === entry) {
                 val info = Engine.trackInfo()
                 if (info.codec.isNotEmpty()) {
                     entry.durationMs = if (info.lengthMs > 0) info.lengthMs else C.TIME_UNSET
@@ -734,12 +807,35 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
                 }
             }
             if (!Engine.isPlaying) {
+                if (Engine.lastResult == OUTPUT_FAILED) {
+                    // The audio output was lost (not a track ending): pause where the
+                    // heard track got to, without logging it or moving on.
+                    Log.w(TAG, "audio output failed; pausing")
+                    serialEntries[Engine.trackSerial]?.let { e -> entries.indexOfFirst { it === e }.takeIf { it >= 0 }?.let { index = it } }
+                    stopEngine()
+                    playWhenReady = false
+                    updateHolds()
+                    invalidateState()
+                    savePlaylist()
+                    return
+                }
+                var failed = false
                 if (Engine.lastResult != 0) {
                     Log.w(TAG, "engine error ${Engine.lastResult}; skipping")
-                    decodeEntry?.let { e -> entries.indexOfFirst { it === e }.takeIf { it >= 0 }?.let { index = it } }
+                    val bad = decodeEntry
+                    val heard = serialEntries[Engine.trackSerial]
+                    if (bad != null && bad !== heard) {
+                        // The gapless-queued file failed: the heard track played out
+                        // (finish it), and the bad one is skipped, not logged.
+                        if (heard != null && heard === entries.getOrNull(index)) {
+                            trackFinished(heard, heard.durationMs.takeIf { it != C.TIME_UNSET } ?: position, autoSkip = true)
+                        }
+                        failed = true
+                    } else if (bad != null && Engine.elapsedMs < 500) failed = true
+                    bad?.let { e -> entries.indexOfFirst { it === e }.takeIf { it >= 0 }?.let { index = it } }
                 }
                 engineActive = false
-                advanceAfterEnd()
+                advanceAfterEnd(failed = failed)
                 return
             }
             handler.postDelayed(this, if (abMode && abB >= 0) AB_POLL_MS else POLL_MS)
@@ -778,7 +874,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         val playlist = entries.map { e ->
             MediaItemData.Builder(e.uid)
                 .setMediaItem(e.item)
-                .setMediaMetadata(cueMetadata(e, e.metadata ?: e.item.mediaMetadata))
+                .setMediaMetadata(withArt(e, cueMetadata(e, e.metadata ?: e.item.mediaMetadata)))
                 .setDurationUs(if (e.durationMs == C.TIME_UNSET) C.TIME_UNSET else e.durationMs * 1000)
                 .setIsSeekable(true)
                 .build()
@@ -806,6 +902,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
     override fun handleSetPlayWhenReady(playWhenReady: Boolean): ListenableFuture<*> {
         if (partyLocked && !playWhenReady) return Futures.immediateVoidFuture()   // Rockbox: no pausing in party mode
+        resumeOnFocusGain = false   // a user play or pause settles it: no auto-resume at focus regain
         if (playWhenReady && playbackState == Player.STATE_ENDED && entries.isNotEmpty()) {
             // Play after the end of the queue: start it again from the top.
             index = 0
@@ -823,7 +920,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             if (playWhenReady && !requestFocus()) playWhenReady = false
             val autoload = pendingAutoload
             pendingAutoload = false
-            if (!(autoload && autoloadBookmark())) startCurrent(heldPositionMs)
+            if (!(autoload && autoloadBookmark())) startCurrent(heldStart())
         }
         updateHolds()
         return Futures.immediateVoidFuture()
@@ -1067,8 +1164,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             currentCue?.skip(-1, position)?.let { return seekWithin(it) }   // curr_cuesheet_skip()
             return jumpTo(C.INDEX_UNSET, 0)
         }
-        val prev = playableBefore(index - 1)
-            ?: if (repeat == 1 || repeat == 3) playableBefore(entries.size - 1) else null
+        val prev = PlaylistRules.previous(repeat, index, entries.size, ::playableBefore)
         if (prev == null) {
             if (changeFolder(-1, autoSkip = false)) return
             return beep(noMore = true)   // audio_skip(): no track to go to
@@ -1084,12 +1180,12 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         val next = playableFrom(index + 1)
         when {
             next != null -> { beep(noMore = false); jumpTo(next, 0) }
-            repeat == 3 -> {
+            PlaylistRules.nextAtEnd(repeat, entries.size) == PlaylistRules.AtEnd.RESHUFFLE -> {
                 beep(noMore = false)
                 trackFinished(entries.getOrNull(index), position, autoSkip = false)
                 stopEngine(); applyShuffle(true, keepCurrentFirst = false); jumpTo(0, 0)
             }
-            repeat == 1 -> { beep(noMore = false); jumpTo(0, 0) }
+            PlaylistRules.nextAtEnd(repeat, entries.size) == PlaylistRules.AtEnd.WRAP_TO_FIRST -> { beep(noMore = false); jumpTo(0, 0) }
             changeFolder(1, autoSkip = false) -> {}
             else -> beep(noMore = true)
         }
@@ -1225,12 +1321,21 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             stopEngine()
             entries.clear()
             items.forEach { entries += Entry(nextUid++, it) }
-            shuffled = false
-            syncOriginal()
-            store.catalog.byCfg["repeat"]?.let { store.set(it, bm.repeat) }
-            index = names.indexOf(bm.file).takeIf { it >= 0 } ?: bm.index.coerceIn(0, entries.size - 1)
-            if (bm.shuffle) applyShuffle(true, keepCurrentFirst = true)
-            store.catalog.byCfg["shuffle"]?.let { store.set(it, if (bm.shuffle) 1 else 0) }
+            // Decide the final order and track before any setting is written: the
+            // settings listener would otherwise reshuffle around a stale index.
+            val at = names.indexOf(bm.file).takeIf { it >= 0 } ?: bm.index.coerceIn(0, entries.size - 1)
+            val (order, start) = PlaylistRules.bookmarkLayout(entries.toList(), at, bm.shuffle, kotlin.random.Random.Default)
+            original.clear(); original += entries
+            entries.clear(); entries += order
+            index = start
+            lastInsertPos = -1
+            shuffled = bm.shuffle && entries.size > 1
+            Engine.setShuffle(shuffled)
+            loadingBookmark = true
+            try {
+                store.catalog.byCfg["repeat"]?.let { store.set(it, bm.repeat) }
+                store.catalog.byCfg["shuffle"]?.let { store.set(it, if (bm.shuffle) 1 else 0) }
+            } finally { loadingBookmark = false }
             playbackState = Player.STATE_READY
             playWhenReady = requestFocus()
             holdStart = false
@@ -1263,12 +1368,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
     // ---- The current playlist (Rockbox apps/playlist.c, onplay.c) --------------------
 
-    /** Rockbox last_insert_pos: where the next "Add" goes after earlier ones. */
-    private var lastInsertPos = -1
     private var lastShuffledStart = 0
-    /** Rockbox playlist_modified(): inserted into, removed from or reordered. */
-    var playlistModified = false
-        private set
     /** Something is playing (or paused) -- Rockbox audio_status(). */
     val busy: Boolean get() = engineActive
 
@@ -1307,20 +1407,13 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             index = 0
             lastInsertPos = -1
         }
-        if (position == PLAYLIST_INSERT_LAST_SHUFFLED) lastShuffledStart = entries.size
-        var pos = position
-        for (item in items) {
-            val e = Entry(nextUid++, item).also { it.queued = queue; it.inserted = !newPlaylist }
-            val at = insertPosition(pos).coerceIn(0, entries.size)
-            entries.add(at, e)
-            original += e
-            if (!newPlaylist && entries.size > 1 && at <= index) index++
-            if (lastInsertPos >= 0 && at < lastInsertPos) lastInsertPos++
-            // Rockbox keeps a directory in order: after the first track "Play Next" adds after it.
-            if (pos == PLAYLIST_INSERT_FIRST) pos = PLAYLIST_INSERT
-        }
+        val cursor = PlaylistRules.Cursor(index, lastInsertPos, lastShuffledStart)
+        PlaylistRules.insertAll(entries, original, items.map { Entry(nextUid++, it) }, position, queue,
+            newPlaylist, cursor, kotlin.random.Random.Default)
+        index = cursor.index; lastInsertPos = cursor.lastInsertPos; lastShuffledStart = cursor.lastShuffledStart
+        // Rockbox onplay.c add_to_playlist() ends with playlist_set_modified(true), replace included.
+        playlistModified = true
         if (newPlaylist) {
-            playlistModified = false
             if (setting("shuffle") != 0 && entries.size > 1) applyShuffle(true, keepCurrentFirst = false)
             index = 0
             heldPositionMs = 0
@@ -1328,32 +1421,12 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             playWhenReady = requestFocus()
             startCurrent(0)
         } else {
-            playlistModified = true
             if (playbackState == Player.STATE_ENDED) playbackState = Player.STATE_READY
             queueFollowing()
         }
         updateHolds()
         invalidateState()
         savePlaylist()
-    }
-
-    /** Rockbox add_track_to_playlist_unlocked(): where one track goes. */
-    private fun insertPosition(position: Int): Int {
-        val n = entries.size
-        return when (position) {
-            PLAYLIST_PREPEND -> 0
-            PLAYLIST_INSERT -> {
-                val p = if (lastInsertPos in 0 until n && entries[lastInsertPos].inserted) lastInsertPos + 1
-                    else if (n > 0) index + 1 else 0
-                lastInsertPos = p
-                p
-            }
-            PLAYLIST_INSERT_FIRST -> (if (n > 0) index + 1 else 0).also { lastInsertPos = it }
-            PLAYLIST_INSERT_LAST -> n.also { lastInsertPos = it }
-            PLAYLIST_INSERT_SHUFFLED -> if (n > 0) index + 1 + kotlin.random.Random.nextInt(n - index) else 0
-            PLAYLIST_INSERT_LAST_SHUFFLED -> lastShuffledStart + kotlin.random.Random.nextInt(n - lastShuffledStart + 1)
-            else -> n
-        }
     }
 
     /**
@@ -1623,6 +1696,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     }
 
     companion object {
+        /** Engine.lastResult when the audio output failed (sb_engine / jni.c, A1-8). */
+        private const val OUTPUT_FAILED = -20
         private const val TAG = "SlopPlayer"
         private const val POLL_MS = 250L
         /** Rockbox gui/wps.h DEFAULT_SKIP_THRESH. */
@@ -1637,12 +1712,12 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         private const val SINGLE_TRACK = 1
         private const val SINGLE_PLAYLIST = 8
         /** Rockbox playlist.h insert positions. */
-        const val PLAYLIST_PREPEND = -1
-        const val PLAYLIST_INSERT = -2
-        const val PLAYLIST_INSERT_LAST = -3
-        const val PLAYLIST_INSERT_FIRST = -4
-        const val PLAYLIST_INSERT_SHUFFLED = -5
-        const val PLAYLIST_INSERT_LAST_SHUFFLED = -7
+        const val PLAYLIST_PREPEND = PlaylistRules.PLAYLIST_PREPEND
+        const val PLAYLIST_INSERT = PlaylistRules.PLAYLIST_INSERT
+        const val PLAYLIST_INSERT_LAST = PlaylistRules.PLAYLIST_INSERT_LAST
+        const val PLAYLIST_INSERT_FIRST = PlaylistRules.PLAYLIST_INSERT_FIRST
+        const val PLAYLIST_INSERT_SHUFFLED = PlaylistRules.PLAYLIST_INSERT_SHUFFLED
+        const val PLAYLIST_INSERT_LAST_SHUFFLED = PlaylistRules.PLAYLIST_INSERT_LAST_SHUFFLED
 
         /** Set on an item of a new playlist to start it without Autoload Bookmarks. */
         const val EXTRA_NO_AUTOLOAD = "folkbox.no_autoload"
