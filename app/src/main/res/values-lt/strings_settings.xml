@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Temų dydžiai šiam ekranui</string>
     <string name="settings_theme_sizes_about">Rockbox temų svetainė temas skirsto pagal grotuvą. Pirmiausia rodomi dydžiai, kurie geriausiai užpildo šį ekraną tokį, koks jis dabar: taip pasuktą, su įjungtu ar išjungtu ratuku.</string>
     <string name="settings_theme_count">Temos: %1$d</string>
+    <string name="settings_theme_screen_size">Ekrano dydis</string>
+    <string name="settings_theme_size_auto">Automatiškai (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Ekranas, kuriam sukurta ši tema. Pasirinkite jį, jei tema atrodo netinkamo dydžio: dydis ar grotuvas iš jos puslapio Rockbox temų svetainėje.</string>
     <string name="settings_info_title">Folkbox informacija</string>
     <string name="settings_about_title">Apie Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

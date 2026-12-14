@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Tamanhos de tema para esta tela</string>
     <string name="settings_theme_sizes_about">O site de temas do Rockbox organiza os temas por player. Primeiro vêm os tamanhos que melhor preenchem esta tela como ela está agora: virada assim, com a roda ligada ou desligada.</string>
     <string name="settings_theme_count">Temas: %1$d</string>
+    <string name="settings_theme_screen_size">Tamanho da tela</string>
+    <string name="settings_theme_size_auto">Automático (%1$s)</string>
+    <string name="settings_theme_screen_size_about">A tela para a qual este tema foi feito. Escolha-a se o tema parecer do tamanho errado: o tamanho ou player indicado na página do tema no site de temas do Rockbox.</string>
     <string name="settings_info_title">Informações do Folkbox</string>
     <string name="settings_about_title">Sobre o Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

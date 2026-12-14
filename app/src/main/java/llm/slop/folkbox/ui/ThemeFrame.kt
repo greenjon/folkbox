@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -120,11 +121,13 @@ internal fun rememberTheme(): Theme? {
     // app doesn't open without its theme and then change; unless the bundled files need unpacking first.
     val loaded = remember {
         // The app opens on the main menu (Nav).
-        mutableStateOf(if (ThemeFiles.isBundled(ctx)) key to loadTheme(ctx, SkinState(activity = 1)) else null)
+        mutableStateOf(if (ThemeFiles.isBundled(ctx)) "$key\u0000${ThemeFiles.drawnForChanges.value}" to loadTheme(ctx, SkinState(activity = 1)) else null)
     }
-    androidx.compose.runtime.LaunchedEffect(key) {
-        if (loaded.value?.first != key) {
-            val k = key
+    // A skin's Screen Size changed: the same settings, loaded again.
+    val sized by ThemeFiles.drawnForChanges.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(key, sized) {
+        if (loaded.value?.first != "$key\u0000$sized") {
+            val k = "$key\u0000$sized"
             val was = loaded.value?.second?.renderer?.tokens?.state
             val t = withContext(Dispatchers.IO) { loadTheme(ctx, was) }
             loaded.value = k to t

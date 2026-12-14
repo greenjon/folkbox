@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Temastorleikar for denne skjermen</string>
     <string name="settings_theme_sizes_about">Temanettstaden til Rockbox sorterer tema etter spelar. Storleikane som fyller skjermen best kjem først, slik han er no: snudd slik, med klikkhjulet på eller av.</string>
     <string name="settings_theme_count">Tema: %1$d</string>
+    <string name="settings_theme_screen_size">Skjermstorleik</string>
+    <string name="settings_theme_size_auto">Automatisk (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Skjermen temaet er laga for. Vel han om temaet ser ut til å ha feil storleik: storleiken eller spelaren frå sida på temanettstaden til Rockbox.</string>
     <string name="settings_info_title">Folkbox-info</string>
     <string name="settings_about_title">Om Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

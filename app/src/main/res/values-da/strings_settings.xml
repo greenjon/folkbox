@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Temastørrelser til denne skærm</string>
     <string name="settings_theme_sizes_about">Rockbox\' temaside sorterer temaer efter afspiller. De størrelser, der fylder skærmen bedst, kommer først, sådan som den er nu: vendt sådan, med klikhjulet til eller fra.</string>
     <string name="settings_theme_count">Temaer: %1$d</string>
+    <string name="settings_theme_screen_size">Skærmstørrelse</string>
+    <string name="settings_theme_size_auto">Automatisk (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Den skærm temaet er lavet til. Vælg den, hvis temaet ser ud til at have forkert størrelse: størrelsen eller afspilleren fra dets side på Rockbox\' temaside.</string>
     <string name="settings_info_title">Folkbox-info</string>
     <string name="settings_about_title">Om Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

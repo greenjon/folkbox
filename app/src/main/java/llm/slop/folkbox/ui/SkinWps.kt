@@ -92,9 +92,11 @@ object Skins {
         val store = SettingsStore.get(ctx)
         fun text(cfg: String) = store.catalog.byCfg[cfg]?.let { store.text(it) }.orEmpty()
         val en = english(ctx)
+        // A size chosen for the skin (Browse Theme Files › Screen Size) when it gets its own wrong.
+        val size = lcd ?: ThemeFiles.drawnFor(ctx, file)
         return SkinLoader.load(file, ThemeFiles.files(ctx), text("font"), store.int("foreground color"), store.int("background color"),
-            { t -> en[t]?.let { store.catalog.str(it) } }, doc?.let { SkinParser.parse(it.toByteArray()) }, lcd, text("backdrop"),
-            iconset(ctx).first, if (lcd == null) ThemeFiles.sizeHints(ctx, file) else llm.slop.folkbox.skin.SizeHints())
+            { t -> en[t]?.let { store.catalog.str(it) } }, doc?.let { SkinParser.parse(it.toByteArray()) }, size, text("backdrop"),
+            iconset(ctx).first, if (size == null) ThemeFiles.sizeHints(ctx, file) else llm.slop.folkbox.skin.SizeHints())
     }
 
     /**

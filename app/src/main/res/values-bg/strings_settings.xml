@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Размери на теми за този екран</string>
     <string name="settings_theme_sizes_about">Сайтът с теми на Rockbox подрежда темите по плейър. Първи са размерите, които запълват най-добре този екран в сегашния му вид: обърнат така, с колелото включено или изключено.</string>
     <string name="settings_theme_count">Теми: %1$d</string>
+    <string name="settings_theme_screen_size">Размер на екрана</string>
+    <string name="settings_theme_size_auto">Автоматично (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Екранът, за който е направена темата. Изберете го, ако темата изглежда с грешен размер: размерът или плейърът от страницата ѝ в сайта с теми на Rockbox.</string>
     <string name="settings_info_title">Информация за Folkbox</string>
     <string name="settings_about_title">Относно Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

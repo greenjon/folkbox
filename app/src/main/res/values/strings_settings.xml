@@ -69,6 +69,9 @@
     <string name="settings_theme_sizes">Theme Sizes for This Screen</string>
     <string name="settings_theme_sizes_about">Rockbox\'s theme site lists themes by player. The sizes that fill this screen best come first, as it is now: turned this way, with the click wheel on or off.</string>
     <string name="settings_theme_count">Themes: %1$d</string>
+    <string name="settings_theme_screen_size">Screen Size</string>
+    <string name="settings_theme_size_auto">Automatic (%1$s)</string>
+    <string name="settings_theme_screen_size_about">The screen this theme was made for. Pick it when the theme looks the wrong size: the size or player its page on Rockbox\'s theme site gives.</string>
 
     <!-- System menu: Folkbox Info and About screens (ui/SystemMenu.kt). -->
     <string name="settings_info_title">Folkbox Info</string>

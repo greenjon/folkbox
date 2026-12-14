@@ -159,9 +159,16 @@ rest of Folkbox keeps its own look in the theme's colours.
   Download one to the phone, then choose *Browse Theme Files › Install Theme
   Package…* and pick it. Folkbox checks each skin and reports problems
   with the line they're on; a theme whose skin can't be drawn isn't listed.
-  Long press an installed theme to delete it, with the rest of the
-  package it came in. The theme list shows how much of the screen each
-  theme fills, e.g. "3× · 84%".
+  Long press an installed theme for *Delete Theme*, which takes the rest
+  of the package it came in too. The theme list shows how much of the
+  screen each theme fills, e.g. "3× · 84%".
+- **A theme the wrong size.** Folkbox works out the screen a theme was
+  made for from its background image, the size in its name, or how far
+  it draws. A theme with none of these can come out the wrong size: too
+  small, or with things missing at an edge. Long press it, choose *Screen
+  Size*, and pick the size (or player) its page on the theme site gives.
+  A size its layout doesn't fit is refused, with the reason. *Automatic*
+  goes back to Folkbox's own guess.
 - **Fonts.** All of Rockbox's fonts are built in, so a theme that names
   one of them needs nothing else installed.
 - **Choosing.** Picking a theme loads its colours, font and skin. *Theme

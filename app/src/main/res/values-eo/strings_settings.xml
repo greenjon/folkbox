@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Etosaj grandoj por ĉi tiu ekrano</string>
     <string name="settings_theme_sizes_about">La etosa retejo de Rockbox listigas etosojn laŭ ludilo. Unue venas la grandoj, kiuj plej bone plenigas ĉi tiun ekranon, kiel ĝi estas nun: turnita tiel, kun la klakrado ŝaltita aŭ malŝaltita.</string>
     <string name="settings_theme_count">Etosoj: %1$d</string>
+    <string name="settings_theme_screen_size">Ekrangrando</string>
+    <string name="settings_theme_size_auto">Aŭtomata (%1$s)</string>
+    <string name="settings_theme_screen_size_about">La ekrano por kiu ĉi tiu etoso estis farita. Elektu ĝin, se la etoso ŝajnas malĝustagranda: la grando aŭ ludilo el ĝia paĝo en la etosa retejo de Rockbox.</string>
     <string name="settings_info_title">Informoj pri Folkbox</string>
     <string name="settings_about_title">Pri Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

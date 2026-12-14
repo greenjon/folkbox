@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Tēmu izmēri šim ekrānam</string>
     <string name="settings_theme_sizes_about">Rockbox tēmu vietne kārto tēmas pēc atskaņotāja. Vispirms ir izmēri, kas vislabāk aizpilda šo ekrānu tādu, kāds tas ir tagad: šādi pagrieztu, ar ieslēgtu vai izslēgtu klikšķu ripu.</string>
     <string name="settings_theme_count">Tēmas: %1$d</string>
+    <string name="settings_theme_screen_size">Ekrāna izmērs</string>
+    <string name="settings_theme_size_auto">Automātiski (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Ekrāns, kuram šī tēma veidota. Izvēlieties to, ja tēma izskatās nepareizā izmērā: izmērs vai atskaņotājs no tās lapas Rockbox tēmu vietnē.</string>
     <string name="settings_info_title">Folkbox informācija</string>
     <string name="settings_about_title">Par Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

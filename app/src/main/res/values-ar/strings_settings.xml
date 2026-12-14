@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">أحجام السمات لهذه الشاشة</string>
     <string name="settings_theme_sizes_about">يعرض موقع سمات Rockbox السمات حسب المشغّل. تأتي أولًا الأحجام التي تملأ هذه الشاشة أكثر، كما هي الآن: بهذا الاتجاه، ومع عجلة النقر مفعّلة أو معطّلة.</string>
     <string name="settings_theme_count">السمات: %1$d</string>
+    <string name="settings_theme_screen_size">حجم الشاشة</string>
+    <string name="settings_theme_size_auto">تلقائي (%1$s)</string>
+    <string name="settings_theme_screen_size_about">الشاشة التي صُمم لها هذا السمة. اخترها إذا بدا السمة بحجم خاطئ: الحجم أو المشغل المذكور في صفحته على موقع سمات Rockbox.</string>
     <string name="settings_info_title">معلومات Folkbox</string>
     <string name="settings_about_title">حول Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

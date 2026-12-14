@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Mides de tema per a aquesta pantalla</string>
     <string name="settings_theme_sizes_about">El lloc de temes de Rockbox classifica els temes per reproductor. Primer hi ha les mides que omplen millor aquesta pantalla tal com és ara: girada així, amb la roda activada o desactivada.</string>
     <string name="settings_theme_count">Temes: %1$d</string>
+    <string name="settings_theme_screen_size">Mida de pantalla</string>
+    <string name="settings_theme_size_auto">Automàtic (%1$s)</string>
+    <string name="settings_theme_screen_size_about">La pantalla per a la qual es va fer aquest tema. Trieu-la si el tema sembla de mida incorrecta: la mida o el reproductor que indica la seva pàgina al lloc de temes de Rockbox.</string>
     <string name="settings_info_title">Informació de Folkbox</string>
     <string name="settings_about_title">Quant a Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

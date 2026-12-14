@@ -202,7 +202,8 @@ Settings set the colours and layout.
   | High Contrast | white on black, solid yellow bar, thicker separators |
 
   *Install Theme Package…* installs a Rockbox theme `.zip`; long press an
-  installed theme to delete it. *Other theme file…* loads a theme `.cfg` of
+  installed theme for *Screen Size* (see [The While Playing
+  Screen](04-while-playing-screen.md)) or *Delete Theme*. *Other theme file…* loads a theme `.cfg` of
   your own, such as one saved with *Manage Settings › Save Theme Settings*.
 - **While Playing Screen**: the playing screen's layout: Cabbie, Big Art,
   Large, Minimal or Rater, then the Rockbox skins installed. See

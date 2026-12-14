@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Pantaila honetarako gai-tamainak</string>
     <string name="settings_theme_sizes_about">Rockbox-en gaien guneak gaiak erreproduzigailuka sailkatzen ditu. Lehenik pantaila hau ondoen betetzen duten tamainak daude, orain dagoen bezala: horrela biratuta, gurpila piztuta edo itzalita.</string>
     <string name="settings_theme_count">Gaiak: %1$d</string>
+    <string name="settings_theme_screen_size">Pantailaren tamaina</string>
+    <string name="settings_theme_size_auto">Automatikoa (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Gai hau zein pantailarako egin zen. Aukeratu gaiak tamaina okerra duela badirudi: Rockbox-en gaien gunean bere orriak ematen duen tamaina edo erreproduzigailua.</string>
     <string name="settings_info_title">Folkbox Informazioa</string>
     <string name="settings_about_title">Folkbox-i buruz</string>
     <string name="settings_about_version">Folkbox %1$s</string>

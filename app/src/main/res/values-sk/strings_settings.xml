@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Veľkosti motívov pre túto obrazovku</string>
     <string name="settings_theme_sizes_about">Web s motívmi Rockboxu triedi motívy podľa prehrávača. Najprv sú veľkosti, ktoré túto obrazovku vyplnia najlepšie tak, ako je teraz: otočenú takto a s kolieskom zapnutým či vypnutým.</string>
     <string name="settings_theme_count">Motívy: %1$d</string>
+    <string name="settings_theme_screen_size">Veľkosť obrazovky</string>
+    <string name="settings_theme_size_auto">Automaticky (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Obrazovka, pre ktorú bola téma vytvorená. Vyberte ju, keď má téma zlú veľkosť: veľkosť alebo prehrávač z jej stránky na webe tém Rockboxu.</string>
     <string name="settings_info_title">Informácie o Folkbox</string>
     <string name="settings_about_title">O aplikácii Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

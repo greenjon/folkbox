@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Bu ekran için tema boyutları</string>
     <string name="settings_theme_sizes_about">Rockbox tema sitesi temaları oynatıcıya göre listeler. Bu ekranı şimdiki hâliyle en iyi dolduran boyutlar önce gelir: bu yöne çevrilmiş, tıklama tekerleği açık ya da kapalı.</string>
     <string name="settings_theme_count">Tema: %1$d</string>
+    <string name="settings_theme_screen_size">Ekran Boyutu</string>
+    <string name="settings_theme_size_auto">Otomatik (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Bu temanın yapıldığı ekran. Tema yanlış boyutta görünüyorsa seçin: Rockbox tema sitesindeki sayfasında yazan boyut ya da oynatıcı.</string>
     <string name="settings_info_title">Folkbox Bilgisi</string>
     <string name="settings_about_title">Folkbox Hakkında</string>
     <string name="settings_about_version">Folkbox %1$s</string>

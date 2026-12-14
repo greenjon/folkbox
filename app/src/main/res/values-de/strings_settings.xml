@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Themengrößen für diesen Bildschirm</string>
     <string name="settings_theme_sizes_about">Die Themen-Website von Rockbox ordnet Themen nach Player. Zuerst kommen die Größen, die diesen Bildschirm am besten füllen, so wie er gerade ist: so gedreht, mit Klickrad an oder aus.</string>
     <string name="settings_theme_count">Themen: %1$d</string>
+    <string name="settings_theme_screen_size">Bildschirmgröße</string>
+    <string name="settings_theme_size_auto">Automatisch (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Der Bildschirm, für den dieses Theme gemacht ist. Wähle ihn, wenn das Theme falsch groß aussieht: die Größe oder der Player auf seiner Seite der Rockbox-Theme-Seite.</string>
     <string name="settings_info_title">Folkbox-Info</string>
     <string name="settings_about_title">Über Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

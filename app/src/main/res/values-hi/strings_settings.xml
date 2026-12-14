@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">इस स्क्रीन के लिए थीम आकार</string>
     <string name="settings_theme_sizes_about">Rockbox की थीम साइट थीमों को प्लेयर के अनुसार दिखाती है। जो आकार इस स्क्रीन को अभी की स्थिति में सबसे अच्छी तरह भरते हैं, वे पहले आते हैं: इसी तरह घुमाई हुई, क्लिक व्हील चालू या बंद।</string>
     <string name="settings_theme_count">थीम: %1$d</string>
+    <string name="settings_theme_screen_size">स्क्रीन आकार</string>
+    <string name="settings_theme_size_auto">स्वचालित (%1$s)</string>
+    <string name="settings_theme_screen_size_about">वह स्क्रीन जिसके लिए यह थीम बनी थी। अगर थीम गलत आकार की दिखे तो इसे चुनें: Rockbox की थीम साइट पर उसके पेज में दिया आकार या प्लेयर।</string>
     <string name="settings_info_title">Folkbox जानकारी</string>
     <string name="settings_about_title">Folkbox के बारे में</string>
     <string name="settings_about_version">Folkbox %1$s</string>

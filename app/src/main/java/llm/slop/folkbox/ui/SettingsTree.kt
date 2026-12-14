@@ -541,15 +541,21 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                         RockRow(if (families[i].size > 1) t.family else t.name, icon = G.Config, selected = filesCurrent[i],
                             trailing = fits.getOrNull(i)?.second,
                             onLongClick = if (t.bundled) null else ({
-                                // Delete takes the whole package, so name it and the themes going with it.
-                                val pkg = llm.slop.folkbox.skin.ThemeFiles.packageOf(ctx, t)
-                                val what = pkg?.let { (name, themes) -> if (themes == listOf(t.name)) t.name else "$name (${themes.joinToString()})" } ?: t.name
-                                confirm = tr(R.string.settings_delete_theme) + ": " + what + "?" to {
-                                    if (llm.slop.folkbox.skin.ThemeFiles.delete(ctx, t)) toast(tr(R.string.settings_theme_deleted, pkg?.first ?: t.name))
-                                    themeFiles++
-                                }
+                                stack += Page.Value(t.name, listOf(0 to tr(R.string.settings_theme_screen_size),
+                                    1 to tr(R.string.settings_delete_theme)), { -1 }, onPick = { pick ->
+                                    if (pick == 0) stack += screenSizePage(ctx, t, ::toast) { themeFiles++ }
+                                    else {
+                                        // Delete takes the whole package, so name it and the themes going with it.
+                                        val pkg = llm.slop.folkbox.skin.ThemeFiles.packageOf(ctx, t)
+                                        val what = pkg?.let { (name, themes) -> if (themes == listOf(t.name)) t.name else "$name (${themes.joinToString()})" } ?: t.name
+                                        confirm = tr(R.string.settings_delete_theme) + ": " + what + "?" to {
+                                            if (llm.slop.folkbox.skin.ThemeFiles.delete(ctx, t)) toast(tr(R.string.settings_theme_deleted, pkg?.first ?: t.name))
+                                            themeFiles++
+                                        }
+                                    }
+                                })
                             }),
-                            longClickLabel = if (t.bundled) null else tr(R.string.settings_delete_theme)) {
+                            longClickLabel = if (t.bundled) null else cat.str("LANG_ONPLAY_MENU_TITLE")) {
                             store.loadCfg((best(families[i])?.first ?: t).text, resetTheme = true)
                             toast(cat.str("LANG_SETTINGS_LOADED"))
                         }
@@ -646,6 +652,35 @@ private fun sleepTimerLabel(cat: llm.slop.folkbox.RbCatalog, store: SettingsStor
     val minutes = if (sec > 0) (sec + 10) / 60 else store.int("sleeptimer duration")
     val time = if (minutes > 0) "%d:%02d".format(minutes / 60, minutes % 60) else cat.str("LANG_OFF")
     return "%s (%s)".format(cat.str(if (sec > 0) "LANG_SLEEP_TIMER_CANCEL_CURRENT" else "LANG_SLEEP_TIMER_START_CURRENT"), time)
+}
+
+/**
+ * Folkbox: the screen size [t]'s skin is drawn for, for a theme that gets its own wrong (one without
+ * a backdrop); Automatic is the size it gives itself. Rockbox's screens, as the theme site lists them.
+ */
+private fun screenSizePage(ctx: android.content.Context, t: llm.slop.folkbox.skin.ThemeFiles.Theme,
+                           toast: (String) -> Unit, changed: () -> Unit): Page {
+    val files = llm.slop.folkbox.skin.ThemeFiles
+    val auto = files.detectedSize(ctx, t)?.let { (w, h) -> "$w×$h" } ?: "?"
+    val screens = llm.slop.folkbox.skin.RockboxScreens.all
+    return Page.Value(tr(R.string.settings_theme_screen_size),
+        listOf(0 to tr(R.string.settings_theme_size_auto, auto)) +
+            screens.map { s -> (s.w * 10000 + s.h) to "${s.w}×${s.h} · ${s.players}" },
+        { files.drawnFor(ctx, t)?.let { (w, h) -> w * 10000 + h } ?: 0 },
+        { v ->
+            val size = if (v == 0) null else v / 10000 to v % 10000
+            // A size the theme's skins don't fit (a viewport off the screen) would leave it unloadable.
+            val error = size?.let { lcd ->
+                listOfNotNull(files.wpsOf(ctx, t), t.value("sbs")?.let { files.skinFile(files.files(ctx), it, "sbs") }?.takeIf { it.isFile })
+                    .firstNotNullOfOrNull { f -> Skins.check(ctx, f, lcd)?.firstOrNull { it.startsWith("Error") } }
+            }
+            if (error != null) toast(error)
+            else {
+                files.setDrawnFor(ctx, t, size)
+                changed()
+            }
+        },
+        note = tr(R.string.settings_theme_screen_size_about))
 }
 
 private val COLOUR_FUNCTIONS = setOf("set_color_func", "reset_color")

@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Témaméretek ehhez a képernyőhöz</string>
     <string name="settings_theme_sizes_about">A Rockbox témaoldala lejátszók szerint sorolja a témákat. Elöl azok a méretek állnak, amelyek a legjobban kitöltik ezt a képernyőt a mostani állapotában: így elforgatva, a kattintókerékkel be- vagy kikapcsolva.</string>
     <string name="settings_theme_count">Témák: %1$d</string>
+    <string name="settings_theme_screen_size">Képernyőméret</string>
+    <string name="settings_theme_size_auto">Automatikus (%1$s)</string>
+    <string name="settings_theme_screen_size_about">A képernyő, amelyre a téma készült. Válassza ki, ha a téma rossz méretűnek tűnik: a méret vagy lejátszó a téma oldaláról a Rockbox témaoldalán.</string>
     <string name="settings_info_title">Folkbox információ</string>
     <string name="settings_about_title">A Folkbox névjegye</string>
     <string name="settings_about_version">Folkbox %1$s</string>

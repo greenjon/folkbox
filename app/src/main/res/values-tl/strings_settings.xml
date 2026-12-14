@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Mga laki ng tema para sa screen na ito</string>
     <string name="settings_theme_sizes_about">Inaayos ng theme site ng Rockbox ang mga tema ayon sa player. Nauuna ang mga laking pinakamahusay pumuno sa screen na ito sa kalagayan nito ngayon: nakaharap nang ganito, naka-on o naka-off ang click wheel.</string>
     <string name="settings_theme_count">Mga tema: %1$d</string>
+    <string name="settings_theme_screen_size">Laki ng Screen</string>
+    <string name="settings_theme_size_auto">Awtomatiko (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Ang screen na ginawan ng theme na ito. Piliin ito kapag mukhang mali ang laki ng theme: ang laki o player sa pahina nito sa theme site ng Rockbox.</string>
     <string name="settings_info_title">Impormasyon ng Folkbox</string>
     <string name="settings_about_title">Tungkol sa Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

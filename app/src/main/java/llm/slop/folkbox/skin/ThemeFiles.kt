@@ -45,12 +45,55 @@ object ThemeFiles {
 
     /** The LCD size [theme]'s skin is drawn for (see [SkinLoader.size]); null if it has none that loads. */
     fun lcdSize(ctx: Context, theme: Theme): Pair<Int, Int>? {
+        val wps = wpsOf(ctx, theme) ?: return null
+        return drawnFor(ctx, wps) ?: detectedSize(ctx, theme)
+    }
+
+    /** The LCD size [theme]'s skin gives itself, whatever [drawnFor] says. */
+    fun detectedSize(ctx: Context, theme: Theme): Pair<Int, Int>? {
         val files = files(ctx)
-        val wps = skinFile(files, theme.value("wps") ?: return null)?.takeIf { it.isFile } ?: return null
+        val wps = wpsOf(ctx, theme) ?: return null
         val stamp = wps.lastModified()
         sizes[wps.path]?.takeIf { it.first == stamp }?.let { return it.second }
         return SkinLoader.size(wps, files, sizeHints(ctx, wps)).also { sizes[wps.path] = stamp to it }
     }
+
+    /** [theme]'s .wps, when it has one. */
+    fun wpsOf(ctx: Context, theme: Theme): File? =
+        theme.value("wps")?.let { skinFile(files(ctx), it) }?.takeIf { it.isFile }
+
+    private fun relPath(ctx: Context, f: File) = f.normalize().relativeToOrNull(root(ctx).normalize())?.path
+
+    /** Folkbox: the screen sizes chosen for skins (by path in [root]) that get their own wrong. */
+    private fun drawnForAll(ctx: Context): Map<String, Pair<Int, Int>> =
+        File(root(ctx), DRAWN_FOR).takeIf { it.isFile }?.readLines().orEmpty().mapNotNull { line ->
+            val (path, size) = line.split('\t').takeIf { it.size == 2 } ?: return@mapNotNull null
+            val (w, h) = size.split('x').mapNotNull { it.toIntOrNull() }.takeIf { it.size == 2 } ?: return@mapNotNull null
+            path to (w to h)
+        }.toMap()
+
+    private fun writeDrawnFor(ctx: Context, map: Map<String, Pair<Int, Int>>) {
+        FileOps.writeFileAtomic(File(root(ctx), DRAWN_FOR), map.entries.joinToString("\n") { (p, s) -> "$p\t${s.first}x${s.second}" })
+        drawnForChanged.value++
+    }
+
+    /** The screen size chosen for [skin] (a .wps), or null to work it out. */
+    fun drawnFor(ctx: Context, skin: File): Pair<Int, Int>? = relPath(ctx, skin)?.let { drawnForAll(ctx)[it] }
+
+    /** The screen size chosen for [theme]'s skin, or null. */
+    fun drawnFor(ctx: Context, theme: Theme): Pair<Int, Int>? = wpsOf(ctx, theme)?.let { drawnFor(ctx, it) }
+
+    /** Draws [theme]'s skin for [size], or (null) the size it gives itself. */
+    fun setDrawnFor(ctx: Context, theme: Theme, size: Pair<Int, Int>?) {
+        val rel = wpsOf(ctx, theme)?.let { relPath(ctx, it) } ?: return
+        val map = drawnForAll(ctx).toMutableMap()
+        if (size == null) map.remove(rel) else map[rel] = size
+        writeDrawnFor(ctx, map)
+    }
+
+    /** Counts changes to [drawnFor], for a theme on screen to load again. */
+    val drawnForChanges: kotlinx.coroutines.flow.StateFlow<Int> get() = drawnForChanged
+    private val drawnForChanged = kotlinx.coroutines.flow.MutableStateFlow(0)
 
     /** What the themes using [skin] (a .wps or .sbs) say about its screen: their and their package's names, their UI areas. */
     fun sizeHints(ctx: Context, skin: File): SizeHints {
@@ -70,6 +113,7 @@ object ThemeFiles {
     private const val MAX_FILES = 4000
     private const val BUNDLE_STAMP = ".bundled"
     private const val PACKAGES = ".packages"
+    private const val DRAWN_FOR = ".drawnfor"
     /** Rockbox's font pack in the app's assets (app/build.gradle.kts makeFonts). */
     private const val FONT_PACK = "rbfonts"
 
@@ -276,6 +320,7 @@ object ThemeFiles {
         val others = pkgs.filter { it !== mine }.flatMap { it.second }.toSet()
         for (f in mine.second) if (!f.startsWith("broken ") && f !in others) File(root, f).delete()
         File(File(root, PACKAGES), mine.first).delete()
+        drawnForAll(ctx).let { m -> m.filterKeys { File(root, it).isFile }.takeIf { it.size != m.size }?.let { writeDrawnFor(ctx, it) } }
         // Folders the package left empty.
         root.walkBottomUp().filter { it.isDirectory && it != root && it.list()?.isEmpty() == true }.forEach { it.delete() }
         return true

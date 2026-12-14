@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Þemastærðir fyrir þennan skjá</string>
     <string name="settings_theme_sizes_about">Þemavefur Rockbox flokkar þemu eftir spilara. Fyrst koma stærðirnar sem fylla þennan skjá best eins og hann er núna: snúinn svona, með smellihjólið á eða af.</string>
     <string name="settings_theme_count">Þemu: %1$d</string>
+    <string name="settings_theme_screen_size">Skjástærð</string>
+    <string name="settings_theme_size_auto">Sjálfvirkt (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Skjárinn sem þemað var gert fyrir. Veldu hann ef þemað virðist í rangri stærð: stærðin eða spilarinn af síðu þess á þemavef Rockbox.</string>
     <string name="settings_info_title">Upplýsingar um Folkbox</string>
     <string name="settings_about_title">Um Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

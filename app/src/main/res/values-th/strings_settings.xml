@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">ขนาดธีมสำหรับหน้าจอนี้</string>
     <string name="settings_theme_sizes_about">เว็บไซต์ธีมของ Rockbox แบ่งธีมตามเครื่องเล่น ขนาดที่เต็มหน้าจอนี้ได้ดีที่สุดในสภาพปัจจุบันจะแสดงก่อน: หันแบบนี้ และเปิดหรือปิดวงล้อคลิกอยู่</string>
     <string name="settings_theme_count">ธีม: %1$d</string>
+    <string name="settings_theme_screen_size">ขนาดหน้าจอ</string>
+    <string name="settings_theme_size_auto">อัตโนมัติ (%1$s)</string>
+    <string name="settings_theme_screen_size_about">หน้าจอที่ธีมนี้ถูกสร้างมา เลือกเมื่อธีมดูผิดขนาด: ขนาดหรือเครื่องเล่นจากหน้าของธีมในเว็บไซต์ธีมของ Rockbox</string>
     <string name="settings_info_title">ข้อมูล Folkbox</string>
     <string name="settings_about_title">เกี่ยวกับ Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

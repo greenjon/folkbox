@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Розміри тем для цього екрана</string>
     <string name="settings_theme_sizes_about">Сайт тем Rockbox поділяє теми за плеєрами. Спершу йдуть розміри, що найкраще заповнюють екран у теперішньому вигляді: повернутий так, з колесом увімкненим чи вимкненим.</string>
     <string name="settings_theme_count">Теми: %1$d</string>
+    <string name="settings_theme_screen_size">Розмір екрана</string>
+    <string name="settings_theme_size_auto">Автоматично (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Екран, для якого зроблено тему. Виберіть його, якщо тема має неправильний розмір: розмір або плеєр зі сторінки теми на сайті тем Rockbox.</string>
     <string name="settings_info_title">Відомості про Folkbox</string>
     <string name="settings_about_title">Про Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

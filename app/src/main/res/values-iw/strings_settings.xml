@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">גדלי ערכות נושא למסך הזה</string>
     <string name="settings_theme_sizes_about">אתר ערכות הנושא של Rockbox ממיין ערכות לפי נגן. קודם מופיעים הגדלים שממלאים הכי טוב את המסך הזה כפי שהוא עכשיו: מסובב כך, עם גלגל הלחיצה מופעל או כבוי.</string>
     <string name="settings_theme_count">ערכות נושא: %1$d</string>
+    <string name="settings_theme_screen_size">גודל מסך</string>
+    <string name="settings_theme_size_auto">אוטומטי (%1$s)</string>
+    <string name="settings_theme_screen_size_about">המסך שעבורו נוצר ערכת הנושא. בחרו בו אם ערכת הנושא נראית בגודל שגוי: הגודל או הנגן שמופיעים בדף שלה באתר ערכות הנושא של Rockbox.</string>
     <string name="settings_info_title">מידע על Folkbox</string>
     <string name="settings_about_title">אודות Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

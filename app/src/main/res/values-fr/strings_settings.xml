@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Tailles de thème pour cet écran</string>
     <string name="settings_theme_sizes_about">Le site de thèmes de Rockbox classe les thèmes par baladeur. Les tailles qui remplissent le mieux cet écran viennent en premier, tel qu\'il est maintenant : tourné ainsi, avec la molette activée ou non.</string>
     <string name="settings_theme_count">Thèmes : %1$d</string>
+    <string name="settings_theme_screen_size">Taille d\'écran</string>
+    <string name="settings_theme_size_auto">Automatique (%1$s)</string>
+    <string name="settings_theme_screen_size_about">L\'écran pour lequel ce thème a été fait. Choisissez-le si le thème semble de la mauvaise taille : la taille ou le baladeur indiqué sur sa page du site de thèmes de Rockbox.</string>
     <string name="settings_info_title">Infos Folkbox</string>
     <string name="settings_about_title">À propos de Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>

@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Величине тема за овај екран</string>
     <string name="settings_theme_sizes_about">Rockbox сајт са темама разврстава теме по плејеру. Прво долазе величине које најбоље попуњавају овај екран какав је сада: овако окренут, са точкићем укљученим или искљученим.</string>
     <string name="settings_theme_count">Теме: %1$d</string>
+    <string name="settings_theme_screen_size">Величина екрана</string>
+    <string name="settings_theme_size_auto">Аутоматски (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Екран за који је тема направљена. Изаберите га ако тема изгледа погрешне величине: величина или плејер са њене странице на Rockbox сајту тема.</string>
     <string name="settings_info_title">Подаци о Folkbox-у</string>
     <string name="settings_about_title">О Folkbox-у</string>
     <string name="settings_about_version">Folkbox %1$s</string>

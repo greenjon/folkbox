@@ -63,6 +63,9 @@
     <string name="settings_theme_sizes">Velikosti tem za ta zaslon</string>
     <string name="settings_theme_sizes_about">Spletna stran s temami Rockbox razvršča teme po predvajalniku. Najprej so velikosti, ki najbolje zapolnijo ta zaslon, kakršen je zdaj: tako obrnjen, s kolescem vklopljenim ali izklopljenim.</string>
     <string name="settings_theme_count">Teme: %1$d</string>
+    <string name="settings_theme_screen_size">Velikost zaslona</string>
+    <string name="settings_theme_size_auto">Samodejno (%1$s)</string>
+    <string name="settings_theme_screen_size_about">Zaslon, za katerega je bila tema narejena. Izberite ga, če je tema videti napačne velikosti: velikost ali predvajalnik z njene strani na Rockboxovi spletni strani tem.</string>
     <string name="settings_info_title">Podatki o Folkbox</string>
     <string name="settings_about_title">O Folkbox</string>
     <string name="settings_about_version">Folkbox %1$s</string>
