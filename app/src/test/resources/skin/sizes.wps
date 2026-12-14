@@ -1,0 +1,5 @@
+# No backdrop: a full-screen image drawn in place (%x) gives the size.
+%V(0,0,-,-,-)
+%x(B,back.bmp,0,0)
+%V(10,10,50,20,-)
+text

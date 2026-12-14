@@ -162,6 +162,21 @@ class RbFiles(val root: File, private val fontPack: ((String) -> ByteArray?)? = 
 
 class SkinError(val line: Int, message: String) : Exception(message)
 
+/**
+ * What a skin's theme says about its screen beyond the skin itself: the other names it goes by
+ * (its package's, its .cfg's), which may carry a size, and the areas its .cfg puts on the screen
+ * (the "ui viewport" setting).
+ */
+class SizeHints(val names: List<String> = emptyList(), val areas: List<IntArray> = emptyList()) {
+    companion object {
+        /** A "ui viewport" value's x, y, width and height, when all four are numbers. */
+        fun uiArea(value: String?): IntArray? {
+            val p = value?.split(',')?.take(4)?.map { it.trim().toIntOrNull() ?: return null } ?: return null
+            return p.takeIf { it.size == 4 && it[0] >= 0 && it[1] >= 0 && it[2] > 0 && it[3] > 0 }?.toIntArray()
+        }
+    }
+}
+
 object SkinLoader {
     /** Rockbox's sysfont, from firmware/fonts. */
     const val SYSFONT = "08-Schumacher-Clean"
@@ -205,6 +220,8 @@ object SkinLoader {
         defaultBackdrop: String? = null,
         /** The iconset in use, for `%xl(…,__list_icons__,…)`. */
         listIcons: RbBmp? = null,
+        /** For a skin that gives no size of its own. */
+        hints: SizeHints = SizeHints(),
     ): Skin {
         val vps = when (val r = parsed ?: SkinParser.parse(file.readBytes())) {
             is SkinParser.Result.Error -> throw SkinError(r.line, r.message)
@@ -219,7 +236,7 @@ object SkinLoader {
         // The skin's own backdrop, which also gives the LCD size.
         val backdropName = backdropName(vps)
         val own = backdropName?.takeIf { it != "-" && it != "d" }?.let { readBmp(it, 0) }
-        val (lw, lh) = lcd ?: lcdSize(file, vps, own?.let { it.width to it.height })
+        val (lw, lh) = lcd ?: lcdSize(file, files, vps, own?.let { it.width to it.height }, hints)
         // Without one (or with %X(d)), the "backdrop" setting's, when it fits the screen.
         val backdrop = own ?: if (backdropName == "-") null else defaultBackdrop?.trim()
             ?.takeIf { it.isNotEmpty() && it != "-" }?.let { files.resolve(it) }?.takeIf { it.isFile }
@@ -526,31 +543,63 @@ object SkinLoader {
         return name
     }
 
-    /** The LCD a skin is drawn for: its own backdrop's size, else the size in its file name, else its viewports'. */
-    private fun lcdSize(file: File, vps: List<Node>, backdrop: Pair<Int, Int>?): Pair<Int, Int> = backdrop
-        ?: SIZE_IN_NAME.find(file.name)?.let { it.groupValues[1].toInt() to it.groupValues[2].toInt() }
-        ?: extent(vps)
+    /**
+     * The LCD a skin is drawn for: its own backdrop's size, else the size in its file name, else
+     * one in its theme's names that holds what the skin draws in place, else the smallest Rockbox
+     * screen that holds it.
+     */
+    private fun lcdSize(file: File, files: RbFiles, vps: List<Node>, backdrop: Pair<Int, Int>?, hints: SizeHints): Pair<Int, Int> {
+        backdrop?.let { return it }
+        SIZE_IN_NAME.find(file.name)?.let { return it.groupValues[1].toInt() to it.groupValues[2].toInt() }
+        val (w, h) = extent(vps, hints.areas) { name ->
+            runCatching { bmpFile(file, files, name).inputStream().use { RbBmp.size(it.readNBytes(26)) } }.getOrNull()
+        }
+        return hints.names.firstNotNullOfOrNull { screenIn(it) }?.takeIf { it.first >= w && it.second >= h }
+            ?: RockboxScreens.holding(w, h)
+    }
+
+    /** A Rockbox screen size in a name ("Snappy-Touch-480x800", "cabbiev2.320x240x16"). */
+    private fun screenIn(name: String): Pair<Int, Int>? = SIZE_TOKEN.findAll(name)
+        .map { it.groupValues[1].toInt() to it.groupValues[2].toInt() }
+        .firstOrNull { (w, h) -> RockboxScreens.all.any { it.w == w && it.h == h } }
+
+    private val SIZE_TOKEN = Regex("""(?<!\d)(\d{2,4})x(\d{2,4})(?!\d)""")
 
     /** The LCD size [load] would give [file] (a .wps), without loading its images; null if it doesn't parse. */
-    fun size(file: File, files: RbFiles): Pair<Int, Int>? {
+    fun size(file: File, files: RbFiles, hints: SizeHints = SizeHints()): Pair<Int, Int>? {
         val r = runCatching { SkinParser.parse(file.readBytes()) }.getOrNull() as? SkinParser.Result.Ok ?: return null
         val name = backdropName(r.viewports)?.takeIf { it != "-" && it != "d" }
         val backdrop = name?.let { bmpFile(file, files, it) }?.takeIf { it.isFile }?.let { runCatching { RbBmp.read(it.readBytes()) }.getOrNull() }?.let { it.width to it.height }
-        return lcdSize(file, r.viewports, backdrop)
+        return lcdSize(file, files, r.viewports, backdrop, hints)
     }
 
-    /** When nothing gives the LCD size: the viewports' extent, rounded up to a Rockbox LCD. */
-    private fun extent(vps: List<Node>): Pair<Int, Int> {
+    /**
+     * What a skin draws in place reaches to: its viewports, its %x images (in viewports placed
+     * from the top left), and [areas].
+     */
+    private fun extent(vps: List<Node>, areas: List<IntArray>, imageSize: (String) -> Pair<Int, Int>?): Pair<Int, Int> {
         var w = 1; var h = 1
+        fun reach(x: Int, y: Int) { w = maxOf(w, x); h = maxOf(h, y) }
         for (v in vps) {
-            if (v.params.size < 5) continue
-            val k = if (v.params.size == 6) 1 else 0
-            val p = v.params
-            fun pos(q: Param) = if (q.isDefault || q.kind != Param.INTEGER || q.num < 0) 0 else q.num
-            w = maxOf(w, pos(p[k]) + pos(p[k + 2]))
-            h = maxOf(h, pos(p[k + 1]) + pos(p[k + 3]))
+            var origin: Pair<Int, Int>? = 0 to 0
+            if (v.params.size >= 5) {
+                val k = if (v.params.size == 6) 1 else 0
+                val p = v.params
+                fun pos(q: Param) = if (q.isDefault || q.kind != Param.INTEGER || q.num < 0) 0 else q.num
+                fun at(q: Param) = if (q.isDefault) 0 else if (q.kind != Param.INTEGER || q.num < 0) null else q.num
+                reach(pos(p[k]) + pos(p[k + 2]), pos(p[k + 1]) + pos(p[k + 3]))
+                origin = at(p[k])?.let { x -> at(p[k + 1])?.let { y -> x to y } }
+            }
+            val (ox, oy) = origin ?: continue
+            walk(v.children.flatten()) { n ->
+                val p = n.params
+                if (n.tag == "x" && p.size >= 4 && p[2].kind == Param.INTEGER && p[3].kind == Param.INTEGER &&
+                    p[2].num >= 0 && p[3].num >= 0)
+                    p[1].str?.let(imageSize)?.let { (iw, ih) -> reach(ox + p[2].num + iw, oy + p[3].num + ih) }
+            }
         }
-        return RockboxScreens.holding(w, h)
+        for (a in areas) reach(a[0] + a[2], a[1] + a[3])
+        return w to h
     }
 
     private fun walk(list: List<Node>, f: (Node) -> Unit) {

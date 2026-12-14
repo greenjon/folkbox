@@ -49,7 +49,18 @@ object ThemeFiles {
         val wps = skinFile(files, theme.value("wps") ?: return null)?.takeIf { it.isFile } ?: return null
         val stamp = wps.lastModified()
         sizes[wps.path]?.takeIf { it.first == stamp }?.let { return it.second }
-        return SkinLoader.size(wps, files).also { sizes[wps.path] = stamp to it }
+        return SkinLoader.size(wps, files, sizeHints(ctx, wps)).also { sizes[wps.path] = stamp to it }
+    }
+
+    /** What the themes using [skin] (a .wps or .sbs) say about its screen: their and their package's names, their UI areas. */
+    fun sizeHints(ctx: Context, skin: File): SizeHints {
+        val root = root(ctx)
+        val rel = skin.relativeToOrNull(root)?.path ?: return SizeHints()
+        val ext = skin.extension
+        val files = files(ctx)
+        val users = themes(ctx).filter { t -> t.value(ext)?.let { skinFile(files, it, ext) }?.normalize() == skin.normalize() }
+        val pkgs = packages(ctx).filter { (_, list) -> rel in list }.map { it.first }
+        return SizeHints(users.map { it.name } + pkgs, users.mapNotNull { SizeHints.uiArea(it.value("ui viewport")) })
     }
 
     /** What installing a package found, in the manner of Rockbox's checkwps. */
@@ -211,6 +222,9 @@ object ThemeFiles {
         }
         if (written.isEmpty()) return Report(name, listOf("No .rockbox folder in this package."), emptyList(), true)
 
+        File(root, PACKAGES).mkdirs()
+        val listing = File(File(root, PACKAGES), name)
+        FileOps.writeFileAtomic(listing, written.joinToString("\n"))
         // Check each skin, and each theme's skin.
         val cfgs = written.filter { it.startsWith("themes/") && it.endsWith(".cfg") }
         fun setting(cfg: String, key: String) = File(root, cfg).readLines().map { it.trim() }
@@ -239,8 +253,7 @@ object ThemeFiles {
                 lines += "${rel.removePrefix("themes/")}: not listed, its skin ${wps} doesn't load."
             } else themes += rel.removePrefix("themes/").removeSuffix(".cfg")
         }
-        File(root, PACKAGES).mkdirs()
-        FileOps.writeFileAtomic(File(File(root, PACKAGES), name), (written + broken.map { "broken $it" }).joinToString("\n"))
+        FileOps.writeFileAtomic(listing, (written + broken.map { "broken $it" }).joinToString("\n"))
         return Report(name, lines, themes, themes.isEmpty() && broken.isNotEmpty())
     }
 

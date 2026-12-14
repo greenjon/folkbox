@@ -647,8 +647,11 @@ Anything new goes here in the same change that introduces it.
     its Rockbox keys.
   - The wheel is hidden while TalkBack is on.
 - **Rockbox skins (`.wps`).** A `wps:` setting naming a skin file draws
-  it as Rockbox does, into a virtual screen of the skin's size (from its
-  backdrop, its file name or its viewports), scaled to fill the space
+  it as Rockbox does, into a virtual screen of the skin's size: its
+  backdrop's, else a size in its file name, else one in its theme's or
+  package's name (`Snappy-Touch-480x800`) that holds what it draws, else
+  the smallest Rockbox screen that holds its viewports, its `%x` images and
+  the theme's "ui viewport". It's scaled to fill the space
   above the click wheel, or the screen without it, and centred. Rockbox
   draws 1:1 on its own LCD. Folkbox's Theme Scaling setting chooses how:
   Fill (the default) scales by the largest factor that fits, keeping a

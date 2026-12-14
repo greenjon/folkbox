@@ -94,7 +94,7 @@ object Skins {
         val en = english(ctx)
         return SkinLoader.load(file, ThemeFiles.files(ctx), text("font"), store.int("foreground color"), store.int("background color"),
             { t -> en[t]?.let { store.catalog.str(it) } }, doc?.let { SkinParser.parse(it.toByteArray()) }, lcd, text("backdrop"),
-            iconset(ctx).first)
+            iconset(ctx).first, if (lcd == null) ThemeFiles.sizeHints(ctx, file) else llm.slop.folkbox.skin.SizeHints())
     }
 
     /**
