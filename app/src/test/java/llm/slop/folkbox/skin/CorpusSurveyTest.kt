@@ -63,7 +63,9 @@ class CorpusSurveyTest {
                         else -> try {
                             val skin = SkinLoader.load(f, files, kv["font"]?.takeIf { it != "-" } ?: SkinLoader.SYSFONT,
                                 colour("foreground color", 0xCCCCCC), colour("background color", 0), { null },
-                                SkinParser.decode(bin.readBytes()), if (key == "sbs") lcd else null)
+                                SkinParser.decode(bin.readBytes()), if (key == "sbs") lcd else null,
+                                listIcons = kv["iconset"]?.takeIf { it != "-" }?.let { files.resolve(it) }?.takeIf { it.isFile }
+                                    ?.let { RbBmp.read(it.readBytes()) })
                             if (key == "wps") lcd = skin.width to skin.height
                             val tokens = SkinTokens(skin, { it }, { _, _ -> null }, false).also { it.state = state }
                             val r = SkinRenderer(skin, tokens).also { it.render(state.now) }

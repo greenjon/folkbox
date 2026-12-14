@@ -93,7 +93,20 @@ object Skins {
         fun text(cfg: String) = store.catalog.byCfg[cfg]?.let { store.text(it) }.orEmpty()
         val en = english(ctx)
         return SkinLoader.load(file, ThemeFiles.files(ctx), text("font"), store.int("foreground color"), store.int("background color"),
-            { t -> en[t]?.let { store.catalog.str(it) } }, doc?.let { SkinParser.parse(it.toByteArray()) }, lcd, text("backdrop"))
+            { t -> en[t]?.let { store.catalog.str(it) } }, doc?.let { SkinParser.parse(it.toByteArray()) }, lcd, text("backdrop"),
+            iconset(ctx).first)
+    }
+
+    /**
+     * The "iconset" setting's icons, a strip of Icon_Last_Themeable; for "-", Rockbox's inbuilt mono
+     * ones (6x8), and true.
+     */
+    fun iconset(ctx: Context): Pair<llm.slop.folkbox.skin.RbBmp?, Boolean> {
+        val store = SettingsStore.get(ctx)
+        val name = store.catalog.byCfg["iconset"]?.let { store.text(it) }.orEmpty().trim()
+        val user = name.takeIf { it.isNotEmpty() && it != "-" }?.let { ThemeFiles.files(ctx).resolve(it) }?.takeIf { it.isFile }
+            ?.let { runCatching { llm.slop.folkbox.skin.RbBmp.read(it.readBytes()) }.getOrNull() }
+        return (user ?: runCatching { llm.slop.folkbox.skin.RbBmp.read(ctx.assets.open("rockbox_default_icons.bmp").use { it.readBytes() }) }.getOrNull()) to (user == null)
     }
 
     fun renderer(ctx: Context, skin: Skin): SkinRenderer {

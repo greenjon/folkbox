@@ -21,9 +21,9 @@ class ListItemsTest {
         File("build/generated/fontAssets/rbfonts/$it").takeIf { f -> f.isFile }?.readBytes()
     }
 
-    private fun renderer(name: String = "listitems"): SkinRenderer {
+    private fun renderer(name: String = "listitems", icons: RbBmp? = null): SkinRenderer {
         val skin = SkinLoader.load(File(res, "$name.sbs"), files, "", 0xFFFFFF, 0x000000, { null },
-            SkinParser.decode(File(res, "$name.sbs.bin").readBytes()), 100 to 60)
+            SkinParser.decode(File(res, "$name.sbs.bin").readBytes()), 100 to 60, listIcons = icons)
         return SkinRenderer(skin, SkinTokens(skin, { it }, { _, _ -> null }, false))
     }
 
@@ -68,5 +68,27 @@ class ListItemsTest {
         val after = r.renderItem(cfg, ListItem("Files", -1, 1, false, 1, 1), 100, 12, 0)
         assertEquals(0, red(after))
         assertTrue(white(after) > 10)
+    }
+
+    @Test fun listIconsImageIsTheIconset() {
+        val icons = RbBmp.read(File("src/main/assets/rockbox/icons/tango_icons.16x16.bmp").readBytes())!!
+        val r = renderer("listicons", icons)
+        val img = r.skin.images.single()
+        assertEquals(Icons.COUNT, img.subimages)
+        // %Li is the title icon + 2; the image shows that icon (statusbar-skinned.c, skin_render.c).
+        r.tokens.state = SkinState(titleIcon = Icons.FOLDER)
+        r.render(0)
+        // The drawn 16x16 matches the folder icon better than its neighbours in the strip.
+        fun same(icon: Int): Int {
+            var n = 0
+            for (y in 0 until 16) for (x in 0 until 16)
+                if (r.lcd[y * r.width + x] and 0xFFFFFF == icons[x, icon * img.subHeight + y] and 0xFFFFFF) n++
+            return n
+        }
+        assertTrue(same(Icons.FOLDER) > same(Icons.AUDIO) && same(Icons.FOLDER) > same(Icons.PLAYLIST))
+    }
+
+    @Test fun listIconsWithoutAnIconsetIsAnError() {
+        assertTrue(runCatching { renderer("listicons") }.exceptionOrNull() is SkinError)
     }
 }

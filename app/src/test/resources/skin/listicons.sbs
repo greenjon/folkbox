@@ -1,0 +1,4 @@
+# The iconset in use as an image (__list_icons__): the screen's title icon, as Rockbox's Winamp-style themes draw it.
+%xl(J,__list_icons__,0,0)
+%V(0,0,-,-,-)
+%xd(J,%Li)

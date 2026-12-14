@@ -40,8 +40,8 @@ class ListCfg(val label: String, val width: Int, val height: Int, val tile: Bool
 /** %LT / %LI: the item [offset] from the one being drawn, [wrap] round the list's ends (struct listitem). */
 class ListItemRef(val offset: Int, val wrap: Boolean)
 
-/** A %xl image (struct gui_img). */
-class SkinImage(val label: String, val bmp: RbBmp, val x: Int, val y: Int, val subimages: Int) {
+/** A %xl image (struct gui_img); [listIcons], the iconset in use (`__list_icons__`). */
+class SkinImage(val label: String, val bmp: RbBmp, val x: Int, val y: Int, val subimages: Int, val listIcons: Boolean = false) {
     val subHeight = (bmp.height / subimages.coerceAtLeast(1)).coerceAtLeast(1)
 }
 
@@ -201,6 +201,8 @@ object SkinLoader {
         lcd: Pair<Int, Int>? = null,
         /** The "backdrop" setting: what a skin without %X, or with %X(d), shows (skin_backdrop_show(-1)). */
         defaultBackdrop: String? = null,
+        /** The iconset in use, for `%xl(…,__list_icons__,…)`. */
+        listIcons: RbBmp? = null,
     ): Skin {
         val vps = when (val r = parsed ?: SkinParser.parse(file.readBytes())) {
             is SkinParser.Result.Error -> throw SkinError(r.line, r.message)
@@ -317,7 +319,11 @@ object SkinLoader {
                         x = pct(p[2], cur.width); y = pct(p[3], cur.height)
                         if (p.size == 5) sub = p[4].num
                     }
-                    val img = SkinImage(label, readBmp(p[1].str ?: "", n.line), x, y, sub.coerceAtLeast(1))
+                    val name = p[1].str ?: ""
+                    // parse_image_load(): __list_icons__ is the iconset, one subimage per themable icon.
+                    val img = if (name == "__list_icons__")
+                        SkinImage(label, listIcons ?: throw SkinError(n.line, "Couldn't load image: $name"), x, y, Icons.COUNT, listIcons = true)
+                    else SkinImage(label, readBmp(name, n.line), x, y, sub.coerceAtLeast(1))
                     images += img
                     if (t == "x") data[n] = img
                 }

@@ -151,12 +151,8 @@ private fun loadTheme(ctx: Context, state: SkinState?): Theme? {
     val sbs = custom?.let { runCatching { Skins.load(ctx, it, lcd) }.getOrNull() }
         ?: runCatching { Skins.load(ctx, File(files.root, "wps/statusbar.sbs"), lcd, inbuiltSbs(store, lcd.second)) }.getOrNull()
         ?: return null
-    // iconset: a strip of Icon_Last_Themeable icons; "-" is Rockbox's inbuilt one (mono, 6x8).
-    val iconset = store.catalog.byCfg["iconset"]?.let { store.text(it) }.orEmpty().trim()
-    val user = iconset.takeIf { it.isNotEmpty() && it != "-" }?.let { files.resolve(it) }?.takeIf { it.isFile }
-        ?.let { runCatching { RbBmp.read(it.readBytes()) }.getOrNull() }
-    val icons = user ?: runCatching { RbBmp.read(ctx.assets.open("rockbox_default_icons.bmp").use { it.readBytes() }) }.getOrNull()
-    return Theme(wpsFile, wps, sbs, Skins.renderer(ctx, sbs), icons, user == null).also { t ->
+    val (icons, mono) = Skins.iconset(ctx)
+    return Theme(wpsFile, wps, sbs, Skins.renderer(ctx, sbs), icons, mono).also { t ->
         // The status bar's first frame, here rather than on screen: it says where menus go (%Vi is
         // often in a conditional), and it's the slow one (a second on a slow phone), so until it
         // was drawn menus filled the whole LCD.

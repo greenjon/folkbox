@@ -544,7 +544,8 @@ class SkinRenderer(
                     val v = tokens.value(id.token, n)
                     var a = v.intval
                     if (a == -1) a = if (!v.text.isNullOrEmpty()) 1 else 2
-                    a = a - 1 + id.offset
+                    // An icon's number is 2 more than its index (statusbar-skinned.c), other values 1 more.
+                    a = a - (if (id.img.listIcons) 2 else 1) + id.offset
                     clearImage(id.img)
                     if (a in 0 until n) display[id.img] = a
                 }
