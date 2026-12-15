@@ -1,0 +1,1 @@
+Panels in landscape: a Rockbox theme now takes the full height at its own shape and the panel gets the rest, so a 240×320 theme leaves room for a much wider playlist. Portrait and landscape each remember their own size for a theme. With a panel on, tap the theme in use in Browse Theme Files to choose its size. The theme lists now say whether a theme leaves a large or small panel.
