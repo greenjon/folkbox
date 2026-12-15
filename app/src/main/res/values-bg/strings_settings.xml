@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s не беше инсталиран</string>
     <string name="settings_delete_theme">Изтриване на тема</string>
     <string name="settings_theme_deleted">Изтрита: %1$s</string>
-    <string name="settings_theme_sizes">Размери на теми за този екран</string>
+    <string name="settings_theme_sizes">Размери на теми за изтегляне</string>
     <string name="settings_theme_sizes_about">Сайтът с теми на Rockbox подрежда темите по плейър. Първи са размерите, които запълват най-добре този екран в сегашния му вид: обърнат така, с колелото включено или изключено.</string>
     <string name="settings_theme_count">Теми: %1$d</string>
     <string name="settings_theme_screen_size">Размер на екрана</string>

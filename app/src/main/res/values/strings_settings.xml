@@ -68,7 +68,7 @@
     <string name="settings_delete_theme">Delete Theme</string>
     <string name="settings_theme_deleted">Deleted %1$s</string>
     <!-- Theme list: opens the Rockbox screen sizes that fit the phone best, with players that have each. -->
-    <string name="settings_theme_sizes">Theme Sizes for This Screen</string>
+    <string name="settings_theme_sizes">Theme Sizes to Download</string>
     <string name="settings_theme_sizes_about">Rockbox\'s theme site lists themes by player. The sizes that fill this screen best come first, as it is now: turned this way, with the click wheel on or off.</string>
     <string name="settings_theme_count">Themes: %1$d</string>
     <string name="settings_theme_screen_size">Screen Size</string>

@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s ni bil nameščen</string>
     <string name="settings_delete_theme">Izbriši temo</string>
     <string name="settings_theme_deleted">Izbrisano: %1$s</string>
-    <string name="settings_theme_sizes">Velikosti tem za ta zaslon</string>
+    <string name="settings_theme_sizes">Velikosti tem za prenos</string>
     <string name="settings_theme_sizes_about">Spletna stran s temami Rockbox razvršča teme po predvajalniku. Najprej so velikosti, ki najbolje zapolnijo ta zaslon, kakršen je zdaj: tako obrnjen, s kolescem vklopljenim ali izklopljenim.</string>
     <string name="settings_theme_count">Teme: %1$d</string>
     <string name="settings_theme_screen_size">Velikost zaslona</string>

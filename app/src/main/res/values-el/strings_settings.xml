@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">Το %1$s δεν εγκαταστάθηκε</string>
     <string name="settings_delete_theme">Διαγραφή θέματος</string>
     <string name="settings_theme_deleted">Διαγράφηκε το %1$s</string>
-    <string name="settings_theme_sizes">Μεγέθη θεμάτων για αυτή την οθόνη</string>
+    <string name="settings_theme_sizes">Μεγέθη θεμάτων για λήψη</string>
     <string name="settings_theme_sizes_about">Ο ιστότοπος θεμάτων του Rockbox ταξινομεί τα θέματα ανά συσκευή. Πρώτα έρχονται τα μεγέθη που γεμίζουν καλύτερα αυτή την οθόνη όπως είναι τώρα: στραμμένη έτσι, με τον τροχό ενεργό ή ανενεργό.</string>
     <string name="settings_theme_count">Θέματα: %1$d</string>
     <string name="settings_theme_screen_size">Μέγεθος οθόνης</string>

@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s vart ikkje installert</string>
     <string name="settings_delete_theme">Slett tema</string>
     <string name="settings_theme_deleted">Sletta %1$s</string>
-    <string name="settings_theme_sizes">Temastorleikar for denne skjermen</string>
+    <string name="settings_theme_sizes">Temastorleikar for nedlasting</string>
     <string name="settings_theme_sizes_about">Temanettstaden til Rockbox sorterer tema etter spelar. Storleikane som fyller skjermen best kjem først, slik han er no: snudd slik, med klikkhjulet på eller av.</string>
     <string name="settings_theme_count">Tema: %1$d</string>
     <string name="settings_theme_screen_size">Skjermstorleik</string>

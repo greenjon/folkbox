@@ -201,7 +201,7 @@ screen size: choose *Lcd size* in the search box at the bottom of its
 front page.
 
 For the sizes that suit your phone as you're holding it, choose *Browse
-Theme Files › Theme Sizes for This Screen*: it lists Rockbox's screen
+Theme Files › Theme Sizes to Download*: it lists Rockbox's screen
 sizes, best fit first, with the players that have each and how many
 themes the site has for them.
 

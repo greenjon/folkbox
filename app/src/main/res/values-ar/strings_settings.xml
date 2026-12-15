@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">لم يتم تثبيت %1$s</string>
     <string name="settings_delete_theme">امسح السمة</string>
     <string name="settings_theme_deleted">تم مسح %1$s</string>
-    <string name="settings_theme_sizes">أحجام السمات لهذه الشاشة</string>
+    <string name="settings_theme_sizes">أحجام السمات للتنزيل</string>
     <string name="settings_theme_sizes_about">يعرض موقع سمات Rockbox السمات حسب المشغّل. تأتي أولًا الأحجام التي تملأ هذه الشاشة أكثر، كما هي الآن: بهذا الاتجاه، ومع عجلة النقر مفعّلة أو معطّلة.</string>
     <string name="settings_theme_count">السمات: %1$d</string>
     <string name="settings_theme_screen_size">حجم الشاشة</string>

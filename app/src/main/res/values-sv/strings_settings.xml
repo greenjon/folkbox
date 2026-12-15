@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s installerades inte</string>
     <string name="settings_delete_theme">Ta bort tema</string>
     <string name="settings_theme_deleted">Tog bort %1$s</string>
-    <string name="settings_theme_sizes">Temastorlekar för den här skärmen</string>
+    <string name="settings_theme_sizes">Temastorlekar att ladda ner</string>
     <string name="settings_theme_sizes_about">Rockbox temawebbplats sorterar teman efter spelare. Storlekarna som fyller skärmen bäst kommer först, så som den är nu: vänd så här, med klickhjulet på eller av.</string>
     <string name="settings_theme_count">Teman: %1$d</string>
     <string name="settings_theme_screen_size">Skärmstorlek</string>

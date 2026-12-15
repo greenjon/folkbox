@@ -91,7 +91,7 @@ pages. The site gave a vote count but no average score. By LCD size: 320×240 77
 
 Proof: the manual builds (`scripts/manual_menu_tree.py` if the menu tree is touched), and the numbers match `fit()`.
 
-## T2. In the app: Theme Sizes for This Screen (done)
+## T2. In the app: Theme Sizes for This Screen (done; now Theme Sizes to Download)
 
 As built: a row near the end of Browse Theme Files (`SettingsTree.kt` `Page.Themes`, shown once `ThemeArea` is
 measured) opens `Page.ThemeSizes`: a line saying the theme site lists themes by player, then every size worth

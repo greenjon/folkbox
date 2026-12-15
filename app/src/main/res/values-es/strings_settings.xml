@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">No se instaló %1$s</string>
     <string name="settings_delete_theme">Borrar tema</string>
     <string name="settings_theme_deleted">Se borró %1$s</string>
-    <string name="settings_theme_sizes">Tamaños de tema para esta pantalla</string>
+    <string name="settings_theme_sizes">Tamaños de tema para descargar</string>
     <string name="settings_theme_sizes_about">El sitio de temas de Rockbox clasifica los temas por reproductor. Primero van los tamaños que mejor llenan esta pantalla tal como está ahora: girada así, con la rueda activada o desactivada.</string>
     <string name="settings_theme_count">Temas: %1$d</string>
     <string name="settings_theme_screen_size">Tamaño de pantalla</string>

@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">No s\'ha instal·lat %1$s</string>
     <string name="settings_delete_theme">Esborra el tema</string>
     <string name="settings_theme_deleted">S\'ha esborrat %1$s</string>
-    <string name="settings_theme_sizes">Mides de tema per a aquesta pantalla</string>
+    <string name="settings_theme_sizes">Mides de tema per baixar</string>
     <string name="settings_theme_sizes_about">El lloc de temes de Rockbox classifica els temes per reproductor. Primer hi ha les mides que omplen millor aquesta pantalla tal com és ara: girada així, amb la roda activada o desactivada.</string>
     <string name="settings_theme_count">Temes: %1$d</string>
     <string name="settings_theme_screen_size">Mida de pantalla</string>

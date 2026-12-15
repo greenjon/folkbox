@@ -84,8 +84,8 @@ wheel's keys get hard to hit):
 | Tall, such as 240×320 | small panel | large panel |
 
 *Browse Theme Files* says which each theme leaves, the way you're holding
-the phone. For a theme that comes in several sizes, long press it there and
-choose **Size**. Upright and landscape each remember their own choice, and
+the phone. For a theme that comes in several sizes, tap it there once
+it's in use to choose its **Size** (or long press it at any time). Upright and landscape each remember their own choice, and
 both start with 320×240, the iPod Video's size, if the theme has it.
 
 ## The click wheel

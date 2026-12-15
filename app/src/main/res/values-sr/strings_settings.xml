@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s није инсталирано</string>
     <string name="settings_delete_theme">Обриши тему</string>
     <string name="settings_theme_deleted">Обрисано: %1$s</string>
-    <string name="settings_theme_sizes">Величине тема за овај екран</string>
+    <string name="settings_theme_sizes">Величине тема за преузимање</string>
     <string name="settings_theme_sizes_about">Rockbox сајт са темама разврстава теме по плејеру. Прво долазе величине које најбоље попуњавају овај екран какав је сада: овако окренут, са точкићем укљученим или искљученим.</string>
     <string name="settings_theme_count">Теме: %1$d</string>
     <string name="settings_theme_screen_size">Величина екрана</string>

@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s n\'a pas été installé</string>
     <string name="settings_delete_theme">Effacer le thème</string>
     <string name="settings_theme_deleted">%1$s effacé</string>
-    <string name="settings_theme_sizes">Tailles de thème pour cet écran</string>
+    <string name="settings_theme_sizes">Tailles de thème à télécharger</string>
     <string name="settings_theme_sizes_about">Le site de thèmes de Rockbox classe les thèmes par baladeur. Les tailles qui remplissent le mieux cet écran viennent en premier, tel qu\'il est maintenant : tourné ainsi, avec la molette activée ou non.</string>
     <string name="settings_theme_count">Thèmes : %1$d</string>
     <string name="settings_theme_screen_size">Taille d\'écran</string>

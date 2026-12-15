@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s ez da instalatu</string>
     <string name="settings_delete_theme">Ezabatu gaia</string>
     <string name="settings_theme_deleted">%1$s ezabatu da</string>
-    <string name="settings_theme_sizes">Pantaila honetarako gai-tamainak</string>
+    <string name="settings_theme_sizes">Deskargatzeko gai-tamainak</string>
     <string name="settings_theme_sizes_about">Rockbox-en gaien guneak gaiak erreproduzigailuka sailkatzen ditu. Lehenik pantaila hau ondoen betetzen duten tamainak daude, orain dagoen bezala: horrela biratuta, gurpila piztuta edo itzalita.</string>
     <string name="settings_theme_count">Gaiak: %1$d</string>
     <string name="settings_theme_screen_size">Pantailaren tamaina</string>

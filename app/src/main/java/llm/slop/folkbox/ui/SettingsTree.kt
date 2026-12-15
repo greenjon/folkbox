@@ -565,8 +565,14 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                                 })
                             }),
                             longClickLabel = if (t.bundled) null else cat.str("LANG_ONPLAY_MENU_TITLE")) {
-                            store.loadCfg((best(families[i])?.first ?: t).text, resetTheme = true)
-                            toast(cat.str("LANG_SETTINGS_LOADED"))
+                            // The theme in use, as it came: its sizes, where they count (with a panel).
+                            // With a colour or font changed since, a tap loads it again, as for any theme.
+                            if (panel && families[i].size > 1 && filesCurrent[i] && store.holds(t.values))
+                                stack += themeSizePage(ctx, families[i], fill)
+                            else {
+                                store.loadCfg((best(families[i])?.first ?: t).text, resetTheme = true)
+                                toast(cat.str("LANG_SETTINGS_LOADED"))
+                            }
                         }
                     }
                     // Which Rockbox players' themes would fit, to look for on Rockbox's theme site.

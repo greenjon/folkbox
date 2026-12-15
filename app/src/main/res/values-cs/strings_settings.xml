@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s se nenainstaloval</string>
     <string name="settings_delete_theme">Smazat vzhled</string>
     <string name="settings_theme_deleted">Smazáno: %1$s</string>
-    <string name="settings_theme_sizes">Velikosti motivů pro tuto obrazovku</string>
+    <string name="settings_theme_sizes">Velikosti motivů ke stažení</string>
     <string name="settings_theme_sizes_about">Web s motivy Rockboxu řadí motivy podle přehrávače. Nejprve jsou velikosti, které tuto obrazovku vyplní nejlépe tak, jak je teď: otočenou takto a s kolečkem zapnutým či vypnutým.</string>
     <string name="settings_theme_count">Motivy: %1$d</string>
     <string name="settings_theme_screen_size">Velikost obrazovky</string>

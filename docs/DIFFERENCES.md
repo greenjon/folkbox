@@ -689,7 +689,7 @@ Anything new goes here in the same change that introduces it.
     and switches when the space changes shape; the new size's settings
     load except those changed since the old size loaded. A Rockbox player
     has one screen and one size.
-  - Browse Theme Files › Theme Sizes for This Screen lists the screen
+  - Browse Theme Files › Theme Sizes to Download lists the screen
     sizes Rockbox's theme site has players for (240 pixels each way or
     more), ordered by how much of the theme's space each would cover just
     now, with those players as the site names them and its theme count

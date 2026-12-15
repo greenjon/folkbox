@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">Nie zainstalowano %1$s</string>
     <string name="settings_delete_theme">Usuń styl</string>
     <string name="settings_theme_deleted">Usunięto %1$s</string>
-    <string name="settings_theme_sizes">Rozmiary motywów dla tego ekranu</string>
+    <string name="settings_theme_sizes">Rozmiary motywów do pobrania</string>
     <string name="settings_theme_sizes_about">Strona motywów Rockboxa dzieli motywy według odtwarzacza. Najpierw są rozmiary, które najlepiej wypełniają ten ekran w obecnym stanie: tak obrócony, z kółkiem włączonym lub wyłączonym.</string>
     <string name="settings_theme_count">Motywy: %1$d</string>
     <string name="settings_theme_screen_size">Rozmiar ekranu</string>

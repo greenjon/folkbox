@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s n\'a nén stî astalé</string>
     <string name="settings_delete_theme">Disfacer l\'tinme</string>
     <string name="settings_theme_deleted">%1$s disfacé</string>
-    <string name="settings_theme_sizes">Grandeurs di tinme po cist waitroûle ci</string>
+    <string name="settings_theme_sizes">Grandeurs di tinme a aberweter</string>
     <string name="settings_theme_sizes_about">Li waibe des tinmes di Rockbox les rindjeye pa djouweu. Les grandeurs ki rimplixhèt l\' mia cist waitroûle ci vnèt d\' prumi, come ele est ouy: toûrnêye insi, avou l\' rowe en alaedje ou dischaedjeye.</string>
     <string name="settings_theme_count">Tinmes: %1$d</string>
     <string name="settings_theme_screen_size">Grandeu del waitroûle</string>

@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s telepítése nem sikerült</string>
     <string name="settings_delete_theme">Téma törlése</string>
     <string name="settings_theme_deleted">Törölve: %1$s</string>
-    <string name="settings_theme_sizes">Témaméretek ehhez a képernyőhöz</string>
+    <string name="settings_theme_sizes">Letölthető témák méretei</string>
     <string name="settings_theme_sizes_about">A Rockbox témaoldala lejátszók szerint sorolja a témákat. Elöl azok a méretek állnak, amelyek a legjobban kitöltik ezt a képernyőt a mostani állapotában: így elforgatva, a kattintókerékkel be- vagy kikapcsolva.</string>
     <string name="settings_theme_count">Témák: %1$d</string>
     <string name="settings_theme_screen_size">Képernyőméret</string>

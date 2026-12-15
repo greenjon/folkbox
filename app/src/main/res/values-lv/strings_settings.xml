@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s netika instalēts</string>
     <string name="settings_delete_theme">Dzēst tēmu</string>
     <string name="settings_theme_deleted">Izdzēsts: %1$s</string>
-    <string name="settings_theme_sizes">Tēmu izmēri šim ekrānam</string>
+    <string name="settings_theme_sizes">Lejupielādējamo tēmu izmēri</string>
     <string name="settings_theme_sizes_about">Rockbox tēmu vietne kārto tēmas pēc atskaņotāja. Vispirms ir izmēri, kas vislabāk aizpilda šo ekrānu tādu, kāds tas ir tagad: šādi pagrieztu, ar ieslēgtu vai izslēgtu klikšķu ripu.</string>
     <string name="settings_theme_count">Tēmas: %1$d</string>
     <string name="settings_theme_screen_size">Ekrāna izmērs</string>

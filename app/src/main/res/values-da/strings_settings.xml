@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s blev ikke installeret</string>
     <string name="settings_delete_theme">Slet tema</string>
     <string name="settings_theme_deleted">Slettede %1$s</string>
-    <string name="settings_theme_sizes">Temastørrelser til denne skærm</string>
+    <string name="settings_theme_sizes">Temastørrelser til download</string>
     <string name="settings_theme_sizes_about">Rockbox\' temaside sorterer temaer efter afspiller. De størrelser, der fylder skærmen bedst, kommer først, sådan som den er nu: vendt sådan, med klikhjulet til eller fra.</string>
     <string name="settings_theme_count">Temaer: %1$d</string>
     <string name="settings_theme_screen_size">Skærmstørrelse</string>

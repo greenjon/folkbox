@@ -151,6 +151,12 @@ phone is held. Check that the longest translation still fits on a row. Theme Siz
 gets the label too. In Browse Theme Files the fit goes on a second line: beside the name it covered the name on a
 240-wide theme.
 
+### 3a. Finding Size (added 2026-12-15, after the phone trial)
+
+Size was behind a long press, while Theme Sizes for This Screen, a guide that can't be tapped, looked like the
+picker. So with a panel, tapping the theme in use opens its Size page when it has several sizes and its colours and
+font are unchanged; otherwise the tap loads it again. The guide is now called Theme Sizes to Download.
+
 ### 4. With the change
 
 `docs/DIFFERENCES.md` (Panels, and how the theme is placed), the manual's interface and settings chapters, strings

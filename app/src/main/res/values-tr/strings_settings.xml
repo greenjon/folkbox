@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s yüklenmedi</string>
     <string name="settings_delete_theme">Temayı sil</string>
     <string name="settings_theme_deleted">%1$s silindi</string>
-    <string name="settings_theme_sizes">Bu ekran için tema boyutları</string>
+    <string name="settings_theme_sizes">İndirilecek tema boyutları</string>
     <string name="settings_theme_sizes_about">Rockbox tema sitesi temaları oynatıcıya göre listeler. Bu ekranı şimdiki hâliyle en iyi dolduran boyutlar önce gelir: bu yöne çevrilmiş, tıklama tekerleği açık ya da kapalı.</string>
     <string name="settings_theme_count">Tema: %1$d</string>
     <string name="settings_theme_screen_size">Ekran Boyutu</string>

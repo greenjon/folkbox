@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s wurde nicht installiert</string>
     <string name="settings_delete_theme">Theme löschen</string>
     <string name="settings_theme_deleted">%1$s gelöscht</string>
-    <string name="settings_theme_sizes">Themengrößen für diesen Bildschirm</string>
+    <string name="settings_theme_sizes">Themengrößen zum Herunterladen</string>
     <string name="settings_theme_sizes_about">Die Themen-Website von Rockbox ordnet Themen nach Player. Zuerst kommen die Größen, die diesen Bildschirm am besten füllen, so wie er gerade ist: so gedreht, mit Klickrad an oder aus.</string>
     <string name="settings_theme_count">Themen: %1$d</string>
     <string name="settings_theme_screen_size">Bildschirmgröße</string>

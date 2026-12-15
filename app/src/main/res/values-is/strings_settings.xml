@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s var ekki sett upp</string>
     <string name="settings_delete_theme">Eyða þema</string>
     <string name="settings_theme_deleted">%1$s eytt</string>
-    <string name="settings_theme_sizes">Þemastærðir fyrir þennan skjá</string>
+    <string name="settings_theme_sizes">Þemastærðir til niðurhals</string>
     <string name="settings_theme_sizes_about">Þemavefur Rockbox flokkar þemu eftir spilara. Fyrst koma stærðirnar sem fylla þennan skjá best eins og hann er núna: snúinn svona, með smellihjólið á eða af.</string>
     <string name="settings_theme_count">Þemu: %1$d</string>
     <string name="settings_theme_screen_size">Skjástærð</string>

@@ -62,7 +62,7 @@
     <string name="settings_theme_install_failed">%1$s is niet geïnstalleerd</string>
     <string name="settings_delete_theme">Thema verwijderen</string>
     <string name="settings_theme_deleted">%1$s verwijderd</string>
-    <string name="settings_theme_sizes">Themaformaten voor dit scherm</string>
+    <string name="settings_theme_sizes">Themaformaten om te downloaden</string>
     <string name="settings_theme_sizes_about">De themasite van Rockbox ordent thema\'s per speler. De formaten die dit scherm het best vullen staan bovenaan, zoals het nu is: zo gedraaid, met het klikwiel aan of uit.</string>
     <string name="settings_theme_count">Thema\'s: %1$d</string>
     <string name="settings_theme_screen_size">Schermgrootte</string>
