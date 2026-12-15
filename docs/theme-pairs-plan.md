@@ -36,10 +36,10 @@ halves share 1-88% of their `.wps` lines, most under 50%, so merging would be a 
 
 1. Done 2026-12-15: `folkbox-themes` with the script, a readme and `CREDITS.md`. Still to do: put it on GitHub, and the
    pairs page.
-2. Add the pairs whose licence is clear in both halves (not Aurora or medieval, whose portrait halves state none).
+2. Add the 21 pairs whose licence is clear (`LICENSING.md` in `folkbox-themes`).
 3. Look at each pair side by side on the emulator. Aurora's halves share almost nothing; they may not be one design.
 4. Manual section: installing a pair, and the panel rule.
-5. Ask the authors of the eight themes with no licence found.
+5. Check Rockbox's source for the licence of iCatcher and UniCatcher. Ask David Berg about Crillum and grunge.
 
 The sections below are the record of how we got here; where they differ from this one, this one holds.
 
@@ -56,39 +56,13 @@ one, so the user can't tell which themes work as a pair.
 Publish a short, checked list of themes as **pair packages**. One download, one "Install Theme Package…", and
 both orientations are set up.
 
-## Licence (settles what we may ship)
+## Licence
 
-Themes carry their licence inside the package, in the `.cfg` header, so it travels with them. A sample
-(OneBit_OLED):
-
-    # CC BY-SA 3.0 ... Credits ... reused under CC-BY-SA and GPL V3 respectively.
-
-CC BY-SA and GPL both allow redistribution, including commercially, with credit, a link to the licence and no
-change to the notices. That gives these rules:
-
-1. **Change only names.** The only edit is renaming the landscape half's files (see P0 result below). Content
-   isn't touched. CC BY-SA and GPL allow adaptations if the licence stays and the change is stated; the pair
-   package says so in a notice. A pair whose licence doesn't allow adaptations isn't renamed, so isn't shipped.
-2. **Keep every header and licence file** as the author wrote them.
-3. **Add no licence of ours to the theme.** Credit goes in a `CREDITS` list in the repo and in the manual:
-   name, author, licence, link to the themes.rockbox.org page.
-4. **Include a pair only if both halves have a licence that allows redistribution** (CC BY, CC BY-SA, GPL, public
-   domain). It can be stated in the files or in the theme's listing on themes.rockbox.org, or come from the site's
-   upload terms (below) if the author uploaded the theme, or it is a port of one that qualifies. Otherwise ask the
-   author; if they don't answer, leave it out. Files that say non-commercial (Crillum, grunge) stay out unless
-   the author agrees, whatever the upload terms say.
-5. Combinations that mix licences (CC BY-SA assets next to a GPL theme) are fine as separate files in one
-   download. We don't merge them.
-
-**The site's upload terms** (submission page, read by the user 2026-12-15): all themes there are "freely
-redistributable (in both modified and unmodified forms) without any restriction (e.g. commercial/non-commercial)
-on their use", and uploading licenses the work under "Creative Commons Attribution-Share Alike 4.0 Unported".
-Two limits: an uploader can only license what is theirs, and we don't know what the page said when the older
-themes went up (2009 onwards). So `CREDITS` gives the version in the theme's files; where there is none, it says
-"CC BY-SA, per the themes.rockbox.org upload terms" and links the theme's page. Keep a dated copy of the
-submission page as evidence.
-
-I have seen one header. Step 0 finds out how typical it is before any other work.
+The rules, the findings for each theme and the evidence for the site's upload terms are in the `folkbox-themes` repo
+(`LICENSING.md`, `upload-terms/`), moved there 2026-12-15. In short: a pair ships only if both halves have a licence
+that allows it (CC BY-SA for most); we change only names and the lines that use them, keep every notice, and credit the
+authors in `CREDITS.md`. 21 of the 26 pairs are clear; Crillum, grunge, iCatcher, UniCatcher and lebellium
+Samsung-like are not.
 
 ## Plan
 
@@ -113,25 +87,7 @@ install together unchanged. Two of 24 aren't pairs (the landscape `rockbox.zip` 
 is no landscape Rockboxed). The app has one fixed root (`filesDir/rockbox`, and `ROCKBOX_DIR` is compiled into
 the native code), so a per-half root would be a native change.
 
-Licences, from every text file in both zips, skins included (rechecked 2026-12-15; the first pass read only the
-`.cfg` headers and top-level files, and missed four):
-
-- **CC BY-SA in both halves (18):** arboxWidgets, BBL2, Carbon Plus, citrate, Contrast, cyan, Elem, Film, Interpod,
-  medieval, Nightpod, Orbit, retroTape, Rhombic Green, Rhombic Red, Snappy, SpartanBlack, Widepod 2.
-- **CC BY-SA from the site (3), also fine to ship:** who uploaded what is in `docs/theme-site-2026-12-14.tsv`.
-  - Aurora: the portrait listing says CC-by-SA "with the original author's blessing" (Christine Tham; uploaded by
-    Robert Menes). The landscape files say GPLv2+ / CC-BY-SA 3.0.
-  - wavy: uploaded by its author, Frank Gevaerts; landscape port by P Poorten.
-  - Fuzion+ Light: uploaded by its author, Sean Carrigan; landscape port by P Poorten. Uses images from
-    SpartanBlack, so credit Humberto Santana too.
-- **Conflicting (2), left out for now:** Crillum, grunge. The files say CC BY-NC-SA, but "Dave B." (evidently the
-  author, David Berg) uploaded them under the site's terms. Ask him.
-- **Unclear (2):** iCatcher, UniCatcher. Uploaded by Stephen Carroll, not the author (Ioannis Koutoulakis), and
-  "taken from current build", so probably under Rockbox's GPLv2+: check its source.
-- **Left out (1):** lebellium Samsung-like. Uploaded by its author, but derived from Samsung's own screens, which
-  aren't the author's to license.
-
-That makes 21 pairs clear to ship.
+Licences: see `LICENSING.md` in `folkbox-themes`.
 
 ### P1. Pair package: how to avoid the collisions (A chosen; app work superseded)
 
@@ -266,46 +222,42 @@ today (nothing leaves the phone). I'd skip it until P1 and P2 show that finding 
 4. Build the first renamed pair (Orbit: same author, CC-BY-SA, 9 colliding files), then the rest.
 5. Compare previews for each pair to check they are one design.
 6. Check Rockbox's source for the licence of iCatcher and UniCatcher. Ask David Berg about Crillum and grunge.
-7. Save a dated copy of the themes.rockbox.org submission page.
 
 ## Appendix: P0 table (2026-12-15)
 
 Portrait zips from `temp-themes/fuze+`, landscape zips from `temp-themes/ipod-video` (local only, not in git).
-"Clash" = file names present in both halves with different content. "Licence" = what any text file in
-the zips says, skins included; both halves unless noted. "Site" = from the listing or upload terms.
+"Clash" = file names present in both halves with different content.
 
-| Theme | Landscape zip | Clash | Licence |
-|-------|---------------|-------|---------|
-| Aurora | Aurora | 2 | portrait: CC-BY-SA (site listing); landscape: GPLv2+ / CC-BY-SA 3.0 |
-| BBL2 | BBL2R | none (names differ) | CC-BY-SA 3.0 |
-| Crillum | Crillum320x240 | 12 | files: CC BY-NC-SA; site terms: CC-BY-SA. Conflict |
-| Elem | Elem320V1.3 | none (Elem3.cfg) | CC-BY-SA 3.0 |
-| Fuzion+ Light | FuzionLight | 3 | CC-BY-SA (site: uploaded by the author); credit SpartanBlack |
-| Interpod | Interpod | 19 | CC-BY-SA (+ Inter font licence) |
-| Nightpod | Nightpod | 20 | CC-BY-SA (+ Inter) |
-| Orbit | Orbit | 9 | CC-BY-SA (+ Inter) |
-| Rhombic Green | Rhombic-Green | 15 | CC-BY-SA 3.0 |
-| Rhombic Red | Rhombic-Red | 13 | CC-BY-SA 3.0 |
-| Snappy | Snappy | 11 | CC-BY-SA |
-| SpartanBlack | SpartanBlack_v1.2 | 7 | CC-BY-SA 3.0, attribution text required |
-| UniCatcher | UniCatcher | 1 (`wps/UniCatcher.wps`) | none stated (probably Rockbox's GPLv2+) |
-| Widepod 2 | Widepod 2 | 7 | CC-BY-SA (+ Inter) |
-| arboxWidgets | arboxWidgets_v10.1 | 11 | CC-BY-SA 3.0, attribution text required |
-| Carbon Plus | carbon_plus_320x240 | 7 | CC-BY-SA 3.0 (+ icons CC BY 3.0 US, own credit) |
-| citrate | Citrate320240 | 3 | CC-BY-SA |
-| Contrast | contrast | 7 | CC-BY-SA 3.0 |
-| cyan | cyan-v1.0.1-320x240 | 4 | CC-BY-SA 3.0 |
-| Film | Film | 4 | CC-BY-SA 3.0 |
-| grunge | Grunge320 | 7 | files: CC BY-NC-SA; site terms: CC-BY-SA. Conflict |
-| iCatcher | iCatcher | 1 (`wps/iCatcher.wps`) | none stated (probably Rockbox's GPLv2+) |
-| lebellium Samsung-like | lebellium_Samsung-like-320x240 | 10 | none in files; derived from Samsung's UI, left out |
-| medieval | medieval | 5 | CC-BY-SA 3.0 (+ BaKoMa font licence, notice must stay) |
-| retroTape | retroTape_v3.0 | 21 | CC-BY-SA 3.0, attribution text required |
-| wavy | wavy320 | 7 | CC-BY-SA (site: uploaded by the author) |
-| RBx | none (local `rockbox.zip` is `bayer`) | | CC-BY-SA 3.0 (portrait) |
-| Rockboxed | none | | |
+| Theme | Landscape zip | Clash |
+|-------|---------------|-------|
+| Aurora | Aurora | 2 |
+| BBL2 | BBL2R | none (names differ) |
+| Crillum | Crillum320x240 | 12 |
+| Elem | Elem320V1.3 | none (Elem3.cfg) |
+| Fuzion+ Light | FuzionLight | 3 |
+| Interpod | Interpod | 19 |
+| Nightpod | Nightpod | 20 |
+| Orbit | Orbit | 9 |
+| Rhombic Green | Rhombic-Green | 15 |
+| Rhombic Red | Rhombic-Red | 13 |
+| Snappy | Snappy | 11 |
+| SpartanBlack | SpartanBlack_v1.2 | 7 |
+| UniCatcher | UniCatcher | 1 (`wps/UniCatcher.wps`) |
+| Widepod 2 | Widepod 2 | 7 |
+| arboxWidgets | arboxWidgets_v10.1 | 11 |
+| Carbon Plus | carbon_plus_320x240 | 7 |
+| citrate | Citrate320240 | 3 |
+| Contrast | contrast | 7 |
+| cyan | cyan-v1.0.1-320x240 | 4 |
+| Film | Film | 4 |
+| grunge | Grunge320 | 7 |
+| iCatcher | iCatcher | 1 (`wps/iCatcher.wps`) |
+| lebellium Samsung-like | lebellium_Samsung-like-320x240 | 10 |
+| medieval | medieval | 5 |
+| retroTape | retroTape_v3.0 | 21 |
+| wavy | wavy320 | 7 |
+| RBx | none (local `rockbox.zip` is `bayer`) | |
+| Rockboxed | none | |
 
 Notes: UniCatcher and iCatcher have an identical `.cfg` in both halves and differ only in the `.wps`, so a
-rename would also need a second `.cfg`. SpartanBlack, arboxWidgets and retroTape ask that "Modified/Derived
-from ... by Humberto Santana" attribution text goes with any modified copy: a rename counts, so the notice must
-use that wording.
+rename would also need a second `.cfg`.
