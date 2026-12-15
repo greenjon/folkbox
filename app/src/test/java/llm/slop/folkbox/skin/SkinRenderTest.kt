@@ -105,4 +105,20 @@ class SkinRenderTest {
         assertEquals("An Album", SkinTokens.dir("/Music/Some Artist/An Album/01 Pathways.flac", 1))
         assertEquals("01 Pathways.flac", SkinTokens.dir("/Music/Some Artist/An Album/01 Pathways.flac", 0))
     }
+
+    /** %VB keeps what it draws for the viewports after it, without a backdrop picture too. */
+    @Test fun drawnOnTheBackdropWithoutAPicture() {
+        val f = File("src/test/resources/skin/onbackdrop.wps")
+        val skin = SkinLoader.load(f, files, "", 0xFFFFFF, 0x000000, { null }, SkinParser.decode(File(f.path + ".bin").readBytes()), 100 to 60)
+        assertTrue(skin.unsupported.toString(), skin.unsupported.isEmpty())
+        val r = render(skin)
+        fun px(x: Int, y: Int) = r.lcd[y * r.width + x]
+        assertEquals("the rectangle", 0xFF0000, px(5, 5))
+        assertEquals("its viewport's background", 0x0000FF, px(15, 5))
+        assertEquals("elsewhere the backdrop, not the later viewport's %Vb", 0x000000, px(50, 40))
+        // %pP: how far into the playlist, as a percentage.
+        val pP = skin.viewports.last().lines.flatMap { it.children.flatten() }.first { it.tag == "pP" }
+        assertEquals("25", r.tokens.value(pP).text)
+        assertEquals(1, r.tokens.value(pP, 4).intval)
+    }
 }

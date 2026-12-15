@@ -95,7 +95,12 @@ object ThemeFiles {
     val drawnForChanges: kotlinx.coroutines.flow.StateFlow<Int> get() = drawnForChanged
     private val drawnForChanged = kotlinx.coroutines.flow.MutableStateFlow(0)
 
-    /** What the themes using [skin] (a .wps or .sbs) say about its screen: their and their package's names, their UI areas. */
+    /** The size of the .bmp a "backdrop" setting names, or null without one. */
+    fun bmpSize(files: RbFiles, value: String?): Pair<Int, Int>? =
+        value?.takeIf { it.isNotEmpty() && it != "-" }?.let { files.resolve(it) }?.takeIf { it.isFile }
+            ?.let { f -> runCatching { f.inputStream().use { RbBmp.size(it.readNBytes(26)) } }.getOrNull() }
+
+    /** What the themes using [skin] (a .wps or .sbs) say about its screen: their and their package's names, their UI areas and backdrops. */
     fun sizeHints(ctx: Context, skin: File): SizeHints {
         val root = root(ctx)
         val rel = skin.relativeToOrNull(root)?.path ?: return SizeHints()
@@ -103,7 +108,8 @@ object ThemeFiles {
         val files = files(ctx)
         val users = themes(ctx).filter { t -> t.value(ext)?.let { skinFile(files, it, ext) }?.normalize() == skin.normalize() }
         val pkgs = packages(ctx).filter { (_, list) -> rel in list }.map { it.first }
-        return SizeHints(users.map { it.name } + pkgs, users.mapNotNull { SizeHints.uiArea(it.value("ui viewport")) })
+        return SizeHints(users.map { it.name } + pkgs, users.mapNotNull { SizeHints.uiArea(it.value("ui viewport")) },
+            users.mapNotNull { bmpSize(files, it.value("backdrop")) })
     }
 
     /** What installing a package found, in the manner of Rockbox's checkwps. */

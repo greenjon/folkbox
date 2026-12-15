@@ -87,6 +87,8 @@ class SkinRenderer(
         tokens.item = item
         itemMode = true
         partial.clear()
+        // Nor can which conditionals the last item drew (see the colours below).
+        lastValue.clear()
         lcd.fill(SEE_THROUGH)
         for ((i, vp) in vps.withIndex()) {
             if (vp.label != cfg.label || vp.lines.isEmpty()) continue
@@ -94,7 +96,7 @@ class SkinRenderer(
             // Each item from the viewport's own colours: items are drawn in no set order, so one's
             // %Vf / %Vb can't carry to the next as it does down Rockbox's list.
             fg[i] = vp.baseFg; bg[i] = vp.baseBg
-            clear(0, 0, vp.width, vp.height)
+            // Not cleared first: skinlist_draw() doesn't, so overlapping viewports add to each other.
             renderViewport(vp, true)
         }
         itemMode = false
@@ -176,12 +178,15 @@ class SkinRenderer(
 
     /**
      * The backdrop as this frame's %VB viewports have drawn on it (Rockbox's backdrop buffer):
-     * what a clear shows. Null with no backdrop.
+     * what a clear shows. %VB makes one even without a backdrop picture (BACKDROP_BUFFERNAME).
+     * Null with neither.
      */
-    private val layer: IntArray? = skin.backdrop?.let { IntArray(width * height) }
+    private val layer: IntArray?
 
     /** The viewports with %VB, which draw on the backdrop (skin_parser.c: output_to_backdrop_buffer). */
     private val onBackdrop = BooleanArray(vps.size) { i -> hasTag(vps[i].node, "VB") }
+
+    init { layer = if (skin.backdrop != null || onBackdrop.any { it }) IntArray(width * height) else null }
 
     private fun hasTag(n: Node, tag: String): Boolean =
         n.tag == tag && n.type == Node.TAG || n.children.any { l -> l.any { hasTag(it, tag) } }
@@ -189,8 +194,8 @@ class SkinRenderer(
     /** [layer] as the backdrop alone, at the start of a frame. */
     private fun resetLayer() {
         val l = layer ?: return
-        val bd = skin.backdrop!!
         l.fill(vps[0].baseBg)
+        val bd = skin.backdrop ?: return
         for (y in 0 until minOf(height, bd.height)) System.arraycopy(bd.pixels, y * bd.width, l, y * width, minOf(width, bd.width))
     }
 
@@ -198,7 +203,8 @@ class SkinRenderer(
     private fun clear(x: Int, y: Int, w: Int, h: Int) {
         val l = layer
         if (itemMode && l != null) { fill(x, y, w, h, SEE_THROUGH); return }
-        if (l == null) { fill(x, y, w, h, bg[cvi]); return }
+        // A %VB viewport has no backdrop behind it (skin_backdrop_show(-1)); over a picture, Folkbox shows that.
+        if (l == null || skin.backdrop == null && onBackdrop[cvi]) { fill(x, y, w, h, bg[cvi]); return }
         val x0 = maxOf(0, x); val y0 = maxOf(0, y)
         val x1 = minOf(cv.width, x + w); val y1 = minOf(cv.height, y + h)
         for (yy in y0 until y1) {
@@ -539,7 +545,7 @@ class SkinRenderer(
                     if (hidden[i]) { hidden[i] = false; visibilityChanged = true }
                 }
             }
-            "pb", "pv", "bl", "pL", "pR" -> {
+            "pb", "pv", "bl", "pL", "pR", "pP" -> {
                 val bar = data as? Bar ?: return c.tag == "pb"
                 if (l.refresh) drawBar(bar, l.number)
             }
@@ -639,6 +645,7 @@ class SkinRenderer(
                 end = s.peakScale.scale(if (pb.type == "pL") s.peakLeft else s.peakRight, length)
             }
             "bl" -> { length = 100; end = s.battery.coerceAtLeast(0).toLong() }
+            "pP" -> { length = s.count.toLong(); end = s.position.toLong() }
             else -> s.track?.let { if (it.lengthMs > 0) { length = it.lengthMs; end = s.elapsedMs } }
         }
         if (length <= 0) { length = 1; end = 0 }

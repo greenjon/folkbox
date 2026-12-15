@@ -13,7 +13,8 @@ suffix. The user's slots aren't touched: they pick the theme from the list like 
 
 `theme_pair.py PORTRAIT.zip LANDSCAPE.zip OUT.zip` in `folkbox-themes` builds it:
 
-- The portrait half is unchanged.
+- The portrait half is unchanged, except that Snappy's `.cfg` is renamed `Snappy 240x320.cfg` (`--portrait-size`):
+  it has no backdrop and no size in its names, so Folkbox took it for a 176x220 theme.
 - The landscape `.cfg` becomes `<portrait name> 320x240.cfg`. Its skins become `X.320x240x16.wps` / `.sbs` (Rockbox's
   own form), with their image folders. Its other files are renamed only where the portrait half has a different file
   of that name. A font that differs is an error, since skins name fonts themselves; no pair has one.

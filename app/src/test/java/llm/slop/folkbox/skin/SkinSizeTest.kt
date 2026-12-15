@@ -34,6 +34,12 @@ class SkinSizeTest {
         assertEquals(240 to 240, size(SizeHints(listOf("theme-1000x1000", "v1x2"))))
     }
 
+    /** An image over the edge doesn't outgrow the theme's backdrop, which Rockbox shows only at the screen's size. */
+    @Test fun theThemesBackdropThatHoldsTheViewports() {
+        assertEquals(240 to 200, size(SizeHints(listOf("x-480x800"), backdrops = listOf(240 to 200))))
+        assertEquals(240 to 240, size(SizeHints(backdrops = listOf(16 to 16))))
+    }
+
     @Test fun theUiViewportCounts() {
         assertEquals(360 to 640, size(SizeHints(areas = listOf(intArrayOf(0, 0, 360, 640)))))
         assertArrayEquals(intArrayOf(0, 0, 360, 640), SizeHints.uiArea("0,0,360,640,-,ff4d00,210000"))

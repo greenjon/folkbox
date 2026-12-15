@@ -169,10 +169,15 @@ class SkinError(val line: Int, message: String) : Exception(message)
 
 /**
  * What a skin's theme says about its screen beyond the skin itself: the other names it goes by
- * (its package's, its .cfg's), which may carry a size, and the areas its .cfg puts on the screen
- * (the "ui viewport" setting).
+ * (its package's, its .cfg's), which may carry a size, the areas its .cfg puts on the screen
+ * (the "ui viewport" setting), and the sizes of its .cfg's backdrops, which Rockbox shows only
+ * when they're the screen's.
  */
-class SizeHints(val names: List<String> = emptyList(), val areas: List<IntArray> = emptyList()) {
+class SizeHints(
+    val names: List<String> = emptyList(),
+    val areas: List<IntArray> = emptyList(),
+    val backdrops: List<Pair<Int, Int>> = emptyList(),
+) {
     companion object {
         /** A "ui viewport" value's x, y, width and height, when all four are numbers. */
         fun uiArea(value: String?): IntArray? {
@@ -201,7 +206,7 @@ object SkinLoader {
         "cc", "cd", "ce", "cf", "cH", "ck", "cI", "cl", "cm", "cM", "cS", "cy", "cY", "cP", "cp", "ca", "cb", "cu", "cw",
         "ia", "ic", "id", "iA", "iG", "ig", "ik", "in", "it", "iv", "iy", "iC",
         "Ia", "Ic", "Id", "IA", "IG", "Ig", "Ik", "In", "It", "Iv", "Iy", "IC",
-        "lh", "mh", "mr", "mm", "mp", "mv", "pb", "pv", "px", "pc", "pr", "pt", "Pt", "pp", "pe", "ps", "pS", "pE",
+        "lh", "mh", "mr", "mm", "mp", "mv", "pb", "pv", "px", "pc", "pr", "pt", "Pt", "pp", "pP", "pe", "ps", "pS", "pE",
         "rp", "rr", "s", "t", "we", "wd", "Tp", "Tl", "T", "cs", "ss", "St", "Sx", "Sr", "Sp", "Ss",
         "V", "Vl", "Vi", "Vd", "Vf", "Vb", "Vs", "Vg", "Fl", "Cl", "Cd", "C", "xf", "rg", "vs", "vg", "vl",
         "pn", "pL", "pR", "pm", "Vp", "bs", "ra", "dr", "VB", "VI", "Lt", "Li", "wi", "Lb", "LT", "LI", "LN", "Lc", "LR", "LC",
@@ -384,7 +389,7 @@ object SkinLoader {
                     fontNames[id] = name
                 }
                 "pb" -> data[n] = bar(n)
-                "pv", "bl", "pL", "pR" -> if (p.isNotEmpty()) data[n] = bar(n)
+                "pv", "bl", "pL", "pR", "pP" -> if (p.isNotEmpty()) data[n] = bar(n)
                 "Cl" -> {
                     val x = pct(p[0], cur.width); val y = pct(p[1], cur.height)
                     val w = pct(p[2], cur.width).coerceAtLeast(0); val h = pct(p[3], cur.height).coerceAtLeast(0)
@@ -585,12 +590,17 @@ object SkinLoader {
 
     /**
      * The LCD a skin is drawn for: its own backdrop's size, else the size in its file name, else
-     * one in its theme's names that holds what the skin draws in place, else the smallest Rockbox
+     * its theme's backdrop's, if the viewports fit it (images may hang over the edge), else one in
+     * its theme's names that holds what the skin draws in place, else the smallest Rockbox
      * screen that holds it.
      */
     private fun lcdSize(file: File, files: RbFiles, vps: List<Node>, backdrop: Pair<Int, Int>?, hints: SizeHints): Pair<Int, Int> {
         backdrop?.let { return it }
         SIZE_IN_NAME.find(file.name)?.let { return it.groupValues[1].toInt() to it.groupValues[2].toInt() }
+        if (hints.backdrops.isNotEmpty()) {
+            val (vw, vh) = extent(vps, hints.areas) { null }
+            hints.backdrops.firstOrNull { it.first >= vw && it.second >= vh }?.let { return it }
+        }
         val (w, h) = extent(vps, hints.areas) { name ->
             runCatching { bmpFile(file, files, name).inputStream().use { RbBmp.size(it.readNBytes(26)) } }.getOrNull()
         }

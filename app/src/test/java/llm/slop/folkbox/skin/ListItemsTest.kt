@@ -70,6 +70,21 @@ class ListItemsTest {
         assertTrue(white(after) > 10)
     }
 
+    /** Viewports over each other: a row's empty ones don't wipe the one that draws; %ss(1,-,...) runs to the end. */
+    @Test fun overlappingItemViewports() {
+        val r = renderer("listrows")
+        assertTrue(r.skin.unsupported.isEmpty())
+        r.render(0)
+        val cfg = r.listCfg!!
+        fun item(text: String, row: Int) = r.renderItem(cfg, ListItem(text, -1, row, false, row, 1), 100, 12, 0)
+        fun inked(px: IntArray) = px.count { it and 0xFFFFFF == 0xFFFFFF }
+        val first = item("XFiles", 0)
+        assertTrue(inked(first) > 10)
+        assertTrue("row 1 less its first letter is row 2's text", first.contentEquals(item("Files", 1)))
+        assertTrue("the same whatever was drawn before", first.contentEquals(item("XFiles", 0)))
+        assertEquals(0, inked(item("Files", 2)))
+    }
+
     @Test fun listIconsImageIsTheIconset() {
         val icons = RbBmp.read(File("src/main/assets/rockbox/icons/tango_icons.16x16.bmp").readBytes())!!
         val r = renderer("listicons", icons)

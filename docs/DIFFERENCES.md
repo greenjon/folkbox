@@ -659,7 +659,8 @@ Anything new goes here in the same change that introduces it.
   - The wheel is hidden while TalkBack is on.
 - **Rockbox skins (`.wps`).** A `wps:` setting naming a skin file draws
   it as Rockbox does, into a virtual screen of the skin's size: its
-  backdrop's, else a size in its file name, else one in its theme's or
+  backdrop's, else a size in its file name, else its theme's `backdrop:`
+  picture's if the viewports fit it, else one in its theme's or
   package's name (`Snappy-Touch-480x800`) that holds what it draws, else
   the smallest Rockbox screen that holds its viewports, its `%x` images and
   the theme's "ui viewport". It's scaled to fill the space
@@ -728,7 +729,8 @@ Anything new goes here in the same change that introduces it.
     those of a player without them. `%VB` viewports draw on the backdrop,
     which later viewports' clears show, as in Rockbox; since Folkbox redraws
     the whole screen each time, what they drew is gone from the backdrop
-    once they're hidden.
+    once they're hidden. Over a backdrop picture, a `%VB` viewport's own
+    clear shows the picture, where Rockbox fills the background colour.
   - `%Vp` (the playlist viewer) lists tracks in playlist order. With
     Repeat One, Rockbox shows the current track on every line; Folkbox
     shows the playlist. The line after the current track is the next one

@@ -158,7 +158,7 @@ class SkinTokens(
                 val v = value(e, limit).text ?: return TokenValue(null, -1)
                 val cps = v.codePoints().toArray()
                 val start = n.params[0].num
-                val len = n.params[1].num
+                val len = if (n.params[1].isDefault) -1 else n.params[1].num // "-": to the end
                 if (cps.size < start) return TokenValue(null, -1)
                 val s0 = if (start < 0) (start + cps.size).coerceAtLeast(0) else start
                 val e0 = if (len < 0 || start + len > cps.size) cps.size else s0 + len
@@ -173,6 +173,12 @@ class SkinTokens(
             "St" -> return settingValue(n.params.firstOrNull()?.str ?: "", limit) ?: TokenValue(null, -1)
             "pe" -> return num(s.count.toString(), s.count, limit)
             "pp" -> (s.position + offset).let { return num(it.toString(), it, limit) }
+            "pP" -> {
+                if (s.count <= 0) return TokenValue(null, -1)
+                val pos = s.position + offset
+                val percent = pos * 100 / s.count
+                return num(percent.toString(), if (lim == TOKEN_VALUE_ONLY) percent else pos * lim / s.count, limit)
+            }
             "pn" -> return TokenValue(s.playlistName, -1)
             in SkinLoader.NO_HARDWARE -> return TokenValue(null, -1)
             "ps" -> return TokenValue(if (s.shuffle) "s" else null, -1)

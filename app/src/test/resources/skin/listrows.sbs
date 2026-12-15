@@ -1,0 +1,7 @@
+# List items drawn by overlapping viewports, one per row (as Wavy does); the first row without its first letter.
+%Vi(-,0,10,-,50,1)
+%Lb(item,-,12)
+%Vl(item,0,0,-,12,0)
+%?if(%LR,=,1)<%ss(1,-,%LT)>
+%Vl(item,0,0,-,12,0)
+%?if(%LR,=,2)<%LT>
