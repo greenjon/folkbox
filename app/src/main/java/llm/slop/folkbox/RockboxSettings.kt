@@ -80,6 +80,13 @@ class RbSetting(
     val isText get() = isCustom || (flags and RbFlags.F_T_MASK).let { it == 4L || it == 5L }
     fun has(flag: Long) = flags and flag != 0L
 
+    /** As .cfg text, what loading a theme that doesn't name this setting leaves it at ([SettingsStore.loadCfg]). */
+    val themeDefault: String get() = when {
+        !isText -> toCfg(defaultInt)
+        has(RbFlags.F_THEMERESET) -> "-"
+        else -> defaultText.orEmpty()
+    }
+
     fun label(value: Int): String =
         labels.firstOrNull { it.first == value }?.second ?: value.toString()
 

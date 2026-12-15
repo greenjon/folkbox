@@ -23,6 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.FileOps
+import llm.slop.folkbox.RbFlags
+import llm.slop.folkbox.RbSetting
 import llm.slop.folkbox.SettingsStore
 import llm.slop.folkbox.skin.ThemeFiles
 import java.io.File
@@ -69,15 +71,34 @@ internal object ThemeSizeChoice {
     }
 }
 
-/**
- * The settings that move the theme from size [from] to [to]: [to]'s values, except where the
- * settings no longer hold [from]'s (a colour or font changed since), which stay. The skin
- * always changes, since it is the size.
- */
+/** The settings that move the theme from size [from] to [to], as .cfg lines ([resizeValues]). */
 internal fun resizeCfg(store: SettingsStore, from: ThemeFiles.Theme, to: ThemeFiles.Theme): String =
-    to.values.filter { (cfg, _) ->
-        cfg == "wps" || from.value(cfg)?.let { store.holds(listOf(cfg to it)) } != false
-    }.joinToString("\n") { (cfg, v) -> "$cfg: $v" }
+    resizeValues(from.values, to.values, store.catalog.byCfg) { cfg, v -> store.holds(listOf(cfg to v)) }
+        .joinToString("\n") { (cfg, v) -> "$cfg: $v" }
+
+/**
+ * What to set to move from a theme's [from] .cfg values to its [to] ones: [to]'s, except where the
+ * settings no longer hold ([holds]) [from]'s (a colour or font changed since), which stay. A theme
+ * setting that a .cfg leaves out, or gives a value Rockbox refuses, counts as the default, which
+ * loading that theme gives it: so a status bar skin only one size has goes with that size. The
+ * skin always changes, since it is the size.
+ */
+internal fun resizeValues(
+    from: List<Pair<String, String>>, to: List<Pair<String, String>>,
+    settings: Map<String, RbSetting>, holds: (cfg: String, value: String) -> Boolean,
+): List<Pair<String, String>> {
+    fun List<Pair<String, String>>.given(cfg: String): String? {
+        val s = settings[cfg]
+        val v = lastOrNull { it.first == cfg }?.second
+        if (v != null && (s == null || s.isText || s.fromCfg(v) != null)) return v
+        return s?.takeIf { it.has(RbFlags.F_THEMESETTING) }?.themeDefault
+    }
+    return (to + from).map { it.first }.distinct().mapNotNull { cfg ->
+        val new = to.given(cfg) ?: return@mapNotNull null
+        val old = from.given(cfg)
+        if (cfg == "wps" || old == null || holds(cfg, old)) cfg to new else null
+    }
+}
 
 /**
  * With Own Theme in Landscape on, the theme settings (Rockbox's theme group, what Save Theme

@@ -687,8 +687,9 @@ Anything new goes here in the same change that introduces it.
     Browse Theme Files with its scale and coverage. Folkbox uses the size
     that covers the most of the space (one that needn't shrink, if any),
     and switches when the space changes shape; the new size's settings
-    load except those changed since the old size loaded. A Rockbox player
-    has one screen and one size.
+    load except those changed since the old size loaded, and a theme
+    setting only the old size's file had goes back to its default. A
+    Rockbox player has one screen and one size.
   - Browse Theme Files › Theme Sizes to Download lists the screen
     sizes Rockbox's theme site has players for (240 pixels each way or
     more), ordered by how much of the theme's space each would cover just
