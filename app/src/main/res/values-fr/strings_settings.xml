@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Thèmes : %1$d</string>
     <string name="settings_theme_screen_size">Taille d\'écran</string>
     <string name="settings_theme_size">Taille</string>
-    <string name="settings_theme_size_about">La taille que ce thème utilise en portrait, avec un panneau en dessous. Une taille plus large laisse plus de place au panneau.</string>
+    <string name="settings_theme_size_portrait">Taille en portrait</string>
+    <string name="settings_theme_size_landscape">Taille en paysage</string>
+    <string name="settings_theme_size_about">La taille que ce thème utilise avec un panneau. Le portrait et le paysage ont chacun la leur. La taille décide aussi de la place du panneau.</string>
+    <string name="settings_panel_large">grand panneau</string>
+    <string name="settings_panel_small">petit panneau</string>
     <string name="settings_theme_size_auto">Automatique (%1$s)</string>
     <string name="settings_theme_screen_size_about">L\'écran pour lequel ce thème a été fait. Choisissez-le si le thème semble de la mauvaise taille : la taille ou le baladeur indiqué sur sa page du site de thèmes de Rockbox.</string>
     <string name="settings_info_title">Infos Folkbox</string>

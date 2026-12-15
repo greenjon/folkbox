@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Теме: %1$d</string>
     <string name="settings_theme_screen_size">Величина екрана</string>
     <string name="settings_theme_size">Величина</string>
-    <string name="settings_theme_size_about">Величина коју ова тема користи усправно, са панелом испод ње. Шира величина оставља више места за панел.</string>
+    <string name="settings_theme_size_portrait">Величина у усправном режиму</string>
+    <string name="settings_theme_size_landscape">Величина у положеном режиму</string>
+    <string name="settings_theme_size_about">Величина коју ова тема користи са панелом. Усправни и положени режим имају сваки своју. Величина одређује и колико места добија панел.</string>
+    <string name="settings_panel_large">велики панел</string>
+    <string name="settings_panel_small">мали панел</string>
     <string name="settings_theme_size_auto">Аутоматски (%1$s)</string>
     <string name="settings_theme_screen_size_about">Екран за који је тема направљена. Изаберите га ако тема изгледа погрешне величине: величина или плејер са њене странице на Rockbox сајту тема.</string>
     <string name="settings_info_title">Подаци о Folkbox-у</string>

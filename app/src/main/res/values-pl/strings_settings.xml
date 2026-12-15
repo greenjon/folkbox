@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Motywy: %1$d</string>
     <string name="settings_theme_screen_size">Rozmiar ekranu</string>
     <string name="settings_theme_size">Rozmiar</string>
-    <string name="settings_theme_size_about">Rozmiar, którego ten motyw używa w pionie, z panelem pod spodem. Szerszy rozmiar zostawia więcej miejsca na panel.</string>
+    <string name="settings_theme_size_portrait">Rozmiar w pionie</string>
+    <string name="settings_theme_size_landscape">Rozmiar w poziomie</string>
+    <string name="settings_theme_size_about">Rozmiar, którego ten motyw używa z panelem. W pionie i w poziomie wybiera się go osobno. Rozmiar decyduje też, ile miejsca dostaje panel.</string>
+    <string name="settings_panel_large">duży panel</string>
+    <string name="settings_panel_small">mały panel</string>
     <string name="settings_theme_size_auto">Automatycznie (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ekran, dla którego zrobiono ten motyw. Wybierz go, gdy motyw wygląda na zły rozmiar: rozmiar lub odtwarzacz z jego strony w serwisie motywów Rockboksa.</string>
     <string name="settings_info_title">Informacje o Folkbox</string>

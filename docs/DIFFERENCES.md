@@ -663,11 +663,14 @@ Anything new goes here in the same change that introduces it.
   package's name (`Snappy-Touch-480x800`) that holds what it draws, else
   the smallest Rockbox screen that holds its viewports, its `%x` images and
   the theme's "ui viewport". It's scaled to fill the space
-  beside the panel, or the screen without one, and centred. Upright with a
-  panel, the theme takes the screen's width at its own shape and the
-  panel the rest, down to a smallest panel that keeps the click wheel's
-  keys at 48 dp; of a theme in several sizes, Folkbox uses the one chosen
-  with Size, else 320×240. Rockbox
+  beside the panel, or the screen without one, and centred. With a panel,
+  the theme takes the phone's short side (the width upright, the height in
+  landscape) at its own shape and the panel the rest, down to a smallest
+  panel: upright one that keeps the click wheel's keys at 48 dp, in
+  landscape the wheel's usual size. Of a theme in several sizes, Folkbox
+  uses the one chosen with Size for that orientation, else 320×240. The
+  theme list says whether a theme leaves a large panel (half the screen or
+  more) or a small one. Rockbox
   draws 1:1 on its own LCD. Folkbox's Theme Scaling setting chooses how:
   Fill (the default) scales by the largest factor that fits, keeping a
   whole number when one is within 4%, and draws a fractional scale "sharp

@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Motivy: %1$d</string>
     <string name="settings_theme_screen_size">Velikost obrazovky</string>
     <string name="settings_theme_size">Velikost</string>
-    <string name="settings_theme_size_about">Velikost, kterou tento motiv používá na výšku s panelem pod ním. Širší velikost nechá panelu více místa.</string>
+    <string name="settings_theme_size_portrait">Velikost na výšku</string>
+    <string name="settings_theme_size_landscape">Velikost na šířku</string>
+    <string name="settings_theme_size_about">Velikost, kterou tento motiv používá s panelem. Na výšku a na šířku se volí zvlášť. Velikost také určuje, kolik místa panel dostane.</string>
+    <string name="settings_panel_large">velký panel</string>
+    <string name="settings_panel_small">malý panel</string>
     <string name="settings_theme_size_auto">Automaticky (%1$s)</string>
     <string name="settings_theme_screen_size_about">Obrazovka, pro kterou byl motiv vytvořen. Vyberte ji, když má motiv špatnou velikost: velikost nebo přehrávač z jeho stránky na webu motivů Rockboxu.</string>
     <string name="settings_info_title">Informace o Folkbox</string>

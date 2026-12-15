@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Gaiak: %1$d</string>
     <string name="settings_theme_screen_size">Pantailaren tamaina</string>
     <string name="settings_theme_size">Tamaina</string>
-    <string name="settings_theme_size_about">Gai honek bertikalean erabiltzen duen tamaina, azpian panel bat duela. Tamaina zabalago batek leku gehiago uzten dio panelari.</string>
+    <string name="settings_theme_size_portrait">Tamaina bertikalean</string>
+    <string name="settings_theme_size_landscape">Tamaina horizontalean</string>
+    <string name="settings_theme_size_about">Gai honek panel batekin erabiltzen duen tamaina. Bertikalean eta horizontalean bereizita aukeratzen da. Tamainak panelak zenbat leku duen ere erabakitzen du.</string>
+    <string name="settings_panel_large">panel handia</string>
+    <string name="settings_panel_small">panel txikia</string>
     <string name="settings_theme_size_auto">Automatikoa (%1$s)</string>
     <string name="settings_theme_screen_size_about">Gai hau zein pantailarako egin zen. Aukeratu gaiak tamaina okerra duela badirudi: Rockbox-en gaien gunean bere orriak ematen duen tamaina edo erreproduzigailua.</string>
     <string name="settings_info_title">Folkbox Informazioa</string>

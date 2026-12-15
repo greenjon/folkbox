@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Tinmes: %1$d</string>
     <string name="settings_theme_screen_size">Grandeu del waitroûle</string>
     <string name="settings_theme_size">Grandeu</string>
-    <string name="settings_theme_size_about">Li grandeu eployeye pa ci tinme ci tot dreut, avou on pannea pa dzo. Ene grandeu pus lådje lait pus di plaece pol pannea.</string>
+    <string name="settings_theme_size_portrait">Grandeu e astampé</string>
+    <string name="settings_theme_size_landscape">Grandeu e coûtchî</string>
+    <string name="settings_theme_size_about">Li grandeu eployeye pa ci tinme ci avou on pannea. L\' astampé eyet l\' coûtchî ont tchaeconk li leu. Li grandeu decide eto del plaece do pannea.</string>
+    <string name="settings_panel_large">grand pannea</string>
+    <string name="settings_panel_small">ptit pannea</string>
     <string name="settings_theme_size_auto">Otomatike (%1$s)</string>
     <string name="settings_theme_screen_size_about">Li waitroûle po kéne ci tinme ci a stî fwait. Tchoezixhoz-l si l\' tinme a l\' air d\' aveur ene måle grandeu: li grandeu ou l\' djouweu di s\' pådje sol waibe des tinmes da Rockbox.</string>
     <string name="settings_info_title">Infôrmåcions so Folkbox</string>

@@ -67,7 +67,11 @@
     <string name="settings_theme_count">テーマ数: %1$d</string>
     <string name="settings_theme_screen_size">画面サイズ</string>
     <string name="settings_theme_size">サイズ</string>
-    <string name="settings_theme_size_about">縦向きで下にパネルを置くときに、このテーマが使うサイズです。幅の広いサイズほどパネルの場所が広くなります。</string>
+    <string name="settings_theme_size_portrait">縦向き時のサイズ</string>
+    <string name="settings_theme_size_landscape">横向き時のサイズ</string>
+    <string name="settings_theme_size_about">パネルがあるときに、このテーマが使うサイズです。縦向きと横向きで別々に選べます。パネルの広さもサイズで決まります。</string>
+    <string name="settings_panel_large">大きいパネル</string>
+    <string name="settings_panel_small">小さいパネル</string>
     <string name="settings_theme_size_auto">自動 (%1$s)</string>
     <string name="settings_theme_screen_size_about">このテーマが作られた画面。テーマの大きさがおかしいときに選びます。Rockbox のテーマサイトのページにあるサイズまたはプレーヤーです。</string>
     <string name="settings_info_title">Folkbox 情報</string>

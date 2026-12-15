@@ -62,7 +62,7 @@ import kotlin.math.min
  * Panels (docs/panels-plan.md): the space below the screen in portrait, beside it in landscape,
  * holds one of the panels ticked in Theme Settings › Folkbox › Panels. The While Playing Screen
  * switches between them with a strip of dots; every other screen shows the wheel or nothing.
- * In portrait a theme takes the screen's width at its own shape, and the panel gets the rest.
+ * A theme fills the phone's short side at its own shape, and the panel gets the rest.
  */
 
 enum class Panel(val cfg: String) { WHEEL(FolkboxSettings.WHEEL), PLAYLIST(FolkboxSettings.PANEL_PLAYLIST) }
@@ -83,25 +83,31 @@ internal fun choosePanel(ticked: List<Panel>, remembered: Panel?, nowPlaying: Bo
     return PanelChoice(shown, available, strip, strip && nowPlaying)
 }
 
-/** In portrait: the screen's height (the rest when null), the panel slot's, and the wheel's size; pixels. */
-internal data class PortraitSplit(val screen: Float?, val slot: Float, val wheel: Float)
+/**
+ * How the phone's long side is shared: the screen's part (the rest when null), the panel slot's,
+ * and the wheel's size; pixels. Heights in portrait, widths in landscape.
+ */
+internal data class PanelSplit(val screen: Float?, val slot: Float, val wheel: Float)
 
 /**
- * The portrait split of [w] x [h] (less the strip). Without a theme ([lcd] null) the slot is
- * [wheel] and its [pad]; with one, the theme takes the width at its own shape, down to leaving
- * a slot for a wheel of [minWheel] (or [wheel], if smaller), and the slot gets the rest.
+ * The split of [w] x [h] (in portrait less the strip) between screen and panel, which sit above
+ * one another, or side by side in [landscape]. Without a theme ([lcd] null) the slot is [wheel]
+ * and its [pad]; with one, the theme fills the short side at its own shape, down to leaving a
+ * slot for a wheel of [minWheel] (or [wheel], if smaller), and the slot gets the rest.
  */
-internal fun portraitSplit(w: Float, h: Float, lcd: IntSize?, fill: Boolean, wheel: Float, minWheel: Float, pad: Float): PortraitSplit {
-    if (lcd == null || lcd.width <= 0 || lcd.height <= 0) return PortraitSplit(null, wheel + pad, wheel)
-    val most = themeHeight(h, wheel, minWheel, pad)
-    val screen = min(ceil(lcd.height * fit(lcd.width, lcd.height, w, most, fill).first), most)
-    val slot = h - screen
-    return PortraitSplit(screen, slot, min(wheel, slot - pad).coerceAtLeast(0f))
+internal fun panelSplit(w: Float, h: Float, landscape: Boolean, lcd: IntSize?, fill: Boolean, wheel: Float, minWheel: Float, pad: Float): PanelSplit {
+    if (lcd == null || lcd.width <= 0 || lcd.height <= 0) return PanelSplit(null, wheel + pad, wheel)
+    val long = if (landscape) w else h
+    val most = themeLength(long, wheel, minWheel, pad)
+    val k = if (landscape) fit(lcd.width, lcd.height, most, h, fill).first else fit(lcd.width, lcd.height, w, most, fill).first
+    val screen = min(ceil((if (landscape) lcd.width else lcd.height) * k), most)
+    val slot = long - screen
+    return PanelSplit(screen, slot, min(wheel, slot - pad).coerceAtLeast(0f))
 }
 
-/** The most height a theme can have in portrait with a panel: all but the smallest slot. */
-internal fun themeHeight(h: Float, wheel: Float, minWheel: Float, pad: Float): Float =
-    (h - min(wheel, minWheel) - pad).coerceAtLeast(1f)
+/** The most of the phone's [long] side a theme can have with a panel: all but the smallest slot. */
+internal fun themeLength(long: Float, wheel: Float, minWheel: Float, pad: Float): Float =
+    (long - min(wheel, minWheel) - pad).coerceAtLeast(1f)
 
 /** The panel last shown on the While Playing Screen: state, not a setting. */
 private object RememberedPanel {
@@ -169,13 +175,15 @@ fun PanelFrame(host: WheelHost, controller: MediaController?, nav: Nav, lcd: Int
         val sideWheel = min(h * 0.85f, w * 0.42f)
         val area = when {
             choice.available.isEmpty() -> IntSize(w.toInt(), h.toInt())
-            landscape -> IntSize((w - sideWheel - pad).toInt(), h.toInt())
-            else -> IntSize(w.toInt(), themeHeight(h - npStrip, portraitWheel, minWheel, pad).toInt())
+            landscape -> IntSize(themeLength(w, sideWheel, sideWheel, pad).toInt(), h.toInt())
+            else -> IntSize(w.toInt(), themeLength(h - npStrip, portraitWheel, minWheel, pad).toInt())
         }
-        val panelArea = !landscape && choice.available.isNotEmpty()
+        val panelArea = choice.available.isNotEmpty()
+        val whole = IntSize(w.toInt(), h.toInt())
         SideEffect {
             ThemeArea.landscape = landscape
             ThemeArea.size = area
+            ThemeArea.screen = whole
             ThemeArea.panel = panelArea
         }
         val strip = if (choice.strip) stripPx else 0f
@@ -196,7 +204,7 @@ fun PanelFrame(host: WheelHost, controller: MediaController?, nav: Nav, lcd: Int
         when {
             choice.shown == null -> moving()
             !landscape -> Column(Modifier.fillMaxSize()) {
-                val split = portraitSplit(w, h - strip, lcd, fill, portraitWheel, minWheel, pad)
+                val split = panelSplit(w, h - strip, false, lcd, fill, portraitWheel, minWheel, pad)
                 val screenMod = split.screen?.let { Modifier.height(dp(it)) } ?: Modifier.weight(1f)
                 Box(screenMod.fillMaxWidth()) { moving() }
                 Strip(Modifier.fillMaxWidth().height(dp(strip)))
@@ -204,15 +212,19 @@ fun PanelFrame(host: WheelHost, controller: MediaController?, nav: Nav, lcd: Int
                 Box(slotMod.fillMaxWidth(), contentAlignment = Alignment.Center) { PanelContent(split.wheel) }
             }
             else -> Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.Start) {
-                val wheel = min(sideWheel, h - strip)
+                // The smallest slot is the wheel's: only a theme narrower than the rest leaves more.
+                val split = panelSplit(w, h, true, lcd, fill, sideWheel, sideWheel, pad)
+                val wheel = min(split.wheel, h - strip)
+                val screenMod = split.screen?.let { Modifier.width(dp(it)) } ?: Modifier.weight(1f)
+                val slotMod = if (split.screen != null) Modifier.weight(1f) else Modifier.width(dp(split.slot))
                 val panel = @Composable {
-                    Column(Modifier.fillMaxHeight().width(dp(sideWheel + pad))) {
+                    Column(slotMod.fillMaxHeight()) {
                         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { PanelContent(wheel) }
                         Strip(Modifier.fillMaxWidth().height(dp(strip)))
                     }
                 }
                 if (side == 1) panel()
-                Box(Modifier.weight(1f).fillMaxHeight()) { moving() }
+                Box(screenMod.fillMaxHeight()) { moving() }
                 if (side == 0) panel()
             }
         }

@@ -152,9 +152,9 @@ as a player would, pixel for pixel, made bigger to fill the screen. The
 rest of Folkbox keeps its own look in the theme's colours.
 
 - **Bundled.** Rockbox's cabbiev2 theme comes in nine sizes, listed in
-  *Theme Settings › Browse Theme Files* as one theme. Folkbox uses the size
-  that fills the screen best, and changes it when you turn the phone or
-  turn the click wheel on or off.
+  *Theme Settings › Browse Theme Files* as one theme. With a
+  [panel](03-interface.md#panels), Folkbox uses the size you chose, else
+  320×240; without one, the size that fills the screen best.
 - **Installing.** Themes from Rockbox's theme site come as `.zip` files.
   Download one to the phone, then choose *Browse Theme Files › Install Theme
   Package…* and pick it. Folkbox checks each skin and reports problems
@@ -206,8 +206,9 @@ sizes, best fit first, with the players that have each and how many
 themes the site has for them.
 
 With *Own Theme in Landscape* on (*Theme Settings › Folkbox*), upright
-and sideways each keep their own theme, so a 240×320 theme upright and a
-320×240 one sideways, both with the wheel, make a good pair.
+and sideways each keep their own theme. With a panel, a 240×320 theme
+upright and a 320×240 one sideways give the theme the most room; the other
+way round, the panel gets the most.
 
 ## The Rater layout
 

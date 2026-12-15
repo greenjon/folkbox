@@ -67,7 +67,11 @@
     <string name="settings_theme_count">थीम: %1$d</string>
     <string name="settings_theme_screen_size">स्क्रीन आकार</string>
     <string name="settings_theme_size">आकार</string>
-    <string name="settings_theme_size_about">सीधी स्थिति में, नीचे पैनल के साथ, यह थीम जिस आकार का उपयोग करती है। ज़्यादा चौड़ा आकार पैनल के लिए ज़्यादा जगह छोड़ता है।</string>
+    <string name="settings_theme_size_portrait">पोर्ट्रेट में आकार</string>
+    <string name="settings_theme_size_landscape">लैंडस्केप में आकार</string>
+    <string name="settings_theme_size_about">पैनल के साथ यह थीम जिस आकार का उपयोग करती है। पोर्ट्रेट और लैंडस्केप का अपना-अपना आकार होता है। आकार से यह भी तय होता है कि पैनल को कितनी जगह मिलेगी।</string>
+    <string name="settings_panel_large">बड़ा पैनल</string>
+    <string name="settings_panel_small">छोटा पैनल</string>
     <string name="settings_theme_size_auto">स्वचालित (%1$s)</string>
     <string name="settings_theme_screen_size_about">वह स्क्रीन जिसके लिए यह थीम बनी थी। अगर थीम गलत आकार की दिखे तो इसे चुनें: Rockbox की थीम साइट पर उसके पेज में दिया आकार या प्लेयर।</string>
     <string name="settings_info_title">Folkbox जानकारी</string>

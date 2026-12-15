@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Temes: %1$d</string>
     <string name="settings_theme_screen_size">Mida de pantalla</string>
     <string name="settings_theme_size">Mida</string>
-    <string name="settings_theme_size_about">La mida que fa servir aquest tema en vertical, amb un panell a sota. Una mida més ampla deixa més espai per al panell.</string>
+    <string name="settings_theme_size_portrait">Mida en vertical</string>
+    <string name="settings_theme_size_landscape">Mida en horitzontal</string>
+    <string name="settings_theme_size_about">La mida que fa servir aquest tema amb un panell. En vertical i en horitzontal n\'hi ha una de pròpia. La mida també decideix quant d\'espai té el panell.</string>
+    <string name="settings_panel_large">panell gran</string>
+    <string name="settings_panel_small">panell petit</string>
     <string name="settings_theme_size_auto">Automàtic (%1$s)</string>
     <string name="settings_theme_screen_size_about">La pantalla per a la qual es va fer aquest tema. Trieu-la si el tema sembla de mida incorrecta: la mida o el reproductor que indica la seva pàgina al lloc de temes de Rockbox.</string>
     <string name="settings_info_title">Informació de Folkbox</string>

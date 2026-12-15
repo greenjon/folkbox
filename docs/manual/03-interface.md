@@ -73,12 +73,20 @@ the While Playing Screen: tap a dot or swipe the strip to switch. Folkbox
 remembers the one you chose. Other screens show the click wheel if it's
 ticked, otherwise no panel.
 
-With a Rockbox theme upright, the theme takes the full width at its own
-shape and the panel gets what's left, so a wide theme leaves a big panel
-and a tall one a smaller panel (never so small that the click wheel's
-keys get hard to hit). For a theme that comes in several sizes, long press
-it in *Browse Theme Files* and choose **Size**: Folkbox starts with
-320×240, the iPod Video's size, if the theme has it.
+With a Rockbox theme, the theme's shape decides how much room the panel
+gets. The theme takes the full width upright, or the full height in
+landscape, and the panel gets what's left (never so little that the click
+wheel's keys get hard to hit):
+
+| Theme | Upright | Landscape |
+|---|---|---|
+| Wide, such as 320×240 | large panel | small panel |
+| Tall, such as 240×320 | small panel | large panel |
+
+*Browse Theme Files* says which each theme leaves, the way you're holding
+the phone. For a theme that comes in several sizes, long press it there and
+choose **Size**. Upright and landscape each remember their own choice, and
+both start with 320×240, the iPod Video's size, if the theme has it.
 
 ## The click wheel
 

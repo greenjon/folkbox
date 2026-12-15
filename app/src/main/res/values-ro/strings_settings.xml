@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Teme: %1$d</string>
     <string name="settings_theme_screen_size">Dimensiunea ecranului</string>
     <string name="settings_theme_size">Dimensiune</string>
-    <string name="settings_theme_size_about">Dimensiunea folosită de această temă în portret, cu un panou dedesubt. O dimensiune mai lată lasă mai mult loc pentru panou.</string>
+    <string name="settings_theme_size_portrait">Dimensiune în modul portret</string>
+    <string name="settings_theme_size_landscape">Dimensiune în modul peisaj</string>
+    <string name="settings_theme_size_about">Dimensiunea folosită de această temă cu un panou. Modurile portret și peisaj au fiecare dimensiunea lor. Dimensiunea decide și cât loc primește panoul.</string>
+    <string name="settings_panel_large">panou mare</string>
+    <string name="settings_panel_small">panou mic</string>
     <string name="settings_theme_size_auto">Automat (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ecranul pentru care a fost făcută tema. Alegeți-l dacă tema pare de mărime greșită: dimensiunea sau playerul de pe pagina ei din site-ul de teme Rockbox.</string>
     <string name="settings_info_title">Informații Folkbox</string>

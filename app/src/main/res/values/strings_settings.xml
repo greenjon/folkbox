@@ -73,7 +73,12 @@
     <string name="settings_theme_count">Themes: %1$d</string>
     <string name="settings_theme_screen_size">Screen Size</string>
     <string name="settings_theme_size">Size</string>
-    <string name="settings_theme_size_about">The size this theme uses upright, with a panel below it. A wider size leaves more room for the panel.</string>
+    <string name="settings_theme_size_portrait">Size in Portrait</string>
+    <string name="settings_theme_size_landscape">Size in Landscape</string>
+    <string name="settings_theme_size_about">The size this theme uses with a panel. Portrait and landscape each have their own. The size also decides how much room the panel gets.</string>
+    <!-- Beside a theme, after how much of the screen it fills: the room it leaves the panel. -->
+    <string name="settings_panel_large">large panel</string>
+    <string name="settings_panel_small">small panel</string>
     <string name="settings_theme_size_auto">Automatic (%1$s)</string>
     <string name="settings_theme_screen_size_about">The screen this theme was made for. Pick it when the theme looks the wrong size: the size or player its page on Rockbox\'s theme site gives.</string>
 

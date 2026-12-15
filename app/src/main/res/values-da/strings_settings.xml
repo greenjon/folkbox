@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Temaer: %1$d</string>
     <string name="settings_theme_screen_size">Skærmstørrelse</string>
     <string name="settings_theme_size">Størrelse</string>
-    <string name="settings_theme_size_about">Den størrelse, temaet bruger i stående format, med et panel nedenunder. En bredere størrelse giver mere plads til panelet.</string>
+    <string name="settings_theme_size_portrait">Størrelse i stående format</string>
+    <string name="settings_theme_size_landscape">Størrelse i liggende format</string>
+    <string name="settings_theme_size_about">Den størrelse, temaet bruger med et panel. Stående og liggende format har hver sin. Størrelsen bestemmer også, hvor meget plads panelet får.</string>
+    <string name="settings_panel_large">stort panel</string>
+    <string name="settings_panel_small">lille panel</string>
     <string name="settings_theme_size_auto">Automatisk (%1$s)</string>
     <string name="settings_theme_screen_size_about">Den skærm temaet er lavet til. Vælg den, hvis temaet ser ud til at have forkert størrelse: størrelsen eller afspilleren fra dets side på Rockbox\' temaside.</string>
     <string name="settings_info_title">Folkbox-info</string>

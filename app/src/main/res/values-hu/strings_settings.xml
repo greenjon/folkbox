@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Témák: %1$d</string>
     <string name="settings_theme_screen_size">Képernyőméret</string>
     <string name="settings_theme_size">Méret</string>
-    <string name="settings_theme_size_about">Az a méret, amelyet ez a téma álló helyzetben használ, alatta egy panellel. A szélesebb méret több helyet hagy a panelnek.</string>
+    <string name="settings_theme_size_portrait">Méret álló módban</string>
+    <string name="settings_theme_size_landscape">Méret fekvő módban</string>
+    <string name="settings_theme_size_about">Az a méret, amelyet ez a téma panellel használ. Az álló és a fekvő módnak külön mérete van. A méret azt is eldönti, mennyi hely jut a panelnek.</string>
+    <string name="settings_panel_large">nagy panel</string>
+    <string name="settings_panel_small">kis panel</string>
     <string name="settings_theme_size_auto">Automatikus (%1$s)</string>
     <string name="settings_theme_screen_size_about">A képernyő, amelyre a téma készült. Válassza ki, ha a téma rossz méretűnek tűnik: a méret vagy lejátszó a téma oldaláról a Rockbox témaoldalán.</string>
     <string name="settings_info_title">Folkbox információ</string>

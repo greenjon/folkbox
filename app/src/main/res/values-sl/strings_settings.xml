@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Teme: %1$d</string>
     <string name="settings_theme_screen_size">Velikost zaslona</string>
     <string name="settings_theme_size">Velikost</string>
-    <string name="settings_theme_size_about">Velikost, ki jo ta tema uporablja pokonci, s ploščo pod njo. Širša velikost pusti plošči več prostora.</string>
+    <string name="settings_theme_size_portrait">Velikost v pokončnem načinu</string>
+    <string name="settings_theme_size_landscape">Velikost v ležečem načinu</string>
+    <string name="settings_theme_size_about">Velikost, ki jo ta tema uporablja s ploščo. Pokončni in ležeči način imata vsak svojo. Velikost določa tudi, koliko prostora dobi plošča.</string>
+    <string name="settings_panel_large">velika plošča</string>
+    <string name="settings_panel_small">majhna plošča</string>
     <string name="settings_theme_size_auto">Samodejno (%1$s)</string>
     <string name="settings_theme_screen_size_about">Zaslon, za katerega je bila tema narejena. Izberite ga, če je tema videti napačne velikosti: velikost ali predvajalnik z njene strani na Rockboxovi spletni strani tem.</string>
     <string name="settings_info_title">Podatki o Folkbox</string>

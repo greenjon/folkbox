@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Temas: %1$d</string>
     <string name="settings_theme_screen_size">Tamaño da pantalla</string>
     <string name="settings_theme_size">Tamaño</string>
-    <string name="settings_theme_size_about">O tamaño que usa este tema en vertical, cun panel debaixo. Un tamaño máis ancho deixa máis espazo para o panel.</string>
+    <string name="settings_theme_size_portrait">Tamaño en vertical</string>
+    <string name="settings_theme_size_landscape">Tamaño en horizontal</string>
+    <string name="settings_theme_size_about">O tamaño que usa este tema cun panel. En vertical e en horizontal elíxese por separado. O tamaño tamén decide canto espazo ten o panel.</string>
+    <string name="settings_panel_large">panel grande</string>
+    <string name="settings_panel_small">panel pequeno</string>
     <string name="settings_theme_size_auto">Automático (%1$s)</string>
     <string name="settings_theme_screen_size_about">A pantalla para a que se fixo este tema. Escóllea se o tema parece dun tamaño incorrecto: o tamaño ou reprodutor que indica a súa páxina no sitio de temas de Rockbox.</string>
     <string name="settings_info_title">Información de Folkbox</string>

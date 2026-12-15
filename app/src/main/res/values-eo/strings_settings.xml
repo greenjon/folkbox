@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Etosoj: %1$d</string>
     <string name="settings_theme_screen_size">Ekrangrando</string>
     <string name="settings_theme_size">Grando</string>
-    <string name="settings_theme_size_about">La grando, kiun ĉi tiu etoso uzas vertikale, kun panelo sub ĝi. Pli larĝa grando lasas pli da spaco por la panelo.</string>
+    <string name="settings_theme_size_portrait">Grando vertikale</string>
+    <string name="settings_theme_size_landscape">Grando horizontale</string>
+    <string name="settings_theme_size_about">La grando, kiun ĉi tiu etoso uzas kun panelo. Vertikale kaj horizontale ĝi estas aparta. La grando ankaŭ decidas, kiom da spaco la panelo ricevas.</string>
+    <string name="settings_panel_large">granda panelo</string>
+    <string name="settings_panel_small">malgranda panelo</string>
     <string name="settings_theme_size_auto">Aŭtomata (%1$s)</string>
     <string name="settings_theme_screen_size_about">La ekrano por kiu ĉi tiu etoso estis farita. Elektu ĝin, se la etoso ŝajnas malĝustagranda: la grando aŭ ludilo el ĝia paĝo en la etosa retejo de Rockbox.</string>
     <string name="settings_info_title">Informoj pri Folkbox</string>

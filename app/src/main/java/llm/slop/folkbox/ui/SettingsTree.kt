@@ -504,17 +504,18 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                 val families = remember(all) { all.groupBy { it.family }.values.toList() }
                 val area = ThemeArea.size
                 val panel = ThemeArea.panel
+                val landscape = ThemeArea.landscape
                 val fill = fillScaling
                 @Suppress("UNUSED_EXPRESSION") ThemeSizeChoice.revision
                 fun best(family: List<llm.slop.folkbox.skin.ThemeFiles.Theme>) =
                     if (area.width <= 0 || family.size < 2) null
-                    else bestSize(ctx, family[0], all, area.width.toFloat(), area.height.toFloat(), fill, panel)
+                    else bestSize(ctx, family[0], all, area.width.toFloat(), area.height.toFloat(), fill, landscape, panel)
                 // The size each family would use and how it fits ("3× · 84%"); worked out off the main thread.
-                val fits by androidx.compose.runtime.produceState(emptyList<Pair<llm.slop.folkbox.skin.ThemeFiles.Theme, String?>>(), families, area, fill, panel, ThemeSizeChoice.revision) {
+                val fits by androidx.compose.runtime.produceState(emptyList<Pair<llm.slop.folkbox.skin.ThemeFiles.Theme, String?>>(), families, area, fill, landscape, panel, ThemeSizeChoice.revision) {
                     value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                         families.map { f ->
                             val (t, size) = best(f) ?: (f[0] to llm.slop.folkbox.skin.ThemeFiles.lcdSize(ctx, f[0]))
-                            t to size?.takeIf { area.width > 0 }?.let { (lw, lh) -> fitLabel(lw, lh, area.width.toFloat(), area.height.toFloat(), fill) }
+                            t to size?.takeIf { area.width > 0 }?.let { (lw, lh) -> themeFitLabel(lw, lh, fill) }
                         }
                     }
                 }
@@ -541,7 +542,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                     }
                     itemsIndexed(files) { i, t ->
                         RockRow(if (families[i].size > 1) t.family else t.name, icon = G.Config, selected = filesCurrent[i],
-                            trailing = fits.getOrNull(i)?.second,
+                            // Below the name: beside it, it'd cover the name on a 240-wide theme.
+                            sub = fits.getOrNull(i)?.second,
                             // Size for a theme in several sizes; Screen Size and Delete for an installed one.
                             onLongClick = if (t.bundled && families[i].size < 2) null else ({
                                 val title = if (families[i].size > 1) t.family else t.name
@@ -549,7 +551,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                                     if (families[i].size > 1) 2 to tr(R.string.settings_theme_size) else null,
                                     if (t.bundled) null else 0 to tr(R.string.settings_theme_screen_size),
                                     if (t.bundled) null else 1 to tr(R.string.settings_delete_theme)), { -1 }, onPick = { pick ->
-                                    if (pick == 2) stack += themeSizePage(ctx, families[i], area, fill)
+                                    if (pick == 2) stack += themeSizePage(ctx, families[i], fill)
                                     else if (pick == 0) stack += screenSizePage(ctx, t, ::toast) { themeFiles++ }
                                     else {
                                         // Delete takes the whole package, so name it and the themes going with it.
@@ -590,7 +592,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                 RockList(Modifier.fillMaxSize()) {
                     item { RockRow(tr(R.string.settings_theme_sizes_about), passive = true) }
                     items(screens) { s ->
-                        RockRow(s.players, label = "${s.w}×${s.h} · " + fitLabel(s.w, s.h, w, h, fill) + " · " +
+                        RockRow(s.players, label = "${s.w}×${s.h} · " + themeFitLabel(s.w, s.h, fill) + " · " +
                             tr(R.string.settings_theme_count, s.themes), passive = true)
                     }
                 }
@@ -661,21 +663,32 @@ private fun sleepTimerLabel(cat: llm.slop.folkbox.RbCatalog, store: SettingsStor
     return "%s (%s)".format(cat.str(if (sec > 0) "LANG_SLEEP_TIMER_CANCEL_CURRENT" else "LANG_SLEEP_TIMER_START_CURRENT"), time)
 }
 
+/** [fitLabel] in the space themes have now ([ThemeArea]), and with a panel, whether it'd be large or small. */
+private fun themeFitLabel(lw: Int, lh: Int, fill: Boolean): String {
+    val area = ThemeArea.size
+    val fit = fitLabel(lw, lh, area.width.toFloat(), area.height.toFloat(), fill)
+    if (!ThemeArea.panel) return fit
+    return fit + " · " + tr(if (largePanel(lw, lh, area, ThemeArea.screen, fill)) R.string.settings_panel_large else R.string.settings_panel_small)
+}
+
 /**
- * Folkbox: which of [family]'s sizes to use upright with a panel ([ThemeSizeChoice]), each with how
- * it fits [area]; Automatic is the one [pickSize] gives with no choice.
+ * Folkbox: which of [family]'s sizes to use with a panel, the way the phone is turned now
+ * ([ThemeSizeChoice]), each with how it fits; Automatic is the one [pickSize] gives with no choice.
+ * The page keeps its orientation, which its title names, if the phone turns.
  */
 private fun themeSizePage(ctx: android.content.Context, family: List<llm.slop.folkbox.skin.ThemeFiles.Theme>,
-                          area: androidx.compose.ui.unit.IntSize, fill: Boolean): Page {
+                          fill: Boolean): Page {
     val name = family[0].family
+    val area = ThemeArea.size
+    val landscape = ThemeArea.landscape
     val sizes = family.mapNotNull { t -> llm.slop.folkbox.skin.ThemeFiles.lcdSize(ctx, t) }.distinct()
     val w = area.width.toFloat(); val h = area.height.toFloat()
-    fun label(s: Pair<Int, Int>) = "${s.first}×${s.second}" + if (area.width > 0) " · " + fitLabel(s.first, s.second, w, h, fill) else ""
+    fun label(s: Pair<Int, Int>) = "${s.first}×${s.second}" + if (area.width > 0) " · " + themeFitLabel(s.first, s.second, fill) else ""
     val auto = sizes.getOrNull(pickSize(sizes, null, true, w, h, fill))?.let { "${it.first}×${it.second}" } ?: "?"
-    return Page.Value(tr(R.string.settings_theme_size),
+    return Page.Value(tr(if (landscape) R.string.settings_theme_size_landscape else R.string.settings_theme_size_portrait),
         listOf(0 to tr(R.string.settings_theme_size_auto, auto)) + sizes.mapIndexed { i, s -> i + 1 to label(s) },
-        { ThemeSizeChoice.get(ctx, name)?.let { sizes.indexOf(it) + 1 } ?: 0 },
-        { v -> ThemeSizeChoice.set(ctx, name, sizes.getOrNull(v - 1)) },
+        { ThemeSizeChoice.get(ctx, name, landscape)?.let { sizes.indexOf(it) + 1 } ?: 0 },
+        { v -> ThemeSizeChoice.set(ctx, name, landscape, sizes.getOrNull(v - 1)) },
         note = tr(R.string.settings_theme_size_about))
 }
 

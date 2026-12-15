@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Tema: %1$d</string>
     <string name="settings_theme_screen_size">Ekran Boyutu</string>
     <string name="settings_theme_size">Boyut</string>
-    <string name="settings_theme_size_about">Bu temanın dik konumda, altında bir panel varken kullandığı boyut. Daha geniş bir boyut panele daha fazla yer bırakır.</string>
+    <string name="settings_theme_size_portrait">Dikey Modda Boyut</string>
+    <string name="settings_theme_size_landscape">Yatay Modda Boyut</string>
+    <string name="settings_theme_size_about">Bu temanın panelle birlikte kullandığı boyut. Dikey ve yatay modun boyutu ayrı ayrı seçilir. Boyut, panele ne kadar yer kalacağını da belirler.</string>
+    <string name="settings_panel_large">büyük panel</string>
+    <string name="settings_panel_small">küçük panel</string>
     <string name="settings_theme_size_auto">Otomatik (%1$s)</string>
     <string name="settings_theme_screen_size_about">Bu temanın yapıldığı ekran. Tema yanlış boyutta görünüyorsa seçin: Rockbox tema sitesindeki sayfasında yazan boyut ya da oynatıcı.</string>
     <string name="settings_info_title">Folkbox Bilgisi</string>

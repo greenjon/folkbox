@@ -67,7 +67,11 @@
     <string name="settings_theme_count">主題:%1$d 個</string>
     <string name="settings_theme_screen_size">螢幕尺寸</string>
     <string name="settings_theme_size">尺寸</string>
-    <string name="settings_theme_size_about">直向且下方有面板時，此主題使用的尺寸。較寬的尺寸能給面板留出更多空間。</string>
+    <string name="settings_theme_size_portrait">直向時尺寸</string>
+    <string name="settings_theme_size_landscape">橫向時尺寸</string>
+    <string name="settings_theme_size_about">有面板時此主題使用的尺寸。直向和橫向可分別設定。尺寸也決定面板有多少空間。</string>
+    <string name="settings_panel_large">大面板</string>
+    <string name="settings_panel_small">小面板</string>
     <string name="settings_theme_size_auto">自動 (%1$s)</string>
     <string name="settings_theme_screen_size_about">此主題所針對的螢幕。主題大小看起來不對時選擇它：即該主題在 Rockbox 主題網站頁面上列出的尺寸或播放器。</string>
     <string name="settings_info_title">Folkbox 資訊</string>

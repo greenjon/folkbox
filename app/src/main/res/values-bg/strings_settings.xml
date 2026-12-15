@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Теми: %1$d</string>
     <string name="settings_theme_screen_size">Размер на екрана</string>
     <string name="settings_theme_size">Размер</string>
-    <string name="settings_theme_size_about">Размерът, който тази тема използва изправена, с панел под нея. По-широк размер оставя повече място за панела.</string>
+    <string name="settings_theme_size_portrait">Размер във вертикален режим</string>
+    <string name="settings_theme_size_landscape">Размер в хоризонтален режим</string>
+    <string name="settings_theme_size_about">Размерът, който тази тема използва с панел. Вертикалният и хоризонталният режим имат отделни размери. Размерът определя и колко място получава панелът.</string>
+    <string name="settings_panel_large">голям панел</string>
+    <string name="settings_panel_small">малък панел</string>
     <string name="settings_theme_size_auto">Автоматично (%1$s)</string>
     <string name="settings_theme_screen_size_about">Екранът, за който е направена темата. Изберете го, ако темата изглежда с грешен размер: размерът или плейърът от страницата ѝ в сайта с теми на Rockbox.</string>
     <string name="settings_info_title">Информация за Folkbox</string>

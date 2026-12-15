@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Темы: %1$d</string>
     <string name="settings_theme_screen_size">Размер экрана</string>
     <string name="settings_theme_size">Размер</string>
-    <string name="settings_theme_size_about">Размер, который эта тема использует в книжной ориентации с панелью под ней. Более широкий размер оставляет панели больше места.</string>
+    <string name="settings_theme_size_portrait">Размер в книжной ориентации</string>
+    <string name="settings_theme_size_landscape">Размер в альбомной ориентации</string>
+    <string name="settings_theme_size_about">Размер, который эта тема использует с панелью. Для книжной и альбомной ориентации он выбирается отдельно. От размера зависит и то, сколько места получит панель.</string>
+    <string name="settings_panel_large">большая панель</string>
+    <string name="settings_panel_small">маленькая панель</string>
     <string name="settings_theme_size_auto">Автоматически (%1$s)</string>
     <string name="settings_theme_screen_size_about">Экран, для которого сделана тема. Выберите его, если тема выглядит неправильного размера: размер или плеер со страницы темы на сайте тем Rockbox.</string>
     <string name="settings_info_title">Сведения о Folkbox</string>

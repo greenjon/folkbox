@@ -67,7 +67,11 @@
     <string name="settings_theme_count">السمات: %1$d</string>
     <string name="settings_theme_screen_size">حجم الشاشة</string>
     <string name="settings_theme_size">الحجم</string>
-    <string name="settings_theme_size_about">الحجم الذي تستخدمه هذه السمة في الوضع العمودي، مع لوحة أسفلها. الحجم الأعرض يترك مساحة أكبر للوحة.</string>
+    <string name="settings_theme_size_portrait">الحجم في الوضع العمودي</string>
+    <string name="settings_theme_size_landscape">الحجم في الوضع الأفقي</string>
+    <string name="settings_theme_size_about">الحجم الذي تستخدمه هذه السمة مع لوحة. لكل من الوضع العمودي والأفقي حجمه الخاص. ويحدد الحجم أيضًا المساحة المتاحة للوحة.</string>
+    <string name="settings_panel_large">لوحة كبيرة</string>
+    <string name="settings_panel_small">لوحة صغيرة</string>
     <string name="settings_theme_size_auto">تلقائي (%1$s)</string>
     <string name="settings_theme_screen_size_about">الشاشة التي صُمم لها هذا السمة. اخترها إذا بدا السمة بحجم خاطئ: الحجم أو المشغل المذكور في صفحته على موقع سمات Rockbox.</string>
     <string name="settings_info_title">معلومات Folkbox</string>

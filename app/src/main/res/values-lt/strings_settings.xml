@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Temos: %1$d</string>
     <string name="settings_theme_screen_size">Ekrano dydis</string>
     <string name="settings_theme_size">Dydis</string>
-    <string name="settings_theme_size_about">Dydis, kurį ši tema naudoja stačiai, kai po ja yra skydelis. Platesnis dydis palieka daugiau vietos skydeliui.</string>
+    <string name="settings_theme_size_portrait">Dydis stačiai</string>
+    <string name="settings_theme_size_landscape">Dydis gulsčiai</string>
+    <string name="settings_theme_size_about">Dydis, kurį ši tema naudoja su skydeliu. Stačiai ir gulsčiai jis parenkamas atskirai. Dydis taip pat lemia, kiek vietos gauna skydelis.</string>
+    <string name="settings_panel_large">didelis skydelis</string>
+    <string name="settings_panel_small">mažas skydelis</string>
     <string name="settings_theme_size_auto">Automatiškai (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ekranas, kuriam sukurta ši tema. Pasirinkite jį, jei tema atrodo netinkamo dydžio: dydis ar grotuvas iš jos puslapio Rockbox temų svetainėje.</string>
     <string name="settings_info_title">Folkbox informacija</string>

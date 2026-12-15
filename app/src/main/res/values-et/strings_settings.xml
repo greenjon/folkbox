@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Teemad: %1$d</string>
     <string name="settings_theme_screen_size">Ekraani suurus</string>
     <string name="settings_theme_size">Suurus</string>
-    <string name="settings_theme_size_about">Suurus, mida see teema kasutab püstpaigutuses, kui selle all on paneel. Laiem suurus jätab paneelile rohkem ruumi.</string>
+    <string name="settings_theme_size_portrait">Suurus püstpaigutuses</string>
+    <string name="settings_theme_size_landscape">Suurus rõhtpaigutuses</string>
+    <string name="settings_theme_size_about">Suurus, mida see teema paneeliga kasutab. Püst- ja rõhtpaigutusel on kummalgi oma. Suurus määrab ka, kui palju ruumi paneel saab.</string>
+    <string name="settings_panel_large">suur paneel</string>
+    <string name="settings_panel_small">väike paneel</string>
     <string name="settings_theme_size_auto">Automaatne (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ekraan, mille jaoks see teema tehti. Vali see, kui teema tundub vale suurusega: suurus või mängija selle lehelt Rockboxi teemade saidil.</string>
     <string name="settings_info_title">Folkboxi info</string>

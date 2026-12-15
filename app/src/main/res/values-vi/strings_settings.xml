@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Giao diện: %1$d</string>
     <string name="settings_theme_screen_size">Kích thước màn hình</string>
     <string name="settings_theme_size">Kích thước</string>
-    <string name="settings_theme_size_about">Kích thước mà giao diện này dùng khi xoay dọc, có một bảng ở bên dưới. Kích thước rộng hơn sẽ chừa nhiều chỗ hơn cho bảng.</string>
+    <string name="settings_theme_size_portrait">Kích thước khi xoay dọc</string>
+    <string name="settings_theme_size_landscape">Kích thước khi xoay ngang</string>
+    <string name="settings_theme_size_about">Kích thước mà giao diện này dùng khi có bảng. Xoay dọc và xoay ngang có kích thước riêng. Kích thước cũng quyết định bảng có bao nhiêu chỗ.</string>
+    <string name="settings_panel_large">bảng lớn</string>
+    <string name="settings_panel_small">bảng nhỏ</string>
     <string name="settings_theme_size_auto">Tự động (%1$s)</string>
     <string name="settings_theme_screen_size_about">Màn hình mà giao diện này được làm cho. Chọn nó khi giao diện có vẻ sai kích thước: kích thước hoặc máy nghe nhạc trên trang của nó ở trang giao diện Rockbox.</string>
     <string name="settings_info_title">Thông tin Folkbox</string>

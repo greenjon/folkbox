@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Teme: %1$d</string>
     <string name="settings_theme_screen_size">Veličina zaslona</string>
     <string name="settings_theme_size">Veličina</string>
-    <string name="settings_theme_size_about">Veličina koju ova tema koristi u okomitom položaju, s pločom ispod nje. Šira veličina ostavlja više mjesta za ploču.</string>
+    <string name="settings_theme_size_portrait">Veličina u okomitom položaju</string>
+    <string name="settings_theme_size_landscape">Veličina u vodoravnom položaju</string>
+    <string name="settings_theme_size_about">Veličina koju ova tema koristi s pločom. Okomiti i vodoravni položaj imaju svaki svoju. Veličina određuje i koliko mjesta dobiva ploča.</string>
+    <string name="settings_panel_large">velika ploča</string>
+    <string name="settings_panel_small">mala ploča</string>
     <string name="settings_theme_size_auto">Automatski (%1$s)</string>
     <string name="settings_theme_screen_size_about">Zaslon za koji je tema napravljena. Odaberite ga ako tema izgleda pogrešne veličine: veličina ili uređaj s njezine stranice na Rockboxovoj stranici tema.</string>
     <string name="settings_info_title">Informacije o Folkboxu</string>

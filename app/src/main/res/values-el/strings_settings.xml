@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Θέματα: %1$d</string>
     <string name="settings_theme_screen_size">Μέγεθος οθόνης</string>
     <string name="settings_theme_size">Μέγεθος</string>
-    <string name="settings_theme_size_about">Το μέγεθος που χρησιμοποιεί αυτό το θέμα σε κατακόρυφη θέση, με ένα πλαίσιο από κάτω. Ένα πιο πλατύ μέγεθος αφήνει περισσότερο χώρο για το πλαίσιο.</string>
+    <string name="settings_theme_size_portrait">Μέγεθος σε κατακόρυφο προσανατολισμό</string>
+    <string name="settings_theme_size_landscape">Μέγεθος σε οριζόντιο προσανατολισμό</string>
+    <string name="settings_theme_size_about">Το μέγεθος που χρησιμοποιεί αυτό το θέμα με ένα πλαίσιο. Ο κατακόρυφος και ο οριζόντιος προσανατολισμός έχουν ο καθένας το δικό του. Το μέγεθος καθορίζει και πόσο χώρο παίρνει το πλαίσιο.</string>
+    <string name="settings_panel_large">μεγάλο πλαίσιο</string>
+    <string name="settings_panel_small">μικρό πλαίσιο</string>
     <string name="settings_theme_size_auto">Αυτόματο (%1$s)</string>
     <string name="settings_theme_screen_size_about">Η οθόνη για την οποία φτιάχτηκε το θέμα. Επιλέξτε την αν το θέμα φαίνεται σε λάθος μέγεθος: το μέγεθος ή η συσκευή από τη σελίδα του στον ιστότοπο θεμάτων του Rockbox.</string>
     <string name="settings_info_title">Πληροφορίες Folkbox</string>

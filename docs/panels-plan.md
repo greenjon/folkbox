@@ -1,6 +1,7 @@
 # Folkbox panels
 
-Status: Phase 1 built 2026-12-14 (`ui/Panels.kt`). File references are as of 1.8.0.
+Status: Phase 1 built 2026-12-14 (`ui/Panels.kt`), file references as of 1.8.0. Phase 2 agreed and
+built 2026-12-15, file references as of 1.9.0.
 
 ## Goal
 
@@ -19,7 +20,10 @@ Rockbox themes: the theme keeps the screen, Folkbox owns the panel. ("Widget" is
 - **In portrait, the theme sizes the panel** (agreed 2026-12-14): the theme takes the screen's width at its own
   shape, and the panel gets the rest. So the theme and size you pick set the panel to theme ratio. There's no
   separate ratio setting or drag handle.
-- Landscape keeps today's split; a mockup showed almost no difference.
+- Landscape keeps today's split; a mockup showed almost no difference. (Phase 2 changes this: it's true of
+  320x240, not of 240x320.)
+- **Defaults guide, nothing is restricted** (agreed 2026-12-15): themes of any size work. Folkbox picks a size
+  that leaves a good panel, and the user can override it.
 - Combinations are fixed panels of their own, not a layout editor.
 
 ## Phase 1: the slot, the Playlist panel, switching
@@ -100,6 +104,64 @@ full screen around it (title bar, Back, track menu, Save). Both use the list. In
   and a 240x320 theme; choosing a size and turning the phone and back; no theme
   re-pick when entering a menu; TalkBack.
 - The phone holds the real library and playlist: back them up before testing remove or move, and restore.
+
+## Phase 2: landscape too, and two panel sizes
+
+### Two sizes to design for
+
+320x240 and 240x320 swap roles when the phone turns. On a 1080x2340 screen, before system bars and the strip:
+
+| Theme | Portrait panel | Landscape panel |
+|---|---|---|
+| 320x240 | 1080 x 1530, **large** | about 960 x 1080, **small** |
+| 240x320 | 1080 x 900, **small** | 1530 x 1080, **large** |
+
+Every panel gets a design for large and for small. At any other size (other themes, tablets, foldables, split
+screen) it must work, but needn't look its best.
+
+A panel is large when it gets at least half of the screen's long side. One pure function decides this, for the
+panels and the labels below.
+
+### 1. The landscape split
+
+- The theme takes the full height at its own shape, and the panel gets the rest of the width. The smallest slot is
+  today's, `sideWheel + pad` (`ui/Panels.kt:169`).
+- So 320x240 looks the same as now, and `ThemeArea` doesn't change. Only narrower themes give the panel more.
+- The wheel keeps today's size, centred in the slot. The Playlist fills the slot.
+- `portraitSplit` becomes one split for both orientations. Without a theme, nothing changes.
+- The theme sits against the edge away from the panel, with no gap between them.
+
+### 2. Choosing a size in landscape
+
+Today the size the user picks for a theme counts only in portrait; landscape always takes the best fit
+(`pickSize`, `ui/LcdScale.kt:112`). Without this step, nobody could pick cabbiev2's 240x320 in landscape.
+
+- `ThemeSizeChoice` keeps one choice per orientation. The existing keys stay as portrait's, so nothing migrates.
+- `ThemeArea.panel` is true in landscape too when there's a panel, so both orientations use the same rule: the
+  user's choice, else 320x240, else the best fit.
+- The Size page sets the choice for the way the phone is held, and its title says which.
+- No panel: best fit, as now.
+
+The landscape default stays 320x240. Look at 240x320 again once both have been tried on the phone.
+
+### 3. Labels
+
+With a panel, Browse Theme Files and the Size page add "large panel" or "small panel" to the fit, for the way the
+phone is held. Check that the longest translation still fits on a row. Theme Sizes lists sizes to look for, so it
+gets the label too. In Browse Theme Files the fit goes on a second line: beside the name it covered the name on a
+240-wide theme.
+
+### 4. With the change
+
+`docs/DIFFERENCES.md` (Panels, and how the theme is placed), the manual's interface and settings chapters, strings
+in every language, and the landscape note in `docs/theme-fit-plan.md`.
+
+### Proof
+
+- Unit tests: the split in landscape (320x240 as now, 240x320 larger, a very wide theme held to the smallest slot),
+  large or small, and the size choice per orientation.
+- On the phone: both sizes in both orientations, with each panel; Panel Side left and right; a size chosen in each
+  orientation, then turning back and forth; Own Theme in Landscape on and off.
 
 ## Later, not planned in detail
 

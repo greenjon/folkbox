@@ -67,7 +67,11 @@
     <string name="settings_theme_count">ערכות נושא: %1$d</string>
     <string name="settings_theme_screen_size">גודל מסך</string>
     <string name="settings_theme_size">גודל</string>
-    <string name="settings_theme_size_about">הגודל שבו ערכת הנושא הזו משתמשת לאורך, עם לוח מתחתיה. גודל רחב יותר משאיר יותר מקום ללוח.</string>
+    <string name="settings_theme_size_portrait">גודל במצב לאורך</string>
+    <string name="settings_theme_size_landscape">גודל במצב לרוחב</string>
+    <string name="settings_theme_size_about">הגודל שבו ערכת הנושא הזו משתמשת עם לוח. למצב לאורך ולמצב לרוחב יש גודל נפרד. הגודל גם קובע כמה מקום מקבל הלוח.</string>
+    <string name="settings_panel_large">לוח גדול</string>
+    <string name="settings_panel_small">לוח קטן</string>
     <string name="settings_theme_size_auto">אוטומטי (%1$s)</string>
     <string name="settings_theme_screen_size_about">המסך שעבורו נוצר ערכת הנושא. בחרו בו אם ערכת הנושא נראית בגודל שגוי: הגודל או הנגן שמופיעים בדף שלה באתר ערכות הנושא של Rockbox.</string>
     <string name="settings_info_title">מידע על Folkbox</string>

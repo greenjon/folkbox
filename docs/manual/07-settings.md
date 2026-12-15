@@ -182,15 +182,17 @@ Settings set the colours and layout.
   cabbiev2 and any you've installed. Tap one to load it; the one in use is
   highlighted, and the list stays open so you can try several. Each Rockbox
   theme shows how it fits the screen just now: its scale and how much of
-  the screen it covers, such as "3× · 84%". *Theme Sizes for This Screen*, near
+  the screen it covers, such as "3× · 84%", and with a panel, whether it
+  leaves a large or a small one. *Theme Sizes for This Screen*, near
   the end, lists the Rockbox screen sizes that would fit best, with the
   players that have them (see [Choosing a theme to
   download](04-while-playing-screen.md#choosing-a-theme-to-download)).
 
   A theme made in several screen sizes (cabbiev2 comes in nine) is one
-  line. Upright with a panel, Folkbox uses the size you chose (long press
-  the theme, then **Size**), else 320×240 if the theme has it; the theme's
-  shape then sets how much room the panel gets. Otherwise it uses whichever
+  line. With a panel, Folkbox uses the size you chose for the way you're
+  holding the phone (long press the theme, then **Size**), else 320×240 if
+  the theme has it; the theme's shape then sets [how much room the panel
+  gets](03-interface.md#panels). Otherwise it uses whichever
   size covers the most of the screen, and changes size when you turn the
   phone or show or hide the panels. Colours and the font you've changed
   since loading the theme stay as you set them.

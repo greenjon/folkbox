@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Mga tema: %1$d</string>
     <string name="settings_theme_screen_size">Laki ng Screen</string>
     <string name="settings_theme_size">Laki</string>
-    <string name="settings_theme_size_about">Ang laking ginagamit ng theme na ito kapag patayo, na may panel sa ibaba nito. Mas malaking puwang ang natitira sa panel kapag mas malapad ang laki.</string>
+    <string name="settings_theme_size_portrait">Laki sa Portrait</string>
+    <string name="settings_theme_size_landscape">Laki sa Landscape</string>
+    <string name="settings_theme_size_about">Ang laking ginagamit ng theme na ito kapag may panel. May kani-kaniyang laki ang portrait at landscape. Ang laki rin ang nagpapasya kung gaano kalaking puwang ang makukuha ng panel.</string>
+    <string name="settings_panel_large">malaking panel</string>
+    <string name="settings_panel_small">maliit na panel</string>
     <string name="settings_theme_size_auto">Awtomatiko (%1$s)</string>
     <string name="settings_theme_screen_size_about">Ang screen na ginawan ng theme na ito. Piliin ito kapag mukhang mali ang laki ng theme: ang laki o player sa pahina nito sa theme site ng Rockbox.</string>
     <string name="settings_info_title">Impormasyon ng Folkbox</string>

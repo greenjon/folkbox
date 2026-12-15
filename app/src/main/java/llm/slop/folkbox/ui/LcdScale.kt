@@ -80,11 +80,12 @@ internal class LcdImage {
 
 /**
  * The most space a theme's LCD can have, in pixels, zero until laid out ([PanelFrame]: the screen
- * less the panel as the While Playing Screen has it); whether that was in landscape; and whether
- * a panel is below it in portrait, where the theme's size sets the panel's (all change together).
+ * less the smallest panel, as the While Playing Screen has it); the whole [screen]; whether that
+ * was in landscape; and whether there's a [panel], whose room the theme's size sets (all change together).
  */
 internal object ThemeArea {
     var size by androidx.compose.runtime.mutableStateOf(IntSize.Zero)
+    var screen by androidx.compose.runtime.mutableStateOf(IntSize.Zero)
     var landscape by androidx.compose.runtime.mutableStateOf(false)
     var panel by androidx.compose.runtime.mutableStateOf(false)
 }
@@ -105,8 +106,7 @@ internal fun bestFit(sizes: List<Pair<Int, Int>>, w: Float, h: Float, fill: Bool
 }
 
 /**
- * Of a theme's LCD [sizes], the index of the one to use: with a [panel] below it in portrait,
- * the user's [chosen] size, else 320x240 (the iPod Video's, the size most themes are made for);
+ * Of a theme's LCD [sizes], the index of the one to use: with a [panel], the user's [chosen] size, else 320x240 (the iPod Video's, the size most themes are made for);
  * otherwise, or when the theme has neither, the one that suits [w] x [h] best ([bestFit]).
  */
 internal fun pickSize(sizes: List<Pair<Int, Int>>, chosen: Pair<Int, Int>?, panel: Boolean, w: Float, h: Float, fill: Boolean): Int {
@@ -115,6 +115,15 @@ internal fun pickSize(sizes: List<Pair<Int, Int>>, chosen: Pair<Int, Int>?, pane
         sizes.indexOf(320 to 240).takeIf { it >= 0 }?.let { return it }
     }
     return bestFit(sizes, w, h, fill)
+}
+
+/**
+ * Whether an [lw] x [lh] theme leaves a large panel: at least half of the long side of the whole
+ * [screen], when the theme can have [area] of it ([ThemeArea]).
+ */
+internal fun largePanel(lw: Int, lh: Int, area: IntSize, screen: IntSize, fill: Boolean): Boolean {
+    val k = fit(lw, lh, area.width.toFloat(), area.height.toFloat(), fill).first
+    return if (screen.width > screen.height) lw * k * 2 <= screen.width else lh * k * 2 <= screen.height
 }
 
 /** "3× · 84%", "1.79× · 79%": an [lw] x [lh] LCD's scale and coverage in [w] x [h]. */

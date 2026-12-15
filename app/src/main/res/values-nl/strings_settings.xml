@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Thema\'s: %1$d</string>
     <string name="settings_theme_screen_size">Schermgrootte</string>
     <string name="settings_theme_size">Grootte</string>
-    <string name="settings_theme_size_about">De grootte die dit thema rechtop gebruikt, met een paneel eronder. Een bredere grootte laat meer ruimte voor het paneel.</string>
+    <string name="settings_theme_size_portrait">Grootte in staande stand</string>
+    <string name="settings_theme_size_landscape">Grootte in liggende stand</string>
+    <string name="settings_theme_size_about">De grootte die dit thema met een paneel gebruikt. De staande en liggende stand hebben elk hun eigen grootte. De grootte bepaalt ook hoeveel ruimte het paneel krijgt.</string>
+    <string name="settings_panel_large">groot paneel</string>
+    <string name="settings_panel_small">klein paneel</string>
     <string name="settings_theme_size_auto">Automatisch (%1$s)</string>
     <string name="settings_theme_screen_size_about">Het scherm waarvoor dit thema gemaakt is. Kies het als het thema de verkeerde grootte lijkt te hebben: de grootte of speler van zijn pagina op de themasite van Rockbox.</string>
     <string name="settings_info_title">Folkbox-info</string>

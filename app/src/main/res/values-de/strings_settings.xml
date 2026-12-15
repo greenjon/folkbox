@@ -67,7 +67,11 @@
     <string name="settings_theme_count">Themen: %1$d</string>
     <string name="settings_theme_screen_size">Bildschirmgröße</string>
     <string name="settings_theme_size">Größe</string>
-    <string name="settings_theme_size_about">Die Größe, die dieses Theme im Hochformat mit einem Bereich darunter verwendet. Eine breitere Größe lässt dem Bereich mehr Platz.</string>
+    <string name="settings_theme_size_portrait">Größe im Hochformat</string>
+    <string name="settings_theme_size_landscape">Größe im Querformat</string>
+    <string name="settings_theme_size_about">Die Größe, die dieses Theme mit einem Bereich verwendet. Hoch- und Querformat haben jeweils eine eigene. Die Größe bestimmt auch, wie viel Platz der Bereich bekommt.</string>
+    <string name="settings_panel_large">großer Bereich</string>
+    <string name="settings_panel_small">kleiner Bereich</string>
     <string name="settings_theme_size_auto">Automatisch (%1$s)</string>
     <string name="settings_theme_screen_size_about">Der Bildschirm, für den dieses Theme gemacht ist. Wähle ihn, wenn das Theme falsch groß aussieht: die Größe oder der Player auf seiner Seite der Rockbox-Theme-Seite.</string>
     <string name="settings_info_title">Folkbox-Info</string>
