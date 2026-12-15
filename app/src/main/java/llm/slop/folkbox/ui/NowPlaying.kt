@@ -892,7 +892,7 @@ internal class Playback {
             reading.remove(item.mediaId)
         }
     }
-    private var infoFor: Pair<String?, Long>? = null
+    private var infoFor: Int? = null
     private var info: Engine.TrackInfo? = null
 
     /** What a skin reads; [preview] a seek being dragged, shown instead of the position. */
@@ -900,9 +900,12 @@ internal class Playback {
         val store = llm.slop.folkbox.SettingsStore.get(ctx)
         if (volMax == 0) volMax = ctx.getSystemService(AudioManager::class.java)
             .getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
-        // The engine's track info changes with the track (and its length once it opens).
-        val key = s.item?.mediaId to s.durationMs
-        val info = this.info.takeIf { infoFor == key } ?: Engine.trackInfo().also { this.info = it; infoFor = key }
+        // The engine's track info changes with the file being heard, and is empty until that opens
+        // (a playlist restored at start has its lengths before then).
+        val serial = Engine.trackSerial
+        val info = this.info.takeIf { infoFor == serial } ?: Engine.trackInfo().also {
+            if (it.codec.isNotEmpty()) { this.info = it; infoFor = serial }
+        }
         val stats = s.item?.mediaId?.let { llm.slop.folkbox.ui.db.TagDb.statsOf(it) }
         return llm.slop.folkbox.skin.SkinState(
             track = skinTrack(s.item, tags, title, artist, album, s.durationMs, info.codec, info.bitrate, info.frequency,
