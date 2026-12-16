@@ -1,0 +1,1 @@
+Your own database menus work, as in Rockbox. Put a tagnavi_custom.config at the top of your music folder to add menus (the Custom menu item), or a tagnavi_user.config to replace the stock menus completely. A menu entry of %reload re-reads them without restarting Folkbox.
