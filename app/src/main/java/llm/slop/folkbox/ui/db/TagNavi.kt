@@ -20,7 +20,7 @@ package llm.slop.folkbox.ui.db
  * in the Rockbox tree, shipped as an asset) and run over [TagDb].
  *
  * Supported: %format (with conditions, %sort, %limit, %strip), %menu_start,
- * %byfirstletter, %root_menu, %include, menu entries with ->, ==> and ~>,
+ * %byfirstletter, %root_menu, %include, %reload, menu entries with ->, ==> and ~>,
  * and every clause operator Rockbox's tagtree.c knows. Conditions are OR'd
  * groups of AND'd clauses, as in tagcache.c. A clause value of "" asks the
  * user; "#tag#" means that tag of the track now playing.
@@ -35,7 +35,10 @@ class TagNavi private constructor() {
     class Step(val tag: String, val fmt: String?, val cond: Cond?)
     sealed class Entry(val label: String) {
         class Sub(label: String, val menuId: String) : Entry(label)
-        class Chain(label: String, val steps: List<Step>, val shuffle: Boolean) : Entry(label)
+        class Chain(label: String, val steps: List<Step>, val shuffle: Boolean) : Entry(label) {
+            /** `"Label" -> %reload`: re-read the menus (tagtree.c's menu_reload). */
+            val isReload: Boolean get() = steps.firstOrNull()?.tag == "%reload"
+        }
     }
     class Menu(val id: String, var title: String) {
         val entries = mutableListOf<Entry>()

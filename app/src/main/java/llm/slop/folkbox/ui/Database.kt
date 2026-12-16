@@ -41,6 +41,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -54,7 +55,9 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaController
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import llm.slop.folkbox.FileOps
 import llm.slop.folkbox.ui.db.Level
 import llm.slop.folkbox.ui.db.Query
 import llm.slop.folkbox.ui.db.TagDb
@@ -78,16 +81,30 @@ class DatabaseState {
     /** Scroll position per list, so going back returns to where you were. */
     val scroll = HashMap<String, Pair<Int, Int>>()
 
-    fun load(ctx: Context) {
-        if (navi != null) return
-        val text = runCatching { ctx.assets.open("rockbox/tagnavi.config").bufferedReader().readText() }.getOrDefault("")
-        // %include "/.rockbox/tagnavi_custom.config": looked for in the app's files folder.
-        val n = TagNavi.parse(text) { path ->
-            java.io.File(ctx.filesDir, path.substringAfterLast('/')).takeIf { it.isFile }?.readText()
+    /**
+     * tagtree.c initialize_tagtree(): tagnavi_user.config if there is one,
+     * else Rockbox's tagnavi.config. Rockbox's /.rockbox/ files, such as
+     * tagnavi_custom.config, are looked for at the top of the music folder.
+     * [reload] re-reads them (an entry of `%reload`) and goes back to the top.
+     */
+    suspend fun load(ctx: Context, reload: Boolean = false) {
+        if (navi != null && !reload) return
+        val n = withContext(Dispatchers.IO) {
+            val tree = MusicTree.root(ctx)
+            fun user(path: String) = tree?.let { FileOps.readTopText(ctx, it, path.substringAfterLast('/')) }
+            val text = user(USER_CONFIG)
+                ?: runCatching { ctx.assets.open("rockbox/tagnavi.config").bufferedReader().readText() }.getOrDefault("")
+            TagNavi.parse(text, ::user)
         }
         navi = n
         stack.clear()
+        cursor.clear()
+        scroll.clear()
         (n.root?.let { n.menu(it) })?.let { stack += Node.InMenu(it) }
+    }
+
+    private companion object {
+        const val USER_CONFIG = "tagnavi_user.config"
     }
 }
 
@@ -123,6 +140,7 @@ fun DatabaseScreen(controller: MediaController?, nav: Nav, state: DatabaseState,
         state.load(ctx)
     }
     val navi = state.navi
+    val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf<Pair<String, List<Track>>?>(null) }
     var playingNext by remember { mutableStateOf(false) }
     var dbMenu by remember { mutableStateOf(false) }
@@ -217,7 +235,9 @@ fun DatabaseScreen(controller: MediaController?, nav: Nav, state: DatabaseState,
                             state.cursor[node.menu.id] = i
                             when (e) {
                                 is TagNavi.Entry.Sub -> navi.menu(e.menuId)?.let { state.stack += DatabaseState.Node.InMenu(it) }
-                                is TagNavi.Entry.Chain -> {
+                                is TagNavi.Entry.Chain -> if (e.isReload) {
+                                    scope.launch { state.load(ctx, reload = true) }
+                                } else {
                                     val asks = e.steps.flatMap { it.cond?.clauses.orEmpty() }.filter { it.asksUser }
                                     if (asks.isNotEmpty()) state.stack += DatabaseState.Node.Ask(e, asks, emptyMap())
                                     else open(ctx, controller, nav, state, e, emptyMap()) { act(DbAction.Play, it) }

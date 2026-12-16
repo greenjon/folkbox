@@ -80,10 +80,9 @@ A `.cfg` file without these lines therefore gives Folkbox's defaults.
 
 ## Custom database menus
 
-Rockbox's database menus come from `tagnavi.config`, which includes
-`tagnavi_custom.config` for your own menus. Folkbox reads that file from its
-private storage, which release builds give no way to reach yet. Custom
-menus are planned.
+Put `tagnavi_custom.config` (extra menus) or `tagnavi_user.config` (a whole
+replacement for `tagnavi.config`) at the top of your music folder. See
+[Your own menus](06-database.md#your-own-menus).
 
 ## Codecs
 

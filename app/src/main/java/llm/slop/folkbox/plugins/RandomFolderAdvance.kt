@@ -73,13 +73,6 @@ object RandomFolderAdvance {
     private fun rootFile(ctx: Context, tree: Uri, name: String): String? =
         FileOps.children(ctx, tree, MusicTree.rootId(tree)).firstOrNull { it.name == name }?.id
 
-    private fun readRootText(ctx: Context, tree: Uri, name: String): String? {
-        val id = rootFile(ctx, tree, name) ?: return null
-        return runCatching {
-            ctx.contentResolver.openInputStream(MusicTree.docUri(tree, id))!!.bufferedReader().readText()
-        }.getOrNull()
-    }
-
     /**
      * generate(): every folder under the music folder, depth first in
      * directory order -- or, when folder_advance_dir.txt exists, under the
@@ -88,7 +81,7 @@ object RandomFolderAdvance {
      */
     fun scan(ctx: Context, tree: Uri, progress: (Int) -> Unit = {}): Int {
         val out = ArrayList<String>()
-        val custom = readRootText(ctx, tree, CUSTOM_DIRS)?.lines()
+        val custom = FileOps.readTopText(ctx, tree, CUSTOM_DIRS)?.lines()
         val ignored = custom.orEmpty().filter { it.startsWith("-/") }.map { it.substring(1).trimEnd('/') }.toSet()
         fun traverse(dirId: String, path: String) {
             for (c in FileOps.children(ctx, tree, dirId)) {
@@ -130,7 +123,7 @@ object RandomFolderAdvance {
 
     /** import(): folder_advance_list.txt back into the list; the count, or -1. */
     fun import(ctx: Context, tree: Uri): Int {
-        val text = readRootText(ctx, tree, LIST_TXT) ?: return -1
+        val text = FileOps.readTopText(ctx, tree, LIST_TXT) ?: return -1
         val dirs = text.lines().map { it.trimEnd('\r') }.filter { it.isNotEmpty() }
         if (dirs.isNotEmpty()) save(ctx, dirs)
         return dirs.size

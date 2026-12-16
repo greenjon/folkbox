@@ -378,6 +378,11 @@ Anything new goes here in the same change that introduces it.
   that moved gets its statistics back as in Rockbox, but Folkbox compares the
   file name, artist, album and title themselves rather than their CRC32
   hashes. The playing screen doesn't show them, because there are no skins.
+- **Your own menus.** `tagnavi_user.config` and `tagnavi_custom.config`
+  (and any other file a `%include` names) are looked for at the top of the
+  music folder, by file name only, not in `/.rockbox/`. They are read the
+  first time the Database is opened after Folkbox starts (Rockbox: at boot),
+  and again by a `%reload` entry.
 - **Export and Import Modifications.** `database_changelog.txt` is written
   to and read from the top of the music folder, not Rockbox's database
   directory. Its file names are storage paths (`/Music/...`), so a changelog

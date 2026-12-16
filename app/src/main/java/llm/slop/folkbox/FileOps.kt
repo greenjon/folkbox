@@ -62,6 +62,14 @@ object FileOps {
 
     fun children(ctx: Context, tree: Uri, parentId: String): List<Child> = listChildren(ctx, tree, parentId).orEmpty()
 
+    /** The text of the file [name] at the top of the music folder, or null if it isn't there or can't be read. */
+    fun readTopText(ctx: Context, tree: Uri, name: String): String? {
+        val id = children(ctx, tree, MusicTree.rootId(tree)).firstOrNull { !it.isDir && it.name == name }?.id ?: return null
+        return runCatching {
+            ctx.contentResolver.openInputStream(MusicTree.docUri(tree, id))!!.bufferedReader().use { it.readText() }
+        }.getOrNull()
+    }
+
     fun info(ctx: Context, tree: Uri, id: String): Child? = runCatching {
         ctx.contentResolver.query(MusicTree.docUri(tree, id), arrayOf(
             Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE,

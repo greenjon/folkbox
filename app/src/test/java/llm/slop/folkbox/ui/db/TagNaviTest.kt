@@ -113,4 +113,23 @@ class TagNaviTest {
         assertEquals("3", m["playcount"])
         assertEquals("l1\nl2", m["title"])
     }
+
+    @Test fun customMenuIncludedWithReload() {
+        val custom = """
+            %menu_start "custom" "My menus"
+            "Beta only" -> canonicalartist ? canonicalartist == "Beta" -> title = "fmt_title"
+            "Reload" -> %reload
+        """.trimIndent()
+        val asked = mutableListOf<String>()
+        val n = TagNavi.parse(File("../third_party/rockbox/apps/tagnavi.config").readText()) { path ->
+            asked += path
+            custom.takeIf { path.endsWith("/tagnavi_custom.config") }
+        }
+        assertEquals(listOf("/.rockbox/tagnavi_custom.config"), asked)
+        val entries = n.menu("custom")!!.entries.map { it as TagNavi.Entry.Chain }
+        assertEquals(listOf("Beta only", "Reload"), entries.map { it.label })
+        assertEquals(listOf(false, true), entries.map { it.isReload })
+        val q = Query(n, tracks, commits = 3, playing = tracks[0], stats = { Stats() })
+        assertEquals(listOf("Beta"), q.values(Level(entries[0], 0, emptyList(), emptyMap(), "")))
+    }
 }

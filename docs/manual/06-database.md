@@ -82,7 +82,17 @@ this file after every rating.
 
 ## Your own menus
 
-Rockbox's `tagnavi.config` includes a `tagnavi_custom.config` for menus of
-your own (the **Custom menu** item). Folkbox looks for that file in its
-private app storage, which release builds give no way to reach yet, so the
-Custom menu is empty for now.
+The database menus are written in Rockbox's `tagnavi` language, and you can
+add your own as in Rockbox. Rockbox keeps these files in `/.rockbox/`;
+Folkbox looks for them at the top of your music folder:
+
+- **`tagnavi_custom.config`** adds menus to the stock ones. Start it with
+  `%menu_start "custom" "My menus"` and it appears as the **Custom menu**
+  item of the Database's main menu. The item is hidden while the file is
+  missing.
+- **`tagnavi_user.config`** replaces the stock menus completely. Copy
+  Rockbox's own `tagnavi.config` as a starting point.
+
+Folkbox reads them the first time you open the Database after it starts.
+To see an edit without restarting Folkbox, add a menu entry such as
+`"Reload menus" -> %reload` and pick it, as in Rockbox.
