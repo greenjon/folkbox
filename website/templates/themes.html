@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Themes — Folkbox</title>
+  <meta name="description" content="{{COUNT}} Rockbox themes for Folkbox, each with a portrait and a landscape layout in one download.">
+  <link rel="canonical" href="{{SITE_URL}}/themes/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Themes for Folkbox">
+  <meta property="og:description" content="{{COUNT}} Rockbox themes, each with a portrait and a landscape layout in one download.">
+  <meta property="og:url" content="{{SITE_URL}}/themes/">
+  <meta property="og:image" content="{{SITE_URL}}/assets/images/og.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="/assets/kit/base.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/images/icon.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {{RING}}
+  {{HEADER}}
+
+  <main id="main" class="container">
+    <section class="themes-intro">
+      <h1>Themes</h1>
+      <p>{{COUNT}} Rockbox themes, each with a portrait and a landscape layout in one download, so Folkbox can change layout as you turn the phone.</p>
+      <p><strong>We didn't make any of these.</strong> They are their authors' work, from <a href="https://themes.rockbox.org/">Rockbox's theme site</a>. We picked themes that exist in both shapes and packaged the two halves together. Each one credits its authors and links to the originals.</p>
+      <ol>
+        <li>Download a theme on your phone. Leave it as a .zip file.</li>
+        <li>In Folkbox {{NEEDS}} or later, open <b>Settings › Theme Settings › Browse Theme Files</b> and choose <b>Install Theme Package</b>.</li>
+        <li>Pick the file, then pick the theme from the list.</li>
+      </ol>
+      <p>The manual has <a href="/manual/04-while-playing-screen/#themes-for-both-ways-up">more about these themes</a>. You can also <a href="{{THEMES_URL}}/releases/latest/download/folkbox-themes-all.zip">download all {{COUNT}}</a>; unzip that file first, then install the themes inside it one at a time.</p>
+      <fieldset class="show"><legend>Pictures to show</legend>
+        <label><input type="radio" name="show" checked> Now playing</label>
+        <label><input type="radio" name="show" id="menus"> Menus</label>
+      </fieldset>
+    </section>
+    <section class="themes" aria-label="Themes">
+{{CARDS}}
+    </section>
+    <p class="fineprint">We only renamed files so that each pair installs together; a note in every download lists the changes. See the <a href="{{THEMES_URL}}/blob/main/CREDITS.md">credits</a> and <a href="{{THEMES_URL}}/blob/main/LICENSING.md">licensing notes</a>. Neither the themes' authors nor the Rockbox project endorse Folkbox or this page. The album in the pictures is made up.</p>
+  </main>
+
+  {{FOOTER}}
+</body>
+</html>

@@ -5,6 +5,9 @@ Landing page: website/templates/index.html + website/assets, with images made fr
               fastlane/metadata (the store listing's icon, feature graphic and screenshots).
 Manual:       docs/manual, plus docs/DIFFERENCES.md, built with MkDocs Material into <out>/manual/.
 
+Themes:       website/templates/themes.html, with the themes' cards and pictures from folkbox-themes (a sibling
+              checkout, or $FOLKBOX_THEMES).
+
 Layout, the web ring strip, header and footer come from greenjon-web's kit (a sibling checkout, or $GREENJON_WEB).
 Needs Pillow and PyYAML, and mkdocs with mkdocs-material on PATH.
 Usage: python3 scripts/build_website.py [--out DIR]
@@ -31,13 +34,18 @@ if not (KIT / "sitekit.py").exists():
     sys.exit(f"greenjon-web's kit not found at {KIT}: clone github.com/greenjon/greenjon-web next to this repo, or set GREENJON_WEB")
 sys.path.insert(0, str(KIT))
 import sitekit  # noqa: E402
+THEMES = Path(os.environ.get("FOLKBOX_THEMES", ROOT.parent / "folkbox-themes"))
+if not (THEMES / "theme_cards.py").exists():
+    sys.exit(f"folkbox-themes not found at {THEMES}: clone github.com/greenjon/folkbox-themes next to this repo, or set FOLKBOX_THEMES")
+sys.path.insert(0, str(THEMES))
+import theme_cards  # noqa: E402
 
 SITE = sitekit.Site(
     id="folkbox", name="Folkbox", host=SITE_HOST,
-    nav=[("Features", "#features"), ("Manual", "manual/"), ("Source", GITHUB_URL)],
-    cta=("Download", "#download"),
+    nav=[("Home", "/"), ("Themes", "/themes/"), ("Manual", "/manual/"), ("Source", GITHUB_URL)],
+    cta=("Download", "/#download"), icon="/assets/images/icon.png",
     footer=f"""<p>Folkbox is free software under the GNU General Public License, version 2 or later. The manual is under the GNU FDL. Rockbox's full credits are in the app (System › Credits).</p>
-      <p><a href="{GITHUB_URL}">Source code</a> · <a href="{GITHUB_URL}/issues">Report a problem</a> · <a href="manual/">Manual</a></p>""")
+      <p><a href="{GITHUB_URL}">Source code</a> · <a href="{GITHUB_URL}/issues">Report a problem</a> · <a href="/manual/">Manual</a></p>""")
 
 
 def latest_release() -> str:
@@ -106,11 +114,25 @@ def build_manual(out: Path) -> None:
         subprocess.run(["mkdocs", "build", "-q", "--strict", "-f", str(conf)], check=True)
 
 
+def chrome(path: str) -> dict[str, str]:
+    """The kit's placeholders, with the nav link to this page marked as the current one."""
+    subs = sitekit.chrome(SITE)
+    link = f'<a href="{path}">'
+    return subs | {"{{HEADER}}": subs["{{HEADER}}"].replace(link, f'<a href="{path}" aria-current="page">')}
+
+
+def build_themes(out: Path) -> None:
+    cards = theme_cards.cards("shots/")
+    sitekit.write_page(WEB / "templates/themes.html", out / "themes/index.html", chrome("/themes/") | {
+        "{{THEMES_URL}}": theme_cards.REPO, "{{NEEDS}}": theme_cards.NEEDS, "{{COUNT}}": str(len(cards)), "{{CARDS}}": "\n".join(cards)})
+    shutil.copytree(theme_cards.SHOTS, out / "themes/shots")
+
+
 def build_landing(out: Path, release: str) -> None:
-    subs = sitekit.chrome(SITE) | {"{{GITHUB_URL}}": GITHUB_URL, "{{VERSION}}": release.removeprefix("v"), "{{TAG}}": release}
+    subs = chrome("/") | {"{{GITHUB_URL}}": GITHUB_URL, "{{VERSION}}": release.removeprefix("v"), "{{TAG}}": release}
     sitekit.write_page(WEB / "templates/index.html", out / "index.html", subs)
     shutil.copytree(WEB / "assets", out / "assets", dirs_exist_ok=True, ignore=shutil.ignore_patterns("manual.css"))
-    pages = ["", "manual/"] + [
+    pages = ["", "themes/", "manual/"] + [
         f"manual/{p.parent.relative_to(out / 'manual')}/"
         for p in sorted((out / "manual").rglob("index.html"))
         if p.parent not in (out / "manual", out / "manual/search")
@@ -127,6 +149,7 @@ def main() -> int:
     out.mkdir(parents=True)
     release = latest_release()
     build_manual(out)
+    build_themes(out)
     build_landing(out, release)
     build_images(out)
     print(f"Site built in {out} (download button: {release}). Publish with scripts/publish_site.sh.")

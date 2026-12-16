@@ -210,6 +210,23 @@ and sideways each keep their own theme. With a panel, a 240×320 theme
 upright and a 320×240 one sideways give the theme the most room; the other
 way round, the panel gets the most.
 
+### Themes for both ways up
+
+The [Themes page](https://folkbox.greenjon.com/themes/) on Folkbox's website
+has Rockbox themes that come in both a portrait (240×320) and a landscape
+(320×240) layout, each pair in one download. We didn't make any of them:
+they're the work of their authors, from Rockbox's theme site, and the page
+credits each one. We chose themes that exist both ways up, and renamed
+files so that the two halves install together.
+
+Download one to the phone and install it as above. *Browse Theme Files*
+lists the pair as one theme. Without a panel, Folkbox changes layout as you
+turn the phone. With one, it uses the landscape layout both ways until you
+choose another with *Size*, which it remembers for each way up.
+
+With *Own Theme in Landscape* on, pick the theme once upright and once
+sideways.
+
 ## The Rater layout
 
 Folkbox's own layout, not a Rockbox skin, for rating a large collection
