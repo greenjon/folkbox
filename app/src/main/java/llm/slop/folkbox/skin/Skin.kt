@@ -159,7 +159,7 @@ class RbFiles(val root: File, private val fontPack: ((String) -> ByteArray?)? = 
     }
 
     fun font(name: String): RbFont? {
-        val n = name.trim().substringAfterLast('/').let { if (it.endsWith(".fnt")) it else "$it.fnt" }
+        val n = name.trim().substringAfterLast('/').let { if (it.endsWith(".fnt", ignoreCase = true)) it else "$it.fnt" }
         val bytes = find(root, "fonts/$n").takeIf { it.isFile }?.readBytes() ?: fontPack?.invoke(n)
         return bytes?.let { RbFont.read(it) }
     }
@@ -602,7 +602,7 @@ object SkinLoader {
             hints.backdrops.firstOrNull { it.first >= vw && it.second >= vh }?.let { return it }
         }
         val (w, h) = extent(vps, hints.areas) { name ->
-            runCatching { bmpFile(file, files, name).inputStream().use { RbBmp.size(it.readNBytes(26)) } }.getOrNull()
+            RbBmp.size(bmpFile(file, files, name))
         }
         return hints.names.firstNotNullOfOrNull { screenIn(it) }?.takeIf { it.first >= w && it.second >= h }
             ?: RockboxScreens.holding(w, h)

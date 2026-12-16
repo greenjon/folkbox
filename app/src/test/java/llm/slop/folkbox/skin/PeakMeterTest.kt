@@ -50,6 +50,17 @@ class PeakMeterTest {
         assertEquals(0, widthAt(0, 200))
     }
 
+    /** The first frame comes the whole clock after "last time 0", more ticks than an Int holds. */
+    @Test fun firstFrameIsRightAtAnyDate() {
+        for (day in 0..600) {
+            val start = 1_797_379_200_000L + day * 86_400_000L // from 2026-12-16
+            val pm = PeakMeterDraw()
+            var w = 0
+            pm.draw(PeakScale(), 0, 0, start, 0, 0, 103, 10) { x, y, ww, _, on -> if (on && x == 0 && y == 0) w = ww }
+            assertEquals("silence, day $day", 0, w)
+        }
+    }
+
     @Test fun skinTagsShowTheLevel() {
         val res = File("src/test/resources/skin")
         val files = RbFiles(File("src/main/assets/rockbox")) {

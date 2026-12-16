@@ -96,6 +96,12 @@ class RbBmp(val width: Int, val height: Int, val pixels: IntArray, val alpha: By
             return RbBmp(w, h, px, alpha.takeIf { alphaUsed }, mono = bpp == 1)
         }
 
+        /** The size of the .bmp [f], reading only its header; null if it isn't one. */
+        fun size(f: java.io.File): Pair<Int, Int>? = runCatching {
+            // Not InputStream.readNBytes(): that's Android 13's.
+            size(ByteArray(26).also { b -> java.io.DataInputStream(f.inputStream()).use { it.readFully(b) } })
+        }.getOrNull()
+
         /** The size a .bmp's header gives, without reading its pixels. */
         fun size(b: ByteArray): Pair<Int, Int>? {
             if (b.size < 26 || b[0] != 'B'.code.toByte() || b[1] != 'M'.code.toByte()) return null

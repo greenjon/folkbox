@@ -25,6 +25,13 @@ class RbFilesTest {
         assertEquals(File(root, "wps/Hills/new.bmp"), files.resolve("/.rockbox/wps/hills/new.bmp"))
     }
 
+    @Test fun readsABmpsSizeFromItsHeader() {
+        assertEquals(RbBmp.read(File("src/test/resources/skin/sizes/back.bmp").readBytes())!!.let { it.width to it.height },
+            RbBmp.size(File("src/test/resources/skin/sizes/back.bmp")))
+        assertEquals(null, RbBmp.size(tmp.newFile("short.bmp").apply { writeText("BM") }))
+        assertEquals(null, RbBmp.size(File(tmp.root, "none.bmp")))
+    }
+
     @Test fun prefersTheExactName() {
         val root = tmp.newFolder("rockbox")
         File(root, "A.bmp").writeText("upper")

@@ -142,7 +142,8 @@ class PeakMeterDraw {
         if (r == PeakScale.MAX_PEAK - 1) { clipRight = true; clipUntilR = nowMs + clipHold }
         var left = scale.scale(l, meter.toLong()).toInt()
         var right = scale.scale(r, meter.toLong()).toInt()
-        val ticks = ((nowMs - lastMs) / 10).toInt().coerceAtLeast(0)
+        // No more than empties the meter: the first frame is the whole clock after lastMs (0), too many for an Int.
+        val ticks = ((nowMs - lastMs) / 10).coerceIn(0L, width.toLong()).toInt()
         lastMs = nowMs
         left = maxOf(left, lastLeft - ticks * scale.release)
         right = maxOf(right, lastRight - ticks * scale.release)

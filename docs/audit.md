@@ -71,6 +71,7 @@ it out. Use `--since <rev>` to scope from somewhere else, such as a release tag.
 | Audit | Tag | Kind | Notes |
 |---|---|---|---|
 | 2026-12-13 | `audit-2026-12-13` | full | First audit. 50 bug/wrong findings (47 distinct), all verified; fixed in 621b975 and c1574de except playback resumption (ROADMAP). Report: `.planning/audit-2026-12-13.md`. |
+| 2026-12-16 | `audit-2026-12-16` | full | 1.7.2 to 1.11.1, read inline (no reviewer agents). 6 bugs, 1 wrong doc, all fixed. Report: `.planning/audit-2026-12-16.md`. |
 
 ## Testing without touching the owner's library
 
@@ -214,7 +215,7 @@ Files: every file directly in `ui/`, `skin/*` (the Rockbox theme renderer), `Mai
 `ui/SkinWps.kt`, `ui/LcdScale.kt`, `ui/ThemeSizes.kt` and `docs/theme-fit-plan.md`.
 
 - The five bundled colour themes (Cabbie, Ocean, OLED Black, Light, High Contrast), cabbiev2 as a whole-app theme
-  (each of its five sizes, plus one installed theme from the corpus) in Fill and Pixel Perfect scaling, and a custom
+  (each of its nine sizes, plus one installed theme from the corpus) in Fill and Pixel Perfect scaling, and a custom
   colour from the colour picker have readable contrast on every changed screen, in portrait and landscape. Check at
   least the main menu, a list, the playing screen in each layout, the mini-player and a dialog.
 - TalkBack: every control has a label, and the playing-screen gestures have accessible actions (`A11y.kt`).
@@ -296,7 +297,7 @@ Files: `README.md`, `docs/*`, `fastlane/metadata/**`.
   entry goes in with the change). Walk the commits since the baseline and check each behaviour change against it.
   Entries for gaps that have since closed are removed. `DIFFERENCES.md` doesn't contradict itself (no entry says
   something another entry or the manual says the opposite of).
-- The manual describes the current UI and menus. Its version line ("For Folkbox 1.7") is current, and
+- The manual describes the current UI and menus. Its version line ("For Folkbox X.Y", checked by `release.sh`) is current, and
   `menu-tree.md` is regenerated (A3).
 - `README.md`: the feature list, the layout table and the build steps still work as written.
 - Every user-visible commit since the baseline is in the next changelog.
@@ -369,6 +370,8 @@ Severity:
 |---|---|---|
 | `audit_scope.py` | which lanes are due; shared and unmapped files | exists |
 | unit tests in CI | regressions in the tested ports (pitch, cuesheet, LRC, scrobbler, tagnavi, shortcuts) | exists |
+| lint `NewApi` as fatal (`lintVitalRelease`, in release builds and CI) | a call newer than minSdk, which `runCatching` can hide (A10) | exists |
+| manual version line in `release.sh` | "For Folkbox X.Y" out of date (A11) | exists |
 | `strings_parity` | locale key sets or placeholders differ (A8) | proposed |
 | `generated_fresh` | `rockbox_settings.json`, `langs/*` or `menu-tree.md` out of date (A3, A8, A11) | proposed |
 | `no_network_permission` | `INTERNET` or another new permission in the merged manifest (A9) | proposed |

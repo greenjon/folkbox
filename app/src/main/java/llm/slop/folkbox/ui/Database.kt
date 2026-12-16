@@ -91,10 +91,13 @@ class DatabaseState {
         if (navi != null && !reload) return
         val n = withContext(Dispatchers.IO) {
             val tree = MusicTree.root(ctx)
-            fun user(path: String) = tree?.let { FileOps.readTopText(ctx, it, path.substringAfterLast('/')) }
-            val text = user(USER_CONFIG)
-                ?: runCatching { ctx.assets.open("rockbox/tagnavi.config").bufferedReader().readText() }.getOrDefault("")
-            TagNavi.parse(text, ::user)
+            fun user(name: String) = tree?.let { FileOps.readTopText(ctx, it, name) }
+            fun stock() = runCatching { ctx.assets.open("rockbox/$STOCK_CONFIG").bufferedReader().use { it.readText() } }.getOrDefault("")
+            TagNavi.parse(user(USER_CONFIG) ?: stock()) { path ->
+                val name = path.substringAfterLast('/')
+                // A file of your own can include Rockbox's, which is always there on a player.
+                user(name) ?: if (name == STOCK_CONFIG) stock() else null
+            }
         }
         navi = n
         stack.clear()
@@ -105,6 +108,7 @@ class DatabaseState {
 
     private companion object {
         const val USER_CONFIG = "tagnavi_user.config"
+        const val STOCK_CONFIG = "tagnavi.config"
     }
 }
 

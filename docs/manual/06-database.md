@@ -91,7 +91,8 @@ Folkbox looks for them at the top of your music folder:
   item of the Database's main menu. The item is hidden while the file is
   missing.
 - **`tagnavi_user.config`** replaces the stock menus completely. Copy
-  Rockbox's own `tagnavi.config` as a starting point.
+  Rockbox's own `tagnavi.config` as a starting point, or add to it with
+  `%include "/.rockbox/tagnavi.config"`.
 
 Folkbox reads them the first time you open the Database after it starts.
 To see an edit without restarting Folkbox, add a menu entry such as

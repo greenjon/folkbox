@@ -1,3 +1,9 @@
+/*
+ * Folkbox - https://github.com/greenjon/folkbox
+ * Copyright (C) 2026 greenjon and the Folkbox contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
 package llm.slop.folkbox.skin
 
 import llm.slop.folkbox.ui.coverage

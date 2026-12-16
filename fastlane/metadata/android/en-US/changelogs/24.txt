@@ -1,0 +1,1 @@
+Fixes: the playlist viewer opens at the track playing again, not at the top. On Android 9 to 12, Folkbox works out a Rockbox theme's screen size as well as on newer phones. Your own tagnavi_user.config can include Rockbox's tagnavi.config, and works without a %root_menu line. Theme files with capitals in their endings (.CFG, .WPS) are listed.

@@ -78,16 +78,17 @@ import llm.slop.folkbox.Engine
 // ---- Playlist viewer -------------------------------------------------------
 
 /** The current playlist as the viewer and the Playlist panel show it, rebuilt as the player's timeline changes. */
-private class QueueView {
+private class QueueView(current: Int) {
     /** Bumped on each change: the lines are rebuilt. */
     var version by mutableIntStateOf(0)
-    var current by mutableIntStateOf(0)
+    var current by mutableIntStateOf(current)
     fun changed() { version++ }
 }
 
 @Composable
 private fun rememberQueueView(controller: MediaController?): QueueView {
-    val q = remember { QueueView() }
+    // Where the player is from the start: the lists open there.
+    val q = remember { QueueView(controller?.currentMediaItemIndex ?: 0) }
     androidx.compose.runtime.DisposableEffect(controller) {
         val c = controller ?: return@DisposableEffect onDispose {}
         q.current = c.currentMediaItemIndex

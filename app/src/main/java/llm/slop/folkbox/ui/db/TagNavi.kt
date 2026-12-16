@@ -61,6 +61,8 @@ class TagNavi private constructor() {
         fun parse(text: String, include: (String) -> String?): TagNavi {
             val n = TagNavi()
             n.parseText(text, include, depth = 0)
+            // initialize_tagtree(): without a root menu, the first one.
+            if (n.root?.let { n.menu(it) } == null) n.root = n.menus.keys.firstOrNull()
             return n
         }
 

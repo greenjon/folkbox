@@ -84,6 +84,11 @@ android {
         includeInBundle = false
     }
 
+    lint {
+        // Release builds (lintVitalRelease) stop on a call that Android 9 (minSdk) doesn't have.
+        fatal += "NewApi"
+    }
+
     packaging {
         jniLibs {
             // Codecs are dlopen()ed by name from the APK; keep them as-is.

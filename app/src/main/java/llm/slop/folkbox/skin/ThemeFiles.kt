@@ -98,7 +98,7 @@ object ThemeFiles {
     /** The size of the .bmp a "backdrop" setting names, or null without one. */
     fun bmpSize(files: RbFiles, value: String?): Pair<Int, Int>? =
         value?.takeIf { it.isNotEmpty() && it != "-" }?.let { files.resolve(it) }?.takeIf { it.isFile }
-            ?.let { f -> runCatching { f.inputStream().use { RbBmp.size(it.readNBytes(26)) } }.getOrNull() }
+            ?.let { RbBmp.size(it) }
 
     /** What the themes using [skin] (a .wps or .sbs) say about its screen: their and their package's names, their UI areas and backdrops. */
     fun sizeHints(ctx: Context, skin: File): SizeHints {
@@ -184,16 +184,16 @@ object ThemeFiles {
         ensureBundled(ctx)
         val bundled = bundledFiles(ctx)
         val broken = packages(ctx).flatMap { it.second.filter { l -> l.startsWith("broken ") }.map { l -> l.removePrefix("broken ") } }.toSet()
-        return File(root(ctx), "themes").listFiles { f -> f.isFile && f.name.endsWith(".cfg") }.orEmpty()
+        return File(root(ctx), "themes").listFiles { f -> f.isFile && f.name.endsWith(".cfg", ignoreCase = true) }.orEmpty()
             .filter { "themes/${it.name}" !in broken }
-            .map { Theme(it.name.removeSuffix(".cfg"), it, "themes/${it.name}" in bundled) }
+            .map { Theme(it.nameWithoutExtension, it, "themes/${it.name}" in bundled) }
             .sortedWith(compareBy({ !it.bundled }, { it.name.lowercase() }))
     }
 
     /** The .wps files, for the While Playing Screen list; [ext] "sbs" for the Base Skin list. */
     fun skins(ctx: Context, ext: String = "wps"): List<File> {
         ensureBundled(ctx)
-        return File(root(ctx), "wps").listFiles { f -> f.isFile && f.name.endsWith(".$ext") }.orEmpty()
+        return File(root(ctx), "wps").listFiles { f -> f.isFile && f.name.endsWith(".$ext", ignoreCase = true) }.orEmpty()
             .sortedBy { it.name.lowercase() }
     }
 
@@ -281,7 +281,7 @@ object ThemeFiles {
         val listing = File(File(root, PACKAGES), name)
         FileOps.writeFileAtomic(listing, written.distinct().joinToString("\n"))
         // Check each skin, and each theme's skin.
-        val cfgs = written.filter { it.startsWith("themes/") && it.endsWith(".cfg") }
+        val cfgs = written.filter { it.startsWith("themes/") && it.endsWith(".cfg", ignoreCase = true) }
         fun setting(cfg: String, key: String) = File(root, cfg).readLines().map { it.trim() }
             .firstOrNull { it.startsWith("$key:") }?.substringAfter(':')?.trim()?.takeIf { it.isNotEmpty() && it != "-" }
         fun skinRel(value: String?, ext: String) = value?.let { skinFile(files(ctx), it, ext)?.relativeToOrNull(root)?.path }
@@ -292,7 +292,7 @@ object ThemeFiles {
             size(wps)?.let { lcdOf[sbs] = it }
         }
         val bad = HashSet<String>()
-        for (rel in written.filter { it.endsWith(".wps") || it.endsWith(".sbs") }) {
+        for (rel in written.filter { it.endsWith(".wps", ignoreCase = true) || it.endsWith(".sbs", ignoreCase = true) }) {
             val problems = check(File(root, rel), lcdOf[rel])
             if (problems == null) { lines += "$rel: OK"; continue }
             lines += problems.map { "$rel: $it" }
@@ -306,7 +306,7 @@ object ThemeFiles {
             if (wpsRel != null && (wpsRel in bad || !File(root, wpsRel).isFile)) {
                 broken += rel
                 lines += "${rel.removePrefix("themes/")}: not listed, its skin ${wps} doesn't load."
-            } else themes += rel.removePrefix("themes/").removeSuffix(".cfg")
+            } else themes += rel.removePrefix("themes/").substringBeforeLast('.')
         }
         FileOps.writeFileAtomic(listing, (written + broken.map { "broken $it" }).joinToString("\n"))
         return Report(name, lines, themes, themes.isEmpty() && broken.isNotEmpty())

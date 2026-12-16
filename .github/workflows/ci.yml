@@ -27,7 +27,7 @@ jobs:
       - name: Rockbox codecs
         run: android-native/build_rockbox.sh
       - name: Unit tests and debug build
-        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug lintVitalRelease
       - uses: actions/upload-artifact@v4
         with:
           name: folkbox-debug-apk

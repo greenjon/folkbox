@@ -18,6 +18,9 @@ notes="${2:-}"
 git rev-parse "v$ver" >/dev/null 2>&1 && { echo "tag v$ver exists" >&2; exit 1; }
 export JAVA_HOME="${JAVA_HOME:-$(ls -d ~/.gradle/jdks/eclipse_adoptium-17-amd64-linux/*/ | head -1)}"
 
+grep -q "^For Folkbox ${ver%.*}\." docs/manual/README.md ||
+  { echo "docs/manual/README.md doesn't say \"For Folkbox ${ver%.*}.\": update it" >&2; exit 1; }
+
 code=$(grep -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
 cur=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
 if [ "$cur" != "$ver" ]; then

@@ -51,4 +51,15 @@ changelog 17.
   in some file operations; a `.m3u` named playlist written without a BOM;
   the AAudio stream kept open after the playlist ends.
 - Automatic checks proposed in the audit (`docs/audit.md`, Automatic checks).
-- New store screenshots of the current UI.
+- ~~New store screenshots of the current UI~~ (1.7.2).
+
+## From the 2026-12-16 audit
+
+- F-Droid, shelved: it doesn't take apps under 3 months old. Before
+  submitting, bring `docs/fdroid/llm.slop.folkbox.yml` (it stops at 1.7.1) up
+  to the current release and run `scripts/fdroid_check.sh`.
+- Polish: Screen Size loads the skin on the main thread to check it; the
+  database menus keep the old folder's `tagnavi_*.config` after the music
+  folder changes, until a restart or `%reload`; a theme in several sizes isn't
+  picked again after Screen Size changes; the panel dots are 32 dp high, under
+  the 48 dp touch target.

@@ -132,4 +132,11 @@ class TagNaviTest {
         val q = Query(n, tracks, commits = 3, playing = tracks[0], stats = { Stats() })
         assertEquals(listOf("Beta"), q.values(Level(entries[0], 0, emptyList(), emptyMap(), "")))
     }
+
+    @Test fun rootMenuFallsBackToTheFirst() {
+        // initialize_tagtree(): rootmenu 0 when none is set, or it names no menu.
+        val menu = "%menu_start \"mine\" \"My menus\"\n\"Artists\" -> artist -> title\n"
+        assertEquals("mine", TagNavi.parse(menu) { null }.root)
+        assertEquals("mine", TagNavi.parse(menu + "%root_menu \"gone\"\n") { null }.root)
+    }
 }

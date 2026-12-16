@@ -116,6 +116,18 @@ object Skins {
         store.int("peak meter dbfs") != 0, store.int("peak meter min"), store.int("peak meter max"),
         store.int("peak meter release"), store.int("peak meter hold"), store.int("peak meter clip hold"))
 
+    private var peaks = 0
+    private var peaksAt = 0L
+
+    /**
+     * Engine.peaks() for a frame at [now]. Reading clears it, and a theme's status bar and WPS are drawn
+     * apart, so frames close together share one reading (Rockbox peak_meter_current_vals()). Main thread.
+     */
+    fun peaks(now: Long): Int {
+        if (now - peaksAt !in 0L until 40L) { peaks = llm.slop.folkbox.Engine.peaks(); peaksAt = now }
+        return peaks
+    }
+
     fun renderer(ctx: Context, skin: Skin): SkinRenderer {
         val store = SettingsStore.get(ctx)
         return SkinRenderer(skin, SkinTokens(skin, { store.catalog.str(it) }, { name, limit -> settingValue(store, name, limit) },
@@ -246,7 +258,7 @@ internal fun SkinView(
             renderer.scroll = ScrollSettings(store.int("scroll speed"), store.int("scroll delay"),
                 store.int("scroll step").coerceAtLeast(1), store.int("bidir limit"))
             // A skin with a peak meter reads the levels each frame (Rockbox peak_meter_peek()).
-            val peaks = if (skin.usesPeaks) llm.slop.folkbox.Engine.peaks() else 0
+            val peaks = if (skin.usesPeaks) Skins.peaks(now) else 0
             renderer.tokens.state = current.copy(now = now, battery = battery.first, plugged = battery.second,
                 charging = battery.third, hasArt = artNow != null,
                 peakLeft = peaks ushr 16, peakRight = peaks and 0xFFFF, peakScale = Skins.peakScale(store))
