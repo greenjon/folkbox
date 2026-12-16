@@ -291,7 +291,7 @@ Files: Gradle files and `libs.versions.toml` (shared), `.github/workflows/*`, `s
 
 ### A11. Docs, manual, store text
 
-Files: `README.md`, `docs/*`, `fastlane/metadata/**`.
+Files: `README.md`, `CHANGELOG.md`, `docs/*`, `fastlane/metadata/**`.
 
 - Every deviation from Rockbox introduced since the baseline is in `docs/DIFFERENCES.md` (the owner's rule: the
   entry goes in with the change). Walk the commits since the baseline and check each behaviour change against it.
@@ -300,7 +300,7 @@ Files: `README.md`, `docs/*`, `fastlane/metadata/**`.
 - The manual describes the current UI and menus. Its version line ("For Folkbox X.Y", checked by `release.sh`) is current, and
   `menu-tree.md` is regenerated (A3).
 - `README.md`: the feature list, the layout table and the build steps still work as written.
-- Every user-visible commit since the baseline is in the next changelog.
+- Every user-visible commit since the baseline is in the next changelog (`CHANGELOG.md` and the F-Droid one).
 - `full_description.txt`, `short_description.txt` and the screenshots match the current UI and features.
 - `docs/ROADMAP.md` and the plan docs (`ui-plan.md`, `wheel-plan.md`, `skin-plan.md`, `track-rating-plan.md`)
   mark finished items as done.

@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 # Builds, signs (local key, key.properties) and publishes a Folkbox release on GitHub.
-#   scripts/release.sh 1.0.0 [notes-file]
-# Sets versionName (and bumps versionCode) in app/build.gradle.kts and commits that, rebuilds
+#   scripts/release.sh 1.0.0
+# The release notes are the version's section of CHANGELOG.md ("## 1.0.0", written and committed
+# beforehand), plus a link to the whole file.
+# Sets versionName (and bumps versionCode) in app/build.gradle.kts, puts today's date on the
+# CHANGELOG.md heading ("## 1.0.0 (2026-01-31)") and commits both, rebuilds
 # Rockbox's codecs from scratch, runs the tests, builds the signed APK from the committed tree,
 # checks the signature, tags vVERSION, pushes, and creates the GitHub release with the APK.
+# Then deletes all but the 5 newest GitHub releases; their tags stay.
 # 0.x releases are pre-releases. The tag's Release workflow then only re-checks the build (no
 # signing secrets in CI). F-Droid rebuilds the tag and must get the same bytes, so the APK is
 # built from exactly the tagged commit with a clean tree (docs/fdroid/README.md).
 # SPDX-License-Identifier: GPL-2.0-or-later
 set -euo pipefail
 cd "$(dirname "$0")/.."
-ver="${1:?usage: scripts/release.sh VERSION [notes-file]}"
-notes="${2:-}"
+ver="${1:?usage: scripts/release.sh VERSION}"
 [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version must look like 1.0.0" >&2; exit 1; }
 [ -f key.properties ] || { echo "no key.properties: the release key is needed to sign" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "working tree not clean" >&2; exit 1; }
@@ -21,12 +24,21 @@ export JAVA_HOME="${JAVA_HOME:-$(ls -d ~/.gradle/jdks/eclipse_adoptium-17-amd64-
 grep -q "^For Folkbox ${ver%.*}\." docs/manual/README.md ||
   { echo "docs/manual/README.md doesn't say \"For Folkbox ${ver%.*}.\": update it" >&2; exit 1; }
 
+notes=$(awk -v ver="$ver" '/^## /{on = ($2 == ver); next} on && (NF || text) {text = 1; print}' CHANGELOG.md)
+[ -n "${notes//[[:space:]]/}" ] || { echo "CHANGELOG.md has no notes under \"## $ver\": add them" >&2; exit 1; }
+notes_file="/tmp/folkbox-v$ver-notes.md" # kept, for finishing by hand if the upload fails
+printf '%s\n\n%s\n' "$notes" \
+  "[All releases and their changes](https://github.com/greenjon/folkbox/blob/main/CHANGELOG.md)" > "$notes_file"
+
 code=$(grep -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
 cur=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
 if [ "$cur" != "$ver" ]; then
   code=$((code + 1))
   sed -i -E "s/versionCode = [0-9]+/versionCode = $code/; s/versionName = \"[^\"]+\"/versionName = \"$ver\"/" app/build.gradle.kts
-  git add app/build.gradle.kts
+fi
+sed -i -E "s/^## ${ver//./\\.}( .*)?$/## $ver ($(date +%F))/" CHANGELOG.md
+git add app/build.gradle.kts CHANGELOG.md
+if ! git diff --cached --quiet; then
   git commit -q -m "Release $ver"
   echo "committed the version bump; if the build fails, undo it with: git reset --hard HEAD~1"
 fi
@@ -50,9 +62,12 @@ cp "$apk" "/tmp/$out"
 git tag -a "v$ver" -m "Folkbox $ver"
 git push -q origin HEAD "v$ver"
 pre=""; [[ "$ver" == 0.* ]] && pre="--prerelease"
-if [ -n "$notes" ]; then
-  gh release create "v$ver" "/tmp/$out" --title "Folkbox $ver" --notes-file "$notes" --verify-tag $pre
-else
-  gh release create "v$ver" "/tmp/$out" --title "Folkbox $ver" --generate-notes --verify-tag $pre
-fi
+gh release create "v$ver" "/tmp/$out" --title "Folkbox $ver" --notes-file "$notes_file" --verify-tag $pre
 echo "released v$ver (versionCode $code): $(gh release view "v$ver" --json url -q .url)"
+
+# Keep the 5 newest releases. CHANGELOG.md has the history, and the tags stay.
+gh release list --limit 1000 --json tagName -q '.[].tagName' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' |
+  sort -Vr | tail -n +6 | while read -r old; do
+    gh release delete "$old" --yes </dev/null
+    echo "deleted the old GitHub release $old (its tag stays)"
+  done

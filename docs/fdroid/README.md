@@ -24,11 +24,16 @@ signature, F-Droid ships **our** signed APK, so F-Droid and GitHub installs upda
 
 ## Releasing (each version)
 
-1. Commit `fastlane/metadata/android/en-US/changelogs/<next versionCode>.txt` (What's New on F-Droid).
-2. `scripts/release.sh X.Y.Z [notes-file]`. The tag must stay `vX.Y.Z` (other tags are ignored by F-Droid) and the
-   asset name `folkbox-vX.Y.Z.apk` (the `Binaries:` URL).
+1. Commit `fastlane/metadata/android/en-US/changelogs/<next versionCode>.txt` (What's New on F-Droid, at most 500
+   characters) and the full release notes in `CHANGELOG.md`, at the top, under `## X.Y.Z`. Use bold text, not `##`,
+   for headings inside the notes.
+2. `scripts/release.sh X.Y.Z`. It dates the `CHANGELOG.md` heading, uses that section as the GitHub release notes with
+   a link to the whole file, and deletes all but the 5 newest GitHub releases (the tags stay). The tag must
+   stay `vX.Y.Z` (other tags are ignored by F-Droid) and the asset name `folkbox-vX.Y.Z.apk` (the `Binaries:` URL).
 3. Optional insurance: `scripts/fdroid_check.sh <versionCode>`.
 4. Nothing to do on F-Droid: the checkupdates bot sees the tag, adds the build, and F-Droid publishes within a few days.
+
+The `Binaries:` URL only works for the 5 newest releases, so don't list older versions under `Builds:` when submitting.
 
 Never replace an asset on an existing release: if a release is wrong, ship a new version.
 

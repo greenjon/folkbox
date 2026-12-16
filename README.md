@@ -137,6 +137,8 @@ android-native/build_rockbox.sh          # Rockbox for arm64-v8a + x86_64
 
 Releases are built and signed locally with `scripts/release.sh 1.0.0`,
 which needs the release key in `key.properties` (not in the repository).
+[CHANGELOG.md](CHANGELOG.md) lists every release, its date and its changes;
+the script takes the release notes from it. GitHub keeps the 5 newest releases.
 GitHub Actions builds the codecs, runs the tests and builds a debug APK on
 every push.
 

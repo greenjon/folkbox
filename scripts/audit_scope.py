@@ -68,7 +68,7 @@ LANES = {
         "scripts/release.sh", "scripts/fdroid_check.sh", "docs/fdroid/*", "android-native/*",
         "app/src/main/cpp/CMakeLists.txt", ".gitignore", ".gitmodules"]),
     "A11": ("Docs, manual, store text", [
-        "README.md", "docs/*", "fastlane/metadata/*", "scripts/audit_scope.py", "scripts/manual_menu_tree.py",
+        "README.md", "CHANGELOG.md", "docs/*", "fastlane/metadata/*", "scripts/audit_scope.py", "scripts/manual_menu_tree.py",
         "website/*", "scripts/build_website.py", "scripts/publish_site.sh"]),
 }
 
