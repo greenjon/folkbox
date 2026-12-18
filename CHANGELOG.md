@@ -3,7 +3,7 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
-## 1.11.3
+## 1.11.3 (2026-12-18)
 
 Bug fixes, and Folkbox can now be built on a Mac.
 
