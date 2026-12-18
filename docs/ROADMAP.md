@@ -1,5 +1,26 @@
 # Roadmap
 
+What's planned next comes first, then the older lists with what's done crossed out.
+
+## 1.11 (frozen)
+
+Bug fixes only. New features wait for 1.12.
+
+## 1.12
+
+- The big first letter while the click wheel is turned fast, as when dragging
+  the scroll bar.
+
+## 2.0 (maybe)
+
+Ideas that may or may not happen.
+
+- Play History: a calendar shaded by how much was played each day. The
+  playback log already has a time for every track played.
+- A spectrum visualizer, fed from the engine's own output as the peak meters
+  are, so it needs no microphone permission. Related: the VU meter /
+  oscilloscope / FFT plugins under 1.2.
+
 ## 1.0
 
 - Fixes from testing against a full music library (thousands of tracks).
