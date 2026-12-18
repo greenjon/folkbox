@@ -36,6 +36,9 @@ import android.os.ParcelFileDescriptor
 import android.os.PowerManager
 import android.provider.OpenableColumns
 import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -71,6 +74,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         var cue: Cuesheet? = null
         var cueLoaded = false
         var cueTrack = -1
+        /** Rockbox PLAYLIST_SKIPPED: it couldn't be played the last time it was tried. Compose state, so the viewer follows it. */
+        var bad by mutableStateOf(false)
         val uri: Uri? get() = item.localConfiguration?.uri ?: item.requestMetadata.mediaUri
         val dirId: String? get() = item.requestMetadata.extras?.getString(llm.slop.folkbox.ui.MusicTree.EXTRA_DIR)
         val treeUri: String? get() = item.requestMetadata.extras?.getString(llm.slop.folkbox.ui.MusicTree.EXTRA_TREE)
@@ -602,6 +607,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         val startMs = if (startMs == 0L) resumeStartFor(entry, autoSkip) else startMs
         val uri = entry.item.localConfiguration?.uri ?: entry.item.requestMetadata.mediaUri
         val opened = uri?.let { open(it) }
+        entry.bad = opened == null
         if (opened == null) {
             Log.w(TAG, "can't open $uri; skipping")
             engineActive = false
@@ -654,6 +660,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         }
         val uri = next.item.localConfiguration?.uri ?: next.item.requestMetadata.mediaUri
         val opened = uri?.let { open(it) }
+        next.bad = opened == null
         if (opened == null) {
             // Unopenable: don't queue; the end-of-track path will skip it.
             Engine.clearNext()
@@ -665,6 +672,9 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             serialEntries[serial] = next
         }
     }
+
+    /** Whether the playlist's [i]th track couldn't be played when it was last tried (Rockbox PLAYLIST_ATTR_SKIPPED). */
+    fun isBad(i: Int): Boolean = entries.getOrNull(i)?.bad == true
 
     private var retryEntry: Entry? = null
     private val retryNext = Runnable {
@@ -835,6 +845,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
                         }
                         failed = true
                     } else if (bad != null && Engine.elapsedMs < 500) failed = true
+                    if (failed) bad?.bad = true
                     bad?.let { e -> entries.indexOfFirst { it === e }.takeIf { it >= 0 }?.let { index = it } }
                 }
                 engineActive = false

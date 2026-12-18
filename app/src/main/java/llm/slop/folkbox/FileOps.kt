@@ -84,11 +84,29 @@ object FileOps {
 
     /** Rockbox rename_file(): null if it failed (or the name is taken). */
     fun rename(ctx: Context, tree: Uri, parentId: String, doc: Doc, newName: String): String? {
-        if (newName == doc.name) return doc.id
-        if (exists(ctx, tree, parentId, newName)) return null          // FORC_PATH_EXISTS
-        return runCatching {
-            DocumentsContract.renameDocument(ctx.contentResolver, MusicTree.docUri(tree, doc.id), newName)
-        }.getOrNull()?.let { DocumentsContract.getDocumentId(it) }
+        val siblings = listChildren(ctx, tree, parentId) ?: return null
+        return renameIn(siblings, doc.id, doc.name, newName) { id, name ->
+            runCatching {
+                DocumentsContract.renameDocument(ctx.contentResolver, MusicTree.docUri(tree, id), name)
+            }.getOrNull()?.let { DocumentsContract.getDocumentId(it) }
+        }
+    }
+
+    /**
+     * [rename] with Android's part passed in: ([renameDoc]: id and new name to new id, or null).
+     * Android's storage ignores case, and its provider adds " (1)" to a name that is taken, even by
+     * the file being renamed. So another file's name is refused whatever its case, and a change of
+     * case only goes through a temporary name.
+     */
+    internal fun renameIn(siblings: List<Child>, id: String, oldName: String, newName: String,
+                          renameDoc: (String, String) -> String?): String? {
+        if (newName == oldName) return id
+        if (siblings.any { it.id != id && it.name.equals(newName, ignoreCase = true) }) return null   // FORC_PATH_EXISTS
+        if (!newName.equals(oldName, ignoreCase = true)) return renameDoc(id, newName)
+        val tmp = renameDoc(id, "$newName.tmp") ?: return null
+        renameDoc(tmp, newName)?.let { return it }
+        renameDoc(tmp, oldName)
+        return null
     }
 
     /** Rockbox delete_fileobject(): a file, or a folder and everything in it. */

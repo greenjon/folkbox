@@ -282,6 +282,12 @@ Anything new goes here in the same change that introduces it.
 - **Playing time.** Durations come from each track's tags (read by Rockbox's
   metadata parser). Rockbox uses the lengths it already has in its playlist
   buffer.
+- **Tracks that can't be played.** The playlist viewer and the Playlist panel
+  put Rockbox's `(ERR)` before a track that was missing or wouldn't play when
+  it was tried. Rockbox never tries a marked track again until the playlist is
+  reloaded. Folkbox does, and the mark goes when the track opens, so a
+  playlist recovers when its card comes back. TalkBack reads the mark as
+  written rather than saying "Bad track".
 - **Queued tracks in the viewer.** They aren't drawn with Rockbox's separate
   queued icon.
 - **Sort Playlist.** A Folkbox addition, in the playlist viewer's track menu
@@ -338,7 +344,8 @@ Anything new goes here in the same change that introduces it.
 - **File View.** Only `.cfg`, `.cue` and `.bmark` files are opened, and only
   their first 1 MiB is read.
 - **Names.** Rename and Create Directory use a text field rather than
-  Rockbox's on-screen keyboard.
+  Rockbox's on-screen keyboard. Rename refuses a name another file has in
+  different capitals, since Android's storage treats them as the same.
 - **Properties.** Selecting a line doesn't open it full screen. For a folder,
   the "[Show Track Info]" line (the number of audio files) doesn't open
   Rockbox's combined track info.

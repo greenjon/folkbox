@@ -235,7 +235,7 @@ private fun PlaylistLines(
                         },
                 ) {
                     RockRow(
-                        trackLabel(ctx, item, i),
+                        trackLabel(ctx, item, i, bad = llm.slop.folkbox.SlopPlayer.current?.isBad(i) == true),
                         icon = if (!showIcons) null else if (i == current) G.Cursor else G.TangoNote,
                         selected = lifted || (if (moving != null) i == moving else i == current),
                         onLongClick = { onMenu(i) },

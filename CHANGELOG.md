@@ -3,6 +3,16 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
+## 1.11.3
+
+Bug fixes, and Folkbox can now be built on a Mac.
+
+- **Missing songs**: the playlist viewer marks a track that couldn't be played with `(ERR)`, as Rockbox does. Before, it was skipped without a word. The mark goes when the track plays again.
+- **Renaming** a file or folder to change only its capitals ("Hard To" to "Hard to") works. It used to come out as "Hard to (1)".
+- **Memory**: folder artwork no longer piles up in memory as you play through a large library.
+- **Artwork** that couldn't be read once, such as while a card was being mounted, is tried again instead of staying blank until a restart.
+- **Building on macOS**: the Rockbox build script runs on a Mac.
+
 ## 1.11.2 (2026-12-16)
 
 Fixes from a full audit of the code.

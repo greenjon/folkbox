@@ -1,0 +1,1 @@
+Fixes: the playlist viewer marks a track that could not be played with (ERR), as Rockbox does, instead of skipping it without a word. Renaming a file to change only its capitals works. Folder artwork no longer piles up in memory, and artwork that could not be read once is tried again.

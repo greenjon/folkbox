@@ -296,8 +296,9 @@ private fun PlaylistFileScreen(controller: MediaController?, nav: Nav, tree: Uri
     }
 }
 
-/** Rockbox playlist viewer line, per "Show Indices" and "Track Display". */
-fun trackLabel(ctx: android.content.Context, item: MediaItem, index: Int, tags: llm.slop.folkbox.Engine.RockboxTags? = null): String {
+/** Rockbox playlist viewer line (format_line()), per "Show Indices" and "Track Display"; [bad], it couldn't be played. */
+fun trackLabel(ctx: android.content.Context, item: MediaItem, index: Int, tags: llm.slop.folkbox.Engine.RockboxTags? = null,
+               bad: Boolean = false): String {
     val store = SettingsStore.get(ctx)
     val path = item.requestMetadata.mediaUri?.let { PlaybackMemory.pathOf(it) } ?: item.mediaId
     val name = path.substringAfterLast('/').substringBeforeLast('.')
@@ -309,7 +310,8 @@ fun trackLabel(ctx: android.content.Context, item: MediaItem, index: Int, tags: 
         3 -> title ?: name                                                // Title from ID3 tags
         else -> name                                                      // Track Name Only
     }
-    return if (store.int("playlist viewer indices") != 0) "${index + 1}. $text" else text
+    val shown = if (bad) "(ERR) $text" else text
+    return if (store.int("playlist viewer indices") != 0) "${index + 1}. $shown" else shown
 }
 
 /** Rockbox save_playlist_screen(): suggest a name, then save into the catalog. */

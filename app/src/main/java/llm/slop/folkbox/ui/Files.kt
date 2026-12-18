@@ -22,7 +22,9 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.util.Log
+import android.util.LruCache
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.os.bundleOf
 import androidx.media3.common.MediaItem
@@ -31,6 +33,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.RockboxTagFile
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 /** One entry in a folder of the music tree. */
 data class Doc(
@@ -160,7 +163,13 @@ data class Tags(
 )
 
 object TagReader {
-    private val artCache = HashMap<String, ImageBitmap?>()
+    /** Folder images by folder, the latest used, up to [ART_CACHE_BYTES]. */
+    private val artCache = object : LruCache<String, ImageBitmap>(ART_CACHE_BYTES) {
+        override fun sizeOf(key: String, value: ImageBitmap) = value.asAndroidBitmap().allocationByteCount
+    }
+    /** Folders that were read and have no image. */
+    private val noArt: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    private const val ART_CACHE_BYTES = 32 shl 20
 
     /** Tags and embedded art via Rockbox's own parser; folder images as Rockbox looks for them. */
     suspend fun read(ctx: Context, item: MediaItem, withArt: Boolean): Tags = withContext(Dispatchers.IO) {
@@ -201,27 +210,29 @@ object TagReader {
             uri.scheme == "file" -> File(uri.path!!).parent ?: return null
             else -> return null
         }
-        synchronized(artCache) { if (key in artCache) return artCache[key] }
-        val found: ImageBitmap? = try {
-            if (tree != null && dir != null) {
+        artCache[key]?.let { return it }
+        if (key in noArt) return null
+        // A folder or image that can't be read (a card coming back, say) is tried again next time.
+        return try {
+            val bytes = if (tree != null && dir != null) {
                 val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, dir)
                 val cols = arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME)
                 val byName = HashMap<String, String>()
-                ctx.contentResolver.query(children, cols, null, null, null)?.use { c ->
+                (ctx.contentResolver.query(children, cols, null, null, null) ?: return null).use { c ->
                     while (c.moveToNext()) byName[c.getString(1).lowercase()] = c.getString(0)
                 }
                 ART_NAMES.firstNotNullOfOrNull { byName[it] }?.let { id ->
-                    ctx.contentResolver.openInputStream(MusicTree.docUri(tree, id))?.use { decode(it.readBytes()) }
+                    (ctx.contentResolver.openInputStream(MusicTree.docUri(tree, id)) ?: return null).use { it.readBytes() }
                 }
             } else {
                 val d = File(key)
-                d.listFiles()?.firstOrNull { it.name.lowercase() in ART_NAMES }?.readBytes()?.let { decode(it) }
+                (d.listFiles() ?: return null).firstOrNull { it.name.lowercase() in ART_NAMES }?.readBytes()
             }
+            if (bytes == null) { noArt += key; null }
+            else decode(bytes)?.also { artCache.put(key, it) }
         } catch (e: Exception) {
             null
         }
-        synchronized(artCache) { artCache[key] = found }
-        return found
     }
 
     private fun decode(bytes: ByteArray, maxPx: Int = 900): ImageBitmap? {

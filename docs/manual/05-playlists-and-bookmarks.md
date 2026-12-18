@@ -67,6 +67,10 @@ Display*. Track Display is *Track Name Only* by default, which is the file
 name without its extension. Choose *Title from ID3 Tags* to see the tags'
 titles instead.
 
+`(ERR)` before a track means it couldn't be played when Folkbox last tried
+it: the file was moved, renamed, deleted or damaged, or its card is out. The
+mark goes when the track plays again.
+
 The WPS context menu's *Current Playlist* submenu also has *Reshuffle*,
 *Sort Playlist*, *Save Current Playlist*, *Search in Playlist* and *Playing
 Time* (the total length and the time left).
