@@ -42,3 +42,30 @@ jobs:
             app/build/test-results/
             build-android/*/make.log
           retention-days: 14
+
+  # The same code must build on a Mac.
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+      - name: NDK and CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;29.0.14206865" "cmake;3.31.6" >/dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+      - name: Rockbox codecs
+        run: android-native/build_rockbox.sh
+      - name: Debug build
+        run: ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: macos-make-logs
+          path: build-android/*/*.log
+          retention-days: 14

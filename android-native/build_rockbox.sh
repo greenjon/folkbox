@@ -13,9 +13,14 @@ set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 RB=$ROOT/third_party/rockbox
-NDK=${ANDROID_NDK_HOME:-$HOME/Android/Sdk/ndk/29.0.14206865}
+# Builds on Linux and macOS. The NDK's macOS tools are in darwin-x86_64 on Apple silicon too.
+case $(uname -s) in
+    Darwin) NDK_HOST=darwin-x86_64 SDK=$HOME/Library/Android/sdk JOBS=$(sysctl -n hw.ncpu) ;;
+    *)      NDK_HOST=linux-x86_64 SDK=$HOME/Android/Sdk JOBS=$(nproc) ;;
+esac
+NDK=${ANDROID_NDK_HOME:-$SDK/ndk/29.0.14206865}
 API=${SB_ANDROID_API:-28}
-LLVM=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
+LLVM=$NDK/toolchains/llvm/prebuilt/$NDK_HOST/bin
 JNILIBS=$ROOT/app/src/main/jniLibs
 
 [ -x "$LLVM/clang" ] || { echo "NDK not found at $NDK" >&2; exit 1; }
@@ -54,6 +59,9 @@ for ABI in "$@"; do
     # warble's make file asks sdl2-config for flags; point it at the stub.
     printf '#!/bin/sh\ncase "$1" in --version) echo 2.30.0;; --cflags) echo "-I%s/host/sdlstub";; *) echo "";; esac\n' \
         "$ROOT" > "${P}sdl2-config"
+    # On a Mac, configure would set up a native macOS build. This is a cross build, so it gets
+    # the answer it gets on Linux.
+    [ "$NDK_HOST" = linux-x86_64 ] || printf '#!/bin/sh\necho Linux\n' > "$TC/uname"
     chmod +x "$TC"/*
 
     (
@@ -65,12 +73,14 @@ for ABI in "$@"; do
         # and the static libraries end up inside libfolkbox.so, so -fPIC.
         # -ffile-prefix-map keeps the checkout path out of __FILE__, so a build
         # in another directory (F-Droid's) gives the same bytes.
-        sed -i -e 's/ -Wl,--no-warn-rwx-segments//g' \
+        # (Not sed -i: GNU's and macOS's differ.)
+        sed -e 's/ -Wl,--no-warn-rwx-segments//g' \
                -e "s|^export GCCOPTS=\\(.*\\)|export GCCOPTS=\\1 -fPIC -ffile-prefix-map=$ROOT/=|" \
                -e 's/^export GLOBAL_LDOPTS=\(.*\)/export GLOBAL_LDOPTS=\1 -Wl,-z,max-page-size=16384/' \
-            Makefile
+            Makefile > Makefile.new
+        mv Makefile.new Makefile
         # Codecs and libraries only: warble itself is a host program.
-        PATH=$TC:$PATH make -j"$(nproc)" -k codecs "$OUT/lib/librbcodec.a" \
+        PATH=$TC:$PATH make -j"$JOBS" -k codecs "$OUT/lib/librbcodec.a" \
             "$OUT/lib/libfixedpoint.a" "$OUT/lib/libtlsf.a" >make.log 2>&1 || true
     )
 

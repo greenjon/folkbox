@@ -128,6 +128,8 @@ one tap per star, then the next unrated track; the ratings go to
 
 ## Building
 
+On Linux or macOS:
+
 ```sh
 git submodule update --init --depth 1
 make -C host rockbox && make -C host     # optional: host test driver
