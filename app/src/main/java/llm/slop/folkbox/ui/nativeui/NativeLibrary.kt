@@ -1,0 +1,273 @@
+/*
+ * Folkbox - https://github.com/greenjon/folkbox
+ * Copyright (C) 2026 greenjon and the Folkbox contributors
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+package llm.slop.folkbox.ui.nativeui
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.media3.session.MediaController
+import llm.slop.folkbox.R
+import llm.slop.folkbox.tr
+import llm.slop.folkbox.ui.Screen
+import llm.slop.folkbox.ui.db.TagDb
+import llm.slop.folkbox.ui.db.Track
+
+/** One album in the library: its tracks in disc and track order. */
+class Album(val artist: String, val name: String, val tracks: List<Track>) {
+    val first: Track get() = tracks.first()
+    val year: Int get() = tracks.maxOfOrNull { it.year } ?: 0
+    val lengthMs: Long get() = tracks.sumOf { it.lengthMs }
+}
+
+private fun Track.albumArtistOrArtist() = albumArtist.ifEmpty { artist }
+private val trackOrder = compareBy<Track>({ it.discNum }, { it.trackNum }, { it.name.lowercase() })
+
+/** The library's lists, worked out once per database load. */
+class LibraryIndex(val tracks: List<Track>) {
+    val albums: List<Album> by lazy {
+        tracks.filter { it.album.isNotEmpty() }
+            .groupBy { it.albumArtistOrArtist().lowercase() to it.album.lowercase() }
+            .map { (_, ts) -> Album(ts.first().albumArtistOrArtist(), ts.first().album, ts.sortedWith(trackOrder)) }
+            .sortedBy { it.name.lowercase().removePrefix("the ") }
+    }
+    val artists: List<Pair<String, Int>> by lazy {
+        tracks.groupBy { it.albumArtistOrArtist() }.filterKeys { it.isNotEmpty() }
+            .map { (k, v) -> k to v.size }.sortedBy { it.first.lowercase().removePrefix("the ") }
+    }
+    val songs: List<Track> by lazy { tracks.sortedBy { it.title.ifEmpty { it.name }.lowercase() } }
+
+    fun values(kind: TrackList): List<Pair<String, Int>> = when (kind) {
+        TrackList.Genre -> tracks.groupBy { it.genre }.filterKeys { it.isNotEmpty() }.map { (k, v) -> k to v.size }.sortedBy { it.first.lowercase() }
+        TrackList.Composer -> tracks.groupBy { it.composer }.filterKeys { it.isNotEmpty() }.map { (k, v) -> k to v.size }.sortedBy { it.first.lowercase() }
+        TrackList.Year -> tracks.groupBy { it.year }.filterKeys { it > 0 }.map { (k, v) -> k.toString() to v.size }.sortedByDescending { it.first }
+        else -> emptyList()
+    }
+
+    fun tracks(kind: TrackList, value: String): List<Track> = when (kind) {
+        TrackList.Genre -> tracks.filter { it.genre == value }.sortedWith(compareBy({ it.albumArtistOrArtist().lowercase() }, { it.album.lowercase() }, { it.discNum }, { it.trackNum }))
+        TrackList.Composer -> tracks.filter { it.composer == value }.sortedWith(compareBy({ it.album.lowercase() }, { it.discNum }, { it.trackNum }))
+        TrackList.Year -> tracks.filter { it.year.toString() == value }.sortedWith(compareBy({ it.albumArtistOrArtist().lowercase() }, { it.album.lowercase() }, { it.discNum }, { it.trackNum }))
+        TrackList.TopRated -> tracks.filter { TagDb.statsOf(it.id).rating > 0 }.sortedByDescending { TagDb.statsOf(it.id).rating }.take(200)
+        TrackList.MostPlayed -> tracks.filter { TagDb.statsOf(it.id).playcount > 0 }.sortedByDescending { TagDb.statsOf(it.id).playcount }.take(200)
+        TrackList.RecentlyPlayed -> tracks.filter { TagDb.statsOf(it.id).lastplayed > 0 }.sortedByDescending { TagDb.statsOf(it.id).lastplayed }.take(200)
+        TrackList.RecentlyAdded -> tracks.sortedByDescending { it.modified }.take(200)
+    }
+
+    fun album(artist: String, name: String): Album? =
+        albums.firstOrNull { it.artist.equals(artist, true) && it.name.equals(name, true) }
+            ?: albums.firstOrNull { it.name.equals(name, true) }
+}
+
+@Composable
+fun rememberLibrary(): LibraryIndex {
+    val tracks = TagDb.tracks
+    return remember(tracks) { LibraryIndex(tracks) }
+}
+
+private enum class Chip(val label: Int) {
+    Albums(R.string.native_albums), Artists(R.string.native_artists), Songs(R.string.native_songs),
+    Genres(R.string.native_genres), Composers(R.string.native_composers), Years(R.string.native_years),
+    Playlists(R.string.native_playlists), TopRated(R.string.native_top_rated), MostPlayed(R.string.native_most_played),
+}
+
+/** The Library tab: chips choose the list (Albums, Artists, Songs, ...). Built from the database. */
+@Composable
+fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () -> Unit) {
+    val lib = rememberLibrary()
+    val chip = Chip.entries.getOrElse(nnav.libraryChip) { Chip.Albums }
+    Column(Modifier.fillMaxSize()) {
+        NTopBar(tr(R.string.native_tab_library))
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (c in Chip.entries) FilterChip(
+                selected = c == chip,
+                onClick = {
+                    if (c == Chip.Playlists) nnav.classic = ClassicRequest(Screen.Playlists)
+                    else nnav.libraryChip = c.ordinal
+                },
+                label = { Text(tr(c.label)) },
+            )
+        }
+        if (lib.tracks.isEmpty()) { NoDatabase(pickRoot); return@Column }
+        @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision
+        when (chip) {
+            Chip.Albums -> AlbumGrid(lib.albums, nnav)
+            Chip.Artists -> LazyColumn(Modifier.fillMaxSize()) {
+                items(lib.artists, key = { it.first }) { (name, n) ->
+                    IconRow(NIcons.Person, name, tr(R.string.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) })
+                }
+            }
+            Chip.Songs -> TrackList(lib.songs, controller, nnav, header = null)
+            Chip.Genres, Chip.Composers, Chip.Years -> {
+                val kind = when (chip) { Chip.Genres -> TrackList.Genre; Chip.Composers -> TrackList.Composer; else -> TrackList.Year }
+                val values = remember(lib, kind) { lib.values(kind) }
+                LazyColumn(Modifier.fillMaxSize()) {
+                    items(values, key = { it.first }) { (v, n) ->
+                        IconRow(when (kind) { TrackList.Year -> NIcons.Clock; TrackList.Composer -> NIcons.Note; else -> NIcons.EqBars },
+                            v, tr(R.string.native_song_count, n), onClick = { nnav.push(NPage.Tracks(kind, v)) })
+                    }
+                }
+            }
+            Chip.TopRated -> TrackList(remember(lib, statsRev) { lib.tracks(TrackList.TopRated, "") }, controller, nnav, header = null)
+            Chip.MostPlayed -> TrackList(remember(lib, statsRev) { lib.tracks(TrackList.MostPlayed, "") }, controller, nnav, header = null,
+                trailing = { tr(R.string.native_plays, TagDb.statsOf(it.id).playcount) })
+            Chip.Playlists -> {}
+        }
+    }
+}
+
+@Composable
+private fun AlbumGrid(albums: List<Album>, nnav: NativeNav) {
+    if (albums.isEmpty()) { EmptyState(NIcons.Disc, tr(R.string.native_nothing_here)); return }
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(150.dp),
+        contentPadding = PaddingValues(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        items(albums, key = { it.artist + "\u0000" + it.name }) { a -> AlbumTile(a, null) { nnav.push(NPage.Album(a.artist, a.name)) } }
+    }
+}
+
+/** A cover with the album and artist under it. [width] null fills the grid cell. */
+@Composable
+fun AlbumTile(a: Album, width: Dp?, onClick: () -> Unit) {
+    val m = if (width != null) Modifier.width(width) else Modifier.fillMaxWidth()
+    Column(m.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)) {
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
+            CoverFill(a.first)
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(a.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(a.artist.ifEmpty { tr(R.string.native_unknown_artist) }, style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** A database track's cover filling its box. */
+@Composable
+fun CoverFill(track: Track) {
+    val ctx = LocalContext.current
+    val key = track.coverKey()
+    val art = androidx.compose.runtime.produceState(Thumbs.cached(key), key) {
+        if (value == null) value = Thumbs.load(ctx, key) { track.toItem(ctx) }
+    }
+    FillCover(art.value, 12.dp)
+}
+
+/** A list of tracks with Play and Shuffle above it; tapping one plays the list from there. */
+@Composable
+private fun TrackList(
+    tracks: List<Track>,
+    controller: MediaController?,
+    nnav: NativeNav,
+    header: (@Composable () -> Unit)?,
+    numbered: Boolean = false,
+    trailing: ((Track) -> String)? = null,
+) {
+    val ctx = LocalContext.current
+    if (tracks.isEmpty() && header == null) { EmptyState(NIcons.Note, tr(R.string.native_nothing_here)); return }
+    LazyColumn(Modifier.fillMaxSize()) {
+        if (header != null) item { header() }
+        item { PlayShuffle(onPlay = { play(ctx, nnav, controller, tracks.toItems(ctx)) }, onShuffle = { play(ctx, nnav, controller, tracks.toItems(ctx), shuffle = true) }) }
+        itemsIndexed(tracks, key = { _, t -> t.id }) { i, t ->
+            TrackRow(t, onClick = { play(ctx, nnav, controller, tracks.toItems(ctx), start = i) },
+                onMore = { t.toItem(ctx)?.let { nnav.trackMenu = TrackRef(it) } },
+                showCover = !numbered, number = numbered, trailing = trailing?.invoke(t).orEmpty())
+        }
+    }
+}
+
+/** A page pushed over a tab: an album, an artist, or a list of tracks. */
+@Composable
+fun LibraryPage(page: NPage, controller: MediaController?, nnav: NativeNav) {
+    val lib = rememberLibrary()
+    Column(Modifier.fillMaxSize()) {
+        when (page) {
+            is NPage.Album -> {
+                val a = remember(lib, page) { lib.album(page.artist, page.album) }
+                NTopBar("", onBack = { nnav.back() })
+                if (a == null) { EmptyState(NIcons.Disc, tr(R.string.native_nothing_here)); return@Column }
+                TrackList(a.tracks, controller, nnav, numbered = true, header = {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(0.62f).aspectRatio(1f)) { CoverFill(a.first) }
+                        Spacer(Modifier.height(16.dp))
+                        Text(a.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(a.artist, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable { nnav.push(NPage.Artist(a.artist)) })
+                        Text(tr(R.string.native_album_meta, if (a.year > 0) a.year.toString() else tr(R.string.native_unknown_year), a.tracks.size, formatLength(a.lengthMs)),
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                })
+            }
+            is NPage.Artist -> {
+                val tracks = remember(lib, page) { lib.tracks.filter { it.albumArtistOrArtist() == page.name || it.artist == page.name } }
+                val albums = remember(lib, page) { lib.albums.filter { it.artist == page.name }.sortedByDescending { it.year } }
+                NTopBar(page.name, onBack = { nnav.back() })
+                val sorted = remember(tracks) { tracks.sortedWith(compareBy({ it.album.lowercase() }, { it.discNum }, { it.trackNum })) }
+                TrackList(sorted, controller, nnav, header = {
+                    if (albums.isNotEmpty()) {
+                        SectionTitle(tr(R.string.native_albums))
+                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            items(albums, key = { it.name }) { a -> AlbumTile(a, 140.dp) { nnav.push(NPage.Album(a.artist, a.name)) } }
+                        }
+                    }
+                    SectionTitle(tr(R.string.native_songs))
+                })
+            }
+            is NPage.Tracks -> {
+                @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision
+                val tracks = remember(lib, page, statsRev) { lib.tracks(page.kind, page.value) }
+                val title = when (page.kind) {
+                    TrackList.TopRated -> tr(R.string.native_top_rated)
+                    TrackList.MostPlayed -> tr(R.string.native_most_played)
+                    TrackList.RecentlyPlayed -> tr(R.string.native_recently_played)
+                    TrackList.RecentlyAdded -> tr(R.string.native_recently_added)
+                    else -> page.value
+                }
+                NTopBar(title, onBack = { nnav.back() })
+                TrackList(tracks, controller, nnav, header = null)
+            }
+        }
+    }
+}

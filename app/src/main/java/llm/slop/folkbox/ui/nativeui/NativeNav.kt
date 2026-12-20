@@ -1,0 +1,117 @@
+/*
+ * Folkbox - https://github.com/greenjon/folkbox
+ * Copyright (C) 2026 greenjon and the Folkbox contributors
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+package llm.slop.folkbox.ui.nativeui
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.media3.common.MediaItem
+import llm.slop.folkbox.ui.Screen
+
+/** The Native interface's tabs. */
+enum class Tab { Home, Library, Files, Search }
+
+/** A page inside a tab, above its root. */
+sealed interface NPage {
+    /** An album: its tracks from the database, by album artist and album name. */
+    data class Album(val artist: String, val album: String) : NPage
+    /** An artist's albums and songs. */
+    data class Artist(val name: String) : NPage
+    /** Tracks with one value of a tag (a genre, a composer, a year), or one of the fixed lists. */
+    data class Tracks(val kind: TrackList, val value: String = "") : NPage
+}
+
+enum class TrackList { Genre, Composer, Year, TopRated, MostPlayed, RecentlyPlayed, RecentlyAdded }
+
+/** A track the track menu is about: a queue line ([queueIndex]) or a track in a list. */
+data class TrackRef(val item: MediaItem, val queueIndex: Int? = null)
+
+/** A Classic screen shown inside Native (an editor or a plugin Native has no screen of its own for). */
+data class ClassicRequest(val screen: Screen, val setup: () -> Unit = {})
+
+/**
+ * Where the Native interface is: the tab, a page stack per tab, and the layers drawn over
+ * them (Now Playing, its queue, Settings, a Classic screen, the track menu). Back closes the
+ * top layer, then pops the tab's stack, then goes to Home; it returns false when there's
+ * nothing left, so the app goes to the background.
+ */
+class NativeNav {
+    var tab by mutableStateOf(Tab.Home)
+    private val stacks: Map<Tab, SnapshotStateList<NPage>> = Tab.entries.associateWith { mutableStateListOf() }
+    var nowPlaying by mutableStateOf(false)
+    var queue by mutableStateOf(false)
+    /** Settings is open, at this group's id ("" for the list of groups). */
+    var settings by mutableStateOf<String?>(null)
+    /** Text to search Settings for when it opens (Search's "Search settings for …"). */
+    var settingsQuery by mutableStateOf("")
+    var classic by mutableStateOf<ClassicRequest?>(null)
+    var trackMenu by mutableStateOf<TrackRef?>(null)
+    /** The Library tab's list (Albums, Artists, ...), as an index of its chips. */
+    var libraryChip by mutableStateOf(0)
+    /** What the Search tab is searching for, kept while you look at a result. */
+    var searchQuery by mutableStateOf("")
+    /** A yes/no question over everything: its text and what Yes does. */
+    var confirm by mutableStateOf<Pair<String, () -> Unit>?>(null)
+
+    fun stack(t: Tab = tab): List<NPage> = stacks.getValue(t)
+    val page: NPage? get() = stacks.getValue(tab).lastOrNull()
+
+    fun select(t: Tab) {
+        // Tapping the tab you're on goes back to its top.
+        if (t == tab) stacks.getValue(t).clear()
+        tab = t
+    }
+
+    fun push(p: NPage) {
+        stacks.getValue(tab).add(p)
+        nowPlaying = false
+        queue = false
+    }
+
+    /** Open [p] in tab [t] (from Now Playing's "Go to album", say). */
+    fun open(t: Tab, p: NPage) {
+        tab = t
+        stacks.getValue(t).add(p)
+        nowPlaying = false
+        queue = false
+        trackMenu = null
+    }
+
+    fun openNowPlaying() { nowPlaying = true }
+
+    fun openSettings(group: String = "", query: String = "") {
+        settingsQuery = query
+        settings = group
+    }
+
+    val canBack: Boolean
+        get() = confirm != null || trackMenu != null || classic != null || queue || nowPlaying || settings != null ||
+            stacks.getValue(tab).isNotEmpty() || tab != Tab.Home
+
+    fun back(): Boolean {
+        when {
+            confirm != null -> confirm = null
+            trackMenu != null -> trackMenu = null
+            classic != null -> classic = null
+            queue -> queue = false
+            // Settings opens over Now Playing (its Sound button), so it closes first.
+            settings != null -> settings = null
+            nowPlaying -> nowPlaying = false
+            stacks.getValue(tab).isNotEmpty() -> stacks.getValue(tab).removeAt(stacks.getValue(tab).lastIndex)
+            tab != Tab.Home -> tab = Tab.Home
+            else -> return false
+        }
+        return true
+    }
+}

@@ -864,3 +864,43 @@ Anything new goes here in the same change that introduces it.
 "talk" time shortcuts say the time (see Spoken announcements), and the `icon:` number is kept
   but Folkbox picks the icon by type. A "browse" shortcut to a file opens its
   folder with the file selected; a "file" shortcut plays it.
+
+## Native interface
+
+Folkbox has two interfaces (Settings › Appearance › Interface, or Interface at the top of
+the Folkbox menu in Classic). **Classic** is the Rockbox-style interface the rest of this file
+describes. **Native** is a plain Android one that doesn't try to look like Rockbox. It's new
+installs' default; an install that upgrades keeps Classic and is offered Native once. The
+player, settings and files are the same in both. Native differs from Rockbox in these ways:
+
+- **No main menu, Quick Screen, themes or click wheel.** Native has four tabs (Home, Library,
+  Files, Search), a mini-player and its own Now Playing screen. Rockbox themes, the panels and
+  edge-swipe volume apply only to Classic. The cover on Native's Now Playing takes the While
+  Playing Screen's other gestures (swipe for tracks, swipe up for the queue, double-tap, hold),
+  switched by the same settings.
+- **Settings are regrouped.** Rockbox's menus become nine groups, at most two levels deep, with
+  a search box that finds a setting by its title, its Rockbox menu path or its value. Settings
+  keep Rockbox's names. Settings Folkbox doesn't use (those that are greyed out in Classic) are
+  left out instead of shown dimmed. A setting that depends on another is shown under it. Some
+  settings change at once with a switch or slider where Rockbox opens a list.
+- **Native-only settings.** Colours (wallpaper colours on Android 12 and later, or Folkbox's
+  green), Dark Mode, Pure Black and Colours From Album Art are Native's own; Classic ignores them.
+- **Editors are Classic's.** The equalizer, colour picker, font and language lists, plugins,
+  shortcuts, playlist catalogue, Track Info and Add to Playlist open their Classic screens.
+- **Library is built from the database.** Albums, Artists, Songs, Genres, Composers, Years, Top
+  Rated and Most Played are lists Native makes from the database rather than Rockbox's
+  `tagnavi.config` views (Classic's Database keeps those). An album is grouped by album artist
+  (or artist) and album name.
+- **Search.** Search looks through the database's songs, albums and artists and folder names
+  at once. Rockbox's database search asks for one tag at a time. Searching settings is in
+  Settings; Search ends with a link to it.
+- **Now Playing.** Repeat steps through Off, All and One; Shuffle and A-B repeat are set in
+  Settings. Stars set the database rating (two Rockbox points a star). Lyrics show in place of
+  the cover, found as the Lyrics plugin finds them; tapping a synced line seeks to it. Bookmark
+  makes a bookmark as Classic's context menu does.
+- **Queue.** Lines are moved by holding and dragging their handle and removed from their menu.
+  Saving opens Classic's Current Playlist menu.
+- **Pinned.** Home's pins are Rockbox's shortcuts (`shortcuts.txt`). A setting shortcut opens
+  Settings searching for that setting.
+- **English only.** Native's own words (tabs, headings, buttons) are in English for now;
+  settings' names follow the Rockbox language as in Classic.

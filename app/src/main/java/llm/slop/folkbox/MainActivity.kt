@@ -61,6 +61,9 @@ class MainActivity : ComponentActivity() {
     private val nav = Nav()
     private val browser = BrowserState()
     private val database = DatabaseState()
+    private val nativeNav = llm.slop.folkbox.ui.nativeui.NativeNav()
+    /** Which interface draws the app (Settings › Interface); follows the setting. */
+    private var native by mutableStateOf(false)
     /** On launch, land on the WPS if something is already playing. */
     private var resumeToWps = false
 
@@ -84,8 +87,11 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        val hadConfig = File(filesDir, "config.cfg").exists()
         val store = SettingsStore.get(this) // load the user's Rockbox settings into the engine
         store.applyLanguage() // the phone's language may have changed
+        llm.slop.folkbox.ui.nativeui.NativeUi.migrate(this, hadConfig)
+        native = llm.slop.folkbox.ui.nativeui.NativeUi.isNative(store)
         browser.open(this, MusicTree.root(this))
         TagDb.load(this)
         // Rockbox theme files Folkbox bundles (cabbiev2's sizes), unpacked once per install.
@@ -97,18 +103,60 @@ class MainActivity : ComponentActivity() {
         setContent {
             // A new language (Rockbox's lang_core_load()) redraws every screen with its strings.
             var catalog by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(store.catalog) }
+            var offer by androidx.compose.runtime.remember {
+                androidx.compose.runtime.mutableStateOf(!native && llm.slop.folkbox.ui.nativeui.NativeUi.offerNative(this@MainActivity))
+            }
             androidx.compose.runtime.DisposableEffect(store) {
-                val l: () -> Unit = { catalog = store.catalog }
+                val l: () -> Unit = {
+                    catalog = store.catalog
+                    val n = llm.slop.folkbox.ui.nativeui.NativeUi.isNative(store)
+                    if (n != native) switchInterface(n)
+                }
                 store.addListener(l)
                 onDispose { store.removeListener(l) }
             }
             androidx.compose.foundation.layout.Box {
-                androidx.compose.runtime.key(catalog) {
-                    SlopApp(controller, nav, browser, database, pickRoot = { pickRoot.launch(null) })
+                androidx.compose.runtime.key(catalog, native) {
+                    if (native) llm.slop.folkbox.ui.nativeui.NativeApp(controller, nativeNav, browser, database, pickRoot = { pickRoot.launch(null) })
+                    else SlopApp(controller, nav, browser, database, pickRoot = { pickRoot.launch(null) })
+                }
+                // Once, after an upgrade: Classic offers the new interface.
+                if (offer && !native) {
+                    androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()
+                        .background(androidx.compose.ui.graphics.Color.Black)
+                        .windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.safeDrawing)) {
+                        llm.slop.folkbox.ui.YesNo(tr(R.string.native_offer_title), listOf(tr(R.string.native_offer))) { yes ->
+                            offer = false
+                            llm.slop.folkbox.ui.nativeui.NativeUi.offered(this@MainActivity)
+                            if (yes) llm.slop.folkbox.ui.nativeui.NativeUi.set(store, llm.slop.folkbox.ui.nativeui.NativeUi.NATIVE)
+                        }
+                    }
                 }
                 ask?.let { llm.slop.folkbox.ui.AskOverlay(it) }
                 askInitialize?.let { tree ->
                     val cat = SettingsStore.get(this@MainActivity).catalog
+                    if (native) {
+                        llm.slop.folkbox.ui.nativeui.NativeTheme {
+                            androidx.compose.material3.AlertDialog(
+                                onDismissRequest = { askInitialize = null },
+                                title = { androidx.compose.material3.Text(cat.str("LANG_TAGCACHE_BUSY")) },
+                                text = { androidx.compose.material3.Text(cat.str("LANG_TAGCACHE_FORCE_UPDATE") + "?") },
+                                confirmButton = {
+                                    androidx.compose.material3.TextButton(onClick = {
+                                        askInitialize = null
+                                        TagDb.scan(this@MainActivity, tree, full = true)
+                                        llm.slop.folkbox.ui.Splash.show(this@MainActivity, cat.str("LANG_TAGCACHE_FORCE_UPDATE_SPLASH"))
+                                    }) { androidx.compose.material3.Text(cat.str("LANG_SET_BOOL_YES")) }
+                                },
+                                dismissButton = {
+                                    androidx.compose.material3.TextButton(onClick = { askInitialize = null }) {
+                                        androidx.compose.material3.Text(cat.str("LANG_SET_BOOL_NO"))
+                                    }
+                                },
+                            )
+                        }
+                        return@let
+                    }
                     androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()
                         .background(androidx.compose.ui.graphics.Color.Black)
                         .windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.safeDrawing)) {
@@ -159,11 +207,27 @@ class MainActivity : ComponentActivity() {
         }, MoreExecutors.directExecutor())
     }
 
+    /** The Interface setting changed: draw the other interface, at its start. */
+    private fun switchInterface(toNative: Boolean) {
+        native = toNative
+        if (toNative) {
+            nativeNav.settings = null
+            nativeNav.classic = null
+        } else {
+            while (nav.stack.size > 1) nav.pop()
+        }
+    }
+
     /**
      * Rockbox "Start Screen" (General Settings › Startup/Shutdown), on a fresh
      * launch. If music is already playing, go to the WPS as before.
      */
     private fun openStartScreen(c: MediaController) {
+        if (native) {
+            // Native starts on Home, or on Now Playing when something plays.
+            if (c.isPlaying) nativeNav.openNowPlaying()
+            return
+        }
         if (c.isPlaying) return nav.toNowPlaying()
         when (SettingsStore.get(this).int("start in screen")) {
             0 -> when (getPreferences(MODE_PRIVATE).getString(KEY_LAST_SCREEN, null)) {   // Previous Screen
@@ -254,6 +318,7 @@ class MainActivity : ComponentActivity() {
             if (controller === c) {
                 Queue.play(c, items, 0)
                 nav.toNowPlaying()
+                nativeNav.openNowPlaying()
             }
         }
     }

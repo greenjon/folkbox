@@ -1,0 +1,134 @@
+/*
+ * Folkbox - https://github.com/greenjon/folkbox
+ * Copyright (C) 2026 greenjon and the Folkbox contributors
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+package llm.slop.folkbox.ui.nativeui
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.media3.session.MediaController
+import kotlinx.coroutines.launch
+import llm.slop.folkbox.PlaylistFiles
+import llm.slop.folkbox.R
+import llm.slop.folkbox.Shortcuts
+import llm.slop.folkbox.tr
+import llm.slop.folkbox.ui.BrowserState
+import llm.slop.folkbox.ui.Doc
+import llm.slop.folkbox.ui.MusicTree
+import llm.slop.folkbox.ui.Splash
+
+/** The Files tab: the music folder, a folder at a time, with the path as a row of crumbs. */
+@Composable
+fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserState, pickRoot: () -> Unit) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val tree = browser.tree
+    if (tree == null || browser.path.isEmpty()) {
+        Column(Modifier.fillMaxSize()) {
+            NTopBar(tr(R.string.native_tab_files))
+            EmptyState(NIcons.Folder, tr(R.string.native_welcome), tr(R.string.native_welcome_body), tr(R.string.native_choose_folder), pickRoot)
+        }
+        return
+    }
+    val dir = browser.path.last()
+    var entries by remember { mutableStateOf<List<Doc>?>(null) }
+    LaunchedEffect(dir.id, browser.reload, tree) {
+        entries = null
+        entries = MusicTree.list(ctx, tree, dir.id).filter { it.isDir || it.isTrack || it.isPlaylist }
+    }
+    val list = rememberLazyListState()
+    LaunchedEffect(dir.id, entries) {
+        val sel = browser.cursor[dir.id] ?: return@LaunchedEffect
+        val i = entries?.indexOfFirst { it.id == sel } ?: -1
+        if (i >= 0) list.scrollToItem((i - 1).coerceAtLeast(0))
+    }
+    fun tracksHere() = entries.orEmpty().filter { it.isTrack }
+    fun playFolder(shuffle: Boolean) = scope.launch {
+        val items = MusicTree.walk(ctx, tree, dir).map { (f, d) -> MusicTree.item(tree, f, d) }
+        play(ctx, nnav, controller, items, shuffle = shuffle)
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        NTopBar(dir.name, onBack = if (browser.path.size > 1) ({ browser.path.removeAt(browser.path.lastIndex) }) else null) {
+            IconButton(onClick = {
+                val path = PlaylistFiles.pathOf(dir.id).trimEnd('/') + "/"
+                Shortcuts(ctx).add(Shortcuts.Shortcut(Shortcuts.Type.BROWSER, name = dir.name, data = path))
+                Splash.show(ctx, tr(R.string.native_pinned_done))
+            }) { Icon(NIcons.Pin, tr(R.string.native_pin)) }
+            IconButton(onClick = pickRoot) { Icon(NIcons.Folder, tr(R.string.native_change_folder)) }
+        }
+        if (browser.path.size > 1) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 2.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            browser.path.forEachIndexed { i, d ->
+                if (i > 0) Icon(NIcons.Chevron, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(d.name, style = MaterialTheme.typography.labelLarge,
+                    color = if (i == browser.path.lastIndex) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable(enabled = i < browser.path.lastIndex) {
+                        while (browser.path.size > i + 1) browser.path.removeAt(browser.path.lastIndex)
+                    }.padding(horizontal = 4.dp, vertical = 8.dp))
+            }
+        }
+        val es = entries ?: return@Column
+        if (es.isEmpty()) { EmptyState(NIcons.Folder, tr(R.string.native_empty_folder)); return@Column }
+        LazyColumn(Modifier.fillMaxSize(), state = list) {
+            item { PlayShuffle(onPlay = { playFolder(false) }, onShuffle = { playFolder(true) }) }
+            itemsIndexed(es, key = { _, d -> d.id }) { _, d ->
+                when {
+                    d.isDir -> IconRow(NIcons.Folder, d.name, onClick = {
+                        browser.cursor[dir.id] = d.id
+                        browser.path += d
+                    })
+                    d.isPlaylist -> IconRow(NIcons.Playlist, d.name.substringBeforeLast('.'), onClick = {
+                        scope.launch { play(ctx, nnav, controller, PlaylistFiles.load(ctx, tree, d.id, d.name)) }
+                    })
+                    else -> {
+                        val item = remember(d.id) { MusicTree.item(tree, d, dir) }
+                        SongRow(
+                            title = d.name.substringBeforeLast('.'),
+                            subtitle = "",
+                            cover = { ItemCover(item, 44.dp, 8.dp) },
+                            onClick = {
+                                browser.cursor[dir.id] = d.id
+                                val tracks = tracksHere()
+                                play(ctx, nnav, controller, tracks.map { MusicTree.item(tree, it, dir) }, start = tracks.indexOfFirst { it.id == d.id }.coerceAtLeast(0))
+                            },
+                            onMore = { nnav.trackMenu = TrackRef(item) },
+                            highlight = browser.cursor[dir.id] == d.id,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}

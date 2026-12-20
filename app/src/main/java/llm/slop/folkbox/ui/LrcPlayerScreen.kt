@@ -110,7 +110,7 @@ class LrcPrefs(private val file: File) {
 }
 
 /** lrcplayer find_lrc_file() / read_id3() for one track. */
-private suspend fun findLyrics(ctx: Context, uri: Uri, title: String?, prefs: LrcPrefs): Lrc.Lyrics? = withContext(Dispatchers.IO) {
+internal suspend fun findLyrics(ctx: Context, uri: Uri, title: String?, prefs: LrcPrefs): Lrc.Lyrics? = withContext(Dispatchers.IO) {
     val tree = MusicTree.root(ctx)
     val path = PlaybackMemory.pathOf(uri)
     val cs = if (prefs.encoding < 0) Lrc.charsetFor(SettingsStore.get(ctx).int("default codepage")) else Lrc.charsetFor(prefs.encoding)
