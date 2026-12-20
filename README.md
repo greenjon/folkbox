@@ -1,4 +1,7 @@
-<h1><img src="docs/logo/folkbox-logo.png" alt="Folkbox: open source jukebox software" width="600"></h1>
+<h1><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/folkbox-dark.svg">
+  <img src="docs/logo/folkbox-light.svg" alt="Folkbox: open source jukebox software" width="600">
+</picture></h1>
 
 An Android music player with Rockbox's "more is more" approach: every
 setting exposed, nothing hidden for your own good.

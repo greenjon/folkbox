@@ -33,6 +33,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -69,10 +70,12 @@ fun SystemMenu(nav: Nav) {
         // A RockList, so the lines scroll into view on a short screen.
         RockList(Modifier.fillMaxSize()) {
             // Folkbox's logo, as a banner above the System entries. Decorative:
-            // the title bar already names the screen.
+            // the title bar already names the screen. Made from docs/logo/*.svg.
+            // Light or dark goes by the text colour: a theme's backdrop can hide the background colour.
             item {
                 Image(
-                    painterResource(R.drawable.folkbox_logo), contentDescription = null,
+                    painterResource(if (Cabbie.Text.luminance() < 0.5f) R.drawable.folkbox_logo_light else R.drawable.folkbox_logo_dark),
+                    contentDescription = null,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                     contentScale = ContentScale.FillWidth,
                 )

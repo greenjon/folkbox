@@ -29,6 +29,7 @@ GITHUB_URL = "https://github.com/greenjon/folkbox"
 SITE_HOST = "folkbox.greenjon.com"
 SITE_URL = f"https://{SITE_HOST}"
 STORE = ROOT / "fastlane/metadata/android/en-US/images"
+SMALL_ICON = ROOT / "docs/logo/icon-small.png"  # the plain clef: the store icon's record is too fine at tab and header size
 KIT = Path(os.environ.get("GREENJON_WEB", ROOT.parent / "greenjon-web")) / "kit"
 if not (KIT / "sitekit.py").exists():
     sys.exit(f"greenjon-web's kit not found at {KIT}: clone github.com/greenjon/greenjon-web next to this repo, or set GREENJON_WEB")
@@ -43,7 +44,7 @@ import theme_cards  # noqa: E402
 SITE = sitekit.Site(
     id="folkbox", name="Folkbox", host=SITE_HOST,
     nav=[("Home", "/"), ("Themes", "/themes/"), ("Manual", "/manual/"), ("Source", GITHUB_URL)],
-    cta=("Download", "/#download"), icon="/assets/images/icon.png",
+    cta=("Download", "/#download"), icon="/assets/images/brand.png",
     footer=f"""<p>Folkbox is free software under the GNU General Public License, version 2 or later. The manual is under the GNU FDL. Rockbox's full credits are in the app (System › Credits).</p>
       <p><a href="{GITHUB_URL}">Source code</a> · <a href="{GITHUB_URL}/issues">Report a problem</a> · <a href="/manual/">Manual</a></p>""")
 
@@ -65,20 +66,13 @@ def resize(src: Path, dst: Path, width: int, fmt: str = "WEBP") -> None:
     img.save(dst, fmt, quality=85) if fmt == "WEBP" else img.save(dst, fmt, optimize=True)
 
 
-def favicon(dst: Path) -> None:
-    """32px favicon: the store icon cropped to its middle (the clef; the rest is adaptive-icon margin), so it fills the tab like other favicons do."""
-    img = Image.open(STORE / "icon.png")
-    m = round(img.width * 26 / 108)  # same crop as res/drawable/media3_notification_small_icon.xml
-    img = img.crop((m, m, img.width - m, img.height - m)).resize((32, 32), Image.LANCZOS)
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    img.save(dst, "PNG", optimize=True)
-
-
 def build_images(out: Path) -> None:
     img = out / "assets/images"
-    resize(ROOT / "docs/logo/folkbox-logo.png", img / "logo.webp", 1200)
+    img.mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / "docs/logo/folkbox-dark.svg", img / "logo.svg")
     resize(STORE / "icon.png", img / "icon.png", 192, "PNG")
-    favicon(img / "favicon.png")
+    resize(SMALL_ICON, img / "brand.png", 96, "PNG")
+    resize(SMALL_ICON, img / "favicon.png", 32, "PNG")
     shutil.copy(STORE / "featureGraphic.png", img / "og.png")
     for shot in sorted((STORE / "phoneScreenshots").glob("*.png")):
         resize(shot, img / f"screen-{shot.stem}.webp", 540)
@@ -96,8 +90,8 @@ def stage_manual(stage: Path) -> None:
         md.write_text(text)
     (stage / "assets").mkdir()
     shutil.copy(WEB / "assets/css/manual.css", stage / "assets/manual.css")
-    resize(STORE / "icon.png", stage / "assets/icon.png", 96, "PNG")
-    favicon(stage / "assets/favicon.png")
+    resize(SMALL_ICON, stage / "assets/icon.png", 96, "PNG")
+    resize(SMALL_ICON, stage / "assets/favicon.png", 32, "PNG")
 
 
 def build_manual(out: Path) -> None:
