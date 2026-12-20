@@ -3,6 +3,13 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
+## 1.11.4
+
+A new logo and icon. Nothing else in the app has changed.
+
+- **App icon**: look for a record with a bass clef on its gold label, on green. It replaces the black clef on amber.
+- **Logo**: the System menu shows the new Folkbox logo, in a light or dark version to suit your theme's colors.
+
 ## 1.11.3 (2026-12-18)
 
 Bug fixes, and Folkbox can now be built on a Mac.
