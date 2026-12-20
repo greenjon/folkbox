@@ -3,7 +3,7 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
-## 1.11.4
+## 1.11.4 (2026-12-20)
 
 A new logo and icon. Nothing else in the app has changed.
 
