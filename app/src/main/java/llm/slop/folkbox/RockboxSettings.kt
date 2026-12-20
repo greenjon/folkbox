@@ -188,7 +188,8 @@ class RbCatalog(
             val tr = Texts(lang, names, over?.optJSONObject("labels"))
             val rockbox = json.getJSONArray("settings").objects().map { tr.parseSetting(it) }
                 .map { if (it.cfg == "volume") mediaVolume(context, it) else it }
-            val extra = FolkboxSettings.ALL.mapIndexed { i, x -> x.setting(rockbox.size + i, lang) }
+            // The Native interface's own settings come after ALL, so ALL's menu indexes stay as they are.
+            val extra = (FolkboxSettings.ALL + FolkboxSettings.NATIVE_ONLY).mapIndexed { i, x -> x.setting(rockbox.size + i, lang) }
             val settings = rockbox + extra
             val limit = rockbox.firstOrNull { it.cfg == "volume limit" }?.index ?: -1
             val menu = FolkboxSettings.addMenu(
@@ -615,6 +616,8 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.WHEEL, FolkboxSettings.PANEL_PLAYLIST, FolkboxSettings.WHEEL_SIDE, FolkboxSettings.WHEEL_SENSITIVITY, "list wraparound",
             FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT,
             FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED, FolkboxSettings.HEADSET_MULTI_PRESS,
+            FolkboxSettings.INTERFACE, FolkboxSettings.NATIVE_COLOURS, FolkboxSettings.DARK_MODE,
+            FolkboxSettings.PURE_BLACK, FolkboxSettings.NATIVE_ART,
         )
 
         @Volatile private var instance: SettingsStore? = null
@@ -679,6 +682,12 @@ object FolkboxSettings {
     const val MIN_STARS = "folkbox minimum stars"
     const val PLAY_UNRATED = "folkbox play unrated"
     const val HEADSET_MULTI_PRESS = "folkbox headset multi-press time"
+    /** Which interface draws the app: Native (Material) or Classic (Rockbox's look). See docs/native-ui-plan.md. */
+    const val INTERFACE = "folkbox interface"
+    const val NATIVE_COLOURS = "folkbox native colours"
+    const val DARK_MODE = "folkbox dark mode"
+    const val PURE_BLACK = "folkbox pure black"
+    const val NATIVE_ART = "folkbox native art colours"
 
     val ALL: List<Extra> = listOf(
         Bool(SWIPE_TRACKS, R.string.settings_swipe_tracks, true),
@@ -686,6 +695,9 @@ object FolkboxSettings {
         Bool(DOUBLE_TAP, R.string.settings_double_tap, true),
         Bool(LONG_PRESS, R.string.settings_long_press, true),
         Bool(EDGE_VOLUME, R.string.settings_edge_volume, true),
+        // The first item of the Folkbox menu itself (after the gestures): how Classic users find Native.
+        Choice(INTERFACE, R.string.settings_interface,
+            listOf(R.string.settings_interface_native, R.string.settings_interface_classic), listOf("native", "classic"), 0),
         Bool(HAPTICS, R.string.settings_haptics, true),
         Bool(ART_ACCENT, R.string.settings_art_accent, false),
         Bool(FLAT, R.string.settings_flat, false),
@@ -714,6 +726,20 @@ object FolkboxSettings {
             listOf("off", "1", "2", "3", "4", "5"), 0),
         Bool(PLAY_UNRATED, R.string.settings_play_unrated, true),
         Millis(HEADSET_MULTI_PRESS, R.string.settings_headset_multi_press, HeadsetButton.WINDOWS_MS, HeadsetButton.DEFAULT_INDEX),
+    )
+
+    /**
+     * Settings only the Native interface reads. They're in no Classic menu: Native's own
+     * Settings screen (ui/nativeui/NativeSettingsMap.kt) shows them.
+     */
+    val NATIVE_ONLY: List<Extra> = listOf(
+        Choice(NATIVE_COLOURS, R.string.settings_native_colours,
+            listOf(R.string.settings_native_colours_wallpaper, R.string.settings_native_colours_folkbox), listOf("wallpaper", "folkbox"), 0),
+        Choice(DARK_MODE, R.string.settings_dark_mode,
+            listOf(R.string.settings_dark_mode_system, R.string.settings_dark_mode_light, R.string.settings_dark_mode_dark),
+            listOf("system", "light", "dark"), 0),
+        Bool(PURE_BLACK, R.string.settings_pure_black, false),
+        Bool(NATIVE_ART, R.string.settings_native_art, true),
     )
 
     /** Text Size as a scale for type and line heights. */

@@ -78,8 +78,10 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
     }
     // A "setting" shortcut opens just that setting (Rockbox do_setting_screen()).
     val single = remember { ShortcutView.setting.also { ShortcutView.setting = null } }
+    // The Native interface runs one menu item (an editor) and comes back when it's left.
+    val runOne = remember { SettingsView.run.also { SettingsView.run = null } }
     // Covered by the Quick Screen (say), come back in the same submenu.
-    DisposableEffect(Unit) { onDispose { if (single == null) nav.keep(depth, screen, stack.toList()) } }
+    DisposableEffect(Unit) { onDispose { if (single == null && runOne == null) nav.keep(depth, screen, stack.toList()) } }
     var settingMenu by remember { mutableStateOf<RbMenuItem?>(null) }
     var revision by remember { mutableIntStateOf(0) }
     var confirm by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
@@ -97,7 +99,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
         onDispose { store.removeListener(l) }
     }
     fun back() {
-        if (single != null && stack.size <= 2) nav.pop()
+        if ((single != null || runOne != null) && stack.size <= 2) nav.pop()
         else if (stack.size > 1) stack.removeAt(stack.lastIndex) else nav.pop()
     }
     BackHandler(enabled = stack.size > 1 || confirm != null || message != null || settingMenu != null) {
@@ -292,6 +294,14 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                 { store.eqBand(band).type }, { v -> update { it.copy(type = v) } })
         }
     }
+
+    if (runOne != null) androidx.compose.runtime.LaunchedEffect(Unit) {
+        val n = contextItem(runOne)
+        if (n != null) stack += Page.ContextItem(n) else runFunction(runOne)
+        // An action with no page of its own (a reset, say) is done: back to the Native interface.
+        if (stack.size <= 1 && confirm == null && message == null) nav.pop()
+    }
+    if (runOne != null && stack.size <= 1 && confirm == null && message == null) return
 
     if (single != null) androidx.compose.runtime.LaunchedEffect(Unit) {
         cat.byCfg[single]?.let { st -> openSetting(RbMenuItem(RbMenuItem.MT_SETTING, st.title, st.index, null, null, emptyList())) }

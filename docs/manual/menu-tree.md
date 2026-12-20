@@ -232,6 +232,7 @@ Folkbox adds a **Folkbox** menu at the end of Theme Settings:
     - Double-Tap to Play/Pause
     - Long-Press for Context Menu
     - Right Edge Volume
+  - Interface
   - Haptic Feedback
   - Album Art Colours on While Playing Screen
   - Flat Style

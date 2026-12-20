@@ -63,7 +63,9 @@ def walk(m, depth):
 # the rating filter and Headset Multi-Press Time end Playback Settings, the rest make the Folkbox menu.
 res = dict(re.findall(r'<string name="(\w+)">([^<]*)</string>',
                       open(os.path.join(root, "app/src/main/res/values/strings_settings.xml")).read()))
-items = [(c, res[r].replace("\\'", "'")) for c, r in re.findall(r'(?:Bool|Choice|Millis)\((\w+), R\.string\.(\w+)', src)]
+# Only FolkboxSettings.ALL: NATIVE_ONLY is in no Classic menu.
+own_src = src[src.index("val ALL: List<Extra> = listOf("):src.index("val NATIVE_ONLY")]
+items = [(c, res[r].replace("\\'", "'")) for c, r in re.findall(r'(?:Bool|Choice|Millis)\((\w+), R\.string\.(\w+)', own_src)]
 RATING = {"MIN_STARS", "PLAY_UNRATED", "HEADSET_MULTI_PRESS"}
 walk(d["menu"], 0)
 # Folkbox's own menu, added under Theme Settings in the app.

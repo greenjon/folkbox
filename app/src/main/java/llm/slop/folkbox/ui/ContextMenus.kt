@@ -392,6 +392,8 @@ fun WpsContextMenu(controller: MediaController?, nav: Nav, browser: BrowserState
 /** Opening the Settings tree at a submenu (Rockbox menus reached from context menus). */
 object SettingsView {
     var startAt by mutableStateOf<String?>(null)
+    /** A menu item to run on its own (the Native interface opens Rockbox's editors this way). */
+    var run by mutableStateOf<llm.slop.folkbox.RbMenuItem?>(null)
     fun open(nav: Nav, title: String) { startAt = title; nav.push(Screen.SettingsAt) }
 }
 

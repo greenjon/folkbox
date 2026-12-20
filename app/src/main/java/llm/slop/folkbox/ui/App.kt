@@ -177,34 +177,7 @@ fun SlopApp(
         val screen = androidx.compose.runtime.remember { androidx.compose.runtime.movableContentOf {
            val controller = currentController.value
            ProvideWheel(wheel, nav.stack.size, nav.top) {
-            when (nav.top) {
-                Screen.MainMenu -> MainMenu(controller, nav)
-                Screen.Browser -> BrowserScreen(controller, nav, browser, pickRoot)
-                Screen.Database -> DatabaseScreen(controller, nav, database, browser)
-                Screen.Settings -> SettingsTreeScreen(nav, pickRoot)
-                Screen.NowPlaying -> NowPlayingScreen(controller, nav)
-                Screen.Playlist -> PlaylistScreen(controller, nav)
-                Screen.QuickScreen -> QuickScreen(controller, nav)
-                Screen.ContextMenu -> WpsContextMenu(controller, nav, browser)
-                Screen.TrackInfo -> TrackInfoScreen(controller, nav)
-                Screen.Sound -> SettingsTreeScreen(nav, pickRoot, startAt = "LANG_SOUND_SETTINGS")
-                Screen.Bookmarks -> BookmarksMenu(controller, nav)
-                Screen.BookmarkList -> BookmarkListScreen(controller, nav)
-                Screen.Playlists -> CatalogScreen(controller, nav)
-                Screen.CurrentPlaylist -> CurrentPlaylistMenu(controller, nav)
-                Screen.AddToPlaylist -> AddToPlaylistScreen(nav)
-                Screen.SettingsAt -> SettingsTreeScreen(nav, pickRoot, startAt = SettingsView.startAt)
-                Screen.AlbumArt -> AlbumArtScreen(controller, nav)
-                Screen.Cuesheet -> CuesheetScreen(controller, nav)
-                Screen.Pitch -> PitchScreen(nav)
-                Screen.Shortcuts -> ShortcutsScreen(controller, nav, browser)
-                Screen.Plugins -> PluginsScreen(nav)
-                Screen.PluginRfa -> RandomFolderAdvanceScreen(controller, nav)
-                Screen.PluginLrc -> LrcPlayerScreen(controller, nav)
-                Screen.PluginScrobbler -> ScrobblerScreen(nav)
-                Screen.PluginAlarm -> AlarmClockScreen(controller, nav)
-                Screen.System -> SystemMenu(nav)
-            }
+            ClassicScreen(nav.top, controller, nav, browser, database, pickRoot)
            }
         } }
         Box(Modifier.fillMaxSize()) {
@@ -223,5 +196,38 @@ fun SlopApp(
       }
       }
       }
+    }
+}
+
+/** One Classic screen, by name. Also how the Native interface shows a Classic screen it has none of its own for. */
+@Composable
+fun ClassicScreen(screen: Screen, controller: MediaController?, nav: Nav, browser: BrowserState, database: DatabaseState, pickRoot: () -> Unit) {
+    when (screen) {
+        Screen.MainMenu -> MainMenu(controller, nav)
+        Screen.Browser -> BrowserScreen(controller, nav, browser, pickRoot)
+        Screen.Database -> DatabaseScreen(controller, nav, database, browser)
+        Screen.Settings -> SettingsTreeScreen(nav, pickRoot)
+        Screen.NowPlaying -> NowPlayingScreen(controller, nav)
+        Screen.Playlist -> PlaylistScreen(controller, nav)
+        Screen.QuickScreen -> QuickScreen(controller, nav)
+        Screen.ContextMenu -> WpsContextMenu(controller, nav, browser)
+        Screen.TrackInfo -> TrackInfoScreen(controller, nav)
+        Screen.Sound -> SettingsTreeScreen(nav, pickRoot, startAt = "LANG_SOUND_SETTINGS")
+        Screen.Bookmarks -> BookmarksMenu(controller, nav)
+        Screen.BookmarkList -> BookmarkListScreen(controller, nav)
+        Screen.Playlists -> CatalogScreen(controller, nav)
+        Screen.CurrentPlaylist -> CurrentPlaylistMenu(controller, nav)
+        Screen.AddToPlaylist -> AddToPlaylistScreen(nav)
+        Screen.SettingsAt -> SettingsTreeScreen(nav, pickRoot, startAt = SettingsView.startAt)
+        Screen.AlbumArt -> AlbumArtScreen(controller, nav)
+        Screen.Cuesheet -> CuesheetScreen(controller, nav)
+        Screen.Pitch -> PitchScreen(nav)
+        Screen.Shortcuts -> ShortcutsScreen(controller, nav, browser)
+        Screen.Plugins -> PluginsScreen(nav)
+        Screen.PluginRfa -> RandomFolderAdvanceScreen(controller, nav)
+        Screen.PluginLrc -> LrcPlayerScreen(controller, nav)
+        Screen.PluginScrobbler -> ScrobblerScreen(nav)
+        Screen.PluginAlarm -> AlarmClockScreen(controller, nav)
+        Screen.System -> SystemMenu(nav)
     }
 }
