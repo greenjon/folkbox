@@ -10,6 +10,13 @@ Bug fixes only. New features wait for 1.12.
 
 - The big first letter while the click wheel is turned fast, as when dragging
   the scroll bar.
+- AutoEq headphone presets: check that the Rockbox `.cfg` files AutoEq writes
+  load through Browse EQ Presets and describe it in the manual, then read
+  AutoEq's `ParametricEQ.txt` files too.
+- Sound settings per output device (speaker, wired, Bluetooth, USB): a saved
+  set for each device, loaded when the output changes. Off by default, with
+  the active set shown on screen; a difference from Rockbox, so it goes in
+  `docs/DIFFERENCES.md`.
 
 ## 2.0 (maybe)
 
@@ -20,6 +27,10 @@ Ideas that may or may not happen.
 - A spectrum visualizer, fed from the engine's own output as the peak meters
   are, so it needs no microphone permission. Related: the VU meter /
   oscilloscope / FFT plugins under 1.2.
+- Output at the device's own sample rate (usually 48 kHz) instead of always
+  44.1 kHz, so Android doesn't resample again. Maybe more than 16 bits too.
+- An audio path screen: the file's format, the DSP stages in use, and the
+  output's rate and device.
 
 ## 1.0
 
