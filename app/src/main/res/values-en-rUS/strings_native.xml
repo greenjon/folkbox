@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- American spellings. English source: values/strings_native.xml. -->
+<resources>
+    <string name="native_group_look_about">Interface, colors, gestures</string>
+    <string name="native_section_colours">Colors</string>
+</resources>

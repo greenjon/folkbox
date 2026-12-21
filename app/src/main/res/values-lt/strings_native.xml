@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Nustatymai</string>
+    <string name="native_search_settings">Ieškoti nustatymų</string>
+    <string name="native_search_settings_for">Ieškoti nustatymų pagal „%1$s“</string>
+    <string name="native_no_setting_matches">Nustatymų nerasta. Išbandykite senąjį Rockbox pavadinimą.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Garsas</string>
+    <string name="native_group_sound_about">Garsumas, glaudiklis, efektai</string>
+    <string name="native_group_playback">Atkūrimas</string>
+    <string name="native_group_playback_about">Maišymas, persiliejimas, ReplayGain, įvertinimai</string>
+    <string name="native_group_queue">Eilė ir grojaraščiai</string>
+    <string name="native_group_queue_about">Takelių pridėjimas, grojaraščio rodinys</string>
+    <string name="native_group_library">Biblioteka ir failai</string>
+    <string name="native_group_library_about">Duomenų bazė, aplankai, rūšiavimas</string>
+    <string name="native_group_look">Išvaizda</string>
+    <string name="native_group_look_about">Sąsaja, spalvos, gestai</string>
+    <string name="native_group_sleep">Miegas ir tęsimas</string>
+    <string name="native_group_sleep_about">Miego laikmatis, žymės, tęsimas</string>
+    <string name="native_group_voice">Kalba ir balsas</string>
+    <string name="native_group_voice_about">Kalba, tariami meniu</string>
+    <string name="native_group_system">Atsarginė kopija ir sistema</string>
+    <string name="native_group_system_about">Nustatymų failai, papildiniai, atstatymas</string>
+    <string name="native_group_classic">Classic sąsaja</string>
+    <string name="native_group_classic_about">Rockbox temos, sukamasis ratukas, sąrašai</string>
+
+    <string name="native_section_basics">Pagrindai</string>
+    <string name="native_section_more_sound">Daugiau efektų</string>
+    <string name="native_section_order">Tvarka</string>
+    <string name="native_section_between_tracks">Tarp takelių</string>
+    <string name="native_section_skipping">Praleidimas ir prasukimas</string>
+    <string name="native_section_folders">Aplankai</string>
+    <string name="native_section_ratings">Įvertinimai</string>
+    <string name="native_section_headset">Ausinės</string>
+    <string name="native_section_advanced">Papildomai</string>
+    <string name="native_section_interface">Sąsaja</string>
+    <string name="native_section_colours">Spalvos</string>
+    <string name="native_section_now_playing">Dabar groja</string>
+    <string name="native_section_feel">Pojūtis</string>
+    <string name="native_section_power">Energija</string>
+    <string name="native_section_language">Kalba</string>
+    <string name="native_section_more">Daugiau</string>
+    <string name="native_section_classic_theme">Tema</string>
+    <string name="native_section_lists">Sąrašai</string>
+    <string name="native_section_panels">Skydeliai</string>
+    <string name="native_classic_only">Šie nustatymai naudojami tik Classic sąsajoje.</string>
+    <string name="native_interface_about">Classic grąžina Rockbox išvaizdą.</string>
+    <string name="native_reset_setting">Atstatyti numatytąją reikšmę</string>
+    <string name="native_pin_setting">Prisegti prie pagrindinio</string>
+    <string name="native_ok">Gerai</string>
+    <string name="native_cancel">Atšaukti</string>
+    <string name="native_done">Atlikta</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Pagrindinis</string>
+    <string name="native_tab_library">Biblioteka</string>
+    <string name="native_tab_files">Failai</string>
+    <string name="native_tab_search">Paieška</string>
+    <string name="native_back">Atgal</string>
+    <string name="native_more_options">Daugiau parinkčių</string>
+    <string name="native_open_now_playing">Atidaryti „Dabar groja“</string>
+    <string name="native_play">Groti</string>
+    <string name="native_pause">Pristabdyti</string>
+    <string name="native_next">Kitas takelis</string>
+    <string name="native_previous">Ankstesnis takelis</string>
+    <string name="native_shuffle">Maišyti</string>
+    <string name="native_close">Uždaryti</string>
+
+    <!-- Home -->
+    <string name="native_continue">Tęsti klausymą</string>
+    <string name="native_recently_played">Neseniai grota</string>
+    <string name="native_recently_added">Neseniai pridėta</string>
+    <string name="native_pinned">Prisegta</string>
+    <string name="native_edit">Redaguoti</string>
+    <string name="native_all">Visi</string>
+    <string name="native_resume">Tęsti</string>
+    <string name="native_home_card">Tai nauja Folkbox išvaizda. Rockbox stiliaus Classic sąsają rasite skiltyje Nustatymai › Išvaizda › Sąsaja.</string>
+    <string name="native_got_it">Supratau</string>
+    <string name="native_plugins_row">Papildiniai</string>
+    <string name="native_plugins_about">Žadintuvas, dainų žodžiai, atsitiktinis aplankas, scrobbler</string>
+    <string name="native_welcome">Sveiki atvykę į Folkbox</string>
+    <string name="native_welcome_body">Pasirinkite aplanką su savo muzika. Folkbox jį perskaitys ir sukurs duomenų bazę naršymui pagal atlikėją ir albumą.</string>
+    <string name="native_choose_folder">Pasirinkti muzikos aplanką</string>
+    <string name="native_build_database">Sukurti duomenų bazę</string>
+    <string name="native_no_database">Duomenų bazė dar nesukurta. Sukurkite ją, kad galėtumėte naršyti pagal atlikėją, albumą ir žanrą.</string>
+    <string name="native_building">Kuriama duomenų bazė…</string>
+    <string name="native_recently_played_needs_stats">Įjunkite Nustatymai › Biblioteka ir failai › Gather Runtime Data, kad matytumėte, ką grojote.</string>
+    <string name="native_shortcut_folder">Aplankas</string>
+    <string name="native_shortcut_file">Failas</string>
+    <string name="native_shortcut_setting">Nustatymas</string>
+    <string name="native_shortcut_sleep">Miego laikmatis</string>
+    <string name="native_nothing_pinned">Prisekite aplankus, albumus ir nustatymus, kad rastumėte juos čia.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albumai</string>
+    <string name="native_artists">Atlikėjai</string>
+    <string name="native_songs">Dainos</string>
+    <string name="native_genres">Žanrai</string>
+    <string name="native_composers">Kompozitoriai</string>
+    <string name="native_years">Metai</string>
+    <string name="native_playlists">Grojaraščiai</string>
+    <string name="native_top_rated">Geriausiai įvertinti</string>
+    <string name="native_most_played">Dažniausiai grojami</string>
+    <string name="native_unknown_album">Nežinomas albumas</string>
+    <string name="native_unknown_artist">Nežinomas atlikėjas</string>
+    <string name="native_unknown_year">Nežinomi metai</string>
+    <string name="native_album_count">Albumų: %1$d</string>
+    <string name="native_song_count">Dainų: %1$d</string>
+    <string name="native_album_meta">%1$s · takelių: %2$d · %3$s</string>
+    <string name="native_minutes">%1$d min.</string>
+    <string name="native_hours_minutes">%1$d val. %2$d min.</string>
+    <string name="native_open_playlists">Atidaryti grojaraščių katalogą</string>
+    <string name="native_nothing_here">Kol kas čia nieko nėra.</string>
+    <string name="native_plays">Grota: %1$d</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Groti aplanką</string>
+    <string name="native_shuffle_folder">Maišyti</string>
+    <string name="native_pin">Prisegti</string>
+    <string name="native_pinned_done">Prisegta prie pagrindinio</string>
+    <string name="native_change_folder">Keisti muzikos aplanką</string>
+    <string name="native_empty_folder">Šiame aplanke nėra muzikos.</string>
+    <string name="native_items">Elementų: %1$d</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Ieškoti muzikos</string>
+    <string name="native_top_result">Geriausias rezultatas</string>
+    <string name="native_folders">Aplankai</string>
+    <string name="native_no_results">Nieko nerasta.</string>
+    <string name="native_search_hint">Ieškokite atlikėjų, albumų, dainų ir aplankų.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Groja iš</string>
+    <string name="native_queue">Eilė</string>
+    <string name="native_sound">Garsas</string>
+    <string name="native_sleep">Miegas</string>
+    <string name="native_lyrics">Žodžiai</string>
+    <string name="native_bookmark">Žymė</string>
+    <string name="native_bookmarked">Žymė išsaugota</string>
+    <string name="native_no_lyrics">Šiam takeliui žodžių nėra</string>
+    <string name="native_rate">Įvertinti %1$d žvaigždutėmis</string>
+    <string name="native_rating">Įvertinimas</string>
+    <string name="native_not_in_database">Įvertinimui takelis turi būti duomenų bazėje.</string>
+    <string name="native_track_of">Takelis %1$d iš %2$d</string>
+    <string name="native_nothing_playing">Niekas negroja</string>
+    <string name="native_repeat_off">Kartojimas išjungtas</string>
+    <string name="native_repeat_all">Kartoti viską</string>
+    <string name="native_repeat_one">Kartoti vieną</string>
+    <string name="native_repeat_shuffle">Kartoti ir vėl maišyti</string>
+    <string name="native_repeat_ab">A-B kartojimas</string>
+    <string name="native_shuffle_on">Maišymas įjungtas</string>
+    <string name="native_shuffle_off">Maišymas išjungtas</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">Takelių: %1$d · liko %2$s</string>
+    <string name="native_save_queue">Išsaugoti kaip grojaraštį</string>
+    <string name="native_clear_queue">Išvalyti eilę</string>
+    <string name="native_up_next">Toliau</string>
+    <string name="native_remove">Pašalinti</string>
+    <string name="native_drag">Vilkite, kad pakeistumėte tvarką</string>
+    <string name="native_undo">Anuliuoti</string>
+    <string name="native_removed">Pašalinta: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Groti kitą</string>
+    <string name="native_add_to_queue">Pridėti į eilę</string>
+    <string name="native_add_to_playlist">Pridėti į grojaraštį…</string>
+    <string name="native_go_to_album">Eiti į albumą</string>
+    <string name="native_go_to_artist">Eiti į atlikėją</string>
+    <string name="native_show_in_folder">Rodyti aplanke</string>
+    <string name="native_track_info">Takelio informacija</string>
+    <string name="native_delete_file">Ištrinti failą</string>
+    <string name="native_delete_confirm">Ištrinti „%1$s“ iš muzikos aplanko? To atšaukti nebus galima.</string>
+    <string name="native_deleted">Ištrinta</string>
+    <string name="native_cant_delete">Nepavyko ištrinti failo</string>
+    <string name="native_added">Pridėta</string>
+    <string name="native_pitch">Tonas ir greitis</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Miego laikmatis</string>
+    <string name="native_sleep_off">Išjungta</string>
+    <string name="native_sleep_minutes">Minučių: %1$d</string>
+    <string name="native_sleep_left">Sustos po %1$s</string>
+    <string name="native_sleep_end_of_track">Šio takelio pabaigoje</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Nauja išvaizda</string>
+    <string name="native_offer">Folkbox turi naują išvaizdą: paprastą Android sąsają su skirtukais, albumų tinkleliu ir paprastesniais nustatymais. Išbandyti? Bet kada galite grįžti nustatymuose.</string>
+    <string name="native_offer_yes">Išbandyti naują išvaizdą</string>
+    <string name="native_offer_no">Palikti Classic</string>
+</resources>

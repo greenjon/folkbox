@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Beállítások</string>
+    <string name="native_search_settings">Keresés a beállításokban</string>
+    <string name="native_search_settings_for">Keresés a beállításokban: „%1$s”</string>
+    <string name="native_no_setting_matches">Nincs egyező beállítás. Próbálja a régi Rockbox-nevet.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Hang</string>
+    <string name="native_group_sound_about">Hangerő, hangszínszabályzó, effektek</string>
+    <string name="native_group_playback">Lejátszás</string>
+    <string name="native_group_playback_about">Keverés, átúsztatás, ReplayGain, értékelések</string>
+    <string name="native_group_queue">Várólista és lejátszási listák</string>
+    <string name="native_group_queue_about">Számok hozzáadása, lista nézet</string>
+    <string name="native_group_library">Könyvtár és fájlok</string>
+    <string name="native_group_library_about">Adatbázis, mappák, rendezés</string>
+    <string name="native_group_look">Megjelenés</string>
+    <string name="native_group_look_about">Felület, színek, kézmozdulatok</string>
+    <string name="native_group_sleep">Elalvás és folytatás</string>
+    <string name="native_group_sleep_about">Elalvás időzítő, könyvjelzők, folytatás</string>
+    <string name="native_group_voice">Nyelv és hang</string>
+    <string name="native_group_voice_about">Nyelv, felolvasott menük</string>
+    <string name="native_group_system">Biztonsági mentés és rendszer</string>
+    <string name="native_group_system_about">Beállításfájlok, bővítmények, visszaállítás</string>
+    <string name="native_group_classic">Classic felület</string>
+    <string name="native_group_classic_about">Rockbox témák, érintőkerék, listák</string>
+
+    <string name="native_section_basics">Alapok</string>
+    <string name="native_section_more_sound">További effektek</string>
+    <string name="native_section_order">Sorrend</string>
+    <string name="native_section_between_tracks">Számok között</string>
+    <string name="native_section_skipping">Ugrás és tekerés</string>
+    <string name="native_section_folders">Mappák</string>
+    <string name="native_section_ratings">Értékelések</string>
+    <string name="native_section_headset">Fejhallgató</string>
+    <string name="native_section_advanced">Speciális</string>
+    <string name="native_section_interface">Felület</string>
+    <string name="native_section_colours">Színek</string>
+    <string name="native_section_now_playing">Most szól</string>
+    <string name="native_section_feel">Érzet</string>
+    <string name="native_section_power">Energia</string>
+    <string name="native_section_language">Nyelv</string>
+    <string name="native_section_more">Továbbiak</string>
+    <string name="native_section_classic_theme">Téma</string>
+    <string name="native_section_lists">Listák</string>
+    <string name="native_section_panels">Panelek</string>
+    <string name="native_classic_only">Ezeket csak a Classic felület használja.</string>
+    <string name="native_interface_about">A Classic visszahozza a Rockbox megjelenését.</string>
+    <string name="native_reset_setting">Alaphelyzet</string>
+    <string name="native_pin_setting">Rögzítés a kezdőlapon</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Mégse</string>
+    <string name="native_done">Kész</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Kezdőlap</string>
+    <string name="native_tab_library">Könyvtár</string>
+    <string name="native_tab_files">Fájlok</string>
+    <string name="native_tab_search">Keresés</string>
+    <string name="native_back">Vissza</string>
+    <string name="native_more_options">További lehetőségek</string>
+    <string name="native_open_now_playing">Most szól megnyitása</string>
+    <string name="native_play">Lejátszás</string>
+    <string name="native_pause">Szünet</string>
+    <string name="native_next">Következő szám</string>
+    <string name="native_previous">Előző szám</string>
+    <string name="native_shuffle">Keverés</string>
+    <string name="native_close">Bezárás</string>
+
+    <!-- Home -->
+    <string name="native_continue">Hallgatás folytatása</string>
+    <string name="native_recently_played">Nemrég lejátszott</string>
+    <string name="native_recently_added">Nemrég hozzáadott</string>
+    <string name="native_pinned">Rögzített</string>
+    <string name="native_edit">Szerkesztés</string>
+    <string name="native_all">Mind</string>
+    <string name="native_resume">Folytatás</string>
+    <string name="native_home_card">Ez a Folkbox új megjelenése. A Rockbox-stílusú Classic felület a Beállítások › Megjelenés › Felület alatt található.</string>
+    <string name="native_got_it">Értem</string>
+    <string name="native_plugins_row">Bővítmények</string>
+    <string name="native_plugins_about">Ébresztőóra, dalszövegek, véletlen mappa, scrobbler</string>
+    <string name="native_welcome">Üdvözli a Folkbox</string>
+    <string name="native_welcome_body">Válassza ki a zenéit tartalmazó mappát. A Folkbox beolvassa, és adatbázist épít az előadók és albumok szerinti böngészéshez.</string>
+    <string name="native_choose_folder">Zenemappa kiválasztása</string>
+    <string name="native_build_database">Adatbázis építése</string>
+    <string name="native_no_database">Az adatbázis még nincs felépítve. Építse fel, hogy előadó, album és műfaj szerint böngészhessen.</string>
+    <string name="native_building">Adatbázis építése…</string>
+    <string name="native_recently_played_needs_stats">Kapcsolja be a Beállítások › Könyvtár és fájlok › Futásidejű adatok gyűjtése lehetőséget, hogy lássa, mit játszott le.</string>
+    <string name="native_shortcut_folder">Mappa</string>
+    <string name="native_shortcut_file">Fájl</string>
+    <string name="native_shortcut_setting">Beállítás</string>
+    <string name="native_shortcut_sleep">Elalvás időzítő</string>
+    <string name="native_nothing_pinned">Rögzítsen mappákat, albumokat és beállításokat, hogy itt megtalálja őket.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albumok</string>
+    <string name="native_artists">Előadók</string>
+    <string name="native_songs">Dalok</string>
+    <string name="native_genres">Műfajok</string>
+    <string name="native_composers">Zeneszerzők</string>
+    <string name="native_years">Évek</string>
+    <string name="native_playlists">Lejátszási listák</string>
+    <string name="native_top_rated">Legjobbra értékelt</string>
+    <string name="native_most_played">Legtöbbet játszott</string>
+    <string name="native_unknown_album">Ismeretlen album</string>
+    <string name="native_unknown_artist">Ismeretlen előadó</string>
+    <string name="native_unknown_year">Ismeretlen év</string>
+    <string name="native_album_count">%1$d album</string>
+    <string name="native_song_count">%1$d dal</string>
+    <string name="native_album_meta">%1$s · %2$d szám · %3$s</string>
+    <string name="native_minutes">%1$d perc</string>
+    <string name="native_hours_minutes">%1$d óra %2$d perc</string>
+    <string name="native_open_playlists">Lejátszási lista katalógus megnyitása</string>
+    <string name="native_nothing_here">Itt még nincs semmi.</string>
+    <string name="native_plays">%1$d lejátszás</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Mappa lejátszása</string>
+    <string name="native_shuffle_folder">Keverés</string>
+    <string name="native_pin">Rögzítés</string>
+    <string name="native_pinned_done">Rögzítve a kezdőlapon</string>
+    <string name="native_change_folder">Zenemappa módosítása</string>
+    <string name="native_empty_folder">Ebben a mappában nincs zene.</string>
+    <string name="native_items">%1$d elem</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Keresés a zenéi között</string>
+    <string name="native_top_result">Legjobb találat</string>
+    <string name="native_folders">Mappák</string>
+    <string name="native_no_results">Nincs találat.</string>
+    <string name="native_search_hint">Keressen előadókat, albumokat, dalokat és mappákat.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Forrás</string>
+    <string name="native_queue">Várólista</string>
+    <string name="native_sound">Hang</string>
+    <string name="native_sleep">Elalvás</string>
+    <string name="native_lyrics">Dalszöveg</string>
+    <string name="native_bookmark">Könyvjelző</string>
+    <string name="native_bookmarked">Könyvjelző mentve</string>
+    <string name="native_no_lyrics">Ehhez a számhoz nincs dalszöveg</string>
+    <string name="native_rate">Értékelés %1$d csillaggal</string>
+    <string name="native_rating">Értékelés</string>
+    <string name="native_not_in_database">Az értékeléshez a számnak szerepelnie kell az adatbázisban.</string>
+    <string name="native_track_of">%1$d. szám, összesen %2$d</string>
+    <string name="native_nothing_playing">Nem szól semmi</string>
+    <string name="native_repeat_off">Ismétlés ki</string>
+    <string name="native_repeat_all">Összes ismétlése</string>
+    <string name="native_repeat_one">Egy szám ismétlése</string>
+    <string name="native_repeat_shuffle">Ismétlés és újrakeverés</string>
+    <string name="native_repeat_ab">A-B ismétlés</string>
+    <string name="native_shuffle_on">Keverés be</string>
+    <string name="native_shuffle_off">Keverés ki</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d szám · %2$s van hátra</string>
+    <string name="native_save_queue">Mentés lejátszási listaként</string>
+    <string name="native_clear_queue">Várólista törlése</string>
+    <string name="native_up_next">Következik</string>
+    <string name="native_remove">Eltávolítás</string>
+    <string name="native_drag">Húzza az átrendezéshez</string>
+    <string name="native_undo">Visszavonás</string>
+    <string name="native_removed">Eltávolítva: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Lejátszás következőként</string>
+    <string name="native_add_to_queue">Hozzáadás a várólistához</string>
+    <string name="native_add_to_playlist">Hozzáadás lejátszási listához…</string>
+    <string name="native_go_to_album">Ugrás az albumra</string>
+    <string name="native_go_to_artist">Ugrás az előadóra</string>
+    <string name="native_show_in_folder">Megjelenítés a mappában</string>
+    <string name="native_track_info">Szám adatai</string>
+    <string name="native_delete_file">Fájl törlése</string>
+    <string name="native_delete_confirm">Törli a(z) „%1$s” fájlt a zenemappából? Ez nem vonható vissza.</string>
+    <string name="native_deleted">Törölve</string>
+    <string name="native_cant_delete">A fájl nem törölhető</string>
+    <string name="native_added">Hozzáadva</string>
+    <string name="native_pitch">Hangmagasság és sebesség</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Elalvás időzítő</string>
+    <string name="native_sleep_off">Ki</string>
+    <string name="native_sleep_minutes">%1$d perc</string>
+    <string name="native_sleep_left">Leáll %1$s múlva</string>
+    <string name="native_sleep_end_of_track">E szám végén</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Új megjelenés</string>
+    <string name="native_offer">A Folkbox új megjelenést kapott: egyszerű Android felület fülekkel, albumrácssal és egyszerűbb beállításokkal. Kipróbálja? A Beállításokban bármikor visszaválthat.</string>
+    <string name="native_offer_yes">Új megjelenés kipróbálása</string>
+    <string name="native_offer_no">Classic megtartása</string>
+</resources>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Nastavenia</string>
+    <string name="native_search_settings">Hľadať v nastaveniach</string>
+    <string name="native_search_settings_for">Hľadať v nastaveniach: „%1$s“</string>
+    <string name="native_no_setting_matches">Žiadne zodpovedajúce nastavenie. Skúste starý názov z Rockbox.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Zvuk</string>
+    <string name="native_group_sound_about">Hlasitosť, ekvalizér, efekty</string>
+    <string name="native_group_playback">Prehrávanie</string>
+    <string name="native_group_playback_about">Náhodne, prelínanie, ReplayGain, hodnotenia</string>
+    <string name="native_group_queue">Fronta a zoznamy skladieb</string>
+    <string name="native_group_queue_about">Pridávanie skladieb, zobrazenie zoznamu</string>
+    <string name="native_group_library">Knižnica a súbory</string>
+    <string name="native_group_library_about">Databáza, priečinky, triedenie</string>
+    <string name="native_group_look">Vzhľad</string>
+    <string name="native_group_look_about">Rozhranie, farby, gestá</string>
+    <string name="native_group_sleep">Spánok a pokračovanie</string>
+    <string name="native_group_sleep_about">Časovač vypnutia, záložky, pokračovanie</string>
+    <string name="native_group_voice">Jazyk a hlas</string>
+    <string name="native_group_voice_about">Jazyk, hovorené ponuky</string>
+    <string name="native_group_system">Záloha a systém</string>
+    <string name="native_group_system_about">Súbory nastavení, doplnky, obnovenie</string>
+    <string name="native_group_classic">Rozhranie Classic</string>
+    <string name="native_group_classic_about">Motívy Rockbox, klikacie koliesko, zoznamy</string>
+
+    <string name="native_section_basics">Základné</string>
+    <string name="native_section_more_sound">Ďalšie efekty</string>
+    <string name="native_section_order">Poradie</string>
+    <string name="native_section_between_tracks">Medzi skladbami</string>
+    <string name="native_section_skipping">Preskakovanie a pretáčanie</string>
+    <string name="native_section_folders">Priečinky</string>
+    <string name="native_section_ratings">Hodnotenia</string>
+    <string name="native_section_headset">Slúchadlá</string>
+    <string name="native_section_advanced">Rozšírené</string>
+    <string name="native_section_interface">Rozhranie</string>
+    <string name="native_section_colours">Farby</string>
+    <string name="native_section_now_playing">Práve hrá</string>
+    <string name="native_section_feel">Pocit</string>
+    <string name="native_section_power">Napájanie</string>
+    <string name="native_section_language">Jazyk</string>
+    <string name="native_section_more">Viac</string>
+    <string name="native_section_classic_theme">Motív</string>
+    <string name="native_section_lists">Zoznamy</string>
+    <string name="native_section_panels">Panely</string>
+    <string name="native_classic_only">Tieto sa používajú iba v rozhraní Classic.</string>
+    <string name="native_interface_about">Classic vracia vzhľad Rockbox.</string>
+    <string name="native_reset_setting">Obnoviť predvolené</string>
+    <string name="native_pin_setting">Pripnúť na Domov</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Zrušiť</string>
+    <string name="native_done">Hotovo</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Domov</string>
+    <string name="native_tab_library">Knižnica</string>
+    <string name="native_tab_files">Súbory</string>
+    <string name="native_tab_search">Hľadať</string>
+    <string name="native_back">Späť</string>
+    <string name="native_more_options">Ďalšie možnosti</string>
+    <string name="native_open_now_playing">Otvoriť Práve hrá</string>
+    <string name="native_play">Prehrať</string>
+    <string name="native_pause">Pozastaviť</string>
+    <string name="native_next">Ďalšia skladba</string>
+    <string name="native_previous">Predchádzajúca skladba</string>
+    <string name="native_shuffle">Náhodne</string>
+    <string name="native_close">Zavrieť</string>
+
+    <!-- Home -->
+    <string name="native_continue">Pokračovať v počúvaní</string>
+    <string name="native_recently_played">Nedávno prehrávané</string>
+    <string name="native_recently_added">Nedávno pridané</string>
+    <string name="native_pinned">Pripnuté</string>
+    <string name="native_edit">Upraviť</string>
+    <string name="native_all">Všetko</string>
+    <string name="native_resume">Pokračovať</string>
+    <string name="native_home_card">Toto je nový vzhľad Folkbox. Rozhranie Classic v štýle Rockbox nájdete v časti Nastavenia › Vzhľad › Rozhranie.</string>
+    <string name="native_got_it">Rozumiem</string>
+    <string name="native_plugins_row">Doplnky</string>
+    <string name="native_plugins_about">Budík, texty piesní, náhodný priečinok, scrobbler</string>
+    <string name="native_welcome">Víta vás Folkbox</string>
+    <string name="native_welcome_body">Vyberte priečinok s hudbou. Folkbox ho prečíta a vytvorí databázu na prehliadanie podľa interpreta a albumu.</string>
+    <string name="native_choose_folder">Vybrať priečinok s hudbou</string>
+    <string name="native_build_database">Vytvoriť databázu</string>
+    <string name="native_no_database">Databáza ešte nie je vytvorená. Vytvorte ju, aby ste mohli prehliadať podľa interpreta, albumu a žánru.</string>
+    <string name="native_building">Vytvára sa databáza…</string>
+    <string name="native_recently_played_needs_stats">Zapnite Nastavenia › Knižnica a súbory › Gather Runtime Data, aby ste videli, čo ste prehrávali.</string>
+    <string name="native_shortcut_folder">Priečinok</string>
+    <string name="native_shortcut_file">Súbor</string>
+    <string name="native_shortcut_setting">Nastavenie</string>
+    <string name="native_shortcut_sleep">Časovač vypnutia</string>
+    <string name="native_nothing_pinned">Pripnite priečinky, albumy a nastavenia, aby ste ich našli tu.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albumy</string>
+    <string name="native_artists">Interpreti</string>
+    <string name="native_songs">Skladby</string>
+    <string name="native_genres">Žánre</string>
+    <string name="native_composers">Skladatelia</string>
+    <string name="native_years">Roky</string>
+    <string name="native_playlists">Zoznamy skladieb</string>
+    <string name="native_top_rated">Najlepšie hodnotené</string>
+    <string name="native_most_played">Najviac prehrávané</string>
+    <string name="native_unknown_album">Neznámy album</string>
+    <string name="native_unknown_artist">Neznámy interpret</string>
+    <string name="native_unknown_year">Neznámy rok</string>
+    <string name="native_album_count">Albumy: %1$d</string>
+    <string name="native_song_count">Skladby: %1$d</string>
+    <string name="native_album_meta">%1$s · skladby: %2$d · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d h %2$d min</string>
+    <string name="native_open_playlists">Otvoriť katalóg zoznamov skladieb</string>
+    <string name="native_nothing_here">Zatiaľ tu nič nie je.</string>
+    <string name="native_plays">Prehratia: %1$d</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Prehrať priečinok</string>
+    <string name="native_shuffle_folder">Náhodne</string>
+    <string name="native_pin">Pripnúť</string>
+    <string name="native_pinned_done">Pripnuté na Domov</string>
+    <string name="native_change_folder">Zmeniť priečinok s hudbou</string>
+    <string name="native_empty_folder">V tomto priečinku nie je hudba.</string>
+    <string name="native_items">Položky: %1$d</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Hľadať vo vašej hudbe</string>
+    <string name="native_top_result">Najlepší výsledok</string>
+    <string name="native_folders">Priečinky</string>
+    <string name="native_no_results">Nič sa nenašlo.</string>
+    <string name="native_search_hint">Hľadajte interpretov, albumy, skladby a priečinky.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Prehráva sa z</string>
+    <string name="native_queue">Fronta</string>
+    <string name="native_sound">Zvuk</string>
+    <string name="native_sleep">Spánok</string>
+    <string name="native_lyrics">Text piesne</string>
+    <string name="native_bookmark">Záložka</string>
+    <string name="native_bookmarked">Záložka uložená</string>
+    <string name="native_no_lyrics">Pre túto skladbu nie je text</string>
+    <string name="native_rate">Ohodnotiť: hviezdičky %1$d</string>
+    <string name="native_rating">Hodnotenie</string>
+    <string name="native_not_in_database">Hodnotenie vyžaduje, aby bola skladba v databáze.</string>
+    <string name="native_track_of">Skladba %1$d z %2$d</string>
+    <string name="native_nothing_playing">Nič nehrá</string>
+    <string name="native_repeat_off">Opakovanie vypnuté</string>
+    <string name="native_repeat_all">Opakovať všetko</string>
+    <string name="native_repeat_one">Opakovať jednu</string>
+    <string name="native_repeat_shuffle">Opakovať a znova zamiešať</string>
+    <string name="native_repeat_ab">Opakovanie A-B</string>
+    <string name="native_shuffle_on">Náhodné poradie zapnuté</string>
+    <string name="native_shuffle_off">Náhodné poradie vypnuté</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">Skladby: %1$d · zostáva %2$s</string>
+    <string name="native_save_queue">Uložiť ako zoznam skladieb</string>
+    <string name="native_clear_queue">Vymazať frontu</string>
+    <string name="native_up_next">Ďalej</string>
+    <string name="native_remove">Odstrániť</string>
+    <string name="native_drag">Presunutím zmeníte poradie</string>
+    <string name="native_undo">Späť</string>
+    <string name="native_removed">Odstránené: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Prehrať ako ďalšiu</string>
+    <string name="native_add_to_queue">Pridať do frontu</string>
+    <string name="native_add_to_playlist">Pridať do zoznamu skladieb…</string>
+    <string name="native_go_to_album">Prejsť na album</string>
+    <string name="native_go_to_artist">Prejsť na interpreta</string>
+    <string name="native_show_in_folder">Zobraziť v priečinku</string>
+    <string name="native_track_info">Informácie o skladbe</string>
+    <string name="native_delete_file">Odstrániť súbor</string>
+    <string name="native_delete_confirm">Odstrániť „%1$s“ z priečinka s hudbou? Túto akciu nie je možné vrátiť späť.</string>
+    <string name="native_deleted">Odstránené</string>
+    <string name="native_cant_delete">Súbor sa nepodarilo odstrániť</string>
+    <string name="native_added">Pridané</string>
+    <string name="native_pitch">Výška tónu a rýchlosť</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Časovač vypnutia</string>
+    <string name="native_sleep_off">Vypnuté</string>
+    <string name="native_sleep_minutes">Minúty: %1$d</string>
+    <string name="native_sleep_left">Zastaví sa o %1$s</string>
+    <string name="native_sleep_end_of_track">Na konci tejto skladby</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Nový vzhľad</string>
+    <string name="native_offer">Folkbox má nový vzhľad: jednoduché rozhranie Androidu s kartami, mriežkou albumov a jednoduchšími nastaveniami. Chcete ho vyskúšať? V Nastaveniach sa môžete kedykoľvek vrátiť.</string>
+    <string name="native_offer_yes">Vyskúšať nový vzhľad</string>
+    <string name="native_offer_no">Ponechať Classic</string>
+</resources>

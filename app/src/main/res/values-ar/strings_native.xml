@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">الإعدادات</string>
+    <string name="native_search_settings">البحث في الإعدادات</string>
+    <string name="native_search_settings_for">البحث في الإعدادات عن «%1$s»</string>
+    <string name="native_no_setting_matches">لا يوجد إعداد مطابق. جرّب الاسم القديم في Rockbox.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">الصوت</string>
+    <string name="native_group_sound_about">مستوى الصوت، المعادل، المؤثرات</string>
+    <string name="native_group_playback">التشغيل</string>
+    <string name="native_group_playback_about">عشوائي، التداخل، ReplayGain، التقييمات</string>
+    <string name="native_group_queue">قائمة الانتظار وقوائم التشغيل</string>
+    <string name="native_group_queue_about">إضافة المقاطع، عرض القائمة</string>
+    <string name="native_group_library">المكتبة والملفات</string>
+    <string name="native_group_library_about">قاعدة البيانات، المجلدات، الترتيب</string>
+    <string name="native_group_look">المظهر</string>
+    <string name="native_group_look_about">الواجهة، الألوان، الإيماءات</string>
+    <string name="native_group_sleep">النوم والاستئناف</string>
+    <string name="native_group_sleep_about">مؤقت النوم، العلامات، الاستئناف</string>
+    <string name="native_group_voice">اللغة والصوت</string>
+    <string name="native_group_voice_about">اللغة، القوائم الناطقة</string>
+    <string name="native_group_system">النسخ الاحتياطي والنظام</string>
+    <string name="native_group_system_about">ملفات الإعدادات، الإضافات، إعادة الضبط</string>
+    <string name="native_group_classic">واجهة Classic</string>
+    <string name="native_group_classic_about">سمات Rockbox، عجلة النقر، القوائم</string>
+
+    <string name="native_section_basics">الأساسيات</string>
+    <string name="native_section_more_sound">مزيد من المؤثرات</string>
+    <string name="native_section_order">الترتيب</string>
+    <string name="native_section_between_tracks">بين المقاطع</string>
+    <string name="native_section_skipping">التخطي والتقديم</string>
+    <string name="native_section_folders">المجلدات</string>
+    <string name="native_section_ratings">التقييمات</string>
+    <string name="native_section_headset">سماعة الرأس</string>
+    <string name="native_section_advanced">متقدم</string>
+    <string name="native_section_interface">الواجهة</string>
+    <string name="native_section_colours">الألوان</string>
+    <string name="native_section_now_playing">قيد التشغيل</string>
+    <string name="native_section_feel">التحكم</string>
+    <string name="native_section_power">الطاقة</string>
+    <string name="native_section_language">اللغة</string>
+    <string name="native_section_more">المزيد</string>
+    <string name="native_section_classic_theme">السمة</string>
+    <string name="native_section_lists">القوائم</string>
+    <string name="native_section_panels">اللوحات</string>
+    <string name="native_classic_only">هذه تستخدمها واجهة Classic فقط.</string>
+    <string name="native_interface_about">تعيد Classic مظهر Rockbox.</string>
+    <string name="native_reset_setting">إعادة الضبط إلى الافتراضي</string>
+    <string name="native_pin_setting">تثبيت في الرئيسية</string>
+    <string name="native_ok">حسنًا</string>
+    <string name="native_cancel">إلغاء</string>
+    <string name="native_done">تم</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">الرئيسية</string>
+    <string name="native_tab_library">المكتبة</string>
+    <string name="native_tab_files">الملفات</string>
+    <string name="native_tab_search">بحث</string>
+    <string name="native_back">رجوع</string>
+    <string name="native_more_options">خيارات إضافية</string>
+    <string name="native_open_now_playing">فتح قيد التشغيل</string>
+    <string name="native_play">تشغيل</string>
+    <string name="native_pause">إيقاف مؤقت</string>
+    <string name="native_next">المقطع التالي</string>
+    <string name="native_previous">المقطع السابق</string>
+    <string name="native_shuffle">عشوائي</string>
+    <string name="native_close">إغلاق</string>
+
+    <!-- Home -->
+    <string name="native_continue">متابعة الاستماع</string>
+    <string name="native_recently_played">شُغّل مؤخرًا</string>
+    <string name="native_recently_added">أُضيف مؤخرًا</string>
+    <string name="native_pinned">المثبّتة</string>
+    <string name="native_edit">تعديل</string>
+    <string name="native_all">الكل</string>
+    <string name="native_resume">استئناف</string>
+    <string name="native_home_card">هذا هو المظهر الجديد لـ Folkbox. واجهة Classic بنمط Rockbox موجودة في الإعدادات › المظهر › الواجهة.</string>
+    <string name="native_got_it">حسنًا، فهمت</string>
+    <string name="native_plugins_row">الإضافات</string>
+    <string name="native_plugins_about">المنبّه، كلمات الأغاني، مجلد عشوائي، scrobbler</string>
+    <string name="native_welcome">مرحبًا بك في Folkbox</string>
+    <string name="native_welcome_body">اختر المجلد الذي توجد فيه موسيقاك. يقرؤه Folkbox وينشئ قاعدة بيانات للتصفح حسب الفنان والألبوم.</string>
+    <string name="native_choose_folder">اختيار مجلد الموسيقى</string>
+    <string name="native_build_database">إنشاء قاعدة البيانات</string>
+    <string name="native_no_database">لم تُنشأ قاعدة البيانات بعد. أنشئها للتصفح حسب الفنان والألبوم والنوع.</string>
+    <string name="native_building">جارٍ إنشاء قاعدة البيانات…</string>
+    <string name="native_recently_played_needs_stats">فعّل الإعدادات › المكتبة والملفات › جمع بيانات الاستخدام لرؤية ما شغّلته.</string>
+    <string name="native_shortcut_folder">مجلد</string>
+    <string name="native_shortcut_file">ملف</string>
+    <string name="native_shortcut_setting">إعداد</string>
+    <string name="native_shortcut_sleep">مؤقت النوم</string>
+    <string name="native_nothing_pinned">ثبّت المجلدات والألبومات والإعدادات لتجدها هنا.</string>
+
+    <!-- Library -->
+    <string name="native_albums">الألبومات</string>
+    <string name="native_artists">الفنانون</string>
+    <string name="native_songs">الأغاني</string>
+    <string name="native_genres">الأنواع</string>
+    <string name="native_composers">المؤلفون</string>
+    <string name="native_years">السنوات</string>
+    <string name="native_playlists">قوائم التشغيل</string>
+    <string name="native_top_rated">الأعلى تقييمًا</string>
+    <string name="native_most_played">الأكثر تشغيلًا</string>
+    <string name="native_unknown_album">ألبوم غير معروف</string>
+    <string name="native_unknown_artist">فنان غير معروف</string>
+    <string name="native_unknown_year">سنة غير معروفة</string>
+    <string name="native_album_count">%1$d ألبومات</string>
+    <string name="native_song_count">%1$d أغنية</string>
+    <string name="native_album_meta">%1$s · %2$d مقاطع · %3$s</string>
+    <string name="native_minutes">%1$d د</string>
+    <string name="native_hours_minutes">%1$d س %2$d د</string>
+    <string name="native_open_playlists">فتح فهرس قوائم التشغيل</string>
+    <string name="native_nothing_here">لا يوجد شيء هنا بعد.</string>
+    <string name="native_plays">%1$d تشغيلات</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">تشغيل المجلد</string>
+    <string name="native_shuffle_folder">عشوائي</string>
+    <string name="native_pin">تثبيت</string>
+    <string name="native_pinned_done">تم التثبيت في الرئيسية</string>
+    <string name="native_change_folder">تغيير مجلد الموسيقى</string>
+    <string name="native_empty_folder">لا توجد موسيقى في هذا المجلد.</string>
+    <string name="native_items">%1$d عناصر</string>
+
+    <!-- Search -->
+    <string name="native_search_music">البحث في موسيقاك</string>
+    <string name="native_top_result">أفضل نتيجة</string>
+    <string name="native_folders">المجلدات</string>
+    <string name="native_no_results">لم يُعثر على شيء.</string>
+    <string name="native_search_hint">ابحث عن الفنانين والألبومات والأغاني والمجلدات.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">التشغيل من</string>
+    <string name="native_queue">قائمة الانتظار</string>
+    <string name="native_sound">الصوت</string>
+    <string name="native_sleep">النوم</string>
+    <string name="native_lyrics">الكلمات</string>
+    <string name="native_bookmark">علامة</string>
+    <string name="native_bookmarked">تم حفظ العلامة</string>
+    <string name="native_no_lyrics">لا توجد كلمات لهذا المقطع</string>
+    <string name="native_rate">التقييم بـ %1$d نجوم</string>
+    <string name="native_rating">التقييم</string>
+    <string name="native_not_in_database">يتطلب التقييم أن يكون المقطع في قاعدة البيانات.</string>
+    <string name="native_track_of">المقطع %1$d من %2$d</string>
+    <string name="native_nothing_playing">لا شيء قيد التشغيل</string>
+    <string name="native_repeat_off">التكرار متوقف</string>
+    <string name="native_repeat_all">تكرار الكل</string>
+    <string name="native_repeat_one">تكرار مقطع واحد</string>
+    <string name="native_repeat_shuffle">تكرار وإعادة خلط</string>
+    <string name="native_repeat_ab">تكرار A-B</string>
+    <string name="native_shuffle_on">العشوائي قيد التشغيل</string>
+    <string name="native_shuffle_off">العشوائي متوقف</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d مقاطع · متبقٍ %2$s</string>
+    <string name="native_save_queue">حفظ كقائمة تشغيل</string>
+    <string name="native_clear_queue">مسح قائمة الانتظار</string>
+    <string name="native_up_next">التالي</string>
+    <string name="native_remove">إزالة</string>
+    <string name="native_drag">اسحب لإعادة الترتيب</string>
+    <string name="native_undo">تراجع</string>
+    <string name="native_removed">تمت إزالة %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">تشغيل التالي</string>
+    <string name="native_add_to_queue">إضافة إلى قائمة الانتظار</string>
+    <string name="native_add_to_playlist">إضافة إلى قائمة تشغيل…</string>
+    <string name="native_go_to_album">الانتقال إلى الألبوم</string>
+    <string name="native_go_to_artist">الانتقال إلى الفنان</string>
+    <string name="native_show_in_folder">إظهار في المجلد</string>
+    <string name="native_track_info">معلومات المقطع</string>
+    <string name="native_delete_file">حذف الملف</string>
+    <string name="native_delete_confirm">هل تريد حذف «%1$s» من مجلد الموسيقى؟ لا يمكن التراجع عن ذلك.</string>
+    <string name="native_deleted">تم الحذف</string>
+    <string name="native_cant_delete">تعذّر حذف الملف</string>
+    <string name="native_added">تمت الإضافة</string>
+    <string name="native_pitch">طبقة الصوت والسرعة</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">مؤقت النوم</string>
+    <string name="native_sleep_off">متوقف</string>
+    <string name="native_sleep_minutes">%1$d دقائق</string>
+    <string name="native_sleep_left">يتوقف خلال %1$s</string>
+    <string name="native_sleep_end_of_track">نهاية هذا المقطع</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">مظهر جديد</string>
+    <string name="native_offer">لدى Folkbox مظهر جديد: واجهة أندرويد بسيطة بعلامات تبويب وشبكة ألبومات وإعدادات أبسط. هل تريد تجربته؟ يمكنك العودة في أي وقت من الإعدادات.</string>
+    <string name="native_offer_yes">جرّب المظهر الجديد</string>
+    <string name="native_offer_no">الإبقاء على Classic</string>
+</resources>

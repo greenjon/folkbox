@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Cài đặt</string>
+    <string name="native_search_settings">Tìm cài đặt</string>
+    <string name="native_search_settings_for">Tìm cài đặt cho “%1$s”</string>
+    <string name="native_no_setting_matches">Không có cài đặt nào khớp. Hãy thử tên cũ trong Rockbox.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Âm thanh</string>
+    <string name="native_group_sound_about">Âm lượng, bộ cân bằng, hiệu ứng</string>
+    <string name="native_group_playback">Phát nhạc</string>
+    <string name="native_group_playback_about">Phát ngẫu nhiên, chuyển mờ, ReplayGain, xếp hạng</string>
+    <string name="native_group_queue">Hàng đợi và danh sách phát</string>
+    <string name="native_group_queue_about">Thêm bài hát, chế độ xem danh sách phát</string>
+    <string name="native_group_library">Thư viện và tệp</string>
+    <string name="native_group_library_about">Cơ sở dữ liệu, thư mục, sắp xếp</string>
+    <string name="native_group_look">Giao diện</string>
+    <string name="native_group_look_about">Giao diện, màu sắc, cử chỉ</string>
+    <string name="native_group_sleep">Hẹn giờ ngủ và tiếp tục</string>
+    <string name="native_group_sleep_about">Hẹn giờ ngủ, dấu trang, tiếp tục</string>
+    <string name="native_group_voice">Ngôn ngữ và giọng nói</string>
+    <string name="native_group_voice_about">Ngôn ngữ, menu đọc thành tiếng</string>
+    <string name="native_group_system">Sao lưu và hệ thống</string>
+    <string name="native_group_system_about">Tệp cài đặt, plugin, đặt lại</string>
+    <string name="native_group_classic">Giao diện Classic</string>
+    <string name="native_group_classic_about">Chủ đề Rockbox, bánh xe, danh sách</string>
+
+    <string name="native_section_basics">Cơ bản</string>
+    <string name="native_section_more_sound">Thêm hiệu ứng</string>
+    <string name="native_section_order">Thứ tự</string>
+    <string name="native_section_between_tracks">Giữa các bài hát</string>
+    <string name="native_section_skipping">Bỏ qua và tua</string>
+    <string name="native_section_folders">Thư mục</string>
+    <string name="native_section_ratings">Xếp hạng</string>
+    <string name="native_section_headset">Tai nghe</string>
+    <string name="native_section_advanced">Nâng cao</string>
+    <string name="native_section_interface">Giao diện</string>
+    <string name="native_section_colours">Màu sắc</string>
+    <string name="native_section_now_playing">Đang phát</string>
+    <string name="native_section_feel">Cảm giác</string>
+    <string name="native_section_power">Nguồn</string>
+    <string name="native_section_language">Ngôn ngữ</string>
+    <string name="native_section_more">Khác</string>
+    <string name="native_section_classic_theme">Chủ đề</string>
+    <string name="native_section_lists">Danh sách</string>
+    <string name="native_section_panels">Bảng</string>
+    <string name="native_classic_only">Các mục này chỉ dùng cho giao diện Classic.</string>
+    <string name="native_interface_about">Classic mang lại diện mạo Rockbox.</string>
+    <string name="native_reset_setting">Đặt lại về mặc định</string>
+    <string name="native_pin_setting">Ghim vào Trang chủ</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Hủy</string>
+    <string name="native_done">Xong</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Trang chủ</string>
+    <string name="native_tab_library">Thư viện</string>
+    <string name="native_tab_files">Tệp</string>
+    <string name="native_tab_search">Tìm kiếm</string>
+    <string name="native_back">Quay lại</string>
+    <string name="native_more_options">Thêm tùy chọn</string>
+    <string name="native_open_now_playing">Mở Đang phát</string>
+    <string name="native_play">Phát</string>
+    <string name="native_pause">Tạm dừng</string>
+    <string name="native_next">Bài tiếp theo</string>
+    <string name="native_previous">Bài trước</string>
+    <string name="native_shuffle">Ngẫu nhiên</string>
+    <string name="native_close">Đóng</string>
+
+    <!-- Home -->
+    <string name="native_continue">Nghe tiếp</string>
+    <string name="native_recently_played">Phát gần đây</string>
+    <string name="native_recently_added">Thêm gần đây</string>
+    <string name="native_pinned">Đã ghim</string>
+    <string name="native_edit">Sửa</string>
+    <string name="native_all">Tất cả</string>
+    <string name="native_resume">Tiếp tục</string>
+    <string name="native_home_card">Đây là diện mạo mới của Folkbox. Giao diện Classic kiểu Rockbox nằm trong Cài đặt › Giao diện › Giao diện.</string>
+    <string name="native_got_it">Đã hiểu</string>
+    <string name="native_plugins_row">Plugin</string>
+    <string name="native_plugins_about">Đồng hồ báo thức, lời bài hát, thư mục ngẫu nhiên, scrobbler</string>
+    <string name="native_welcome">Chào mừng đến với Folkbox</string>
+    <string name="native_welcome_body">Chọn thư mục chứa nhạc của bạn. Folkbox sẽ đọc thư mục và tạo cơ sở dữ liệu để duyệt theo nghệ sĩ và album.</string>
+    <string name="native_choose_folder">Chọn thư mục nhạc</string>
+    <string name="native_build_database">Tạo cơ sở dữ liệu</string>
+    <string name="native_no_database">Cơ sở dữ liệu chưa được tạo. Hãy tạo để duyệt theo nghệ sĩ, album và thể loại.</string>
+    <string name="native_building">Đang tạo cơ sở dữ liệu…</string>
+    <string name="native_recently_played_needs_stats">Bật Cài đặt › Thư viện và tệp › Thu thập dữ liệu chạy để xem bạn đã phát gì.</string>
+    <string name="native_shortcut_folder">Thư mục</string>
+    <string name="native_shortcut_file">Tệp</string>
+    <string name="native_shortcut_setting">Cài đặt</string>
+    <string name="native_shortcut_sleep">Hẹn giờ ngủ</string>
+    <string name="native_nothing_pinned">Ghim thư mục, album và cài đặt để tìm chúng ở đây.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Album</string>
+    <string name="native_artists">Nghệ sĩ</string>
+    <string name="native_songs">Bài hát</string>
+    <string name="native_genres">Thể loại</string>
+    <string name="native_composers">Nhà soạn nhạc</string>
+    <string name="native_years">Năm</string>
+    <string name="native_playlists">Danh sách phát</string>
+    <string name="native_top_rated">Xếp hạng cao nhất</string>
+    <string name="native_most_played">Phát nhiều nhất</string>
+    <string name="native_unknown_album">Album không rõ</string>
+    <string name="native_unknown_artist">Nghệ sĩ không rõ</string>
+    <string name="native_unknown_year">Năm không rõ</string>
+    <string name="native_album_count">%1$d album</string>
+    <string name="native_song_count">%1$d bài hát</string>
+    <string name="native_album_meta">%1$s · %2$d bài · %3$s</string>
+    <string name="native_minutes">%1$d phút</string>
+    <string name="native_hours_minutes">%1$d giờ %2$d phút</string>
+    <string name="native_open_playlists">Mở Danh mục danh sách phát</string>
+    <string name="native_nothing_here">Chưa có gì ở đây.</string>
+    <string name="native_plays">%1$d lượt phát</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Phát thư mục</string>
+    <string name="native_shuffle_folder">Ngẫu nhiên</string>
+    <string name="native_pin">Ghim</string>
+    <string name="native_pinned_done">Đã ghim vào Trang chủ</string>
+    <string name="native_change_folder">Đổi thư mục nhạc</string>
+    <string name="native_empty_folder">Thư mục này không có nhạc.</string>
+    <string name="native_items">%1$d mục</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Tìm trong nhạc của bạn</string>
+    <string name="native_top_result">Kết quả hàng đầu</string>
+    <string name="native_folders">Thư mục</string>
+    <string name="native_no_results">Không tìm thấy gì.</string>
+    <string name="native_search_hint">Tìm nghệ sĩ, album, bài hát và thư mục.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Đang phát từ</string>
+    <string name="native_queue">Hàng đợi</string>
+    <string name="native_sound">Âm thanh</string>
+    <string name="native_sleep">Hẹn giờ</string>
+    <string name="native_lyrics">Lời bài hát</string>
+    <string name="native_bookmark">Dấu trang</string>
+    <string name="native_bookmarked">Đã lưu dấu trang</string>
+    <string name="native_no_lyrics">Không có lời cho bài hát này</string>
+    <string name="native_rate">Đánh giá %1$d sao</string>
+    <string name="native_rating">Xếp hạng</string>
+    <string name="native_not_in_database">Cần có bài hát trong cơ sở dữ liệu để xếp hạng.</string>
+    <string name="native_track_of">Bài %1$d trên %2$d</string>
+    <string name="native_nothing_playing">Không có gì đang phát</string>
+    <string name="native_repeat_off">Tắt lặp lại</string>
+    <string name="native_repeat_all">Lặp lại tất cả</string>
+    <string name="native_repeat_one">Lặp lại một bài</string>
+    <string name="native_repeat_shuffle">Lặp lại và xáo trộn lại</string>
+    <string name="native_repeat_ab">Lặp lại A-B</string>
+    <string name="native_shuffle_on">Bật ngẫu nhiên</string>
+    <string name="native_shuffle_off">Tắt ngẫu nhiên</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d bài · còn %2$s</string>
+    <string name="native_save_queue">Lưu thành danh sách phát</string>
+    <string name="native_clear_queue">Xóa hàng đợi</string>
+    <string name="native_up_next">Tiếp theo</string>
+    <string name="native_remove">Xóa</string>
+    <string name="native_drag">Kéo để sắp xếp lại</string>
+    <string name="native_undo">Hoàn tác</string>
+    <string name="native_removed">Đã xóa %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Phát tiếp theo</string>
+    <string name="native_add_to_queue">Thêm vào hàng đợi</string>
+    <string name="native_add_to_playlist">Thêm vào danh sách phát…</string>
+    <string name="native_go_to_album">Đến album</string>
+    <string name="native_go_to_artist">Đến nghệ sĩ</string>
+    <string name="native_show_in_folder">Hiện trong thư mục</string>
+    <string name="native_track_info">Thông tin bài hát</string>
+    <string name="native_delete_file">Xóa tệp</string>
+    <string name="native_delete_confirm">Xóa “%1$s” khỏi thư mục nhạc? Không thể hoàn tác.</string>
+    <string name="native_deleted">Đã xóa</string>
+    <string name="native_cant_delete">Không thể xóa tệp</string>
+    <string name="native_added">Đã thêm</string>
+    <string name="native_pitch">Cao độ và tốc độ</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Hẹn giờ ngủ</string>
+    <string name="native_sleep_off">Tắt</string>
+    <string name="native_sleep_minutes">%1$d phút</string>
+    <string name="native_sleep_left">Dừng sau %1$s</string>
+    <string name="native_sleep_end_of_track">Hết bài này</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Diện mạo mới</string>
+    <string name="native_offer">Folkbox có diện mạo mới: giao diện Android đơn giản với các tab, lưới album và cài đặt gọn hơn. Dùng thử không? Bạn có thể chuyển lại bất cứ lúc nào trong Cài đặt.</string>
+    <string name="native_offer_yes">Dùng thử diện mạo mới</string>
+    <string name="native_offer_no">Giữ Classic</string>
+</resources>

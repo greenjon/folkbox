@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Innstillingar</string>
+    <string name="native_search_settings">Søk i innstillingar</string>
+    <string name="native_search_settings_for">Søk i innstillingar etter «%1$s»</string>
+    <string name="native_no_setting_matches">Ingen innstillingar funne. Prøv det gamle Rockbox-namnet.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Lyd</string>
+    <string name="native_group_sound_about">Volum, equalizer, effektar</string>
+    <string name="native_group_playback">Avspeling</string>
+    <string name="native_group_playback_about">Tilfeldig rekkjefølgje, kryssing, ReplayGain, vurderingar</string>
+    <string name="native_group_queue">Kø og spelelister</string>
+    <string name="native_group_queue_about">Leggje til spor, spelelistevising</string>
+    <string name="native_group_library">Bibliotek og filer</string>
+    <string name="native_group_library_about">Database, mapper, sortering</string>
+    <string name="native_group_look">Utsjånad</string>
+    <string name="native_group_look_about">Grensesnitt, fargar, rørsler</string>
+    <string name="native_group_sleep">Søvn og attendestart</string>
+    <string name="native_group_sleep_about">Søvntimar, bokmerke, attendestart</string>
+    <string name="native_group_voice">Språk og stemme</string>
+    <string name="native_group_voice_about">Språk, opplesen meny</string>
+    <string name="native_group_system">Tryggingskopi og system</string>
+    <string name="native_group_system_about">Innstillingsfiler, programtillegg, tilbakestilling</string>
+    <string name="native_group_classic">Classic-grensesnitt</string>
+    <string name="native_group_classic_about">Rockbox-tema, klikkhjul, lister</string>
+
+    <string name="native_section_basics">Grunnleggjande</string>
+    <string name="native_section_more_sound">Fleire effektar</string>
+    <string name="native_section_order">Rekkjefølgje</string>
+    <string name="native_section_between_tracks">Mellom spor</string>
+    <string name="native_section_skipping">Hopp og spoling</string>
+    <string name="native_section_folders">Mapper</string>
+    <string name="native_section_ratings">Vurderingar</string>
+    <string name="native_section_headset">Hovudtelefonar</string>
+    <string name="native_section_advanced">Avansert</string>
+    <string name="native_section_interface">Grensesnitt</string>
+    <string name="native_section_colours">Fargar</string>
+    <string name="native_section_now_playing">Speler no</string>
+    <string name="native_section_feel">Kjensle</string>
+    <string name="native_section_power">Straum</string>
+    <string name="native_section_language">Språk</string>
+    <string name="native_section_more">Meir</string>
+    <string name="native_section_classic_theme">Tema</string>
+    <string name="native_section_lists">Lister</string>
+    <string name="native_section_panels">Paneler</string>
+    <string name="native_classic_only">Desse vert berre brukte av Classic-grensesnittet.</string>
+    <string name="native_interface_about">Classic gjev tilbake Rockbox-utsjånaden.</string>
+    <string name="native_reset_setting">Tilbakestill til standard</string>
+    <string name="native_pin_setting">Fest til Heim</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Avbryt</string>
+    <string name="native_done">Ferdig</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Heim</string>
+    <string name="native_tab_library">Bibliotek</string>
+    <string name="native_tab_files">Filer</string>
+    <string name="native_tab_search">Søk</string>
+    <string name="native_back">Tilbake</string>
+    <string name="native_more_options">Fleire val</string>
+    <string name="native_open_now_playing">Opne Speler no</string>
+    <string name="native_play">Spel</string>
+    <string name="native_pause">Pause</string>
+    <string name="native_next">Neste spor</string>
+    <string name="native_previous">Førre spor</string>
+    <string name="native_shuffle">Tilfeldig</string>
+    <string name="native_close">Lukk</string>
+
+    <!-- Home -->
+    <string name="native_continue">Hald fram å lytte</string>
+    <string name="native_recently_played">Nyleg spelt</string>
+    <string name="native_recently_added">Nyleg lagt til</string>
+    <string name="native_pinned">Festa</string>
+    <string name="native_edit">Rediger</string>
+    <string name="native_all">Alle</string>
+    <string name="native_resume">Hald fram</string>
+    <string name="native_home_card">Dette er den nye utsjånaden til Folkbox. Classic-grensesnittet i Rockbox-stil finn du under Innstillingar › Utsjånad › Grensesnitt.</string>
+    <string name="native_got_it">Greitt</string>
+    <string name="native_plugins_row">Programtillegg</string>
+    <string name="native_plugins_about">Vekkjarklokke, songtekstar, tilfeldig mappe, scrobbler</string>
+    <string name="native_welcome">Velkomen til Folkbox</string>
+    <string name="native_welcome_body">Vel mappa der musikken din ligg. Folkbox les ho og byggjer ein database for å bla etter artist og album.</string>
+    <string name="native_choose_folder">Vel musikkmappe</string>
+    <string name="native_build_database">Bygg databasen</string>
+    <string name="native_no_database">Databasen er ikkje bygd enno. Bygg han for å bla etter artist, album og sjanger.</string>
+    <string name="native_building">Byggjer databasen …</string>
+    <string name="native_recently_played_needs_stats">Slå på Innstillingar › Bibliotek og filer › Gather Runtime Data for å sjå kva du har spelt.</string>
+    <string name="native_shortcut_folder">Mappe</string>
+    <string name="native_shortcut_file">Fil</string>
+    <string name="native_shortcut_setting">Innstilling</string>
+    <string name="native_shortcut_sleep">Søvntimar</string>
+    <string name="native_nothing_pinned">Fest mapper, album og innstillingar for å finne dei her.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Album</string>
+    <string name="native_artists">Artistar</string>
+    <string name="native_songs">Songar</string>
+    <string name="native_genres">Sjangrar</string>
+    <string name="native_composers">Komponistar</string>
+    <string name="native_years">År</string>
+    <string name="native_playlists">Spelelister</string>
+    <string name="native_top_rated">Best vurdert</string>
+    <string name="native_most_played">Mest spelt</string>
+    <string name="native_unknown_album">Ukjent album</string>
+    <string name="native_unknown_artist">Ukjend artist</string>
+    <string name="native_unknown_year">Ukjent år</string>
+    <string name="native_album_count">%1$d album</string>
+    <string name="native_song_count">%1$d songar</string>
+    <string name="native_album_meta">%1$s · %2$d spor · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d t %2$d min</string>
+    <string name="native_open_playlists">Opne spelelistekatalogen</string>
+    <string name="native_nothing_here">Ingenting her enno.</string>
+    <string name="native_plays">%1$d avspelingar</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Spel mappe</string>
+    <string name="native_shuffle_folder">Tilfeldig</string>
+    <string name="native_pin">Fest</string>
+    <string name="native_pinned_done">Festa til Heim</string>
+    <string name="native_change_folder">Byt musikkmappe</string>
+    <string name="native_empty_folder">Denne mappa har ingen musikk.</string>
+    <string name="native_items">%1$d element</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Søk i musikken din</string>
+    <string name="native_top_result">Beste treff</string>
+    <string name="native_folders">Mapper</string>
+    <string name="native_no_results">Ingen treff.</string>
+    <string name="native_search_hint">Søk etter artistar, album, songar og mapper.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Speler frå</string>
+    <string name="native_queue">Kø</string>
+    <string name="native_sound">Lyd</string>
+    <string name="native_sleep">Søvn</string>
+    <string name="native_lyrics">Songtekst</string>
+    <string name="native_bookmark">Bokmerke</string>
+    <string name="native_bookmarked">Bokmerke lagra</string>
+    <string name="native_no_lyrics">Ingen songtekst for dette sporet</string>
+    <string name="native_rate">Gje %1$d stjerner</string>
+    <string name="native_rating">Vurdering</string>
+    <string name="native_not_in_database">Vurdering krev at sporet er i databasen.</string>
+    <string name="native_track_of">Spor %1$d av %2$d</string>
+    <string name="native_nothing_playing">Ingenting speler</string>
+    <string name="native_repeat_off">Gjenta av</string>
+    <string name="native_repeat_all">Gjenta alle</string>
+    <string name="native_repeat_one">Gjenta eitt</string>
+    <string name="native_repeat_shuffle">Gjenta og bland på nytt</string>
+    <string name="native_repeat_ab">A-B-gjentaking</string>
+    <string name="native_shuffle_on">Tilfeldig rekkjefølgje på</string>
+    <string name="native_shuffle_off">Tilfeldig rekkjefølgje av</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d spor · %2$s att</string>
+    <string name="native_save_queue">Lagre som spelleliste</string>
+    <string name="native_clear_queue">Tøm køen</string>
+    <string name="native_up_next">Neste</string>
+    <string name="native_remove">Fjern</string>
+    <string name="native_drag">Dra for å endre rekkjefølgje</string>
+    <string name="native_undo">Angre</string>
+    <string name="native_removed">Fjerna %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Spel neste</string>
+    <string name="native_add_to_queue">Legg til i køen</string>
+    <string name="native_add_to_playlist">Legg til i spelleliste …</string>
+    <string name="native_go_to_album">Gå til album</string>
+    <string name="native_go_to_artist">Gå til artist</string>
+    <string name="native_show_in_folder">Vis i mappe</string>
+    <string name="native_track_info">Sporinfo</string>
+    <string name="native_delete_file">Slett fil</string>
+    <string name="native_delete_confirm">Slette «%1$s» frå musikkmappa? Dette kan ikkje angrast.</string>
+    <string name="native_deleted">Sletta</string>
+    <string name="native_cant_delete">Kunne ikkje slette fila</string>
+    <string name="native_added">Lagt til</string>
+    <string name="native_pitch">Tonehøgd og hastigheit</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Søvntimar</string>
+    <string name="native_sleep_off">Av</string>
+    <string name="native_sleep_minutes">%1$d minutt</string>
+    <string name="native_sleep_left">Stoppar om %1$s</string>
+    <string name="native_sleep_end_of_track">Slutten av dette sporet</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Ny utsjånad</string>
+    <string name="native_offer">Folkbox har fått ny utsjånad: eit enkelt Android-grensesnitt med faner, albumrutenett og enklare innstillingar. Vil du prøve det? Du kan byte tilbake når som helst i Innstillingar.</string>
+    <string name="native_offer_yes">Prøv den nye utsjånaden</string>
+    <string name="native_offer_no">Behald Classic</string>
+</resources>

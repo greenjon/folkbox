@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Asetukset</string>
+    <string name="native_search_settings">Hae asetuksista</string>
+    <string name="native_search_settings_for">Hae asetuksista: “%1$s”</string>
+    <string name="native_no_setting_matches">Ei vastaavia asetuksia. Kokeile vanhaa Rockbox-nimeä.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Ääni</string>
+    <string name="native_group_sound_about">Äänenvoimakkuus, taajuuskorjain, tehosteet</string>
+    <string name="native_group_playback">Toisto</string>
+    <string name="native_group_playback_about">Satunnaistoisto, ristiinhäivytys, ReplayGain, arvostelut</string>
+    <string name="native_group_queue">Jono ja soittolistat</string>
+    <string name="native_group_queue_about">Kappaleiden lisääminen, soittolistanäkymä</string>
+    <string name="native_group_library">Kirjasto ja tiedostot</string>
+    <string name="native_group_library_about">Tietokanta, kansiot, lajittelu</string>
+    <string name="native_group_look">Ulkoasu</string>
+    <string name="native_group_look_about">Käyttöliittymä, värit, eleet</string>
+    <string name="native_group_sleep">Uniajastin ja jatkaminen</string>
+    <string name="native_group_sleep_about">Uniajastin, kirjanmerkit, jatkaminen</string>
+    <string name="native_group_voice">Kieli ja ääni</string>
+    <string name="native_group_voice_about">Kieli, puhutut valikot</string>
+    <string name="native_group_system">Varmuuskopio ja järjestelmä</string>
+    <string name="native_group_system_about">Asetustiedostot, lisäosat, nollaus</string>
+    <string name="native_group_classic">Classic-käyttöliittymä</string>
+    <string name="native_group_classic_about">Rockbox-teemat, ohjauskiekko, luettelot</string>
+
+    <string name="native_section_basics">Perusasiat</string>
+    <string name="native_section_more_sound">Lisää tehosteita</string>
+    <string name="native_section_order">Järjestys</string>
+    <string name="native_section_between_tracks">Kappaleiden välillä</string>
+    <string name="native_section_skipping">Ohitus ja haku</string>
+    <string name="native_section_folders">Kansiot</string>
+    <string name="native_section_ratings">Arvostelut</string>
+    <string name="native_section_headset">Kuulokkeet</string>
+    <string name="native_section_advanced">Lisäasetukset</string>
+    <string name="native_section_interface">Käyttöliittymä</string>
+    <string name="native_section_colours">Värit</string>
+    <string name="native_section_now_playing">Nyt soi</string>
+    <string name="native_section_feel">Tuntuma</string>
+    <string name="native_section_power">Virta</string>
+    <string name="native_section_language">Kieli</string>
+    <string name="native_section_more">Lisää</string>
+    <string name="native_section_classic_theme">Teema</string>
+    <string name="native_section_lists">Luettelot</string>
+    <string name="native_section_panels">Paneelit</string>
+    <string name="native_classic_only">Näitä käyttää vain Classic-käyttöliittymä.</string>
+    <string name="native_interface_about">Classic tuo takaisin Rockbox-ilmeen.</string>
+    <string name="native_reset_setting">Palauta oletus</string>
+    <string name="native_pin_setting">Kiinnitä aloitusnäyttöön</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Peruuta</string>
+    <string name="native_done">Valmis</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Koti</string>
+    <string name="native_tab_library">Kirjasto</string>
+    <string name="native_tab_files">Tiedostot</string>
+    <string name="native_tab_search">Haku</string>
+    <string name="native_back">Takaisin</string>
+    <string name="native_more_options">Lisää vaihtoehtoja</string>
+    <string name="native_open_now_playing">Avaa Nyt soi</string>
+    <string name="native_play">Toista</string>
+    <string name="native_pause">Tauko</string>
+    <string name="native_next">Seuraava kappale</string>
+    <string name="native_previous">Edellinen kappale</string>
+    <string name="native_shuffle">Satunnaistoisto</string>
+    <string name="native_close">Sulje</string>
+
+    <!-- Home -->
+    <string name="native_continue">Jatka kuuntelua</string>
+    <string name="native_recently_played">Äskettäin soitetut</string>
+    <string name="native_recently_added">Äskettäin lisätyt</string>
+    <string name="native_pinned">Kiinnitetyt</string>
+    <string name="native_edit">Muokkaa</string>
+    <string name="native_all">Kaikki</string>
+    <string name="native_resume">Jatka</string>
+    <string name="native_home_card">Tämä on Folkboxin uusi ilme. Rockbox-tyylinen Classic-käyttöliittymä löytyy kohdasta Asetukset › Ulkoasu › Käyttöliittymä.</string>
+    <string name="native_got_it">Selvä</string>
+    <string name="native_plugins_row">Lisäosat</string>
+    <string name="native_plugins_about">Herätyskello, sanoitukset, satunnainen kansio, scrobbler</string>
+    <string name="native_welcome">Tervetuloa Folkboxiin</string>
+    <string name="native_welcome_body">Valitse kansio, jossa musiikkisi on. Folkbox lukee sen ja rakentaa tietokannan, jolla voit selata artisteittain ja albumeittain.</string>
+    <string name="native_choose_folder">Valitse musiikkikansio</string>
+    <string name="native_build_database">Rakenna tietokanta</string>
+    <string name="native_no_database">Tietokantaa ei ole vielä rakennettu. Rakenna se selataksesi artistin, albumin ja lajityypin mukaan.</string>
+    <string name="native_building">Rakennetaan tietokantaa…</string>
+    <string name="native_recently_played_needs_stats">Ota käyttöön Asetukset › Kirjasto ja tiedostot › Kerää käyttötietoja nähdäksesi, mitä olet soittanut.</string>
+    <string name="native_shortcut_folder">Kansio</string>
+    <string name="native_shortcut_file">Tiedosto</string>
+    <string name="native_shortcut_setting">Asetus</string>
+    <string name="native_shortcut_sleep">Uniajastin</string>
+    <string name="native_nothing_pinned">Kiinnitä kansioita, albumeita ja asetuksia löytääksesi ne täältä.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albumit</string>
+    <string name="native_artists">Artistit</string>
+    <string name="native_songs">Kappaleet</string>
+    <string name="native_genres">Lajityypit</string>
+    <string name="native_composers">Säveltäjät</string>
+    <string name="native_years">Vuodet</string>
+    <string name="native_playlists">Soittolistat</string>
+    <string name="native_top_rated">Parhaiten arvostellut</string>
+    <string name="native_most_played">Soitetuimmat</string>
+    <string name="native_unknown_album">Tuntematon albumi</string>
+    <string name="native_unknown_artist">Tuntematon artisti</string>
+    <string name="native_unknown_year">Tuntematon vuosi</string>
+    <string name="native_album_count">%1$d albumia</string>
+    <string name="native_song_count">%1$d kappaletta</string>
+    <string name="native_album_meta">%1$s · %2$d kappaletta · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d t %2$d min</string>
+    <string name="native_open_playlists">Avaa soittolistaluettelo</string>
+    <string name="native_nothing_here">Täällä ei ole vielä mitään.</string>
+    <string name="native_plays">%1$d toistoa</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Toista kansio</string>
+    <string name="native_shuffle_folder">Satunnaistoisto</string>
+    <string name="native_pin">Kiinnitä</string>
+    <string name="native_pinned_done">Kiinnitetty aloitusnäyttöön</string>
+    <string name="native_change_folder">Vaihda musiikkikansio</string>
+    <string name="native_empty_folder">Tässä kansiossa ei ole musiikkia.</string>
+    <string name="native_items">%1$d kohdetta</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Hae musiikkia</string>
+    <string name="native_top_result">Paras osuma</string>
+    <string name="native_folders">Kansiot</string>
+    <string name="native_no_results">Mitään ei löytynyt.</string>
+    <string name="native_search_hint">Hae artisteja, albumeita, kappaleita ja kansioita.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Soi kohteesta</string>
+    <string name="native_queue">Jono</string>
+    <string name="native_sound">Ääni</string>
+    <string name="native_sleep">Uni</string>
+    <string name="native_lyrics">Sanoitukset</string>
+    <string name="native_bookmark">Kirjanmerkki</string>
+    <string name="native_bookmarked">Kirjanmerkki tallennettu</string>
+    <string name="native_no_lyrics">Tälle kappaleelle ei ole sanoituksia</string>
+    <string name="native_rate">Anna %1$d tähteä</string>
+    <string name="native_rating">Arvostelu</string>
+    <string name="native_not_in_database">Arvostelu vaatii, että kappale on tietokannassa.</string>
+    <string name="native_track_of">Kappale %1$d / %2$d</string>
+    <string name="native_nothing_playing">Mitään ei soi</string>
+    <string name="native_repeat_off">Toisto pois</string>
+    <string name="native_repeat_all">Toista kaikki</string>
+    <string name="native_repeat_one">Toista yksi</string>
+    <string name="native_repeat_shuffle">Toista ja sekoita uudelleen</string>
+    <string name="native_repeat_ab">A-B-toisto</string>
+    <string name="native_shuffle_on">Satunnaistoisto päällä</string>
+    <string name="native_shuffle_off">Satunnaistoisto pois</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d kappaletta · %2$s jäljellä</string>
+    <string name="native_save_queue">Tallenna soittolistaksi</string>
+    <string name="native_clear_queue">Tyhjennä jono</string>
+    <string name="native_up_next">Seuraavaksi</string>
+    <string name="native_remove">Poista</string>
+    <string name="native_drag">Järjestä vetämällä</string>
+    <string name="native_undo">Kumoa</string>
+    <string name="native_removed">Poistettu: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Toista seuraavaksi</string>
+    <string name="native_add_to_queue">Lisää jonoon</string>
+    <string name="native_add_to_playlist">Lisää soittolistaan…</string>
+    <string name="native_go_to_album">Siirry albumiin</string>
+    <string name="native_go_to_artist">Siirry artistiin</string>
+    <string name="native_show_in_folder">Näytä kansiossa</string>
+    <string name="native_track_info">Kappaleen tiedot</string>
+    <string name="native_delete_file">Poista tiedosto</string>
+    <string name="native_delete_confirm">Poistetaanko “%1$s” musiikkikansiosta? Tätä ei voi kumota.</string>
+    <string name="native_deleted">Poistettu</string>
+    <string name="native_cant_delete">Tiedoston poistaminen ei onnistunut</string>
+    <string name="native_added">Lisätty</string>
+    <string name="native_pitch">Sävelkorkeus ja nopeus</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Uniajastin</string>
+    <string name="native_sleep_off">Pois</string>
+    <string name="native_sleep_minutes">%1$d minuuttia</string>
+    <string name="native_sleep_left">Pysähtyy %1$s kuluttua</string>
+    <string name="native_sleep_end_of_track">Tämän kappaleen lopussa</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Uusi ilme</string>
+    <string name="native_offer">Folkboxilla on uusi ilme: tavallinen Android-käyttöliittymä, jossa on välilehdet, albumiruudukko ja yksinkertaisemmat asetukset. Kokeillaanko? Voit palata takaisin milloin tahansa Asetuksissa.</string>
+    <string name="native_offer_yes">Kokeile uutta ilmettä</string>
+    <string name="native_offer_no">Pidä Classic</string>
+</resources>

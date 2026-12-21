@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Stillingar</string>
+    <string name="native_search_settings">Leita í stillingum</string>
+    <string name="native_search_settings_for">Leita í stillingum að „%1$s“</string>
+    <string name="native_no_setting_matches">Engin stilling fannst. Prófaðu gamla Rockbox-heitið.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Hljóð</string>
+    <string name="native_group_sound_about">Hljóðstyrkur, tónjafnari, brellur</string>
+    <string name="native_group_playback">Afspilun</string>
+    <string name="native_group_playback_about">Stokka, deyfa á milli, ReplayGain, einkunnir</string>
+    <string name="native_group_queue">Biðröð og spilunarlistar</string>
+    <string name="native_group_queue_about">Bæta við lögum, sýn spilunarlista</string>
+    <string name="native_group_library">Safn og skrár</string>
+    <string name="native_group_library_about">Gagnagrunnur, möppur, röðun</string>
+    <string name="native_group_look">Útlit</string>
+    <string name="native_group_look_about">Viðmót, litir, bendingar</string>
+    <string name="native_group_sleep">Svefn og áframhald</string>
+    <string name="native_group_sleep_about">Svefnteljari, bókamerki, áframhald</string>
+    <string name="native_group_voice">Tungumál og rödd</string>
+    <string name="native_group_voice_about">Tungumál, upplesnar valmyndir</string>
+    <string name="native_group_system">Afritun og kerfi</string>
+    <string name="native_group_system_about">Stillingaskrár, viðbætur, endurstilling</string>
+    <string name="native_group_classic">Classic-viðmót</string>
+    <string name="native_group_classic_about">Rockbox-þemu, snertihjól, listar</string>
+
+    <string name="native_section_basics">Grunnatriði</string>
+    <string name="native_section_more_sound">Fleiri brellur</string>
+    <string name="native_section_order">Röð</string>
+    <string name="native_section_between_tracks">Milli laga</string>
+    <string name="native_section_skipping">Sleppa og spóla</string>
+    <string name="native_section_folders">Möppur</string>
+    <string name="native_section_ratings">Einkunnir</string>
+    <string name="native_section_headset">Heyrnartól</string>
+    <string name="native_section_advanced">Ítarlegt</string>
+    <string name="native_section_interface">Viðmót</string>
+    <string name="native_section_colours">Litir</string>
+    <string name="native_section_now_playing">Í spilun</string>
+    <string name="native_section_feel">Tilfinning</string>
+    <string name="native_section_power">Orka</string>
+    <string name="native_section_language">Tungumál</string>
+    <string name="native_section_more">Meira</string>
+    <string name="native_section_classic_theme">Þema</string>
+    <string name="native_section_lists">Listar</string>
+    <string name="native_section_panels">Spjöld</string>
+    <string name="native_classic_only">Þetta er aðeins notað í Classic-viðmótinu.</string>
+    <string name="native_interface_about">Classic endurvekur útlit Rockbox.</string>
+    <string name="native_reset_setting">Endurstilla á sjálfgefið</string>
+    <string name="native_pin_setting">Festa á heimaskjá</string>
+    <string name="native_ok">Í lagi</string>
+    <string name="native_cancel">Hætta við</string>
+    <string name="native_done">Lokið</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Heim</string>
+    <string name="native_tab_library">Safn</string>
+    <string name="native_tab_files">Skrár</string>
+    <string name="native_tab_search">Leit</string>
+    <string name="native_back">Til baka</string>
+    <string name="native_more_options">Fleiri valkostir</string>
+    <string name="native_open_now_playing">Opna Í spilun</string>
+    <string name="native_play">Spila</string>
+    <string name="native_pause">Hlé</string>
+    <string name="native_next">Næsta lag</string>
+    <string name="native_previous">Fyrra lag</string>
+    <string name="native_shuffle">Stokka</string>
+    <string name="native_close">Loka</string>
+
+    <!-- Home -->
+    <string name="native_continue">Halda áfram að hlusta</string>
+    <string name="native_recently_played">Nýlega spilað</string>
+    <string name="native_recently_added">Nýlega bætt við</string>
+    <string name="native_pinned">Fest</string>
+    <string name="native_edit">Breyta</string>
+    <string name="native_all">Allt</string>
+    <string name="native_resume">Halda áfram</string>
+    <string name="native_home_card">Þetta er nýtt útlit Folkbox. Classic-viðmótið í stíl Rockbox er í Stillingar › Útlit › Viðmót.</string>
+    <string name="native_got_it">Skilið</string>
+    <string name="native_plugins_row">Viðbætur</string>
+    <string name="native_plugins_about">Vekjaraklukka, textar, tilviljunarmappa, scrobbler</string>
+    <string name="native_welcome">Velkomin í Folkbox</string>
+    <string name="native_welcome_body">Veldu möppuna sem tónlistin þín er í. Folkbox les hana og býr til gagnagrunn til að fletta eftir flytjanda og plötu.</string>
+    <string name="native_choose_folder">Velja tónlistarmöppu</string>
+    <string name="native_build_database">Búa til gagnagrunn</string>
+    <string name="native_no_database">Gagnagrunnurinn hefur ekki verið búinn til. Búðu hann til til að fletta eftir flytjanda, plötu og tegund.</string>
+    <string name="native_building">Bý til gagnagrunn…</string>
+    <string name="native_recently_played_needs_stats">Kveiktu á Stillingar › Safn og skrár › Safna notkunargögnum til að sjá hvað þú hefur spilað.</string>
+    <string name="native_shortcut_folder">Mappa</string>
+    <string name="native_shortcut_file">Skrá</string>
+    <string name="native_shortcut_setting">Stilling</string>
+    <string name="native_shortcut_sleep">Svefnteljari</string>
+    <string name="native_nothing_pinned">Festu möppur, plötur og stillingar til að finna þær hér.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Plötur</string>
+    <string name="native_artists">Flytjendur</string>
+    <string name="native_songs">Lög</string>
+    <string name="native_genres">Tegundir</string>
+    <string name="native_composers">Tónskáld</string>
+    <string name="native_years">Ár</string>
+    <string name="native_playlists">Spilunarlistar</string>
+    <string name="native_top_rated">Hæst metið</string>
+    <string name="native_most_played">Mest spilað</string>
+    <string name="native_unknown_album">Óþekkt plata</string>
+    <string name="native_unknown_artist">Óþekktur flytjandi</string>
+    <string name="native_unknown_year">Óþekkt ár</string>
+    <string name="native_album_count">%1$d plötur</string>
+    <string name="native_song_count">%1$d lög</string>
+    <string name="native_album_meta">%1$s · %2$d lög · %3$s</string>
+    <string name="native_minutes">%1$d mín.</string>
+    <string name="native_hours_minutes">%1$d klst. %2$d mín.</string>
+    <string name="native_open_playlists">Opna skrá yfir spilunarlista</string>
+    <string name="native_nothing_here">Ekkert hér ennþá.</string>
+    <string name="native_plays">%1$d spilanir</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Spila möppu</string>
+    <string name="native_shuffle_folder">Stokka</string>
+    <string name="native_pin">Festa</string>
+    <string name="native_pinned_done">Fest á heimaskjá</string>
+    <string name="native_change_folder">Breyta tónlistarmöppu</string>
+    <string name="native_empty_folder">Engin tónlist er í þessari möppu.</string>
+    <string name="native_items">%1$d atriði</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Leita í tónlistinni þinni</string>
+    <string name="native_top_result">Besta niðurstaða</string>
+    <string name="native_folders">Möppur</string>
+    <string name="native_no_results">Ekkert fannst.</string>
+    <string name="native_search_hint">Leitaðu að flytjendum, plötum, lögum og möppum.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Spilar úr</string>
+    <string name="native_queue">Biðröð</string>
+    <string name="native_sound">Hljóð</string>
+    <string name="native_sleep">Svefn</string>
+    <string name="native_lyrics">Textar</string>
+    <string name="native_bookmark">Bókamerki</string>
+    <string name="native_bookmarked">Bókamerki vistað</string>
+    <string name="native_no_lyrics">Enginn texti fyrir þetta lag</string>
+    <string name="native_rate">Gefa %1$d stjörnur</string>
+    <string name="native_rating">Einkunn</string>
+    <string name="native_not_in_database">Til að gefa einkunn þarf lagið að vera í gagnagrunninum.</string>
+    <string name="native_track_of">Lag %1$d af %2$d</string>
+    <string name="native_nothing_playing">Ekkert er í spilun</string>
+    <string name="native_repeat_off">Endurtekning slökkt</string>
+    <string name="native_repeat_all">Endurtaka allt</string>
+    <string name="native_repeat_one">Endurtaka eitt</string>
+    <string name="native_repeat_shuffle">Endurtaka og stokka aftur</string>
+    <string name="native_repeat_ab">A-B endurtekning</string>
+    <string name="native_shuffle_on">Stokkun á</string>
+    <string name="native_shuffle_off">Stokkun af</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d lög · %2$s eftir</string>
+    <string name="native_save_queue">Vista sem spilunarlista</string>
+    <string name="native_clear_queue">Hreinsa biðröð</string>
+    <string name="native_up_next">Næst</string>
+    <string name="native_remove">Fjarlægja</string>
+    <string name="native_drag">Dragðu til að endurraða</string>
+    <string name="native_undo">Afturkalla</string>
+    <string name="native_removed">Fjarlægði %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Spila næst</string>
+    <string name="native_add_to_queue">Bæta í biðröð</string>
+    <string name="native_add_to_playlist">Bæta á spilunarlista…</string>
+    <string name="native_go_to_album">Fara á plötu</string>
+    <string name="native_go_to_artist">Fara á flytjanda</string>
+    <string name="native_show_in_folder">Sýna í möppu</string>
+    <string name="native_track_info">Upplýsingar um lag</string>
+    <string name="native_delete_file">Eyða skrá</string>
+    <string name="native_delete_confirm">Eyða „%1$s“ úr tónlistarmöppunni? Ekki er hægt að afturkalla þetta.</string>
+    <string name="native_deleted">Eytt</string>
+    <string name="native_cant_delete">Ekki tókst að eyða skránni</string>
+    <string name="native_added">Bætt við</string>
+    <string name="native_pitch">Tónhæð og hraði</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Svefnteljari</string>
+    <string name="native_sleep_off">Slökkt</string>
+    <string name="native_sleep_minutes">%1$d mínútur</string>
+    <string name="native_sleep_left">Stöðvast eftir %1$s</string>
+    <string name="native_sleep_end_of_track">Í lok þessa lags</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Nýtt útlit</string>
+    <string name="native_offer">Folkbox er með nýtt útlit: einfalt Android-viðmót með flipum, plötuneti og einfaldari stillingum. Viltu prófa? Þú getur skipt til baka hvenær sem er í Stillingum.</string>
+    <string name="native_offer_yes">Prófa nýja útlitið</string>
+    <string name="native_offer_no">Halda Classic</string>
+</resources>

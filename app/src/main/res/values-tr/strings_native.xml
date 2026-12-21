@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Ayarlar</string>
+    <string name="native_search_settings">Ayarlarda ara</string>
+    <string name="native_search_settings_for">“%1$s” için ayar ara</string>
+    <string name="native_no_setting_matches">Eşleşen ayar yok. Eski Rockbox adını deneyin.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Ses</string>
+    <string name="native_group_sound_about">Ses düzeyi, ekolayzır, efektler</string>
+    <string name="native_group_playback">Oynatma</string>
+    <string name="native_group_playback_about">Karıştır, çapraz geçiş, ReplayGain, puanlar</string>
+    <string name="native_group_queue">Sıra ve çalma listeleri</string>
+    <string name="native_group_queue_about">Parça ekleme, çalma listesi görünümü</string>
+    <string name="native_group_library">Kitaplık ve dosyalar</string>
+    <string name="native_group_library_about">Veritabanı, klasörler, sıralama</string>
+    <string name="native_group_look">Görünüm</string>
+    <string name="native_group_look_about">Arayüz, renkler, hareketler</string>
+    <string name="native_group_sleep">Uyku ve devam etme</string>
+    <string name="native_group_sleep_about">Uyku zamanlayıcısı, yer imleri, devam etme</string>
+    <string name="native_group_voice">Dil ve ses</string>
+    <string name="native_group_voice_about">Dil, sesli menüler</string>
+    <string name="native_group_system">Yedekleme ve sistem</string>
+    <string name="native_group_system_about">Ayar dosyaları, eklentiler, sıfırlama</string>
+    <string name="native_group_classic">Classic arayüzü</string>
+    <string name="native_group_classic_about">Rockbox temaları, tekerlek, listeler</string>
+
+    <string name="native_section_basics">Temel</string>
+    <string name="native_section_more_sound">Diğer efektler</string>
+    <string name="native_section_order">Sıralama</string>
+    <string name="native_section_between_tracks">Parçalar arası</string>
+    <string name="native_section_skipping">Atlama ve sarma</string>
+    <string name="native_section_folders">Klasörler</string>
+    <string name="native_section_ratings">Puanlar</string>
+    <string name="native_section_headset">Kulaklık</string>
+    <string name="native_section_advanced">Gelişmiş</string>
+    <string name="native_section_interface">Arayüz</string>
+    <string name="native_section_colours">Renkler</string>
+    <string name="native_section_now_playing">Şimdi Çalıyor</string>
+    <string name="native_section_feel">Hissiyat</string>
+    <string name="native_section_power">Güç</string>
+    <string name="native_section_language">Dil</string>
+    <string name="native_section_more">Diğer</string>
+    <string name="native_section_classic_theme">Tema</string>
+    <string name="native_section_lists">Listeler</string>
+    <string name="native_section_panels">Paneller</string>
+    <string name="native_classic_only">Bunlar yalnızca Classic arayüzünde kullanılır.</string>
+    <string name="native_interface_about">Classic, Rockbox görünümünü geri getirir.</string>
+    <string name="native_reset_setting">Varsayılana sıfırla</string>
+    <string name="native_pin_setting">Ana sayfaya sabitle</string>
+    <string name="native_ok">Tamam</string>
+    <string name="native_cancel">İptal</string>
+    <string name="native_done">Bitti</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Ana sayfa</string>
+    <string name="native_tab_library">Kitaplık</string>
+    <string name="native_tab_files">Dosyalar</string>
+    <string name="native_tab_search">Ara</string>
+    <string name="native_back">Geri</string>
+    <string name="native_more_options">Diğer seçenekler</string>
+    <string name="native_open_now_playing">Şimdi Çalıyor’u aç</string>
+    <string name="native_play">Oynat</string>
+    <string name="native_pause">Duraklat</string>
+    <string name="native_next">Sonraki parça</string>
+    <string name="native_previous">Önceki parça</string>
+    <string name="native_shuffle">Karıştır</string>
+    <string name="native_close">Kapat</string>
+
+    <!-- Home -->
+    <string name="native_continue">Dinlemeye devam et</string>
+    <string name="native_recently_played">Son çalınanlar</string>
+    <string name="native_recently_added">Son eklenenler</string>
+    <string name="native_pinned">Sabitlenenler</string>
+    <string name="native_edit">Düzenle</string>
+    <string name="native_all">Tümü</string>
+    <string name="native_resume">Devam et</string>
+    <string name="native_home_card">Bu, Folkbox’ın yeni görünümü. Rockbox tarzı Classic arayüzü Ayarlar › Görünüm › Arayüz bölümünde.</string>
+    <string name="native_got_it">Anladım</string>
+    <string name="native_plugins_row">Eklentiler</string>
+    <string name="native_plugins_about">Çalar saat, şarkı sözleri, rastgele klasör, scrobbler</string>
+    <string name="native_welcome">Folkbox’a hoş geldiniz</string>
+    <string name="native_welcome_body">Müziğinizin bulunduğu klasörü seçin. Folkbox onu okur ve sanatçıya ve albüme göre gezinmek için bir veritabanı oluşturur.</string>
+    <string name="native_choose_folder">Müzik klasörünü seç</string>
+    <string name="native_build_database">Veritabanını oluştur</string>
+    <string name="native_no_database">Veritabanı henüz oluşturulmadı. Sanatçı, albüm ve türe göre gezinmek için oluşturun.</string>
+    <string name="native_building">Veritabanı oluşturuluyor…</string>
+    <string name="native_recently_played_needs_stats">Ne çaldığınızı görmek için Ayarlar › Kitaplık ve dosyalar › Çalışma Verilerini Topla seçeneğini açın.</string>
+    <string name="native_shortcut_folder">Klasör</string>
+    <string name="native_shortcut_file">Dosya</string>
+    <string name="native_shortcut_setting">Ayar</string>
+    <string name="native_shortcut_sleep">Uyku zamanlayıcısı</string>
+    <string name="native_nothing_pinned">Klasörleri, albümleri ve ayarları sabitleyin, burada bulun.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albümler</string>
+    <string name="native_artists">Sanatçılar</string>
+    <string name="native_songs">Şarkılar</string>
+    <string name="native_genres">Türler</string>
+    <string name="native_composers">Besteciler</string>
+    <string name="native_years">Yıllar</string>
+    <string name="native_playlists">Çalma listeleri</string>
+    <string name="native_top_rated">En yüksek puanlılar</string>
+    <string name="native_most_played">En çok çalınanlar</string>
+    <string name="native_unknown_album">Bilinmeyen albüm</string>
+    <string name="native_unknown_artist">Bilinmeyen sanatçı</string>
+    <string name="native_unknown_year">Bilinmeyen yıl</string>
+    <string name="native_album_count">%1$d albüm</string>
+    <string name="native_song_count">%1$d şarkı</string>
+    <string name="native_album_meta">%1$s · %2$d parça · %3$s</string>
+    <string name="native_minutes">%1$d dk</string>
+    <string name="native_hours_minutes">%1$d sa %2$d dk</string>
+    <string name="native_open_playlists">Çalma Listesi Kataloğunu aç</string>
+    <string name="native_nothing_here">Henüz burada bir şey yok.</string>
+    <string name="native_plays">%1$d kez çalındı</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Klasörü oynat</string>
+    <string name="native_shuffle_folder">Karıştır</string>
+    <string name="native_pin">Sabitle</string>
+    <string name="native_pinned_done">Ana sayfaya sabitlendi</string>
+    <string name="native_change_folder">Müzik klasörünü değiştir</string>
+    <string name="native_empty_folder">Bu klasörde müzik yok.</string>
+    <string name="native_items">%1$d öğe</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Müziğinizde arayın</string>
+    <string name="native_top_result">En iyi sonuç</string>
+    <string name="native_folders">Klasörler</string>
+    <string name="native_no_results">Hiçbir şey bulunamadı.</string>
+    <string name="native_search_hint">Sanatçı, albüm, şarkı ve klasör arayın.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Şuradan çalıyor</string>
+    <string name="native_queue">Sıra</string>
+    <string name="native_sound">Ses</string>
+    <string name="native_sleep">Uyku</string>
+    <string name="native_lyrics">Şarkı sözleri</string>
+    <string name="native_bookmark">Yer imi</string>
+    <string name="native_bookmarked">Yer imi kaydedildi</string>
+    <string name="native_no_lyrics">Bu parça için söz yok</string>
+    <string name="native_rate">%1$d yıldız ver</string>
+    <string name="native_rating">Puan</string>
+    <string name="native_not_in_database">Puanlama için parçanın veritabanında olması gerekir.</string>
+    <string name="native_track_of">Parça %1$d / %2$d</string>
+    <string name="native_nothing_playing">Hiçbir şey çalmıyor</string>
+    <string name="native_repeat_off">Tekrar kapalı</string>
+    <string name="native_repeat_all">Tümünü tekrarla</string>
+    <string name="native_repeat_one">Birini tekrarla</string>
+    <string name="native_repeat_shuffle">Tekrarla ve yeniden karıştır</string>
+    <string name="native_repeat_ab">A-B tekrarı</string>
+    <string name="native_shuffle_on">Karıştırma açık</string>
+    <string name="native_shuffle_off">Karıştırma kapalı</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d parça · %2$s kaldı</string>
+    <string name="native_save_queue">Çalma listesi olarak kaydet</string>
+    <string name="native_clear_queue">Sırayı temizle</string>
+    <string name="native_up_next">Sıradaki</string>
+    <string name="native_remove">Kaldır</string>
+    <string name="native_drag">Sırayı değiştirmek için sürükleyin</string>
+    <string name="native_undo">Geri al</string>
+    <string name="native_removed">%1$s kaldırıldı</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Sıradaki olarak çal</string>
+    <string name="native_add_to_queue">Sıraya ekle</string>
+    <string name="native_add_to_playlist">Çalma listesine ekle…</string>
+    <string name="native_go_to_album">Albüme git</string>
+    <string name="native_go_to_artist">Sanatçıya git</string>
+    <string name="native_show_in_folder">Klasörde göster</string>
+    <string name="native_track_info">Parça bilgisi</string>
+    <string name="native_delete_file">Dosyayı sil</string>
+    <string name="native_delete_confirm">“%1$s” müzik klasöründen silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="native_deleted">Silindi</string>
+    <string name="native_cant_delete">Dosya silinemedi</string>
+    <string name="native_added">Eklendi</string>
+    <string name="native_pitch">Perde ve hız</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Uyku zamanlayıcısı</string>
+    <string name="native_sleep_off">Kapalı</string>
+    <string name="native_sleep_minutes">%1$d dakika</string>
+    <string name="native_sleep_left">%1$s sonra duracak</string>
+    <string name="native_sleep_end_of_track">Bu parçanın sonu</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Yeni bir görünüm</string>
+    <string name="native_offer">Folkbox’ın yeni bir görünümü var: sekmeli, albüm ızgaralı ve daha basit ayarlara sahip sade bir Android arayüzü. Denemek ister misiniz? İstediğiniz zaman Ayarlar’dan geri dönebilirsiniz.</string>
+    <string name="native_offer_yes">Yeni görünümü dene</string>
+    <string name="native_offer_no">Classic’i koru</string>
+</resources>

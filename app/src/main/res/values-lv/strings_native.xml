@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Iestatījumi</string>
+    <string name="native_search_settings">Meklēt iestatījumos</string>
+    <string name="native_search_settings_for">Meklēt iestatījumos: „%1$s“</string>
+    <string name="native_no_setting_matches">Iestatījumi netika atrasti. Pamēģiniet vecāko Rockbox nosaukumu.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Skaņa</string>
+    <string name="native_group_sound_about">Skaļums, ekvalaizers, efekti</string>
+    <string name="native_group_playback">Atskaņošana</string>
+    <string name="native_group_playback_about">Jaukšana, pārejas, ReplayGain, vērtējumi</string>
+    <string name="native_group_queue">Rinda un atskaņošanas saraksti</string>
+    <string name="native_group_queue_about">Ierakstu pievienošana, saraksta skats</string>
+    <string name="native_group_library">Bibliotēka un faili</string>
+    <string name="native_group_library_about">Datubāze, mapes, kārtošana</string>
+    <string name="native_group_look">Izskats</string>
+    <string name="native_group_look_about">Saskarne, krāsas, žesti</string>
+    <string name="native_group_sleep">Miegs un atsākšana</string>
+    <string name="native_group_sleep_about">Miega taimeris, grāmatzīmes, atsākšana</string>
+    <string name="native_group_voice">Valoda un balss</string>
+    <string name="native_group_voice_about">Valoda, ierunātas izvēlnes</string>
+    <string name="native_group_system">Dublēšana un sistēma</string>
+    <string name="native_group_system_about">Iestatījumu faili, spraudņi, atiestatīšana</string>
+    <string name="native_group_classic">Classic saskarne</string>
+    <string name="native_group_classic_about">Rockbox motīvi, klikšķa ritenis, saraksti</string>
+
+    <string name="native_section_basics">Pamati</string>
+    <string name="native_section_more_sound">Vairāk efektu</string>
+    <string name="native_section_order">Secība</string>
+    <string name="native_section_between_tracks">Starp ierakstiem</string>
+    <string name="native_section_skipping">Izlaišana un tīšana</string>
+    <string name="native_section_folders">Mapes</string>
+    <string name="native_section_ratings">Vērtējumi</string>
+    <string name="native_section_headset">Austiņas</string>
+    <string name="native_section_advanced">Papildu</string>
+    <string name="native_section_interface">Saskarne</string>
+    <string name="native_section_colours">Krāsas</string>
+    <string name="native_section_now_playing">Tagad skan</string>
+    <string name="native_section_feel">Sajūta</string>
+    <string name="native_section_power">Barošana</string>
+    <string name="native_section_language">Valoda</string>
+    <string name="native_section_more">Vairāk</string>
+    <string name="native_section_classic_theme">Motīvs</string>
+    <string name="native_section_lists">Saraksti</string>
+    <string name="native_section_panels">Paneļi</string>
+    <string name="native_classic_only">Tos izmanto tikai Classic saskarne.</string>
+    <string name="native_interface_about">Classic atgriež Rockbox izskatu.</string>
+    <string name="native_reset_setting">Atiestatīt uz noklusējumu</string>
+    <string name="native_pin_setting">Piespraust sākumam</string>
+    <string name="native_ok">Labi</string>
+    <string name="native_cancel">Atcelt</string>
+    <string name="native_done">Gatavs</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Sākums</string>
+    <string name="native_tab_library">Bibliotēka</string>
+    <string name="native_tab_files">Faili</string>
+    <string name="native_tab_search">Meklēšana</string>
+    <string name="native_back">Atpakaļ</string>
+    <string name="native_more_options">Citas opcijas</string>
+    <string name="native_open_now_playing">Atvērt „Tagad skan“</string>
+    <string name="native_play">Atskaņot</string>
+    <string name="native_pause">Pauze</string>
+    <string name="native_next">Nākamais ieraksts</string>
+    <string name="native_previous">Iepriekšējais ieraksts</string>
+    <string name="native_shuffle">Jaukt</string>
+    <string name="native_close">Aizvērt</string>
+
+    <!-- Home -->
+    <string name="native_continue">Turpināt klausīties</string>
+    <string name="native_recently_played">Nesen atskaņotie</string>
+    <string name="native_recently_added">Nesen pievienotie</string>
+    <string name="native_pinned">Piespraustie</string>
+    <string name="native_edit">Labot</string>
+    <string name="native_all">Visi</string>
+    <string name="native_resume">Atsākt</string>
+    <string name="native_home_card">Tas ir jaunais Folkbox izskats. Rockbox stila Classic saskarne ir sadaļā Iestatījumi › Izskats › Saskarne.</string>
+    <string name="native_got_it">Skaidrs</string>
+    <string name="native_plugins_row">Spraudņi</string>
+    <string name="native_plugins_about">Modinātājs, dziesmu teksti, nejauša mape, scrobbler</string>
+    <string name="native_welcome">Laipni lūdzam Folkbox</string>
+    <string name="native_welcome_body">Izvēlieties mapi ar savu mūziku. Folkbox to nolasīs un izveidos datubāzi pārlūkošanai pēc izpildītāja un albuma.</string>
+    <string name="native_choose_folder">Izvēlēties mūzikas mapi</string>
+    <string name="native_build_database">Izveidot datubāzi</string>
+    <string name="native_no_database">Datubāze vēl nav izveidota. Izveidojiet to, lai pārlūkotu pēc izpildītāja, albuma un žanra.</string>
+    <string name="native_building">Veido datubāzi…</string>
+    <string name="native_recently_played_needs_stats">Ieslēdziet Iestatījumi › Bibliotēka un faili › Gather Runtime Data, lai redzētu, ko esat klausījies.</string>
+    <string name="native_shortcut_folder">Mape</string>
+    <string name="native_shortcut_file">Fails</string>
+    <string name="native_shortcut_setting">Iestatījums</string>
+    <string name="native_shortcut_sleep">Miega taimeris</string>
+    <string name="native_nothing_pinned">Piespraudiet mapes, albumus un iestatījumus, lai tos atrastu šeit.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albumi</string>
+    <string name="native_artists">Izpildītāji</string>
+    <string name="native_songs">Dziesmas</string>
+    <string name="native_genres">Žanri</string>
+    <string name="native_composers">Komponisti</string>
+    <string name="native_years">Gadi</string>
+    <string name="native_playlists">Atskaņošanas saraksti</string>
+    <string name="native_top_rated">Augstāk vērtētie</string>
+    <string name="native_most_played">Visvairāk atskaņotie</string>
+    <string name="native_unknown_album">Nezināms albums</string>
+    <string name="native_unknown_artist">Nezināms izpildītājs</string>
+    <string name="native_unknown_year">Nezināms gads</string>
+    <string name="native_album_count">Albumi: %1$d</string>
+    <string name="native_song_count">Dziesmas: %1$d</string>
+    <string name="native_album_meta">%1$s · ieraksti: %2$d · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d h %2$d min</string>
+    <string name="native_open_playlists">Atvērt atskaņošanas sarakstu katalogu</string>
+    <string name="native_nothing_here">Šeit vēl nekā nav.</string>
+    <string name="native_plays">Atskaņots: %1$d</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Atskaņot mapi</string>
+    <string name="native_shuffle_folder">Jaukt</string>
+    <string name="native_pin">Piespraust</string>
+    <string name="native_pinned_done">Piesprausts sākumam</string>
+    <string name="native_change_folder">Mainīt mūzikas mapi</string>
+    <string name="native_empty_folder">Šajā mapē nav mūzikas.</string>
+    <string name="native_items">Vienumi: %1$d</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Meklēt mūzikā</string>
+    <string name="native_top_result">Labākais rezultāts</string>
+    <string name="native_folders">Mapes</string>
+    <string name="native_no_results">Nekas nav atrasts.</string>
+    <string name="native_search_hint">Meklējiet izpildītājus, albumus, dziesmas un mapes.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Skan no</string>
+    <string name="native_queue">Rinda</string>
+    <string name="native_sound">Skaņa</string>
+    <string name="native_sleep">Miegs</string>
+    <string name="native_lyrics">Teksts</string>
+    <string name="native_bookmark">Grāmatzīme</string>
+    <string name="native_bookmarked">Grāmatzīme saglabāta</string>
+    <string name="native_no_lyrics">Šim ierakstam nav teksta</string>
+    <string name="native_rate">Vērtēt ar %1$d zvaigznēm</string>
+    <string name="native_rating">Vērtējums</string>
+    <string name="native_not_in_database">Vērtēšanai ierakstam jābūt datubāzē.</string>
+    <string name="native_track_of">Ieraksts %1$d no %2$d</string>
+    <string name="native_nothing_playing">Nekas neskan</string>
+    <string name="native_repeat_off">Atkārtošana izslēgta</string>
+    <string name="native_repeat_all">Atkārtot visu</string>
+    <string name="native_repeat_one">Atkārtot vienu</string>
+    <string name="native_repeat_shuffle">Atkārtot un atkal jaukt</string>
+    <string name="native_repeat_ab">A-B atkārtošana</string>
+    <string name="native_shuffle_on">Jaukšana ieslēgta</string>
+    <string name="native_shuffle_off">Jaukšana izslēgta</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">Ieraksti: %1$d · atlicis %2$s</string>
+    <string name="native_save_queue">Saglabāt kā atskaņošanas sarakstu</string>
+    <string name="native_clear_queue">Notīrīt rindu</string>
+    <string name="native_up_next">Nākamie</string>
+    <string name="native_remove">Noņemt</string>
+    <string name="native_drag">Velciet, lai mainītu secību</string>
+    <string name="native_undo">Atsaukt</string>
+    <string name="native_removed">Noņemts: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Atskaņot nākamo</string>
+    <string name="native_add_to_queue">Pievienot rindai</string>
+    <string name="native_add_to_playlist">Pievienot atskaņošanas sarakstam…</string>
+    <string name="native_go_to_album">Doties uz albumu</string>
+    <string name="native_go_to_artist">Doties uz izpildītāju</string>
+    <string name="native_show_in_folder">Rādīt mapē</string>
+    <string name="native_track_info">Informācija par ierakstu</string>
+    <string name="native_delete_file">Dzēst failu</string>
+    <string name="native_delete_confirm">Vai dzēst „%1$s“ no mūzikas mapes? To nevarēs atsaukt.</string>
+    <string name="native_deleted">Izdzēsts</string>
+    <string name="native_cant_delete">Failu neizdevās izdzēst</string>
+    <string name="native_added">Pievienots</string>
+    <string name="native_pitch">Tonis un ātrums</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Miega taimeris</string>
+    <string name="native_sleep_off">Izslēgts</string>
+    <string name="native_sleep_minutes">Minūtes: %1$d</string>
+    <string name="native_sleep_left">Apstāsies pēc %1$s</string>
+    <string name="native_sleep_end_of_track">Šī ieraksta beigās</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Jauns izskats</string>
+    <string name="native_offer">Folkbox ir jauns izskats: vienkārša Android saskarne ar cilnēm, albumu režģi un vienkāršākiem iestatījumiem. Izmēģināt? Iestatījumos jebkurā laikā varēsit atgriezties.</string>
+    <string name="native_offer_yes">Izmēģināt jauno izskatu</string>
+    <string name="native_offer_no">Paturēt Classic</string>
+</resources>

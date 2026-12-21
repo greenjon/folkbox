@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Налаштування</string>
+    <string name="native_search_settings">Пошук налаштувань</string>
+    <string name="native_search_settings_for">Пошук налаштувань за запитом «%1$s»</string>
+    <string name="native_no_setting_matches">Немає відповідних налаштувань. Спробуйте стару назву з Rockbox.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Звук</string>
+    <string name="native_group_sound_about">Гучність, еквалайзер, ефекти</string>
+    <string name="native_group_playback">Відтворення</string>
+    <string name="native_group_playback_about">Перемішування, перехресне згасання, ReplayGain, оцінки</string>
+    <string name="native_group_queue">Черга й плейлисти</string>
+    <string name="native_group_queue_about">Додавання треків, вигляд плейлиста</string>
+    <string name="native_group_library">Бібліотека й файли</string>
+    <string name="native_group_library_about">База даних, теки, сортування</string>
+    <string name="native_group_look">Вигляд</string>
+    <string name="native_group_look_about">Інтерфейс, кольори, жести</string>
+    <string name="native_group_sleep">Сон і продовження</string>
+    <string name="native_group_sleep_about">Таймер сну, закладки, продовження</string>
+    <string name="native_group_voice">Мова й голос</string>
+    <string name="native_group_voice_about">Мова, озвучені меню</string>
+    <string name="native_group_system">Резервна копія й система</string>
+    <string name="native_group_system_about">Файли налаштувань, плагіни, скидання</string>
+    <string name="native_group_classic">Інтерфейс Classic</string>
+    <string name="native_group_classic_about">Теми Rockbox, коліщатко, списки</string>
+
+    <string name="native_section_basics">Основне</string>
+    <string name="native_section_more_sound">Більше ефектів</string>
+    <string name="native_section_order">Порядок</string>
+    <string name="native_section_between_tracks">Між треками</string>
+    <string name="native_section_skipping">Пропуск і перемотування</string>
+    <string name="native_section_folders">Теки</string>
+    <string name="native_section_ratings">Оцінки</string>
+    <string name="native_section_headset">Гарнітура</string>
+    <string name="native_section_advanced">Додатково</string>
+    <string name="native_section_interface">Інтерфейс</string>
+    <string name="native_section_colours">Кольори</string>
+    <string name="native_section_now_playing">Зараз грає</string>
+    <string name="native_section_feel">Відчуття</string>
+    <string name="native_section_power">Живлення</string>
+    <string name="native_section_language">Мова</string>
+    <string name="native_section_more">Ще</string>
+    <string name="native_section_classic_theme">Тема</string>
+    <string name="native_section_lists">Списки</string>
+    <string name="native_section_panels">Панелі</string>
+    <string name="native_classic_only">Це використовується лише в інтерфейсі Classic.</string>
+    <string name="native_interface_about">Classic повертає вигляд Rockbox.</string>
+    <string name="native_reset_setting">Скинути до типового</string>
+    <string name="native_pin_setting">Закріпити на головній</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Скасувати</string>
+    <string name="native_done">Готово</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Головна</string>
+    <string name="native_tab_library">Бібліотека</string>
+    <string name="native_tab_files">Файли</string>
+    <string name="native_tab_search">Пошук</string>
+    <string name="native_back">Назад</string>
+    <string name="native_more_options">Інші опції</string>
+    <string name="native_open_now_playing">Відкрити «Зараз грає»</string>
+    <string name="native_play">Відтворити</string>
+    <string name="native_pause">Пауза</string>
+    <string name="native_next">Наступний трек</string>
+    <string name="native_previous">Попередній трек</string>
+    <string name="native_shuffle">Перемішати</string>
+    <string name="native_close">Закрити</string>
+
+    <!-- Home -->
+    <string name="native_continue">Продовжити слухати</string>
+    <string name="native_recently_played">Нещодавно відтворені</string>
+    <string name="native_recently_added">Нещодавно додані</string>
+    <string name="native_pinned">Закріплені</string>
+    <string name="native_edit">Змінити</string>
+    <string name="native_all">Усі</string>
+    <string name="native_resume">Продовжити</string>
+    <string name="native_home_card">Це новий вигляд Folkbox. Інтерфейс Classic у стилі Rockbox розташований у Налаштування › Вигляд › Інтерфейс.</string>
+    <string name="native_got_it">Зрозуміло</string>
+    <string name="native_plugins_row">Плагіни</string>
+    <string name="native_plugins_about">Будильник, тексти пісень, випадкова тека, скробблер</string>
+    <string name="native_welcome">Ласкаво просимо до Folkbox</string>
+    <string name="native_welcome_body">Виберіть теку з вашою музикою. Folkbox прочитає її та створить базу даних для перегляду за виконавцями й альбомами.</string>
+    <string name="native_choose_folder">Вибрати теку з музикою</string>
+    <string name="native_build_database">Створити базу даних</string>
+    <string name="native_no_database">Базу даних ще не створено. Створіть її, щоб переглядати за виконавцем, альбомом і жанром.</string>
+    <string name="native_building">Створення бази даних…</string>
+    <string name="native_recently_played_needs_stats">Увімкніть Налаштування › Бібліотека й файли › Збирати дані про використання, щоб бачити, що ви слухали.</string>
+    <string name="native_shortcut_folder">Тека</string>
+    <string name="native_shortcut_file">Файл</string>
+    <string name="native_shortcut_setting">Налаштування</string>
+    <string name="native_shortcut_sleep">Таймер сну</string>
+    <string name="native_nothing_pinned">Закріплюйте теки, альбоми й налаштування, щоб знаходити їх тут.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Альбоми</string>
+    <string name="native_artists">Виконавці</string>
+    <string name="native_songs">Пісні</string>
+    <string name="native_genres">Жанри</string>
+    <string name="native_composers">Композитори</string>
+    <string name="native_years">Роки</string>
+    <string name="native_playlists">Плейлисти</string>
+    <string name="native_top_rated">Найвище оцінені</string>
+    <string name="native_most_played">Найчастіше відтворювані</string>
+    <string name="native_unknown_album">Невідомий альбом</string>
+    <string name="native_unknown_artist">Невідомий виконавець</string>
+    <string name="native_unknown_year">Невідомий рік</string>
+    <string name="native_album_count">Альбомів: %1$d</string>
+    <string name="native_song_count">Пісень: %1$d</string>
+    <string name="native_album_meta">%1$s · треків: %2$d · %3$s</string>
+    <string name="native_minutes">%1$d хв</string>
+    <string name="native_hours_minutes">%1$d год %2$d хв</string>
+    <string name="native_open_playlists">Відкрити каталог плейлистів</string>
+    <string name="native_nothing_here">Тут поки нічого немає.</string>
+    <string name="native_plays">Відтворень: %1$d</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Відтворити теку</string>
+    <string name="native_shuffle_folder">Перемішати</string>
+    <string name="native_pin">Закріпити</string>
+    <string name="native_pinned_done">Закріплено на головній</string>
+    <string name="native_change_folder">Змінити теку з музикою</string>
+    <string name="native_empty_folder">У цій теці немає музики.</string>
+    <string name="native_items">Елементів: %1$d</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Пошук у вашій музиці</string>
+    <string name="native_top_result">Найкращий результат</string>
+    <string name="native_folders">Теки</string>
+    <string name="native_no_results">Нічого не знайдено.</string>
+    <string name="native_search_hint">Шукайте виконавців, альбоми, пісні й теки.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Грає з</string>
+    <string name="native_queue">Черга</string>
+    <string name="native_sound">Звук</string>
+    <string name="native_sleep">Сон</string>
+    <string name="native_lyrics">Текст</string>
+    <string name="native_bookmark">Закладка</string>
+    <string name="native_bookmarked">Закладку збережено</string>
+    <string name="native_no_lyrics">Для цього треку немає тексту</string>
+    <string name="native_rate">Оцінити на %1$d зірок</string>
+    <string name="native_rating">Оцінка</string>
+    <string name="native_not_in_database">Для оцінювання трек має бути в базі даних.</string>
+    <string name="native_track_of">Трек %1$d з %2$d</string>
+    <string name="native_nothing_playing">Нічого не відтворюється</string>
+    <string name="native_repeat_off">Повтор вимкнено</string>
+    <string name="native_repeat_all">Повторити все</string>
+    <string name="native_repeat_one">Повторити один</string>
+    <string name="native_repeat_shuffle">Повторити й знову перемішати</string>
+    <string name="native_repeat_ab">Повтор A-B</string>
+    <string name="native_shuffle_on">Перемішування ввімкнено</string>
+    <string name="native_shuffle_off">Перемішування вимкнено</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">Треків: %1$d · залишилось %2$s</string>
+    <string name="native_save_queue">Зберегти як плейлист</string>
+    <string name="native_clear_queue">Очистити чергу</string>
+    <string name="native_up_next">Далі</string>
+    <string name="native_remove">Видалити</string>
+    <string name="native_drag">Перетягніть, щоб змінити порядок</string>
+    <string name="native_undo">Скасувати</string>
+    <string name="native_removed">Видалено: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Відтворити наступним</string>
+    <string name="native_add_to_queue">Додати до черги</string>
+    <string name="native_add_to_playlist">Додати до плейлиста…</string>
+    <string name="native_go_to_album">Перейти до альбому</string>
+    <string name="native_go_to_artist">Перейти до виконавця</string>
+    <string name="native_show_in_folder">Показати в теці</string>
+    <string name="native_track_info">Інформація про трек</string>
+    <string name="native_delete_file">Видалити файл</string>
+    <string name="native_delete_confirm">Видалити «%1$s» з теки з музикою? Цю дію неможливо скасувати.</string>
+    <string name="native_deleted">Видалено</string>
+    <string name="native_cant_delete">Не вдалося видалити файл</string>
+    <string name="native_added">Додано</string>
+    <string name="native_pitch">Висота тону й швидкість</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Таймер сну</string>
+    <string name="native_sleep_off">Вимкнено</string>
+    <string name="native_sleep_minutes">%1$d хвилин</string>
+    <string name="native_sleep_left">Зупиниться через %1$s</string>
+    <string name="native_sleep_end_of_track">Кінець цього треку</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Новий вигляд</string>
+    <string name="native_offer">Folkbox має новий вигляд: простий інтерфейс Android із вкладками, сіткою альбомів і простішими налаштуваннями. Спробувати? Ви можете повернутися будь-коли в Налаштуваннях.</string>
+    <string name="native_offer_yes">Спробувати новий вигляд</string>
+    <string name="native_offer_no">Залишити Classic</string>
+</resources>

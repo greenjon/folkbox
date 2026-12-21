@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Ρυθμίσεις</string>
+    <string name="native_search_settings">Αναζήτηση ρυθμίσεων</string>
+    <string name="native_search_settings_for">Αναζήτηση ρυθμίσεων για «%1$s»</string>
+    <string name="native_no_setting_matches">Καμία ρύθμιση δεν ταιριάζει. Δοκιμάστε το παλιό όνομα του Rockbox.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Ήχος</string>
+    <string name="native_group_sound_about">Ένταση, ισοσταθμιστής, εφέ</string>
+    <string name="native_group_playback">Αναπαραγωγή</string>
+    <string name="native_group_playback_about">Τυχαία σειρά, διασταύρωση, ReplayGain, βαθμολογίες</string>
+    <string name="native_group_queue">Ουρά και λίστες αναπαραγωγής</string>
+    <string name="native_group_queue_about">Προσθήκη κομματιών, προβολή λίστας</string>
+    <string name="native_group_library">Βιβλιοθήκη και αρχεία</string>
+    <string name="native_group_library_about">Βάση δεδομένων, φάκελοι, ταξινόμηση</string>
+    <string name="native_group_look">Εμφάνιση</string>
+    <string name="native_group_look_about">Διεπαφή, χρώματα, χειρονομίες</string>
+    <string name="native_group_sleep">Ύπνος και συνέχιση</string>
+    <string name="native_group_sleep_about">Χρονοδιακόπτης ύπνου, σελιδοδείκτες, συνέχιση</string>
+    <string name="native_group_voice">Γλώσσα και φωνή</string>
+    <string name="native_group_voice_about">Γλώσσα, εκφωνούμενα μενού</string>
+    <string name="native_group_system">Αντίγραφο ασφαλείας και σύστημα</string>
+    <string name="native_group_system_about">Αρχεία ρυθμίσεων, πρόσθετα, επαναφορά</string>
+    <string name="native_group_classic">Διεπαφή Classic</string>
+    <string name="native_group_classic_about">Θέματα Rockbox, τροχός κλικ, λίστες</string>
+
+    <string name="native_section_basics">Βασικά</string>
+    <string name="native_section_more_sound">Περισσότερα εφέ</string>
+    <string name="native_section_order">Σειρά</string>
+    <string name="native_section_between_tracks">Μεταξύ κομματιών</string>
+    <string name="native_section_skipping">Παράλειψη και αναζήτηση</string>
+    <string name="native_section_folders">Φάκελοι</string>
+    <string name="native_section_ratings">Βαθμολογίες</string>
+    <string name="native_section_headset">Ακουστικά</string>
+    <string name="native_section_advanced">Για προχωρημένους</string>
+    <string name="native_section_interface">Διεπαφή</string>
+    <string name="native_section_colours">Χρώματα</string>
+    <string name="native_section_now_playing">Αναπαράγεται τώρα</string>
+    <string name="native_section_feel">Χειρισμός</string>
+    <string name="native_section_power">Ενέργεια</string>
+    <string name="native_section_language">Γλώσσα</string>
+    <string name="native_section_more">Περισσότερα</string>
+    <string name="native_section_classic_theme">Θέμα</string>
+    <string name="native_section_lists">Λίστες</string>
+    <string name="native_section_panels">Πάνελ</string>
+    <string name="native_classic_only">Αυτά χρησιμοποιούνται μόνο από τη διεπαφή Classic.</string>
+    <string name="native_interface_about">Το Classic επαναφέρει την εμφάνιση του Rockbox.</string>
+    <string name="native_reset_setting">Επαναφορά στην προεπιλογή</string>
+    <string name="native_pin_setting">Καρφίτσωμα στην Αρχική</string>
+    <string name="native_ok">ΟΚ</string>
+    <string name="native_cancel">Ακύρωση</string>
+    <string name="native_done">Τέλος</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Αρχική</string>
+    <string name="native_tab_library">Βιβλιοθήκη</string>
+    <string name="native_tab_files">Αρχεία</string>
+    <string name="native_tab_search">Αναζήτηση</string>
+    <string name="native_back">Πίσω</string>
+    <string name="native_more_options">Περισσότερες επιλογές</string>
+    <string name="native_open_now_playing">Άνοιγμα αναπαραγωγής</string>
+    <string name="native_play">Αναπαραγωγή</string>
+    <string name="native_pause">Παύση</string>
+    <string name="native_next">Επόμενο κομμάτι</string>
+    <string name="native_previous">Προηγούμενο κομμάτι</string>
+    <string name="native_shuffle">Τυχαία σειρά</string>
+    <string name="native_close">Κλείσιμο</string>
+
+    <!-- Home -->
+    <string name="native_continue">Συνέχεια ακρόασης</string>
+    <string name="native_recently_played">Πρόσφατη αναπαραγωγή</string>
+    <string name="native_recently_added">Πρόσφατες προσθήκες</string>
+    <string name="native_pinned">Καρφιτσωμένα</string>
+    <string name="native_edit">Επεξεργασία</string>
+    <string name="native_all">Όλα</string>
+    <string name="native_resume">Συνέχιση</string>
+    <string name="native_home_card">Αυτή είναι η νέα εμφάνιση του Folkbox. Η διεπαφή Classic σε στυλ Rockbox βρίσκεται στις Ρυθμίσεις › Εμφάνιση › Διεπαφή.</string>
+    <string name="native_got_it">Κατάλαβα</string>
+    <string name="native_plugins_row">Πρόσθετα</string>
+    <string name="native_plugins_about">Ξυπνητήρι, στίχοι, τυχαίος φάκελος, scrobbler</string>
+    <string name="native_welcome">Καλώς ήρθατε στο Folkbox</string>
+    <string name="native_welcome_body">Επιλέξτε τον φάκελο που περιέχει τη μουσική σας. Το Folkbox τον διαβάζει και δημιουργεί μια βάση δεδομένων για περιήγηση ανά καλλιτέχνη και άλμπουμ.</string>
+    <string name="native_choose_folder">Επιλογή φακέλου μουσικής</string>
+    <string name="native_build_database">Δημιουργία της βάσης δεδομένων</string>
+    <string name="native_no_database">Η βάση δεδομένων δεν έχει δημιουργηθεί ακόμη. Δημιουργήστε την για περιήγηση ανά καλλιτέχνη, άλμπουμ και είδος.</string>
+    <string name="native_building">Δημιουργία της βάσης δεδομένων…</string>
+    <string name="native_recently_played_needs_stats">Ενεργοποιήστε τις Ρυθμίσεις › Βιβλιοθήκη και αρχεία › Συλλογή δεδομένων χρήσης για να βλέπετε τι έχετε ακούσει.</string>
+    <string name="native_shortcut_folder">Φάκελος</string>
+    <string name="native_shortcut_file">Αρχείο</string>
+    <string name="native_shortcut_setting">Ρύθμιση</string>
+    <string name="native_shortcut_sleep">Χρονοδιακόπτης ύπνου</string>
+    <string name="native_nothing_pinned">Καρφιτσώστε φακέλους, άλμπουμ και ρυθμίσεις για να τα βρίσκετε εδώ.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Άλμπουμ</string>
+    <string name="native_artists">Καλλιτέχνες</string>
+    <string name="native_songs">Τραγούδια</string>
+    <string name="native_genres">Είδη</string>
+    <string name="native_composers">Συνθέτες</string>
+    <string name="native_years">Έτη</string>
+    <string name="native_playlists">Λίστες αναπαραγωγής</string>
+    <string name="native_top_rated">Με την υψηλότερη βαθμολογία</string>
+    <string name="native_most_played">Πιο πολλές αναπαραγωγές</string>
+    <string name="native_unknown_album">Άγνωστο άλμπουμ</string>
+    <string name="native_unknown_artist">Άγνωστος καλλιτέχνης</string>
+    <string name="native_unknown_year">Άγνωστο έτος</string>
+    <string name="native_album_count">%1$d άλμπουμ</string>
+    <string name="native_song_count">%1$d τραγούδια</string>
+    <string name="native_album_meta">%1$s · %2$d κομμάτια · %3$s</string>
+    <string name="native_minutes">%1$d λεπτά</string>
+    <string name="native_hours_minutes">%1$d ώ. %2$d λ.</string>
+    <string name="native_open_playlists">Άνοιγμα του καταλόγου λιστών αναπαραγωγής</string>
+    <string name="native_nothing_here">Δεν υπάρχει τίποτα ακόμη.</string>
+    <string name="native_plays">%1$d αναπαραγωγές</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Αναπαραγωγή φακέλου</string>
+    <string name="native_shuffle_folder">Τυχαία σειρά</string>
+    <string name="native_pin">Καρφίτσωμα</string>
+    <string name="native_pinned_done">Καρφιτσώθηκε στην Αρχική</string>
+    <string name="native_change_folder">Αλλαγή φακέλου μουσικής</string>
+    <string name="native_empty_folder">Αυτός ο φάκελος δεν έχει μουσική.</string>
+    <string name="native_items">%1$d στοιχεία</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Αναζήτηση στη μουσική σας</string>
+    <string name="native_top_result">Κορυφαίο αποτέλεσμα</string>
+    <string name="native_folders">Φάκελοι</string>
+    <string name="native_no_results">Δεν βρέθηκε τίποτα.</string>
+    <string name="native_search_hint">Αναζητήστε καλλιτέχνες, άλμπουμ, τραγούδια και φακέλους.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Αναπαραγωγή από</string>
+    <string name="native_queue">Ουρά</string>
+    <string name="native_sound">Ήχος</string>
+    <string name="native_sleep">Ύπνος</string>
+    <string name="native_lyrics">Στίχοι</string>
+    <string name="native_bookmark">Σελιδοδείκτης</string>
+    <string name="native_bookmarked">Ο σελιδοδείκτης αποθηκεύτηκε</string>
+    <string name="native_no_lyrics">Δεν υπάρχουν στίχοι για αυτό το κομμάτι</string>
+    <string name="native_rate">Βαθμολογία %1$d αστέρια</string>
+    <string name="native_rating">Βαθμολογία</string>
+    <string name="native_not_in_database">Για βαθμολόγηση, το κομμάτι πρέπει να είναι στη βάση δεδομένων.</string>
+    <string name="native_track_of">Κομμάτι %1$d από %2$d</string>
+    <string name="native_nothing_playing">Δεν αναπαράγεται τίποτα</string>
+    <string name="native_repeat_off">Επανάληψη ανενεργή</string>
+    <string name="native_repeat_all">Επανάληψη όλων</string>
+    <string name="native_repeat_one">Επανάληψη ενός</string>
+    <string name="native_repeat_shuffle">Επανάληψη και νέα ανάμειξη</string>
+    <string name="native_repeat_ab">Επανάληψη A-B</string>
+    <string name="native_shuffle_on">Τυχαία σειρά ενεργή</string>
+    <string name="native_shuffle_off">Τυχαία σειρά ανενεργή</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d κομμάτια · απομένουν %2$s</string>
+    <string name="native_save_queue">Αποθήκευση ως λίστα αναπαραγωγής</string>
+    <string name="native_clear_queue">Εκκαθάριση ουράς</string>
+    <string name="native_up_next">Επόμενα</string>
+    <string name="native_remove">Αφαίρεση</string>
+    <string name="native_drag">Σύρετε για αναδιάταξη</string>
+    <string name="native_undo">Αναίρεση</string>
+    <string name="native_removed">Αφαιρέθηκε: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Αναπαραγωγή ως επόμενο</string>
+    <string name="native_add_to_queue">Προσθήκη στην ουρά</string>
+    <string name="native_add_to_playlist">Προσθήκη σε λίστα αναπαραγωγής…</string>
+    <string name="native_go_to_album">Μετάβαση στο άλμπουμ</string>
+    <string name="native_go_to_artist">Μετάβαση στον καλλιτέχνη</string>
+    <string name="native_show_in_folder">Εμφάνιση στον φάκελο</string>
+    <string name="native_track_info">Πληροφορίες κομματιού</string>
+    <string name="native_delete_file">Διαγραφή αρχείου</string>
+    <string name="native_delete_confirm">Διαγραφή του «%1$s» από τον φάκελο μουσικής; Αυτή η ενέργεια δεν αναιρείται.</string>
+    <string name="native_deleted">Διαγράφηκε</string>
+    <string name="native_cant_delete">Δεν ήταν δυνατή η διαγραφή του αρχείου</string>
+    <string name="native_added">Προστέθηκε</string>
+    <string name="native_pitch">Τονικό ύψος και ταχύτητα</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Χρονοδιακόπτης ύπνου</string>
+    <string name="native_sleep_off">Ανενεργός</string>
+    <string name="native_sleep_minutes">%1$d λεπτά</string>
+    <string name="native_sleep_left">Σταματά σε %1$s</string>
+    <string name="native_sleep_end_of_track">Στο τέλος αυτού του κομματιού</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Μια νέα εμφάνιση</string>
+    <string name="native_offer">Το Folkbox έχει νέα εμφάνιση: μια απλή διεπαφή Android με καρτέλες, πλέγμα άλμπουμ και απλούστερες ρυθμίσεις. Θέλετε να τη δοκιμάσετε; Μπορείτε να επιστρέψετε οποιαδήποτε στιγμή από τις Ρυθμίσεις.</string>
+    <string name="native_offer_yes">Δοκιμή της νέας εμφάνισης</string>
+    <string name="native_offer_no">Παραμονή στο Classic</string>
+</resources>

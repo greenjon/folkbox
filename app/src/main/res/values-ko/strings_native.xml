@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">설정</string>
+    <string name="native_search_settings">설정 검색</string>
+    <string name="native_search_settings_for">“%1$s” 설정 검색</string>
+    <string name="native_no_setting_matches">일치하는 설정이 없습니다. Rockbox의 예전 이름으로 검색해 보세요.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">소리</string>
+    <string name="native_group_sound_about">볼륨, 이퀄라이저, 효과</string>
+    <string name="native_group_playback">재생</string>
+    <string name="native_group_playback_about">셔플, 크로스페이드, ReplayGain, 평점</string>
+    <string name="native_group_queue">대기열 및 재생목록</string>
+    <string name="native_group_queue_about">트랙 추가, 재생목록 보기</string>
+    <string name="native_group_library">라이브러리 및 파일</string>
+    <string name="native_group_library_about">데이터베이스, 폴더, 정렬</string>
+    <string name="native_group_look">모양</string>
+    <string name="native_group_look_about">인터페이스, 색상, 제스처</string>
+    <string name="native_group_sleep">절전 및 이어서 재생</string>
+    <string name="native_group_sleep_about">취침 타이머, 북마크, 이어서 재생</string>
+    <string name="native_group_voice">언어 및 음성</string>
+    <string name="native_group_voice_about">언어, 음성 메뉴</string>
+    <string name="native_group_system">백업 및 시스템</string>
+    <string name="native_group_system_about">설정 파일, 플러그인, 초기화</string>
+    <string name="native_group_classic">Classic 인터페이스</string>
+    <string name="native_group_classic_about">Rockbox 테마, 클릭 휠, 목록</string>
+
+    <string name="native_section_basics">기본</string>
+    <string name="native_section_more_sound">추가 효과</string>
+    <string name="native_section_order">순서</string>
+    <string name="native_section_between_tracks">트랙 사이</string>
+    <string name="native_section_skipping">건너뛰기 및 탐색</string>
+    <string name="native_section_folders">폴더</string>
+    <string name="native_section_ratings">평점</string>
+    <string name="native_section_headset">헤드셋</string>
+    <string name="native_section_advanced">고급</string>
+    <string name="native_section_interface">인터페이스</string>
+    <string name="native_section_colours">색상</string>
+    <string name="native_section_now_playing">지금 재생 중</string>
+    <string name="native_section_feel">조작감</string>
+    <string name="native_section_power">전원</string>
+    <string name="native_section_language">언어</string>
+    <string name="native_section_more">더보기</string>
+    <string name="native_section_classic_theme">테마</string>
+    <string name="native_section_lists">목록</string>
+    <string name="native_section_panels">패널</string>
+    <string name="native_classic_only">이 항목은 Classic 인터페이스에서만 사용됩니다.</string>
+    <string name="native_interface_about">Classic은 Rockbox의 모양을 되살립니다.</string>
+    <string name="native_reset_setting">기본값으로 재설정</string>
+    <string name="native_pin_setting">홈에 고정</string>
+    <string name="native_ok">확인</string>
+    <string name="native_cancel">취소</string>
+    <string name="native_done">완료</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">홈</string>
+    <string name="native_tab_library">라이브러리</string>
+    <string name="native_tab_files">파일</string>
+    <string name="native_tab_search">검색</string>
+    <string name="native_back">뒤로</string>
+    <string name="native_more_options">옵션 더보기</string>
+    <string name="native_open_now_playing">지금 재생 중 열기</string>
+    <string name="native_play">재생</string>
+    <string name="native_pause">일시중지</string>
+    <string name="native_next">다음 트랙</string>
+    <string name="native_previous">이전 트랙</string>
+    <string name="native_shuffle">셔플</string>
+    <string name="native_close">닫기</string>
+
+    <!-- Home -->
+    <string name="native_continue">이어서 듣기</string>
+    <string name="native_recently_played">최근 재생</string>
+    <string name="native_recently_added">최근 추가</string>
+    <string name="native_pinned">고정됨</string>
+    <string name="native_edit">편집</string>
+    <string name="native_all">전체</string>
+    <string name="native_resume">이어서 재생</string>
+    <string name="native_home_card">Folkbox의 새로운 모양입니다. Rockbox 스타일의 Classic 인터페이스는 설정 › 모양 › 인터페이스에 있습니다.</string>
+    <string name="native_got_it">확인했습니다</string>
+    <string name="native_plugins_row">플러그인</string>
+    <string name="native_plugins_about">알람 시계, 가사, 랜덤 폴더, 스크로블러</string>
+    <string name="native_welcome">Folkbox에 오신 것을 환영합니다</string>
+    <string name="native_welcome_body">음악이 들어 있는 폴더를 선택하세요. Folkbox가 폴더를 읽어 아티스트와 앨범별로 탐색할 수 있는 데이터베이스를 만듭니다.</string>
+    <string name="native_choose_folder">음악 폴더 선택</string>
+    <string name="native_build_database">데이터베이스 만들기</string>
+    <string name="native_no_database">데이터베이스가 아직 만들어지지 않았습니다. 아티스트, 앨범, 장르별로 탐색하려면 데이터베이스를 만드세요.</string>
+    <string name="native_building">데이터베이스를 만드는 중…</string>
+    <string name="native_recently_played_needs_stats">재생한 곡을 보려면 설정 › 라이브러리 및 파일 › 런타임 데이터 수집을 켜세요.</string>
+    <string name="native_shortcut_folder">폴더</string>
+    <string name="native_shortcut_file">파일</string>
+    <string name="native_shortcut_setting">설정</string>
+    <string name="native_shortcut_sleep">취침 타이머</string>
+    <string name="native_nothing_pinned">폴더, 앨범, 설정을 고정하면 여기에서 바로 찾을 수 있습니다.</string>
+
+    <!-- Library -->
+    <string name="native_albums">앨범</string>
+    <string name="native_artists">아티스트</string>
+    <string name="native_songs">노래</string>
+    <string name="native_genres">장르</string>
+    <string name="native_composers">작곡가</string>
+    <string name="native_years">연도</string>
+    <string name="native_playlists">재생목록</string>
+    <string name="native_top_rated">높은 평점</string>
+    <string name="native_most_played">가장 많이 재생</string>
+    <string name="native_unknown_album">알 수 없는 앨범</string>
+    <string name="native_unknown_artist">알 수 없는 아티스트</string>
+    <string name="native_unknown_year">알 수 없는 연도</string>
+    <string name="native_album_count">앨범 %1$d개</string>
+    <string name="native_song_count">노래 %1$d곡</string>
+    <string name="native_album_meta">%1$s · 트랙 %2$d개 · %3$s</string>
+    <string name="native_minutes">%1$d분</string>
+    <string name="native_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="native_open_playlists">재생목록 카탈로그 열기</string>
+    <string name="native_nothing_here">아직 아무것도 없습니다.</string>
+    <string name="native_plays">%1$d회 재생</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">폴더 재생</string>
+    <string name="native_shuffle_folder">셔플</string>
+    <string name="native_pin">고정</string>
+    <string name="native_pinned_done">홈에 고정했습니다</string>
+    <string name="native_change_folder">음악 폴더 변경</string>
+    <string name="native_empty_folder">이 폴더에는 음악이 없습니다.</string>
+    <string name="native_items">항목 %1$d개</string>
+
+    <!-- Search -->
+    <string name="native_search_music">내 음악 검색</string>
+    <string name="native_top_result">상위 결과</string>
+    <string name="native_folders">폴더</string>
+    <string name="native_no_results">검색 결과가 없습니다.</string>
+    <string name="native_search_hint">아티스트, 앨범, 노래, 폴더를 검색하세요.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">재생 위치</string>
+    <string name="native_queue">대기열</string>
+    <string name="native_sound">소리</string>
+    <string name="native_sleep">취침</string>
+    <string name="native_lyrics">가사</string>
+    <string name="native_bookmark">북마크</string>
+    <string name="native_bookmarked">북마크를 저장했습니다</string>
+    <string name="native_no_lyrics">이 트랙에는 가사가 없습니다</string>
+    <string name="native_rate">별 %1$d개로 평가</string>
+    <string name="native_rating">평점</string>
+    <string name="native_not_in_database">평점을 매기려면 트랙이 데이터베이스에 있어야 합니다.</string>
+    <string name="native_track_of">트랙 %1$d / %2$d</string>
+    <string name="native_nothing_playing">재생 중인 항목이 없습니다</string>
+    <string name="native_repeat_off">반복 끔</string>
+    <string name="native_repeat_all">전체 반복</string>
+    <string name="native_repeat_one">한 곡 반복</string>
+    <string name="native_repeat_shuffle">반복 후 다시 셔플</string>
+    <string name="native_repeat_ab">A-B 반복</string>
+    <string name="native_shuffle_on">셔플 켬</string>
+    <string name="native_shuffle_off">셔플 끔</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">트랙 %1$d개 · %2$s 남음</string>
+    <string name="native_save_queue">재생목록으로 저장</string>
+    <string name="native_clear_queue">대기열 비우기</string>
+    <string name="native_up_next">다음 재생</string>
+    <string name="native_remove">삭제</string>
+    <string name="native_drag">끌어서 순서 변경</string>
+    <string name="native_undo">실행 취소</string>
+    <string name="native_removed">%1$s을(를) 삭제했습니다</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">다음에 재생</string>
+    <string name="native_add_to_queue">대기열에 추가</string>
+    <string name="native_add_to_playlist">재생목록에 추가…</string>
+    <string name="native_go_to_album">앨범으로 이동</string>
+    <string name="native_go_to_artist">아티스트로 이동</string>
+    <string name="native_show_in_folder">폴더에서 보기</string>
+    <string name="native_track_info">트랙 정보</string>
+    <string name="native_delete_file">파일 삭제</string>
+    <string name="native_delete_confirm">음악 폴더에서 “%1$s”을(를) 삭제할까요? 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="native_deleted">삭제했습니다</string>
+    <string name="native_cant_delete">파일을 삭제할 수 없습니다</string>
+    <string name="native_added">추가했습니다</string>
+    <string name="native_pitch">음높이 및 속도</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">취침 타이머</string>
+    <string name="native_sleep_off">끔</string>
+    <string name="native_sleep_minutes">%1$d분</string>
+    <string name="native_sleep_left">%1$s 후 정지</string>
+    <string name="native_sleep_end_of_track">이 트랙이 끝날 때</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">새로운 모양</string>
+    <string name="native_offer">Folkbox의 모양이 새로워졌습니다. 탭, 앨범 그리드, 더 간단한 설정을 갖춘 기본 Android 인터페이스입니다. 사용해 보시겠어요? 설정에서 언제든 되돌릴 수 있습니다.</string>
+    <string name="native_offer_yes">새로운 모양 사용해 보기</string>
+    <string name="native_offer_no">Classic 유지</string>
+</resources>

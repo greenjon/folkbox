@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">設定</string>
+    <string name="native_search_settings">設定を検索</string>
+    <string name="native_search_settings_for">“%1$s” の設定を検索</string>
+    <string name="native_no_setting_matches">一致する設定がありません。Rockbox での旧名称をお試しください。</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">サウンド</string>
+    <string name="native_group_sound_about">音量、イコライザー、エフェクト</string>
+    <string name="native_group_playback">再生</string>
+    <string name="native_group_playback_about">シャッフル、クロスフェード、ReplayGain、評価</string>
+    <string name="native_group_queue">キューとプレイリスト</string>
+    <string name="native_group_queue_about">トラックの追加、プレイリスト表示</string>
+    <string name="native_group_library">ライブラリとファイル</string>
+    <string name="native_group_library_about">データベース、フォルダ、並べ替え</string>
+    <string name="native_group_look">外観</string>
+    <string name="native_group_look_about">インターフェース、色、ジェスチャー</string>
+    <string name="native_group_sleep">スリープと再開</string>
+    <string name="native_group_sleep_about">スリープタイマー、ブックマーク、再開</string>
+    <string name="native_group_voice">言語と音声</string>
+    <string name="native_group_voice_about">言語、音声メニュー</string>
+    <string name="native_group_system">バックアップとシステム</string>
+    <string name="native_group_system_about">設定ファイル、プラグイン、リセット</string>
+    <string name="native_group_classic">Classic インターフェース</string>
+    <string name="native_group_classic_about">Rockbox テーマ、クリックホイール、リスト</string>
+
+    <string name="native_section_basics">基本</string>
+    <string name="native_section_more_sound">その他のエフェクト</string>
+    <string name="native_section_order">順序</string>
+    <string name="native_section_between_tracks">トラック間</string>
+    <string name="native_section_skipping">スキップとシーク</string>
+    <string name="native_section_folders">フォルダ</string>
+    <string name="native_section_ratings">評価</string>
+    <string name="native_section_headset">ヘッドセット</string>
+    <string name="native_section_advanced">詳細</string>
+    <string name="native_section_interface">インターフェース</string>
+    <string name="native_section_colours">色</string>
+    <string name="native_section_now_playing">再生中</string>
+    <string name="native_section_feel">操作感</string>
+    <string name="native_section_power">電源</string>
+    <string name="native_section_language">言語</string>
+    <string name="native_section_more">その他</string>
+    <string name="native_section_classic_theme">テーマ</string>
+    <string name="native_section_lists">リスト</string>
+    <string name="native_section_panels">パネル</string>
+    <string name="native_classic_only">これらは Classic インターフェースでのみ使われます。</string>
+    <string name="native_interface_about">Classic は Rockbox の外観を再現します。</string>
+    <string name="native_reset_setting">デフォルトに戻す</string>
+    <string name="native_pin_setting">ホームにピン留め</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">キャンセル</string>
+    <string name="native_done">完了</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">ホーム</string>
+    <string name="native_tab_library">ライブラリ</string>
+    <string name="native_tab_files">ファイル</string>
+    <string name="native_tab_search">検索</string>
+    <string name="native_back">戻る</string>
+    <string name="native_more_options">その他のオプション</string>
+    <string name="native_open_now_playing">再生中を開く</string>
+    <string name="native_play">再生</string>
+    <string name="native_pause">一時停止</string>
+    <string name="native_next">次のトラック</string>
+    <string name="native_previous">前のトラック</string>
+    <string name="native_shuffle">シャッフル</string>
+    <string name="native_close">閉じる</string>
+
+    <!-- Home -->
+    <string name="native_continue">続きを聴く</string>
+    <string name="native_recently_played">最近再生</string>
+    <string name="native_recently_added">最近追加</string>
+    <string name="native_pinned">ピン留め</string>
+    <string name="native_edit">編集</string>
+    <string name="native_all">すべて</string>
+    <string name="native_resume">再開</string>
+    <string name="native_home_card">これは Folkbox の新しい外観です。Rockbox 風の Classic インターフェースは、設定 › 外観 › インターフェースにあります。</string>
+    <string name="native_got_it">了解</string>
+    <string name="native_plugins_row">プラグイン</string>
+    <string name="native_plugins_about">アラームクロック、歌詞、ランダムフォルダ、スクロブラー</string>
+    <string name="native_welcome">Folkbox へようこそ</string>
+    <string name="native_welcome_body">音楽が入っているフォルダを選んでください。Folkbox がそれを読み込み、アーティストやアルバムで閲覧するためのデータベースを作成します。</string>
+    <string name="native_choose_folder">音楽フォルダを選択</string>
+    <string name="native_build_database">データベースを作成</string>
+    <string name="native_no_database">データベースはまだ作成されていません。アーティスト、アルバム、ジャンルで閲覧するには作成してください。</string>
+    <string name="native_building">データベースを作成中…</string>
+    <string name="native_recently_played_needs_stats">再生した曲を表示するには、設定 › ライブラリとファイル › 実行時データを収集 をオンにしてください。</string>
+    <string name="native_shortcut_folder">フォルダ</string>
+    <string name="native_shortcut_file">ファイル</string>
+    <string name="native_shortcut_setting">設定</string>
+    <string name="native_shortcut_sleep">スリープタイマー</string>
+    <string name="native_nothing_pinned">フォルダ、アルバム、設定をピン留めすると、ここですぐに見つけられます。</string>
+
+    <!-- Library -->
+    <string name="native_albums">アルバム</string>
+    <string name="native_artists">アーティスト</string>
+    <string name="native_songs">曲</string>
+    <string name="native_genres">ジャンル</string>
+    <string name="native_composers">作曲者</string>
+    <string name="native_years">年</string>
+    <string name="native_playlists">プレイリスト</string>
+    <string name="native_top_rated">高評価</string>
+    <string name="native_most_played">よく聴く曲</string>
+    <string name="native_unknown_album">不明なアルバム</string>
+    <string name="native_unknown_artist">不明なアーティスト</string>
+    <string name="native_unknown_year">不明な年</string>
+    <string name="native_album_count">%1$d 枚のアルバム</string>
+    <string name="native_song_count">%1$d 曲</string>
+    <string name="native_album_meta">%1$s · %2$d トラック · %3$s</string>
+    <string name="native_minutes">%1$d 分</string>
+    <string name="native_hours_minutes">%1$d 時間 %2$d 分</string>
+    <string name="native_open_playlists">プレイリストカタログを開く</string>
+    <string name="native_nothing_here">まだ何もありません。</string>
+    <string name="native_plays">%1$d 回再生</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">フォルダを再生</string>
+    <string name="native_shuffle_folder">シャッフル</string>
+    <string name="native_pin">ピン留め</string>
+    <string name="native_pinned_done">ホームにピン留めしました</string>
+    <string name="native_change_folder">音楽フォルダを変更</string>
+    <string name="native_empty_folder">このフォルダに音楽はありません。</string>
+    <string name="native_items">%1$d 件</string>
+
+    <!-- Search -->
+    <string name="native_search_music">音楽を検索</string>
+    <string name="native_top_result">トップの結果</string>
+    <string name="native_folders">フォルダ</string>
+    <string name="native_no_results">見つかりませんでした。</string>
+    <string name="native_search_hint">アーティスト、アルバム、曲、フォルダを検索します。</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">再生元</string>
+    <string name="native_queue">キュー</string>
+    <string name="native_sound">サウンド</string>
+    <string name="native_sleep">スリープ</string>
+    <string name="native_lyrics">歌詞</string>
+    <string name="native_bookmark">ブックマーク</string>
+    <string name="native_bookmarked">ブックマークを保存しました</string>
+    <string name="native_no_lyrics">このトラックの歌詞はありません</string>
+    <string name="native_rate">星 %1$d 個で評価</string>
+    <string name="native_rating">評価</string>
+    <string name="native_not_in_database">評価するには、トラックがデータベースにある必要があります。</string>
+    <string name="native_track_of">トラック %1$d / %2$d</string>
+    <string name="native_nothing_playing">再生中の曲はありません</string>
+    <string name="native_repeat_off">リピートなし</string>
+    <string name="native_repeat_all">全曲リピート</string>
+    <string name="native_repeat_one">1 曲リピート</string>
+    <string name="native_repeat_shuffle">リピートして再シャッフル</string>
+    <string name="native_repeat_ab">A-B リピート</string>
+    <string name="native_shuffle_on">シャッフル オン</string>
+    <string name="native_shuffle_off">シャッフル オフ</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d トラック · 残り %2$s</string>
+    <string name="native_save_queue">プレイリストとして保存</string>
+    <string name="native_clear_queue">キューをクリア</string>
+    <string name="native_up_next">次に再生</string>
+    <string name="native_remove">削除</string>
+    <string name="native_drag">ドラッグして並べ替え</string>
+    <string name="native_undo">元に戻す</string>
+    <string name="native_removed">%1$s を削除しました</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">次に再生</string>
+    <string name="native_add_to_queue">キューに追加</string>
+    <string name="native_add_to_playlist">プレイリストに追加…</string>
+    <string name="native_go_to_album">アルバムへ移動</string>
+    <string name="native_go_to_artist">アーティストへ移動</string>
+    <string name="native_show_in_folder">フォルダで表示</string>
+    <string name="native_track_info">トラック情報</string>
+    <string name="native_delete_file">ファイルを削除</string>
+    <string name="native_delete_confirm">“%1$s” を音楽フォルダから削除しますか？この操作は元に戻せません。</string>
+    <string name="native_deleted">削除しました</string>
+    <string name="native_cant_delete">ファイルを削除できませんでした</string>
+    <string name="native_added">追加しました</string>
+    <string name="native_pitch">ピッチと速度</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">スリープタイマー</string>
+    <string name="native_sleep_off">オフ</string>
+    <string name="native_sleep_minutes">%1$d 分</string>
+    <string name="native_sleep_left">%1$s 後に停止</string>
+    <string name="native_sleep_end_of_track">このトラックの終わり</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">新しい外観</string>
+    <string name="native_offer">Folkbox の外観が新しくなりました。タブ、アルバムグリッド、よりシンプルな設定を備えた、標準的な Android インターフェースです。試してみますか？設定からいつでも元に戻せます。</string>
+    <string name="native_offer_yes">新しい外観を試す</string>
+    <string name="native_offer_no">Classic のまま使う</string>
+</resources>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Instellingen</string>
+    <string name="native_search_settings">Instellingen zoeken</string>
+    <string name="native_search_settings_for">Instellingen zoeken voor “%1$s”</string>
+    <string name="native_no_setting_matches">Geen instelling gevonden. Probeer de oude Rockbox-naam.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Geluid</string>
+    <string name="native_group_sound_about">Volume, equalizer, effecten</string>
+    <string name="native_group_playback">Afspelen</string>
+    <string name="native_group_playback_about">Willekeurig, crossfade, ReplayGain, beoordelingen</string>
+    <string name="native_group_queue">Wachtrij en afspeellijsten</string>
+    <string name="native_group_queue_about">Nummers toevoegen, afspeellijstweergave</string>
+    <string name="native_group_library">Bibliotheek en bestanden</string>
+    <string name="native_group_library_about">Database, mappen, sorteren</string>
+    <string name="native_group_look">Uiterlijk</string>
+    <string name="native_group_look_about">Interface, kleuren, gebaren</string>
+    <string name="native_group_sleep">Slaap en hervatten</string>
+    <string name="native_group_sleep_about">Slaaptimer, bladwijzers, hervatten</string>
+    <string name="native_group_voice">Taal en stem</string>
+    <string name="native_group_voice_about">Taal, gesproken menu’s</string>
+    <string name="native_group_system">Back-up en systeem</string>
+    <string name="native_group_system_about">Instellingenbestanden, plug-ins, resetten</string>
+    <string name="native_group_classic">Classic-interface</string>
+    <string name="native_group_classic_about">Rockbox-thema’s, klikwiel, lijsten</string>
+
+    <string name="native_section_basics">Basis</string>
+    <string name="native_section_more_sound">Meer effecten</string>
+    <string name="native_section_order">Volgorde</string>
+    <string name="native_section_between_tracks">Tussen nummers</string>
+    <string name="native_section_skipping">Overslaan en zoeken</string>
+    <string name="native_section_folders">Mappen</string>
+    <string name="native_section_ratings">Beoordelingen</string>
+    <string name="native_section_headset">Headset</string>
+    <string name="native_section_advanced">Geavanceerd</string>
+    <string name="native_section_interface">Interface</string>
+    <string name="native_section_colours">Kleuren</string>
+    <string name="native_section_now_playing">Nu aan het spelen</string>
+    <string name="native_section_feel">Gevoel</string>
+    <string name="native_section_power">Energie</string>
+    <string name="native_section_language">Taal</string>
+    <string name="native_section_more">Meer</string>
+    <string name="native_section_classic_theme">Thema</string>
+    <string name="native_section_lists">Lijsten</string>
+    <string name="native_section_panels">Panelen</string>
+    <string name="native_classic_only">Deze worden alleen door de Classic-interface gebruikt.</string>
+    <string name="native_interface_about">Classic brengt het Rockbox-uiterlijk terug.</string>
+    <string name="native_reset_setting">Standaardwaarde herstellen</string>
+    <string name="native_pin_setting">Vastmaken aan Start</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Annuleren</string>
+    <string name="native_done">Klaar</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Start</string>
+    <string name="native_tab_library">Bibliotheek</string>
+    <string name="native_tab_files">Bestanden</string>
+    <string name="native_tab_search">Zoeken</string>
+    <string name="native_back">Terug</string>
+    <string name="native_more_options">Meer opties</string>
+    <string name="native_open_now_playing">Nu aan het spelen openen</string>
+    <string name="native_play">Afspelen</string>
+    <string name="native_pause">Pauzeren</string>
+    <string name="native_next">Volgend nummer</string>
+    <string name="native_previous">Vorig nummer</string>
+    <string name="native_shuffle">Willekeurig</string>
+    <string name="native_close">Sluiten</string>
+
+    <!-- Home -->
+    <string name="native_continue">Verder luisteren</string>
+    <string name="native_recently_played">Onlangs afgespeeld</string>
+    <string name="native_recently_added">Onlangs toegevoegd</string>
+    <string name="native_pinned">Vastgemaakt</string>
+    <string name="native_edit">Bewerken</string>
+    <string name="native_all">Alles</string>
+    <string name="native_resume">Hervatten</string>
+    <string name="native_home_card">Dit is het nieuwe uiterlijk van Folkbox. De Classic-interface in Rockbox-stijl vind je onder Instellingen › Uiterlijk › Interface.</string>
+    <string name="native_got_it">Begrepen</string>
+    <string name="native_plugins_row">Plug-ins</string>
+    <string name="native_plugins_about">Wekker, songteksten, willekeurige map, scrobbler</string>
+    <string name="native_welcome">Welkom bij Folkbox</string>
+    <string name="native_welcome_body">Kies de map met je muziek. Folkbox leest die en bouwt een database om op artiest en album te bladeren.</string>
+    <string name="native_choose_folder">Muziekmap kiezen</string>
+    <string name="native_build_database">Database opbouwen</string>
+    <string name="native_no_database">De database is nog niet opgebouwd. Bouw hem op om op artiest, album en genre te bladeren.</string>
+    <string name="native_building">Database opbouwen…</string>
+    <string name="native_recently_played_needs_stats">Zet Instellingen › Bibliotheek en bestanden › Gather Runtime Data aan om te zien wat je hebt afgespeeld.</string>
+    <string name="native_shortcut_folder">Map</string>
+    <string name="native_shortcut_file">Bestand</string>
+    <string name="native_shortcut_setting">Instelling</string>
+    <string name="native_shortcut_sleep">Slaaptimer</string>
+    <string name="native_nothing_pinned">Maak mappen, albums en instellingen vast om ze hier terug te vinden.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albums</string>
+    <string name="native_artists">Artiesten</string>
+    <string name="native_songs">Nummers</string>
+    <string name="native_genres">Genres</string>
+    <string name="native_composers">Componisten</string>
+    <string name="native_years">Jaren</string>
+    <string name="native_playlists">Afspeellijsten</string>
+    <string name="native_top_rated">Hoogst beoordeeld</string>
+    <string name="native_most_played">Meest afgespeeld</string>
+    <string name="native_unknown_album">Onbekend album</string>
+    <string name="native_unknown_artist">Onbekende artiest</string>
+    <string name="native_unknown_year">Onbekend jaar</string>
+    <string name="native_album_count">%1$d albums</string>
+    <string name="native_song_count">%1$d nummers</string>
+    <string name="native_album_meta">%1$s · %2$d nummers · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d u %2$d min</string>
+    <string name="native_open_playlists">Afspeellijstencatalogus openen</string>
+    <string name="native_nothing_here">Hier is nog niets.</string>
+    <string name="native_plays">%1$d keer afgespeeld</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Map afspelen</string>
+    <string name="native_shuffle_folder">Willekeurig</string>
+    <string name="native_pin">Vastmaken</string>
+    <string name="native_pinned_done">Vastgemaakt aan Start</string>
+    <string name="native_change_folder">Muziekmap wijzigen</string>
+    <string name="native_empty_folder">Deze map bevat geen muziek.</string>
+    <string name="native_items">%1$d items</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Zoek in je muziek</string>
+    <string name="native_top_result">Beste resultaat</string>
+    <string name="native_folders">Mappen</string>
+    <string name="native_no_results">Niets gevonden.</string>
+    <string name="native_search_hint">Zoek artiesten, albums, nummers en mappen.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Wordt afgespeeld vanuit</string>
+    <string name="native_queue">Wachtrij</string>
+    <string name="native_sound">Geluid</string>
+    <string name="native_sleep">Slaap</string>
+    <string name="native_lyrics">Songtekst</string>
+    <string name="native_bookmark">Bladwijzer</string>
+    <string name="native_bookmarked">Bladwijzer opgeslagen</string>
+    <string name="native_no_lyrics">Geen songtekst voor dit nummer</string>
+    <string name="native_rate">%1$d sterren geven</string>
+    <string name="native_rating">Beoordeling</string>
+    <string name="native_not_in_database">Beoordelen vereist dat het nummer in de database staat.</string>
+    <string name="native_track_of">Nummer %1$d van %2$d</string>
+    <string name="native_nothing_playing">Er wordt niets afgespeeld</string>
+    <string name="native_repeat_off">Herhalen uit</string>
+    <string name="native_repeat_all">Alles herhalen</string>
+    <string name="native_repeat_one">Eén herhalen</string>
+    <string name="native_repeat_shuffle">Herhalen en opnieuw willekeurig</string>
+    <string name="native_repeat_ab">A-B-herhaling</string>
+    <string name="native_shuffle_on">Willekeurig aan</string>
+    <string name="native_shuffle_off">Willekeurig uit</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d nummers · nog %2$s</string>
+    <string name="native_save_queue">Opslaan als afspeellijst</string>
+    <string name="native_clear_queue">Wachtrij wissen</string>
+    <string name="native_up_next">Hierna</string>
+    <string name="native_remove">Verwijderen</string>
+    <string name="native_drag">Sleep om te herschikken</string>
+    <string name="native_undo">Ongedaan maken</string>
+    <string name="native_removed">%1$s verwijderd</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Hierna afspelen</string>
+    <string name="native_add_to_queue">Aan wachtrij toevoegen</string>
+    <string name="native_add_to_playlist">Aan afspeellijst toevoegen…</string>
+    <string name="native_go_to_album">Naar album</string>
+    <string name="native_go_to_artist">Naar artiest</string>
+    <string name="native_show_in_folder">Tonen in map</string>
+    <string name="native_track_info">Nummerinfo</string>
+    <string name="native_delete_file">Bestand verwijderen</string>
+    <string name="native_delete_confirm">“%1$s” uit de muziekmap verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="native_deleted">Verwijderd</string>
+    <string name="native_cant_delete">Kan het bestand niet verwijderen</string>
+    <string name="native_added">Toegevoegd</string>
+    <string name="native_pitch">Toonhoogte en snelheid</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Slaaptimer</string>
+    <string name="native_sleep_off">Uit</string>
+    <string name="native_sleep_minutes">%1$d minuten</string>
+    <string name="native_sleep_left">Stopt over %1$s</string>
+    <string name="native_sleep_end_of_track">Einde van dit nummer</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Een nieuw uiterlijk</string>
+    <string name="native_offer">Folkbox heeft een nieuw uiterlijk: een eenvoudige Android-interface met tabbladen, een albumraster en eenvoudigere instellingen. Uitproberen? Je kunt altijd terugschakelen in Instellingen.</string>
+    <string name="native_offer_yes">Nieuw uiterlijk proberen</string>
+    <string name="native_offer_no">Classic behouden</string>
+</resources>

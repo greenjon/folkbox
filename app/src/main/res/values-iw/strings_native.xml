@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">הגדרות</string>
+    <string name="native_search_settings">חיפוש בהגדרות</string>
+    <string name="native_search_settings_for">חיפוש בהגדרות: “%1$s”</string>
+    <string name="native_no_setting_matches">אין הגדרה תואמת. נסו את השם הישן מ-Rockbox.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">צליל</string>
+    <string name="native_group_sound_about">עוצמת קול, אקולייזר, אפקטים</string>
+    <string name="native_group_playback">ניגון</string>
+    <string name="native_group_playback_about">ערבוב, מעבר הדרגתי, ReplayGain, דירוגים</string>
+    <string name="native_group_queue">תור ורשימות השמעה</string>
+    <string name="native_group_queue_about">הוספת שירים, תצוגת רשימה</string>
+    <string name="native_group_library">ספרייה וקבצים</string>
+    <string name="native_group_library_about">מסד נתונים, תיקיות, מיון</string>
+    <string name="native_group_look">מראה</string>
+    <string name="native_group_look_about">ממשק, צבעים, מחוות</string>
+    <string name="native_group_sleep">שינה והמשך</string>
+    <string name="native_group_sleep_about">טיימר שינה, סימניות, המשך</string>
+    <string name="native_group_voice">שפה וקול</string>
+    <string name="native_group_voice_about">שפה, תפריטים מוקראים</string>
+    <string name="native_group_system">גיבוי ומערכת</string>
+    <string name="native_group_system_about">קובצי הגדרות, תוספים, איפוס</string>
+    <string name="native_group_classic">ממשק Classic</string>
+    <string name="native_group_classic_about">ערכות נושא של Rockbox, גלגל לחיצה, רשימות</string>
+
+    <string name="native_section_basics">בסיסי</string>
+    <string name="native_section_more_sound">אפקטים נוספים</string>
+    <string name="native_section_order">סדר</string>
+    <string name="native_section_between_tracks">בין שירים</string>
+    <string name="native_section_skipping">דילוג וחיפוש</string>
+    <string name="native_section_folders">תיקיות</string>
+    <string name="native_section_ratings">דירוגים</string>
+    <string name="native_section_headset">אוזניות</string>
+    <string name="native_section_advanced">מתקדם</string>
+    <string name="native_section_interface">ממשק</string>
+    <string name="native_section_colours">צבעים</string>
+    <string name="native_section_now_playing">מתנגן עכשיו</string>
+    <string name="native_section_feel">תחושה</string>
+    <string name="native_section_power">צריכת חשמל</string>
+    <string name="native_section_language">שפה</string>
+    <string name="native_section_more">עוד</string>
+    <string name="native_section_classic_theme">ערכת נושא</string>
+    <string name="native_section_lists">רשימות</string>
+    <string name="native_section_panels">לוחות</string>
+    <string name="native_classic_only">אלה בשימוש רק בממשק Classic.</string>
+    <string name="native_interface_about">Classic מחזיר את המראה של Rockbox.</string>
+    <string name="native_reset_setting">איפוס לברירת מחדל</string>
+    <string name="native_pin_setting">הצמדה למסך הבית</string>
+    <string name="native_ok">אישור</string>
+    <string name="native_cancel">ביטול</string>
+    <string name="native_done">סיום</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">בית</string>
+    <string name="native_tab_library">ספרייה</string>
+    <string name="native_tab_files">קבצים</string>
+    <string name="native_tab_search">חיפוש</string>
+    <string name="native_back">חזרה</string>
+    <string name="native_more_options">אפשרויות נוספות</string>
+    <string name="native_open_now_playing">פתיחת מתנגן עכשיו</string>
+    <string name="native_play">ניגון</string>
+    <string name="native_pause">השהיה</string>
+    <string name="native_next">השיר הבא</string>
+    <string name="native_previous">השיר הקודם</string>
+    <string name="native_shuffle">ערבוב</string>
+    <string name="native_close">סגירה</string>
+
+    <!-- Home -->
+    <string name="native_continue">המשך האזנה</string>
+    <string name="native_recently_played">נוגנו לאחרונה</string>
+    <string name="native_recently_added">נוספו לאחרונה</string>
+    <string name="native_pinned">מוצמדים</string>
+    <string name="native_edit">עריכה</string>
+    <string name="native_all">הכול</string>
+    <string name="native_resume">המשך</string>
+    <string name="native_home_card">זה המראה החדש של Folkbox. ממשק Classic בסגנון Rockbox נמצא בהגדרות › מראה › ממשק.</string>
+    <string name="native_got_it">הבנתי</string>
+    <string name="native_plugins_row">תוספים</string>
+    <string name="native_plugins_about">שעון מעורר, מילות שירים, תיקייה אקראית, סקרובלר</string>
+    <string name="native_welcome">ברוכים הבאים ל-Folkbox</string>
+    <string name="native_welcome_body">בחרו את התיקייה שבה נמצאת המוזיקה שלכם. Folkbox קורא אותה ובונה מסד נתונים לעיון לפי אמן ואלבום.</string>
+    <string name="native_choose_folder">בחירת תיקיית מוזיקה</string>
+    <string name="native_build_database">בניית מסד הנתונים</string>
+    <string name="native_no_database">מסד הנתונים עדיין לא נבנה. בנו אותו כדי לעיין לפי אמן, אלבום וז\'אנר.</string>
+    <string name="native_building">בונה את מסד הנתונים…</string>
+    <string name="native_recently_played_needs_stats">הפעילו הגדרות › ספרייה וקבצים › איסוף נתוני שימוש כדי לראות מה ניגנתם.</string>
+    <string name="native_shortcut_folder">תיקייה</string>
+    <string name="native_shortcut_file">קובץ</string>
+    <string name="native_shortcut_setting">הגדרה</string>
+    <string name="native_shortcut_sleep">טיימר שינה</string>
+    <string name="native_nothing_pinned">הצמידו תיקיות, אלבומים והגדרות כדי למצוא אותם כאן.</string>
+
+    <!-- Library -->
+    <string name="native_albums">אלבומים</string>
+    <string name="native_artists">אמנים</string>
+    <string name="native_songs">שירים</string>
+    <string name="native_genres">ז\'אנרים</string>
+    <string name="native_composers">מלחינים</string>
+    <string name="native_years">שנים</string>
+    <string name="native_playlists">רשימות השמעה</string>
+    <string name="native_top_rated">מדורגים גבוה</string>
+    <string name="native_most_played">הכי מושמעים</string>
+    <string name="native_unknown_album">אלבום לא ידוע</string>
+    <string name="native_unknown_artist">אמן לא ידוע</string>
+    <string name="native_unknown_year">שנה לא ידועה</string>
+    <string name="native_album_count">%1$d אלבומים</string>
+    <string name="native_song_count">%1$d שירים</string>
+    <string name="native_album_meta">%1$s · %2$d שירים · %3$s</string>
+    <string name="native_minutes">%1$d דק\'</string>
+    <string name="native_hours_minutes">%1$d שע\' %2$d דק\'</string>
+    <string name="native_open_playlists">פתיחת קטלוג רשימות ההשמעה</string>
+    <string name="native_nothing_here">אין כאן כלום עדיין.</string>
+    <string name="native_plays">%1$d השמעות</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">ניגון התיקייה</string>
+    <string name="native_shuffle_folder">ערבוב</string>
+    <string name="native_pin">הצמדה</string>
+    <string name="native_pinned_done">הוצמד למסך הבית</string>
+    <string name="native_change_folder">שינוי תיקיית המוזיקה</string>
+    <string name="native_empty_folder">אין מוזיקה בתיקייה הזו.</string>
+    <string name="native_items">%1$d פריטים</string>
+
+    <!-- Search -->
+    <string name="native_search_music">חיפוש במוזיקה שלכם</string>
+    <string name="native_top_result">התוצאה המובילה</string>
+    <string name="native_folders">תיקיות</string>
+    <string name="native_no_results">לא נמצא דבר.</string>
+    <string name="native_search_hint">חפשו אמנים, אלבומים, שירים ותיקיות.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">מנגן מתוך</string>
+    <string name="native_queue">תור</string>
+    <string name="native_sound">צליל</string>
+    <string name="native_sleep">שינה</string>
+    <string name="native_lyrics">מילים</string>
+    <string name="native_bookmark">סימנייה</string>
+    <string name="native_bookmarked">הסימנייה נשמרה</string>
+    <string name="native_no_lyrics">אין מילים לשיר הזה</string>
+    <string name="native_rate">דירוג של %1$d כוכבים</string>
+    <string name="native_rating">דירוג</string>
+    <string name="native_not_in_database">הדירוג דורש שהשיר יהיה במסד הנתונים.</string>
+    <string name="native_track_of">שיר %1$d מתוך %2$d</string>
+    <string name="native_nothing_playing">שום דבר לא מתנגן</string>
+    <string name="native_repeat_off">חזרה כבויה</string>
+    <string name="native_repeat_all">חזרה על הכול</string>
+    <string name="native_repeat_one">חזרה על שיר אחד</string>
+    <string name="native_repeat_shuffle">חזרה וערבוב מחדש</string>
+    <string name="native_repeat_ab">חזרה A-B</string>
+    <string name="native_shuffle_on">ערבוב פועל</string>
+    <string name="native_shuffle_off">ערבוב כבוי</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d שירים · נותרו %2$s</string>
+    <string name="native_save_queue">שמירה כרשימת השמעה</string>
+    <string name="native_clear_queue">ניקוי התור</string>
+    <string name="native_up_next">הבא בתור</string>
+    <string name="native_remove">הסרה</string>
+    <string name="native_drag">גררו כדי לסדר מחדש</string>
+    <string name="native_undo">ביטול פעולה</string>
+    <string name="native_removed">%1$s הוסר</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">ניגון הבא</string>
+    <string name="native_add_to_queue">הוספה לתור</string>
+    <string name="native_add_to_playlist">הוספה לרשימת השמעה…</string>
+    <string name="native_go_to_album">מעבר לאלבום</string>
+    <string name="native_go_to_artist">מעבר לאמן</string>
+    <string name="native_show_in_folder">הצגה בתיקייה</string>
+    <string name="native_track_info">פרטי השיר</string>
+    <string name="native_delete_file">מחיקת הקובץ</string>
+    <string name="native_delete_confirm">למחוק את “%1$s” מתיקיית המוזיקה? אי אפשר לבטל פעולה זו.</string>
+    <string name="native_deleted">נמחק</string>
+    <string name="native_cant_delete">לא ניתן למחוק את הקובץ</string>
+    <string name="native_added">נוסף</string>
+    <string name="native_pitch">גובה צליל ומהירות</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">טיימר שינה</string>
+    <string name="native_sleep_off">כבוי</string>
+    <string name="native_sleep_minutes">%1$d דקות</string>
+    <string name="native_sleep_left">ייעצר בעוד %1$s</string>
+    <string name="native_sleep_end_of_track">בסוף השיר הזה</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">מראה חדש</string>
+    <string name="native_offer">ל-Folkbox יש מראה חדש: ממשק Android פשוט עם לשוניות, רשת אלבומים והגדרות פשוטות יותר. לנסות? אפשר לחזור בכל עת בהגדרות.</string>
+    <string name="native_offer_yes">לנסות את המראה החדש</string>
+    <string name="native_offer_no">להישאר עם Classic</string>
+</resources>

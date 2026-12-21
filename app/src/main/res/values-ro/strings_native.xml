@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Setări</string>
+    <string name="native_search_settings">Caută în setări</string>
+    <string name="native_search_settings_for">Caută în setări „%1$s”</string>
+    <string name="native_no_setting_matches">Nicio setare potrivită. Încearcă vechiul nume din Rockbox.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Sunet</string>
+    <string name="native_group_sound_about">Volum, egalizator, efecte</string>
+    <string name="native_group_playback">Redare</string>
+    <string name="native_group_playback_about">Amestecare, crossfade, ReplayGain, evaluări</string>
+    <string name="native_group_queue">Coadă și liste de redare</string>
+    <string name="native_group_queue_about">Adăugarea pieselor, vizualizarea listei</string>
+    <string name="native_group_library">Bibliotecă și fișiere</string>
+    <string name="native_group_library_about">Bază de date, foldere, sortare</string>
+    <string name="native_group_look">Aspect</string>
+    <string name="native_group_look_about">Interfață, culori, gesturi</string>
+    <string name="native_group_sleep">Oprire automată și reluare</string>
+    <string name="native_group_sleep_about">Temporizator de oprire, marcaje, reluare</string>
+    <string name="native_group_voice">Limbă și voce</string>
+    <string name="native_group_voice_about">Limbă, meniuri vorbite</string>
+    <string name="native_group_system">Copie de siguranță și sistem</string>
+    <string name="native_group_system_about">Fișiere de setări, pluginuri, resetare</string>
+    <string name="native_group_classic">Interfața Classic</string>
+    <string name="native_group_classic_about">Teme Rockbox, roata de clic, liste</string>
+
+    <string name="native_section_basics">De bază</string>
+    <string name="native_section_more_sound">Mai multe efecte</string>
+    <string name="native_section_order">Ordine</string>
+    <string name="native_section_between_tracks">Între piese</string>
+    <string name="native_section_skipping">Salt și derulare</string>
+    <string name="native_section_folders">Foldere</string>
+    <string name="native_section_ratings">Evaluări</string>
+    <string name="native_section_headset">Căști</string>
+    <string name="native_section_advanced">Avansat</string>
+    <string name="native_section_interface">Interfață</string>
+    <string name="native_section_colours">Culori</string>
+    <string name="native_section_now_playing">În redare</string>
+    <string name="native_section_feel">Senzație</string>
+    <string name="native_section_power">Energie</string>
+    <string name="native_section_language">Limbă</string>
+    <string name="native_section_more">Mai multe</string>
+    <string name="native_section_classic_theme">Temă</string>
+    <string name="native_section_lists">Liste</string>
+    <string name="native_section_panels">Panouri</string>
+    <string name="native_classic_only">Acestea sunt folosite doar de interfața Classic.</string>
+    <string name="native_interface_about">Classic readuce aspectul Rockbox.</string>
+    <string name="native_reset_setting">Resetează la valoarea implicită</string>
+    <string name="native_pin_setting">Fixează pe Acasă</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Anulează</string>
+    <string name="native_done">Gata</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Acasă</string>
+    <string name="native_tab_library">Bibliotecă</string>
+    <string name="native_tab_files">Fișiere</string>
+    <string name="native_tab_search">Căutare</string>
+    <string name="native_back">Înapoi</string>
+    <string name="native_more_options">Mai multe opțiuni</string>
+    <string name="native_open_now_playing">Deschide În redare</string>
+    <string name="native_play">Redă</string>
+    <string name="native_pause">Pauză</string>
+    <string name="native_next">Piesa următoare</string>
+    <string name="native_previous">Piesa anterioară</string>
+    <string name="native_shuffle">Aleatoriu</string>
+    <string name="native_close">Închide</string>
+
+    <!-- Home -->
+    <string name="native_continue">Continuă ascultarea</string>
+    <string name="native_recently_played">Redate recent</string>
+    <string name="native_recently_added">Adăugate recent</string>
+    <string name="native_pinned">Fixate</string>
+    <string name="native_edit">Editează</string>
+    <string name="native_all">Toate</string>
+    <string name="native_resume">Reia</string>
+    <string name="native_home_card">Acesta este noul aspect Folkbox. Interfața Classic în stilul Rockbox se află la Setări › Aspect › Interfață.</string>
+    <string name="native_got_it">Am înțeles</string>
+    <string name="native_plugins_row">Pluginuri</string>
+    <string name="native_plugins_about">Ceas deșteptător, versuri, folder aleatoriu, scrobbler</string>
+    <string name="native_welcome">Bun venit la Folkbox</string>
+    <string name="native_welcome_body">Alege folderul cu muzica ta. Folkbox îl citește și creează o bază de date pentru navigare după artist și album.</string>
+    <string name="native_choose_folder">Alege folderul de muzică</string>
+    <string name="native_build_database">Creează baza de date</string>
+    <string name="native_no_database">Baza de date nu a fost creată încă. Creeaz-o pentru a naviga după artist, album și gen.</string>
+    <string name="native_building">Se creează baza de date…</string>
+    <string name="native_recently_played_needs_stats">Activează Setări › Bibliotecă și fișiere › Gather Runtime Data pentru a vedea ce ai ascultat.</string>
+    <string name="native_shortcut_folder">Folder</string>
+    <string name="native_shortcut_file">Fișier</string>
+    <string name="native_shortcut_setting">Setare</string>
+    <string name="native_shortcut_sleep">Temporizator de oprire</string>
+    <string name="native_nothing_pinned">Fixează foldere, albume și setări pentru a le găsi aici.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albume</string>
+    <string name="native_artists">Artiști</string>
+    <string name="native_songs">Melodii</string>
+    <string name="native_genres">Genuri</string>
+    <string name="native_composers">Compozitori</string>
+    <string name="native_years">Ani</string>
+    <string name="native_playlists">Liste de redare</string>
+    <string name="native_top_rated">Cele mai bine evaluate</string>
+    <string name="native_most_played">Cele mai redate</string>
+    <string name="native_unknown_album">Album necunoscut</string>
+    <string name="native_unknown_artist">Artist necunoscut</string>
+    <string name="native_unknown_year">An necunoscut</string>
+    <string name="native_album_count">Albume: %1$d</string>
+    <string name="native_song_count">Melodii: %1$d</string>
+    <string name="native_album_meta">%1$s · piese: %2$d · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d h %2$d min</string>
+    <string name="native_open_playlists">Deschide Catalogul de liste de redare</string>
+    <string name="native_nothing_here">Nimic aici încă.</string>
+    <string name="native_plays">Redări: %1$d</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Redă folderul</string>
+    <string name="native_shuffle_folder">Aleatoriu</string>
+    <string name="native_pin">Fixează</string>
+    <string name="native_pinned_done">Fixat pe Acasă</string>
+    <string name="native_change_folder">Schimbă folderul de muzică</string>
+    <string name="native_empty_folder">Acest folder nu conține muzică.</string>
+    <string name="native_items">Elemente: %1$d</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Caută în muzica ta</string>
+    <string name="native_top_result">Cel mai bun rezultat</string>
+    <string name="native_folders">Foldere</string>
+    <string name="native_no_results">Nu s-a găsit nimic.</string>
+    <string name="native_search_hint">Caută artiști, albume, melodii și foldere.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Se redă din</string>
+    <string name="native_queue">Coadă</string>
+    <string name="native_sound">Sunet</string>
+    <string name="native_sleep">Oprire automată</string>
+    <string name="native_lyrics">Versuri</string>
+    <string name="native_bookmark">Marcaj</string>
+    <string name="native_bookmarked">Marcaj salvat</string>
+    <string name="native_no_lyrics">Nu există versuri pentru această piesă</string>
+    <string name="native_rate">Evaluează cu %1$d stele</string>
+    <string name="native_rating">Evaluare</string>
+    <string name="native_not_in_database">Evaluarea necesită ca piesa să fie în baza de date.</string>
+    <string name="native_track_of">Piesa %1$d din %2$d</string>
+    <string name="native_nothing_playing">Nu se redă nimic</string>
+    <string name="native_repeat_off">Repetare dezactivată</string>
+    <string name="native_repeat_all">Repetă tot</string>
+    <string name="native_repeat_one">Repetă una</string>
+    <string name="native_repeat_shuffle">Repetă și amestecă din nou</string>
+    <string name="native_repeat_ab">Repetare A-B</string>
+    <string name="native_shuffle_on">Aleatoriu activat</string>
+    <string name="native_shuffle_off">Aleatoriu dezactivat</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">Piese: %1$d · mai rămân %2$s</string>
+    <string name="native_save_queue">Salvează ca listă de redare</string>
+    <string name="native_clear_queue">Golește coada</string>
+    <string name="native_up_next">Urmează</string>
+    <string name="native_remove">Elimină</string>
+    <string name="native_drag">Trage pentru a reordona</string>
+    <string name="native_undo">Anulează</string>
+    <string name="native_removed">Eliminat: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Redă următoarea</string>
+    <string name="native_add_to_queue">Adaugă în coadă</string>
+    <string name="native_add_to_playlist">Adaugă la lista de redare…</string>
+    <string name="native_go_to_album">Mergi la album</string>
+    <string name="native_go_to_artist">Mergi la artist</string>
+    <string name="native_show_in_folder">Arată în folder</string>
+    <string name="native_track_info">Informații piesă</string>
+    <string name="native_delete_file">Șterge fișierul</string>
+    <string name="native_delete_confirm">Ștergi „%1$s” din folderul de muzică? Acțiunea nu poate fi anulată.</string>
+    <string name="native_deleted">Șters</string>
+    <string name="native_cant_delete">Fișierul nu a putut fi șters</string>
+    <string name="native_added">Adăugat</string>
+    <string name="native_pitch">Înălțime și viteză</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Temporizator de oprire</string>
+    <string name="native_sleep_off">Oprit</string>
+    <string name="native_sleep_minutes">%1$d minute</string>
+    <string name="native_sleep_left">Se oprește în %1$s</string>
+    <string name="native_sleep_end_of_track">La sfârșitul piesei</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Un aspect nou</string>
+    <string name="native_offer">Folkbox are un aspect nou: o interfață Android simplă, cu file, grilă de albume și setări mai simple. Vrei să o încerci? Poți reveni oricând din Setări.</string>
+    <string name="native_offer_yes">Încearcă noul aspect</string>
+    <string name="native_offer_no">Păstrează Classic</string>
+</resources>

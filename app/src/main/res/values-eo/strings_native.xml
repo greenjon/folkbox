@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Agordoj</string>
+    <string name="native_search_settings">Serĉi agordojn</string>
+    <string name="native_search_settings_for">Serĉi agordojn por “%1$s”</string>
+    <string name="native_no_setting_matches">Neniu agordo kongruas. Provu la malnovan nomon de Rockbox.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Sono</string>
+    <string name="native_group_sound_about">Laŭteco, egaligilo, efektoj</string>
+    <string name="native_group_playback">Ludado</string>
+    <string name="native_group_playback_about">Hazarda ordo, interfandado, ReplayGain, taksoj</string>
+    <string name="native_group_queue">Vico kaj ludlistoj</string>
+    <string name="native_group_queue_about">Aldoni pecojn, listvido</string>
+    <string name="native_group_library">Biblioteko kaj dosieroj</string>
+    <string name="native_group_library_about">Datumbazo, dosierujoj, ordigo</string>
+    <string name="native_group_look">Aspekto</string>
+    <string name="native_group_look_about">Interfaco, koloroj, gestoj</string>
+    <string name="native_group_sleep">Dormo kaj daŭrigo</string>
+    <string name="native_group_sleep_about">Dormtempigilo, legosignoj, daŭrigo</string>
+    <string name="native_group_voice">Lingvo kaj voĉo</string>
+    <string name="native_group_voice_about">Lingvo, parolataj menuoj</string>
+    <string name="native_group_system">Savkopio kaj sistemo</string>
+    <string name="native_group_system_about">Agordaj dosieroj, kromprogramoj, restarigo</string>
+    <string name="native_group_classic">Interfaco Classic</string>
+    <string name="native_group_classic_about">Rockbox-temoj, klakrado, listoj</string>
+
+    <string name="native_section_basics">Bazaĵoj</string>
+    <string name="native_section_more_sound">Pliaj efektoj</string>
+    <string name="native_section_order">Ordo</string>
+    <string name="native_section_between_tracks">Inter pecoj</string>
+    <string name="native_section_skipping">Transsaltado kaj serĉado</string>
+    <string name="native_section_folders">Dosierujoj</string>
+    <string name="native_section_ratings">Taksoj</string>
+    <string name="native_section_headset">Kapaŭdilo</string>
+    <string name="native_section_advanced">Altnivelaj</string>
+    <string name="native_section_interface">Interfaco</string>
+    <string name="native_section_colours">Koloroj</string>
+    <string name="native_section_now_playing">Nun ludata</string>
+    <string name="native_section_feel">Uzado</string>
+    <string name="native_section_power">Energio</string>
+    <string name="native_section_language">Lingvo</string>
+    <string name="native_section_more">Pli</string>
+    <string name="native_section_classic_theme">Temo</string>
+    <string name="native_section_lists">Listoj</string>
+    <string name="native_section_panels">Paneloj</string>
+    <string name="native_classic_only">Ĉi tiujn uzas nur la interfaco Classic.</string>
+    <string name="native_interface_about">Classic revenigas la aspekton de Rockbox.</string>
+    <string name="native_reset_setting">Restarigi implicitan</string>
+    <string name="native_pin_setting">Alpingli al Hejmo</string>
+    <string name="native_ok">Bone</string>
+    <string name="native_cancel">Nuligi</string>
+    <string name="native_done">Farite</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Hejmo</string>
+    <string name="native_tab_library">Biblioteko</string>
+    <string name="native_tab_files">Dosieroj</string>
+    <string name="native_tab_search">Serĉo</string>
+    <string name="native_back">Reen</string>
+    <string name="native_more_options">Pliaj opcioj</string>
+    <string name="native_open_now_playing">Malfermi nun ludatan</string>
+    <string name="native_play">Ludi</string>
+    <string name="native_pause">Paŭzi</string>
+    <string name="native_next">Sekva peco</string>
+    <string name="native_previous">Antaŭa peco</string>
+    <string name="native_shuffle">Hazarde</string>
+    <string name="native_close">Fermi</string>
+
+    <!-- Home -->
+    <string name="native_continue">Daŭrigi aŭskultadon</string>
+    <string name="native_recently_played">Lastatempe ludita</string>
+    <string name="native_recently_added">Lastatempe aldonita</string>
+    <string name="native_pinned">Alpinglitaj</string>
+    <string name="native_edit">Redakti</string>
+    <string name="native_all">Ĉiuj</string>
+    <string name="native_resume">Daŭrigi</string>
+    <string name="native_home_card">Jen la nova aspekto de Folkbox. La interfaco Classic laŭ Rockbox troviĝas en Agordoj › Aspekto › Interfaco.</string>
+    <string name="native_got_it">Komprenite</string>
+    <string name="native_plugins_row">Kromprogramoj</string>
+    <string name="native_plugins_about">Vekhorloĝo, kantotekstoj, hazarda dosierujo, scrobbler</string>
+    <string name="native_welcome">Bonvenon al Folkbox</string>
+    <string name="native_welcome_body">Elektu la dosierujon, kie estas via muziko. Folkbox legas ĝin kaj kreas datumbazon por foliumi laŭ artisto kaj albumo.</string>
+    <string name="native_choose_folder">Elekti muzikan dosierujon</string>
+    <string name="native_build_database">Krei la datumbazon</string>
+    <string name="native_no_database">La datumbazo ankoraŭ ne estas kreita. Kreu ĝin por foliumi laŭ artisto, albumo kaj ĝenro.</string>
+    <string name="native_building">Kreado de la datumbazo…</string>
+    <string name="native_recently_played_needs_stats">Ŝaltu Agordoj › Biblioteko kaj dosieroj › Kolekti uzdatumojn por vidi, kion vi ludis.</string>
+    <string name="native_shortcut_folder">Dosierujo</string>
+    <string name="native_shortcut_file">Dosiero</string>
+    <string name="native_shortcut_setting">Agordo</string>
+    <string name="native_shortcut_sleep">Dormtempigilo</string>
+    <string name="native_nothing_pinned">Alpinglu dosierujojn, albumojn kaj agordojn por trovi ilin ĉi tie.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albumoj</string>
+    <string name="native_artists">Artistoj</string>
+    <string name="native_songs">Kantoj</string>
+    <string name="native_genres">Ĝenroj</string>
+    <string name="native_composers">Komponistoj</string>
+    <string name="native_years">Jaroj</string>
+    <string name="native_playlists">Ludlistoj</string>
+    <string name="native_top_rated">Plej bone taksitaj</string>
+    <string name="native_most_played">Plej ofte ludataj</string>
+    <string name="native_unknown_album">Nekonata albumo</string>
+    <string name="native_unknown_artist">Nekonata artisto</string>
+    <string name="native_unknown_year">Nekonata jaro</string>
+    <string name="native_album_count">%1$d albumoj</string>
+    <string name="native_song_count">%1$d kantoj</string>
+    <string name="native_album_meta">%1$s · %2$d pecoj · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d h %2$d min</string>
+    <string name="native_open_playlists">Malfermi la katalogon de ludlistoj</string>
+    <string name="native_nothing_here">Ankoraŭ nenio ĉi tie.</string>
+    <string name="native_plays">%1$d ludoj</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Ludi dosierujon</string>
+    <string name="native_shuffle_folder">Hazarde</string>
+    <string name="native_pin">Alpingli</string>
+    <string name="native_pinned_done">Alpinglita al Hejmo</string>
+    <string name="native_change_folder">Ŝanĝi muzikan dosierujon</string>
+    <string name="native_empty_folder">Ĉi tiu dosierujo ne havas muzikon.</string>
+    <string name="native_items">%1$d eroj</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Serĉi en via muziko</string>
+    <string name="native_top_result">Plej bona rezulto</string>
+    <string name="native_folders">Dosierujoj</string>
+    <string name="native_no_results">Nenio trovita.</string>
+    <string name="native_search_hint">Serĉu artistojn, albumojn, kantojn kaj dosierujojn.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Ludas el</string>
+    <string name="native_queue">Vico</string>
+    <string name="native_sound">Sono</string>
+    <string name="native_sleep">Dormo</string>
+    <string name="native_lyrics">Kantoteksto</string>
+    <string name="native_bookmark">Legosigno</string>
+    <string name="native_bookmarked">Legosigno konservita</string>
+    <string name="native_no_lyrics">Neniu kantoteksto por ĉi tiu peco</string>
+    <string name="native_rate">Taksi per %1$d steloj</string>
+    <string name="native_rating">Takso</string>
+    <string name="native_not_in_database">Taksi eblas nur se la peco estas en la datumbazo.</string>
+    <string name="native_track_of">Peco %1$d el %2$d</string>
+    <string name="native_nothing_playing">Nenio estas ludata</string>
+    <string name="native_repeat_off">Ripeto malŝaltita</string>
+    <string name="native_repeat_all">Ripeti ĉiujn</string>
+    <string name="native_repeat_one">Ripeti unu</string>
+    <string name="native_repeat_shuffle">Ripeti kaj remiksi</string>
+    <string name="native_repeat_ab">A-B ripeto</string>
+    <string name="native_shuffle_on">Hazarda ordo ŝaltita</string>
+    <string name="native_shuffle_off">Hazarda ordo malŝaltita</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d pecoj · restas %2$s</string>
+    <string name="native_save_queue">Konservi kiel ludliston</string>
+    <string name="native_clear_queue">Vakigi la vicon</string>
+    <string name="native_up_next">Sekvonta</string>
+    <string name="native_remove">Forigi</string>
+    <string name="native_drag">Treni por reordigi</string>
+    <string name="native_undo">Malfari</string>
+    <string name="native_removed">Forigita: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Ludi poste</string>
+    <string name="native_add_to_queue">Aldoni al vico</string>
+    <string name="native_add_to_playlist">Aldoni al ludlisto…</string>
+    <string name="native_go_to_album">Iri al albumo</string>
+    <string name="native_go_to_artist">Iri al artisto</string>
+    <string name="native_show_in_folder">Montri en dosierujo</string>
+    <string name="native_track_info">Informoj pri peco</string>
+    <string name="native_delete_file">Forigi dosieron</string>
+    <string name="native_delete_confirm">Ĉu forigi “%1$s” el la muzika dosierujo? Tion eblas ne malfari.</string>
+    <string name="native_deleted">Forigita</string>
+    <string name="native_cant_delete">Ne eblis forigi la dosieron</string>
+    <string name="native_added">Aldonita</string>
+    <string name="native_pitch">Tonalto kaj rapideco</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Dormtempigilo</string>
+    <string name="native_sleep_off">Malŝaltita</string>
+    <string name="native_sleep_minutes">%1$d minutoj</string>
+    <string name="native_sleep_left">Haltos post %1$s</string>
+    <string name="native_sleep_end_of_track">Fino de ĉi tiu peco</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Nova aspekto</string>
+    <string name="native_offer">Folkbox havas novan aspekton: simplan Android-interfacon kun langetoj, albuma krado kaj pli simplaj agordoj. Ĉu provi? Vi povas reiri iam ajn en Agordoj.</string>
+    <string name="native_offer_yes">Provi la novan aspekton</string>
+    <string name="native_offer_no">Teni Classic</string>
+</resources>

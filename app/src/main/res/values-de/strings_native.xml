@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Einstellungen</string>
+    <string name="native_search_settings">Einstellungen durchsuchen</string>
+    <string name="native_search_settings_for">Einstellungen durchsuchen nach „%1$s“</string>
+    <string name="native_no_setting_matches">Keine passende Einstellung. Versuche den alten Rockbox-Namen.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Klang</string>
+    <string name="native_group_sound_about">Lautstärke, Equalizer, Effekte</string>
+    <string name="native_group_playback">Wiedergabe</string>
+    <string name="native_group_playback_about">Zufall, Überblendung, ReplayGain, Bewertungen</string>
+    <string name="native_group_queue">Warteschlange und Wiedergabelisten</string>
+    <string name="native_group_queue_about">Titel hinzufügen, Listenansicht</string>
+    <string name="native_group_library">Mediathek und Dateien</string>
+    <string name="native_group_library_about">Datenbank, Ordner, Sortierung</string>
+    <string name="native_group_look">Darstellung</string>
+    <string name="native_group_look_about">Oberfläche, Farben, Gesten</string>
+    <string name="native_group_sleep">Einschlafen und Fortsetzen</string>
+    <string name="native_group_sleep_about">Schlaftimer, Lesezeichen, Fortsetzen</string>
+    <string name="native_group_voice">Sprache und Stimme</string>
+    <string name="native_group_voice_about">Sprache, gesprochene Menüs</string>
+    <string name="native_group_system">Sicherung und System</string>
+    <string name="native_group_system_about">Einstellungsdateien, Plugins, Zurücksetzen</string>
+    <string name="native_group_classic">Classic-Oberfläche</string>
+    <string name="native_group_classic_about">Rockbox-Themes, Klickrad, Listen</string>
+
+    <string name="native_section_basics">Grundlagen</string>
+    <string name="native_section_more_sound">Weitere Effekte</string>
+    <string name="native_section_order">Reihenfolge</string>
+    <string name="native_section_between_tracks">Zwischen Titeln</string>
+    <string name="native_section_skipping">Überspringen und Spulen</string>
+    <string name="native_section_folders">Ordner</string>
+    <string name="native_section_ratings">Bewertungen</string>
+    <string name="native_section_headset">Headset</string>
+    <string name="native_section_advanced">Erweitert</string>
+    <string name="native_section_interface">Oberfläche</string>
+    <string name="native_section_colours">Farben</string>
+    <string name="native_section_now_playing">Wiedergabe</string>
+    <string name="native_section_feel">Bedienung</string>
+    <string name="native_section_power">Energie</string>
+    <string name="native_section_language">Sprache</string>
+    <string name="native_section_more">Mehr</string>
+    <string name="native_section_classic_theme">Theme</string>
+    <string name="native_section_lists">Listen</string>
+    <string name="native_section_panels">Bereiche</string>
+    <string name="native_classic_only">Diese werden nur von der Classic-Oberfläche verwendet.</string>
+    <string name="native_interface_about">Classic bringt das Rockbox-Aussehen zurück.</string>
+    <string name="native_reset_setting">Auf Standard zurücksetzen</string>
+    <string name="native_pin_setting">An Start anheften</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Abbrechen</string>
+    <string name="native_done">Fertig</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Start</string>
+    <string name="native_tab_library">Mediathek</string>
+    <string name="native_tab_files">Dateien</string>
+    <string name="native_tab_search">Suche</string>
+    <string name="native_back">Zurück</string>
+    <string name="native_more_options">Weitere Optionen</string>
+    <string name="native_open_now_playing">Wiedergabe öffnen</string>
+    <string name="native_play">Wiedergabe</string>
+    <string name="native_pause">Pause</string>
+    <string name="native_next">Nächster Titel</string>
+    <string name="native_previous">Vorheriger Titel</string>
+    <string name="native_shuffle">Zufall</string>
+    <string name="native_close">Schließen</string>
+
+    <!-- Home -->
+    <string name="native_continue">Weiterhören</string>
+    <string name="native_recently_played">Zuletzt gespielt</string>
+    <string name="native_recently_added">Zuletzt hinzugefügt</string>
+    <string name="native_pinned">Angeheftet</string>
+    <string name="native_edit">Bearbeiten</string>
+    <string name="native_all">Alle</string>
+    <string name="native_resume">Fortsetzen</string>
+    <string name="native_home_card">Das ist das neue Aussehen von Folkbox. Die Classic-Oberfläche im Rockbox-Stil findest du unter Einstellungen › Darstellung › Oberfläche.</string>
+    <string name="native_got_it">Verstanden</string>
+    <string name="native_plugins_row">Plugins</string>
+    <string name="native_plugins_about">Wecker, Songtexte, Zufallsordner, Scrobbler</string>
+    <string name="native_welcome">Willkommen bei Folkbox</string>
+    <string name="native_welcome_body">Wähle den Ordner mit deiner Musik. Folkbox liest ihn und erstellt eine Datenbank zum Durchsuchen nach Künstler und Album.</string>
+    <string name="native_choose_folder">Musikordner wählen</string>
+    <string name="native_build_database">Datenbank erstellen</string>
+    <string name="native_no_database">Die Datenbank ist noch nicht erstellt. Erstelle sie, um nach Künstler, Album und Genre zu stöbern.</string>
+    <string name="native_building">Datenbank wird erstellt …</string>
+    <string name="native_recently_played_needs_stats">Aktiviere Einstellungen › Mediathek und Dateien › Laufzeitdaten sammeln, um zu sehen, was du gehört hast.</string>
+    <string name="native_shortcut_folder">Ordner</string>
+    <string name="native_shortcut_file">Datei</string>
+    <string name="native_shortcut_setting">Einstellung</string>
+    <string name="native_shortcut_sleep">Schlaftimer</string>
+    <string name="native_nothing_pinned">Hefte Ordner, Alben und Einstellungen an, um sie hier zu finden.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Alben</string>
+    <string name="native_artists">Künstler</string>
+    <string name="native_songs">Titel</string>
+    <string name="native_genres">Genres</string>
+    <string name="native_composers">Komponisten</string>
+    <string name="native_years">Jahre</string>
+    <string name="native_playlists">Wiedergabelisten</string>
+    <string name="native_top_rated">Bestbewertet</string>
+    <string name="native_most_played">Am häufigsten gespielt</string>
+    <string name="native_unknown_album">Unbekanntes Album</string>
+    <string name="native_unknown_artist">Unbekannter Künstler</string>
+    <string name="native_unknown_year">Unbekanntes Jahr</string>
+    <string name="native_album_count">%1$d Alben</string>
+    <string name="native_song_count">%1$d Titel</string>
+    <string name="native_album_meta">%1$s · %2$d Titel · %3$s</string>
+    <string name="native_minutes">%1$d Min.</string>
+    <string name="native_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="native_open_playlists">Wiedergabelisten-Katalog öffnen</string>
+    <string name="native_nothing_here">Noch nichts da.</string>
+    <string name="native_plays">%1$d Wiedergaben</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Ordner abspielen</string>
+    <string name="native_shuffle_folder">Zufall</string>
+    <string name="native_pin">Anheften</string>
+    <string name="native_pinned_done">An Start angeheftet</string>
+    <string name="native_change_folder">Musikordner ändern</string>
+    <string name="native_empty_folder">Dieser Ordner enthält keine Musik.</string>
+    <string name="native_items">%1$d Einträge</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Musik durchsuchen</string>
+    <string name="native_top_result">Bestes Ergebnis</string>
+    <string name="native_folders">Ordner</string>
+    <string name="native_no_results">Nichts gefunden.</string>
+    <string name="native_search_hint">Suche nach Künstlern, Alben, Titeln und Ordnern.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Wiedergabe aus</string>
+    <string name="native_queue">Warteschlange</string>
+    <string name="native_sound">Klang</string>
+    <string name="native_sleep">Schlaf</string>
+    <string name="native_lyrics">Songtext</string>
+    <string name="native_bookmark">Lesezeichen</string>
+    <string name="native_bookmarked">Lesezeichen gespeichert</string>
+    <string name="native_no_lyrics">Kein Songtext für diesen Titel</string>
+    <string name="native_rate">%1$d Sterne vergeben</string>
+    <string name="native_rating">Bewertung</string>
+    <string name="native_not_in_database">Zum Bewerten muss der Titel in der Datenbank sein.</string>
+    <string name="native_track_of">Titel %1$d von %2$d</string>
+    <string name="native_nothing_playing">Es wird nichts wiedergegeben</string>
+    <string name="native_repeat_off">Wiederholen aus</string>
+    <string name="native_repeat_all">Alle wiederholen</string>
+    <string name="native_repeat_one">Titel wiederholen</string>
+    <string name="native_repeat_shuffle">Wiederholen und neu mischen</string>
+    <string name="native_repeat_ab">A-B-Wiederholung</string>
+    <string name="native_shuffle_on">Zufall an</string>
+    <string name="native_shuffle_off">Zufall aus</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d Titel · noch %2$s</string>
+    <string name="native_save_queue">Als Wiedergabeliste speichern</string>
+    <string name="native_clear_queue">Warteschlange leeren</string>
+    <string name="native_up_next">Als Nächstes</string>
+    <string name="native_remove">Entfernen</string>
+    <string name="native_drag">Zum Umsortieren ziehen</string>
+    <string name="native_undo">Rückgängig</string>
+    <string name="native_removed">%1$s entfernt</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Als Nächstes spielen</string>
+    <string name="native_add_to_queue">Zur Warteschlange</string>
+    <string name="native_add_to_playlist">Zur Wiedergabeliste hinzufügen …</string>
+    <string name="native_go_to_album">Zum Album</string>
+    <string name="native_go_to_artist">Zum Künstler</string>
+    <string name="native_show_in_folder">Im Ordner zeigen</string>
+    <string name="native_track_info">Titelinfo</string>
+    <string name="native_delete_file">Datei löschen</string>
+    <string name="native_delete_confirm">„%1$s“ aus dem Musikordner löschen? Das lässt sich nicht rückgängig machen.</string>
+    <string name="native_deleted">Gelöscht</string>
+    <string name="native_cant_delete">Datei konnte nicht gelöscht werden</string>
+    <string name="native_added">Hinzugefügt</string>
+    <string name="native_pitch">Tonhöhe und Tempo</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Schlaftimer</string>
+    <string name="native_sleep_off">Aus</string>
+    <string name="native_sleep_minutes">%1$d Minuten</string>
+    <string name="native_sleep_left">Stoppt in %1$s</string>
+    <string name="native_sleep_end_of_track">Ende dieses Titels</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Ein neues Aussehen</string>
+    <string name="native_offer">Folkbox hat ein neues Aussehen: eine schlichte Android-Oberfläche mit Tabs, Albumraster und einfacheren Einstellungen. Ausprobieren? Du kannst jederzeit in den Einstellungen zurückwechseln.</string>
+    <string name="native_offer_yes">Neues Aussehen testen</string>
+    <string name="native_offer_no">Classic behalten</string>
+</resources>

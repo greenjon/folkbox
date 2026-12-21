@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+    <!-- The Native interface (ui/nativeui/). Translations in values-*/strings_native.xml are machine drafts. -->
 
     <!-- Settings groups (NativeSettingsMap.kt) -->
     <string name="native_settings">Settings</string>

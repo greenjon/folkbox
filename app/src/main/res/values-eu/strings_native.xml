@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Ezarpenak</string>
+    <string name="native_search_settings">Bilatu ezarpenak</string>
+    <string name="native_search_settings_for">Bilatu ezarpenak: “%1$s”</string>
+    <string name="native_no_setting_matches">Ez dago bat datorren ezarpenik. Saiatu Rockbox-en izen zaharrarekin.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Soinua</string>
+    <string name="native_group_sound_about">Bolumena, ekualizadorea, efektuak</string>
+    <string name="native_group_playback">Erreprodukzioa</string>
+    <string name="native_group_playback_about">Ausazkoa, gurutzatzea, ReplayGain, balorazioak</string>
+    <string name="native_group_queue">Ilara eta erreprodukzio-zerrendak</string>
+    <string name="native_group_queue_about">Pistak gehitzea, zerrenda-ikuspegia</string>
+    <string name="native_group_library">Liburutegia eta fitxategiak</string>
+    <string name="native_group_library_about">Datu-basea, karpetak, ordena</string>
+    <string name="native_group_look">Itxura</string>
+    <string name="native_group_look_about">Interfazea, koloreak, keinuak</string>
+    <string name="native_group_sleep">Lo egin eta berrekin</string>
+    <string name="native_group_sleep_about">Lo-tenporizadorea, laster-markak, berrekitea</string>
+    <string name="native_group_voice">Hizkuntza eta ahotsa</string>
+    <string name="native_group_voice_about">Hizkuntza, ahoz irakurritako menuak</string>
+    <string name="native_group_system">Babeskopia eta sistema</string>
+    <string name="native_group_system_about">Ezarpen-fitxategiak, pluginak, berrezarpena</string>
+    <string name="native_group_classic">Classic interfazea</string>
+    <string name="native_group_classic_about">Rockbox gaiak, klik-gurpila, zerrendak</string>
+
+    <string name="native_section_basics">Oinarrizkoak</string>
+    <string name="native_section_more_sound">Efektu gehiago</string>
+    <string name="native_section_order">Ordena</string>
+    <string name="native_section_between_tracks">Pisten artean</string>
+    <string name="native_section_skipping">Saltatzea eta bilatzea</string>
+    <string name="native_section_folders">Karpetak</string>
+    <string name="native_section_ratings">Balorazioak</string>
+    <string name="native_section_headset">Aurikularrak</string>
+    <string name="native_section_advanced">Aurreratua</string>
+    <string name="native_section_interface">Interfazea</string>
+    <string name="native_section_colours">Koloreak</string>
+    <string name="native_section_now_playing">Orain erreproduzitzen</string>
+    <string name="native_section_feel">Erabilera</string>
+    <string name="native_section_power">Energia</string>
+    <string name="native_section_language">Hizkuntza</string>
+    <string name="native_section_more">Gehiago</string>
+    <string name="native_section_classic_theme">Gaia</string>
+    <string name="native_section_lists">Zerrendak</string>
+    <string name="native_section_panels">Panelak</string>
+    <string name="native_classic_only">Hauek Classic interfazeak soilik erabiltzen ditu.</string>
+    <string name="native_interface_about">Classic-ek Rockbox-en itxura berreskuratzen du.</string>
+    <string name="native_reset_setting">Berrezarri lehenespena</string>
+    <string name="native_pin_setting">Ainguratu Hasieran</string>
+    <string name="native_ok">Ados</string>
+    <string name="native_cancel">Utzi</string>
+    <string name="native_done">Eginda</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Hasiera</string>
+    <string name="native_tab_library">Liburutegia</string>
+    <string name="native_tab_files">Fitxategiak</string>
+    <string name="native_tab_search">Bilatu</string>
+    <string name="native_back">Atzera</string>
+    <string name="native_more_options">Aukera gehiago</string>
+    <string name="native_open_now_playing">Ireki orain erreproduzitzen</string>
+    <string name="native_play">Erreproduzitu</string>
+    <string name="native_pause">Pausatu</string>
+    <string name="native_next">Hurrengo pista</string>
+    <string name="native_previous">Aurreko pista</string>
+    <string name="native_shuffle">Ausazkoa</string>
+    <string name="native_close">Itxi</string>
+
+    <!-- Home -->
+    <string name="native_continue">Jarraitu entzuten</string>
+    <string name="native_recently_played">Duela gutxi erreproduzitua</string>
+    <string name="native_recently_added">Duela gutxi gehitua</string>
+    <string name="native_pinned">Ainguratuak</string>
+    <string name="native_edit">Editatu</string>
+    <string name="native_all">Guztiak</string>
+    <string name="native_resume">Berrekin</string>
+    <string name="native_home_card">Hau da Folkbox-en itxura berria. Rockbox estiloko Classic interfazea Ezarpenak › Itxura › Interfazea atalean dago.</string>
+    <string name="native_got_it">Ulertuta</string>
+    <string name="native_plugins_row">Pluginak</string>
+    <string name="native_plugins_about">Esnatzailea, letrak, ausazko karpeta, scrobbler-a</string>
+    <string name="native_welcome">Ongi etorri Folkbox-era</string>
+    <string name="native_welcome_body">Aukeratu zure musika dagoen karpeta. Folkbox-ek irakurri eta datu-base bat sortuko du artista eta albumaren arabera arakatzeko.</string>
+    <string name="native_choose_folder">Aukeratu musika-karpeta</string>
+    <string name="native_build_database">Sortu datu-basea</string>
+    <string name="native_no_database">Datu-basea ez dago sortuta oraindik. Sortu ezazu artista, album eta generoaren arabera arakatzeko.</string>
+    <string name="native_building">Datu-basea sortzen…</string>
+    <string name="native_recently_played_needs_stats">Aktibatu Ezarpenak › Liburutegia eta fitxategiak › Bildu erabilera-datuak zer erreproduzitu duzun ikusteko.</string>
+    <string name="native_shortcut_folder">Karpeta</string>
+    <string name="native_shortcut_file">Fitxategia</string>
+    <string name="native_shortcut_setting">Ezarpena</string>
+    <string name="native_shortcut_sleep">Lo-tenporizadorea</string>
+    <string name="native_nothing_pinned">Ainguratu karpetak, albumak eta ezarpenak hemen aurkitzeko.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albumak</string>
+    <string name="native_artists">Artistak</string>
+    <string name="native_songs">Kantak</string>
+    <string name="native_genres">Generoak</string>
+    <string name="native_composers">Konpositoreak</string>
+    <string name="native_years">Urteak</string>
+    <string name="native_playlists">Erreprodukzio-zerrendak</string>
+    <string name="native_top_rated">Baloratuenak</string>
+    <string name="native_most_played">Gehien erreproduzituak</string>
+    <string name="native_unknown_album">Album ezezaguna</string>
+    <string name="native_unknown_artist">Artista ezezaguna</string>
+    <string name="native_unknown_year">Urte ezezaguna</string>
+    <string name="native_album_count">%1$d album</string>
+    <string name="native_song_count">%1$d kanta</string>
+    <string name="native_album_meta">%1$s · %2$d pista · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d h %2$d min</string>
+    <string name="native_open_playlists">Ireki erreprodukzio-zerrenden katalogoa</string>
+    <string name="native_nothing_here">Oraindik ez dago ezer hemen.</string>
+    <string name="native_plays">%1$d erreprodukzio</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Erreproduzitu karpeta</string>
+    <string name="native_shuffle_folder">Ausazkoa</string>
+    <string name="native_pin">Ainguratu</string>
+    <string name="native_pinned_done">Hasieran ainguratuta</string>
+    <string name="native_change_folder">Aldatu musika-karpeta</string>
+    <string name="native_empty_folder">Karpeta honek ez du musikarik.</string>
+    <string name="native_items">%1$d elementu</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Bilatu zure musikan</string>
+    <string name="native_top_result">Emaitza onena</string>
+    <string name="native_folders">Karpetak</string>
+    <string name="native_no_results">Ez da ezer aurkitu.</string>
+    <string name="native_search_hint">Bilatu artistak, albumak, kantak eta karpetak.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Hemendik erreproduzitzen</string>
+    <string name="native_queue">Ilara</string>
+    <string name="native_sound">Soinua</string>
+    <string name="native_sleep">Lo</string>
+    <string name="native_lyrics">Letra</string>
+    <string name="native_bookmark">Laster-marka</string>
+    <string name="native_bookmarked">Laster-marka gorde da</string>
+    <string name="native_no_lyrics">Pista honek ez du letrarik</string>
+    <string name="native_rate">Baloratu %1$d izarrekin</string>
+    <string name="native_rating">Balorazioa</string>
+    <string name="native_not_in_database">Baloratzeko, pista datu-basean egon behar da.</string>
+    <string name="native_track_of">%1$d. pista, %2$d guztira</string>
+    <string name="native_nothing_playing">Ez dago ezer erreproduzitzen</string>
+    <string name="native_repeat_off">Errepikapena desaktibatuta</string>
+    <string name="native_repeat_all">Errepikatu guztiak</string>
+    <string name="native_repeat_one">Errepikatu bat</string>
+    <string name="native_repeat_shuffle">Errepikatu eta berriz nahastu</string>
+    <string name="native_repeat_ab">A-B errepikapena</string>
+    <string name="native_shuffle_on">Ausazkoa aktibatuta</string>
+    <string name="native_shuffle_off">Ausazkoa desaktibatuta</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d pista · %2$s geratzen dira</string>
+    <string name="native_save_queue">Gorde erreprodukzio-zerrenda gisa</string>
+    <string name="native_clear_queue">Garbitu ilara</string>
+    <string name="native_up_next">Hurrengoa</string>
+    <string name="native_remove">Kendu</string>
+    <string name="native_drag">Arrastatu berrantolatzeko</string>
+    <string name="native_undo">Desegin</string>
+    <string name="native_removed">%1$s kendu da</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Erreproduzitu hurrengo</string>
+    <string name="native_add_to_queue">Gehitu ilarara</string>
+    <string name="native_add_to_playlist">Gehitu erreprodukzio-zerrendara…</string>
+    <string name="native_go_to_album">Joan albumera</string>
+    <string name="native_go_to_artist">Joan artistara</string>
+    <string name="native_show_in_folder">Erakutsi karpetan</string>
+    <string name="native_track_info">Pistaren informazioa</string>
+    <string name="native_delete_file">Ezabatu fitxategia</string>
+    <string name="native_delete_confirm">“%1$s” musika-karpetatik ezabatu nahi duzu? Ezin da desegin.</string>
+    <string name="native_deleted">Ezabatuta</string>
+    <string name="native_cant_delete">Ezin izan da fitxategia ezabatu</string>
+    <string name="native_added">Gehituta</string>
+    <string name="native_pitch">Tonua eta abiadura</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Lo-tenporizadorea</string>
+    <string name="native_sleep_off">Desaktibatuta</string>
+    <string name="native_sleep_minutes">%1$d minutu</string>
+    <string name="native_sleep_left">%1$s barru gelditzen da</string>
+    <string name="native_sleep_end_of_track">Pista honen amaieran</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Itxura berria</string>
+    <string name="native_offer">Folkbox-ek itxura berria du: Android interfaze xumea, fitxekin, album-sareta eta ezarpen sinpleagoekin. Probatu nahi duzu? Edonoiz itzul zaitezke Ezarpenetan.</string>
+    <string name="native_offer_yes">Probatu itxura berria</string>
+    <string name="native_offer_no">Mantendu Classic</string>
+</resources>

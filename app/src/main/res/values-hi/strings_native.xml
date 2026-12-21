@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">सेटिंग</string>
+    <string name="native_search_settings">सेटिंग खोजें</string>
+    <string name="native_search_settings_for">“%1$s” के लिए सेटिंग खोजें</string>
+    <string name="native_no_setting_matches">कोई सेटिंग नहीं मिली। पुराना Rockbox नाम आज़माएँ।</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">ध्वनि</string>
+    <string name="native_group_sound_about">वॉल्यूम, इक्वलाइज़र, इफ़ेक्ट</string>
+    <string name="native_group_playback">प्लेबैक</string>
+    <string name="native_group_playback_about">शफ़ल, क्रॉसफ़ेड, ReplayGain, रेटिंग</string>
+    <string name="native_group_queue">कतार और प्लेलिस्ट</string>
+    <string name="native_group_queue_about">ट्रैक जोड़ना, प्लेलिस्ट दृश्य</string>
+    <string name="native_group_library">लाइब्रेरी और फ़ाइलें</string>
+    <string name="native_group_library_about">डेटाबेस, फ़ोल्डर, क्रम</string>
+    <string name="native_group_look">रूप-रंग</string>
+    <string name="native_group_look_about">इंटरफ़ेस, रंग, जेस्चर</string>
+    <string name="native_group_sleep">स्लीप और फिर शुरू करना</string>
+    <string name="native_group_sleep_about">स्लीप टाइमर, बुकमार्क, फिर शुरू करना</string>
+    <string name="native_group_voice">भाषा और आवाज़</string>
+    <string name="native_group_voice_about">भाषा, बोले जाने वाले मेनू</string>
+    <string name="native_group_system">बैकअप और सिस्टम</string>
+    <string name="native_group_system_about">सेटिंग फ़ाइलें, प्लगइन, रीसेट</string>
+    <string name="native_group_classic">Classic इंटरफ़ेस</string>
+    <string name="native_group_classic_about">Rockbox थीम, क्लिक व्हील, सूचियाँ</string>
+
+    <string name="native_section_basics">बुनियादी</string>
+    <string name="native_section_more_sound">और इफ़ेक्ट</string>
+    <string name="native_section_order">क्रम</string>
+    <string name="native_section_between_tracks">ट्रैक के बीच</string>
+    <string name="native_section_skipping">छोड़ना और सीक करना</string>
+    <string name="native_section_folders">फ़ोल्डर</string>
+    <string name="native_section_ratings">रेटिंग</string>
+    <string name="native_section_headset">हेडसेट</string>
+    <string name="native_section_advanced">उन्नत</string>
+    <string name="native_section_interface">इंटरफ़ेस</string>
+    <string name="native_section_colours">रंग</string>
+    <string name="native_section_now_playing">अभी चल रहा है</string>
+    <string name="native_section_feel">अनुभव</string>
+    <string name="native_section_power">पावर</string>
+    <string name="native_section_language">भाषा</string>
+    <string name="native_section_more">और</string>
+    <string name="native_section_classic_theme">थीम</string>
+    <string name="native_section_lists">सूचियाँ</string>
+    <string name="native_section_panels">पैनल</string>
+    <string name="native_classic_only">इनका उपयोग केवल Classic इंटरफ़ेस करता है।</string>
+    <string name="native_interface_about">Classic, Rockbox जैसा रूप वापस लाता है।</string>
+    <string name="native_reset_setting">डिफ़ॉल्ट पर रीसेट करें</string>
+    <string name="native_pin_setting">होम पर पिन करें</string>
+    <string name="native_ok">ठीक है</string>
+    <string name="native_cancel">रद्द करें</string>
+    <string name="native_done">हो गया</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">होम</string>
+    <string name="native_tab_library">लाइब्रेरी</string>
+    <string name="native_tab_files">फ़ाइलें</string>
+    <string name="native_tab_search">खोजें</string>
+    <string name="native_back">वापस</string>
+    <string name="native_more_options">और विकल्प</string>
+    <string name="native_open_now_playing">अभी चल रहा है खोलें</string>
+    <string name="native_play">चलाएँ</string>
+    <string name="native_pause">रोकें</string>
+    <string name="native_next">अगला ट्रैक</string>
+    <string name="native_previous">पिछला ट्रैक</string>
+    <string name="native_shuffle">शफ़ल</string>
+    <string name="native_close">बंद करें</string>
+
+    <!-- Home -->
+    <string name="native_continue">सुनना जारी रखें</string>
+    <string name="native_recently_played">हाल ही में चलाए गए</string>
+    <string name="native_recently_added">हाल ही में जोड़े गए</string>
+    <string name="native_pinned">पिन किए गए</string>
+    <string name="native_edit">संपादित करें</string>
+    <string name="native_all">सभी</string>
+    <string name="native_resume">फिर शुरू करें</string>
+    <string name="native_home_card">यह Folkbox का नया रूप है। Rockbox शैली का Classic इंटरफ़ेस सेटिंग › रूप-रंग › इंटरफ़ेस में है।</string>
+    <string name="native_got_it">समझ गया</string>
+    <string name="native_plugins_row">प्लगइन</string>
+    <string name="native_plugins_about">अलार्म घड़ी, बोल, रैंडम फ़ोल्डर, स्क्रॉबलर</string>
+    <string name="native_welcome">Folkbox में आपका स्वागत है</string>
+    <string name="native_welcome_body">वह फ़ोल्डर चुनें जिसमें आपका संगीत है। Folkbox उसे पढ़ता है और कलाकार तथा एल्बम के अनुसार ब्राउज़ करने के लिए एक डेटाबेस बनाता है।</string>
+    <string name="native_choose_folder">संगीत फ़ोल्डर चुनें</string>
+    <string name="native_build_database">डेटाबेस बनाएँ</string>
+    <string name="native_no_database">डेटाबेस अभी बना नहीं है। कलाकार, एल्बम और शैली के अनुसार ब्राउज़ करने के लिए इसे बनाएँ।</string>
+    <string name="native_building">डेटाबेस बनाया जा रहा है…</string>
+    <string name="native_recently_played_needs_stats">आपने क्या चलाया यह देखने के लिए सेटिंग › लाइब्रेरी और फ़ाइलें › रनटाइम डेटा इकट्ठा करें चालू करें।</string>
+    <string name="native_shortcut_folder">फ़ोल्डर</string>
+    <string name="native_shortcut_file">फ़ाइल</string>
+    <string name="native_shortcut_setting">सेटिंग</string>
+    <string name="native_shortcut_sleep">स्लीप टाइमर</string>
+    <string name="native_nothing_pinned">फ़ोल्डर, एल्बम और सेटिंग पिन करें ताकि वे यहाँ मिलें।</string>
+
+    <!-- Library -->
+    <string name="native_albums">एल्बम</string>
+    <string name="native_artists">कलाकार</string>
+    <string name="native_songs">गाने</string>
+    <string name="native_genres">शैलियाँ</string>
+    <string name="native_composers">संगीतकार</string>
+    <string name="native_years">वर्ष</string>
+    <string name="native_playlists">प्लेलिस्ट</string>
+    <string name="native_top_rated">सर्वोच्च रेटिंग वाले</string>
+    <string name="native_most_played">सबसे ज़्यादा चलाए गए</string>
+    <string name="native_unknown_album">अज्ञात एल्बम</string>
+    <string name="native_unknown_artist">अज्ञात कलाकार</string>
+    <string name="native_unknown_year">अज्ञात वर्ष</string>
+    <string name="native_album_count">%1$d एल्बम</string>
+    <string name="native_song_count">%1$d गाने</string>
+    <string name="native_album_meta">%1$s · %2$d ट्रैक · %3$s</string>
+    <string name="native_minutes">%1$d मिनट</string>
+    <string name="native_hours_minutes">%1$d घं. %2$d मिनट</string>
+    <string name="native_open_playlists">प्लेलिस्ट कैटलॉग खोलें</string>
+    <string name="native_nothing_here">यहाँ अभी कुछ नहीं है।</string>
+    <string name="native_plays">%1$d बार चलाया गया</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">फ़ोल्डर चलाएँ</string>
+    <string name="native_shuffle_folder">शफ़ल</string>
+    <string name="native_pin">पिन करें</string>
+    <string name="native_pinned_done">होम पर पिन किया गया</string>
+    <string name="native_change_folder">संगीत फ़ोल्डर बदलें</string>
+    <string name="native_empty_folder">इस फ़ोल्डर में कोई संगीत नहीं है।</string>
+    <string name="native_items">%1$d आइटम</string>
+
+    <!-- Search -->
+    <string name="native_search_music">अपना संगीत खोजें</string>
+    <string name="native_top_result">शीर्ष परिणाम</string>
+    <string name="native_folders">फ़ोल्डर</string>
+    <string name="native_no_results">कुछ नहीं मिला।</string>
+    <string name="native_search_hint">कलाकार, एल्बम, गाने और फ़ोल्डर खोजें।</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">यहाँ से चल रहा है</string>
+    <string name="native_queue">कतार</string>
+    <string name="native_sound">ध्वनि</string>
+    <string name="native_sleep">स्लीप</string>
+    <string name="native_lyrics">बोल</string>
+    <string name="native_bookmark">बुकमार्क</string>
+    <string name="native_bookmarked">बुकमार्क सहेजा गया</string>
+    <string name="native_no_lyrics">इस ट्रैक के बोल उपलब्ध नहीं हैं</string>
+    <string name="native_rate">%1$d स्टार रेटिंग दें</string>
+    <string name="native_rating">रेटिंग</string>
+    <string name="native_not_in_database">रेटिंग के लिए ट्रैक का डेटाबेस में होना ज़रूरी है।</string>
+    <string name="native_track_of">ट्रैक %1$d / %2$d</string>
+    <string name="native_nothing_playing">कुछ नहीं चल रहा</string>
+    <string name="native_repeat_off">रिपीट बंद</string>
+    <string name="native_repeat_all">सभी रिपीट करें</string>
+    <string name="native_repeat_one">एक रिपीट करें</string>
+    <string name="native_repeat_shuffle">रिपीट करें और फिर शफ़ल करें</string>
+    <string name="native_repeat_ab">A-B रिपीट</string>
+    <string name="native_shuffle_on">शफ़ल चालू</string>
+    <string name="native_shuffle_off">शफ़ल बंद</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d ट्रैक · %2$s बाकी</string>
+    <string name="native_save_queue">प्लेलिस्ट के रूप में सहेजें</string>
+    <string name="native_clear_queue">कतार साफ़ करें</string>
+    <string name="native_up_next">आगे</string>
+    <string name="native_remove">हटाएँ</string>
+    <string name="native_drag">क्रम बदलने के लिए खींचें</string>
+    <string name="native_undo">पूर्ववत करें</string>
+    <string name="native_removed">%1$s हटाया गया</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">अगला चलाएँ</string>
+    <string name="native_add_to_queue">कतार में जोड़ें</string>
+    <string name="native_add_to_playlist">प्लेलिस्ट में जोड़ें…</string>
+    <string name="native_go_to_album">एल्बम पर जाएँ</string>
+    <string name="native_go_to_artist">कलाकार पर जाएँ</string>
+    <string name="native_show_in_folder">फ़ोल्डर में दिखाएँ</string>
+    <string name="native_track_info">ट्रैक की जानकारी</string>
+    <string name="native_delete_file">फ़ाइल हटाएँ</string>
+    <string name="native_delete_confirm">“%1$s” को संगीत फ़ोल्डर से हटाएँ? इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="native_deleted">हटा दिया गया</string>
+    <string name="native_cant_delete">फ़ाइल हटाई नहीं जा सकी</string>
+    <string name="native_added">जोड़ा गया</string>
+    <string name="native_pitch">पिच और गति</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">स्लीप टाइमर</string>
+    <string name="native_sleep_off">बंद</string>
+    <string name="native_sleep_minutes">%1$d मिनट</string>
+    <string name="native_sleep_left">%1$s में रुकेगा</string>
+    <string name="native_sleep_end_of_track">इस ट्रैक के अंत में</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">एक नया रूप</string>
+    <string name="native_offer">Folkbox का नया रूप आ गया है: टैब, एल्बम ग्रिड और सरल सेटिंग वाला सादा Android इंटरफ़ेस। आज़माएँगे? आप कभी भी सेटिंग में जाकर वापस बदल सकते हैं।</string>
+    <string name="native_offer_yes">नया रूप आज़माएँ</string>
+    <string name="native_offer_no">Classic रखें</string>
+</resources>

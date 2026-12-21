@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Подешавања</string>
+    <string name="native_search_settings">Претрага подешавања</string>
+    <string name="native_search_settings_for">Претражи подешавања за „%1$s“</string>
+    <string name="native_no_setting_matches">Нема подударања. Пробајте стари назив из Rockbox-а.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Звук</string>
+    <string name="native_group_sound_about">Јачина, еквилајзер, ефекти</string>
+    <string name="native_group_playback">Репродукција</string>
+    <string name="native_group_playback_about">Насумично, преливање, ReplayGain, оцене</string>
+    <string name="native_group_queue">Ред и листе</string>
+    <string name="native_group_queue_about">Додавање нумера, приказ листе</string>
+    <string name="native_group_library">Библиотека и датотеке</string>
+    <string name="native_group_library_about">База података, фасцикле, сортирање</string>
+    <string name="native_group_look">Изглед</string>
+    <string name="native_group_look_about">Интерфејс, боје, покрети</string>
+    <string name="native_group_sleep">Спавање и наставак</string>
+    <string name="native_group_sleep_about">Тајмер за спавање, обележивачи, наставак</string>
+    <string name="native_group_voice">Језик и глас</string>
+    <string name="native_group_voice_about">Језик, изговорени менији</string>
+    <string name="native_group_system">Резервна копија и систем</string>
+    <string name="native_group_system_about">Датотеке подешавања, додаци, ресетовање</string>
+    <string name="native_group_classic">Classic интерфејс</string>
+    <string name="native_group_classic_about">Rockbox теме, точкић, листе</string>
+
+    <string name="native_section_basics">Основно</string>
+    <string name="native_section_more_sound">Више ефеката</string>
+    <string name="native_section_order">Редослед</string>
+    <string name="native_section_between_tracks">Између нумера</string>
+    <string name="native_section_skipping">Прескакање и премотавање</string>
+    <string name="native_section_folders">Фасцикле</string>
+    <string name="native_section_ratings">Оцене</string>
+    <string name="native_section_headset">Слушалице</string>
+    <string name="native_section_advanced">Напредно</string>
+    <string name="native_section_interface">Интерфејс</string>
+    <string name="native_section_colours">Боје</string>
+    <string name="native_section_now_playing">Тренутно се чује</string>
+    <string name="native_section_feel">Осећај</string>
+    <string name="native_section_power">Напајање</string>
+    <string name="native_section_language">Језик</string>
+    <string name="native_section_more">Још</string>
+    <string name="native_section_classic_theme">Тема</string>
+    <string name="native_section_lists">Листе</string>
+    <string name="native_section_panels">Панели</string>
+    <string name="native_classic_only">Ово користи само Classic интерфејс.</string>
+    <string name="native_interface_about">Classic враћа Rockbox изглед.</string>
+    <string name="native_reset_setting">Врати на подразумевано</string>
+    <string name="native_pin_setting">Закачи на почетну</string>
+    <string name="native_ok">У реду</string>
+    <string name="native_cancel">Откажи</string>
+    <string name="native_done">Готово</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Почетна</string>
+    <string name="native_tab_library">Библиотека</string>
+    <string name="native_tab_files">Датотеке</string>
+    <string name="native_tab_search">Претрага</string>
+    <string name="native_back">Назад</string>
+    <string name="native_more_options">Још опција</string>
+    <string name="native_open_now_playing">Отвори Тренутно се чује</string>
+    <string name="native_play">Пусти</string>
+    <string name="native_pause">Паузирај</string>
+    <string name="native_next">Следећа нумера</string>
+    <string name="native_previous">Претходна нумера</string>
+    <string name="native_shuffle">Насумично</string>
+    <string name="native_close">Затвори</string>
+
+    <!-- Home -->
+    <string name="native_continue">Настави слушање</string>
+    <string name="native_recently_played">Недавно пуштано</string>
+    <string name="native_recently_added">Недавно додато</string>
+    <string name="native_pinned">Закачено</string>
+    <string name="native_edit">Измени</string>
+    <string name="native_all">Све</string>
+    <string name="native_resume">Настави</string>
+    <string name="native_home_card">Ово је нови изглед Folkbox-а. Classic интерфејс у стилу Rockbox-а налази се у Подешавања › Изглед › Интерфејс.</string>
+    <string name="native_got_it">Разумем</string>
+    <string name="native_plugins_row">Додаци</string>
+    <string name="native_plugins_about">Аларм, текстови, насумична фасцикла, скроблер</string>
+    <string name="native_welcome">Добро дошли у Folkbox</string>
+    <string name="native_welcome_body">Изаберите фасциклу са музиком. Folkbox је чита и прави базу података за прегледање по извођачима и албумима.</string>
+    <string name="native_choose_folder">Изабери фасциклу са музиком</string>
+    <string name="native_build_database">Направи базу података</string>
+    <string name="native_no_database">База података још није направљена. Направите је да бисте прегледали по извођачу, албуму и жанру.</string>
+    <string name="native_building">Прављење базе података…</string>
+    <string name="native_recently_played_needs_stats">Укључите Подешавања › Библиотека и датотеке › Прикупљање података о коришћењу да видите шта сте пуштали.</string>
+    <string name="native_shortcut_folder">Фасцикла</string>
+    <string name="native_shortcut_file">Датотека</string>
+    <string name="native_shortcut_setting">Подешавање</string>
+    <string name="native_shortcut_sleep">Тајмер за спавање</string>
+    <string name="native_nothing_pinned">Закачите фасцикле, албуме и подешавања да их нађете овде.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Албуми</string>
+    <string name="native_artists">Извођачи</string>
+    <string name="native_songs">Песме</string>
+    <string name="native_genres">Жанрови</string>
+    <string name="native_composers">Композитори</string>
+    <string name="native_years">Године</string>
+    <string name="native_playlists">Листе нумера</string>
+    <string name="native_top_rated">Најбоље оцењено</string>
+    <string name="native_most_played">Најчешће пуштано</string>
+    <string name="native_unknown_album">Непознат албум</string>
+    <string name="native_unknown_artist">Непознат извођач</string>
+    <string name="native_unknown_year">Непозната година</string>
+    <string name="native_album_count">Албума: %1$d</string>
+    <string name="native_song_count">Песама: %1$d</string>
+    <string name="native_album_meta">%1$s · нумера: %2$d · %3$s</string>
+    <string name="native_minutes">%1$d мин</string>
+    <string name="native_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="native_open_playlists">Отвори каталог листа нумера</string>
+    <string name="native_nothing_here">Овде још нема ничега.</string>
+    <string name="native_plays">Пуштања: %1$d</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Пусти фасциклу</string>
+    <string name="native_shuffle_folder">Насумично</string>
+    <string name="native_pin">Закачи</string>
+    <string name="native_pinned_done">Закачено на почетну</string>
+    <string name="native_change_folder">Промени фасциклу са музиком</string>
+    <string name="native_empty_folder">У овој фасцикли нема музике.</string>
+    <string name="native_items">Ставки: %1$d</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Претражите музику</string>
+    <string name="native_top_result">Најбољи резултат</string>
+    <string name="native_folders">Фасцикле</string>
+    <string name="native_no_results">Ништа није пронађено.</string>
+    <string name="native_search_hint">Претражите извођаче, албуме, песме и фасцикле.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Пушта се из</string>
+    <string name="native_queue">Ред</string>
+    <string name="native_sound">Звук</string>
+    <string name="native_sleep">Спавање</string>
+    <string name="native_lyrics">Текст</string>
+    <string name="native_bookmark">Обележивач</string>
+    <string name="native_bookmarked">Обележивач сачуван</string>
+    <string name="native_no_lyrics">Нема текста за ову нумеру</string>
+    <string name="native_rate">Оцени са %1$d звездица</string>
+    <string name="native_rating">Оцена</string>
+    <string name="native_not_in_database">За оцењивање нумера мора бити у бази података.</string>
+    <string name="native_track_of">Нумера %1$d од %2$d</string>
+    <string name="native_nothing_playing">Ништа се не пушта</string>
+    <string name="native_repeat_off">Понављање искључено</string>
+    <string name="native_repeat_all">Понови све</string>
+    <string name="native_repeat_one">Понови једну</string>
+    <string name="native_repeat_shuffle">Понови и поново промешај</string>
+    <string name="native_repeat_ab">A-B понављање</string>
+    <string name="native_shuffle_on">Насумично укључено</string>
+    <string name="native_shuffle_off">Насумично искључено</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">Нумера: %1$d · преостало %2$s</string>
+    <string name="native_save_queue">Сачувај као листу нумера</string>
+    <string name="native_clear_queue">Очисти ред</string>
+    <string name="native_up_next">Следеће</string>
+    <string name="native_remove">Уклони</string>
+    <string name="native_drag">Превуците за промену редоследа</string>
+    <string name="native_undo">Опозови</string>
+    <string name="native_removed">Уклоњено: %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Пусти следеће</string>
+    <string name="native_add_to_queue">Додај у ред</string>
+    <string name="native_add_to_playlist">Додај на листу нумера…</string>
+    <string name="native_go_to_album">Иди на албум</string>
+    <string name="native_go_to_artist">Иди на извођача</string>
+    <string name="native_show_in_folder">Прикажи у фасцикли</string>
+    <string name="native_track_info">Подаци о нумери</string>
+    <string name="native_delete_file">Обриши датотеку</string>
+    <string name="native_delete_confirm">Обрисати „%1$s“ из фасцикле са музиком? Ово се не може опозвати.</string>
+    <string name="native_deleted">Обрисано</string>
+    <string name="native_cant_delete">Датотека није могла бити обрисана</string>
+    <string name="native_added">Додато</string>
+    <string name="native_pitch">Висина тона и брзина</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Тајмер за спавање</string>
+    <string name="native_sleep_off">Искључено</string>
+    <string name="native_sleep_minutes">%1$d минута</string>
+    <string name="native_sleep_left">Зауставља се за %1$s</string>
+    <string name="native_sleep_end_of_track">Крај ове нумере</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Нови изглед</string>
+    <string name="native_offer">Folkbox има нови изглед: једноставан Android интерфејс са картицама, мрежом албума и једноставнијим подешавањима. Желите да пробате? У Подешавањима можете да се вратите у било ком тренутку.</string>
+    <string name="native_offer_yes">Пробај нови изглед</string>
+    <string name="native_offer_no">Задржи Classic</string>
+</resources>

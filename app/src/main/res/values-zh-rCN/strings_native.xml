@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">设置</string>
+    <string name="native_search_settings">搜索设置</string>
+    <string name="native_search_settings_for">搜索“%1$s”相关的设置</string>
+    <string name="native_no_setting_matches">没有匹配的设置。请试试 Rockbox 中的旧名称。</string>
+    <string name="native_rockbox_path">Rockbox：%1$s</string>
+    <string name="native_group_sound">声音</string>
+    <string name="native_group_sound_about">音量、均衡器、音效</string>
+    <string name="native_group_playback">播放</string>
+    <string name="native_group_playback_about">随机播放、淡入淡出、ReplayGain、评分</string>
+    <string name="native_group_queue">队列和播放列表</string>
+    <string name="native_group_queue_about">添加曲目、播放列表视图</string>
+    <string name="native_group_library">媒体库和文件</string>
+    <string name="native_group_library_about">数据库、文件夹、排序</string>
+    <string name="native_group_look">外观</string>
+    <string name="native_group_look_about">界面、颜色、手势</string>
+    <string name="native_group_sleep">睡眠和恢复</string>
+    <string name="native_group_sleep_about">睡眠定时器、书签、恢复播放</string>
+    <string name="native_group_voice">语言和语音</string>
+    <string name="native_group_voice_about">语言、语音菜单</string>
+    <string name="native_group_system">备份和系统</string>
+    <string name="native_group_system_about">设置文件、插件、重置</string>
+    <string name="native_group_classic">Classic 界面</string>
+    <string name="native_group_classic_about">Rockbox 主题、点击轮、列表</string>
+
+    <string name="native_section_basics">基本</string>
+    <string name="native_section_more_sound">更多音效</string>
+    <string name="native_section_order">顺序</string>
+    <string name="native_section_between_tracks">曲目之间</string>
+    <string name="native_section_skipping">跳过和快进</string>
+    <string name="native_section_folders">文件夹</string>
+    <string name="native_section_ratings">评分</string>
+    <string name="native_section_headset">耳机</string>
+    <string name="native_section_advanced">高级</string>
+    <string name="native_section_interface">界面</string>
+    <string name="native_section_colours">颜色</string>
+    <string name="native_section_now_playing">正在播放</string>
+    <string name="native_section_feel">手感</string>
+    <string name="native_section_power">电源</string>
+    <string name="native_section_language">语言</string>
+    <string name="native_section_more">更多</string>
+    <string name="native_section_classic_theme">主题</string>
+    <string name="native_section_lists">列表</string>
+    <string name="native_section_panels">面板</string>
+    <string name="native_classic_only">这些仅用于 Classic 界面。</string>
+    <string name="native_interface_about">Classic 带回 Rockbox 的外观。</string>
+    <string name="native_reset_setting">恢复默认值</string>
+    <string name="native_pin_setting">固定到主页</string>
+    <string name="native_ok">确定</string>
+    <string name="native_cancel">取消</string>
+    <string name="native_done">完成</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">主页</string>
+    <string name="native_tab_library">媒体库</string>
+    <string name="native_tab_files">文件</string>
+    <string name="native_tab_search">搜索</string>
+    <string name="native_back">返回</string>
+    <string name="native_more_options">更多选项</string>
+    <string name="native_open_now_playing">打开正在播放</string>
+    <string name="native_play">播放</string>
+    <string name="native_pause">暂停</string>
+    <string name="native_next">下一首</string>
+    <string name="native_previous">上一首</string>
+    <string name="native_shuffle">随机播放</string>
+    <string name="native_close">关闭</string>
+
+    <!-- Home -->
+    <string name="native_continue">继续收听</string>
+    <string name="native_recently_played">最近播放</string>
+    <string name="native_recently_added">最近添加</string>
+    <string name="native_pinned">已固定</string>
+    <string name="native_edit">编辑</string>
+    <string name="native_all">全部</string>
+    <string name="native_resume">继续</string>
+    <string name="native_home_card">这是 Folkbox 的新外观。Rockbox 风格的 Classic 界面在 设置 › 外观 › 界面 中。</string>
+    <string name="native_got_it">知道了</string>
+    <string name="native_plugins_row">插件</string>
+    <string name="native_plugins_about">闹钟、歌词、随机文件夹、scrobbler</string>
+    <string name="native_welcome">欢迎使用 Folkbox</string>
+    <string name="native_welcome_body">选择存放音乐的文件夹。Folkbox 会读取它并建立数据库，以便按艺术家和专辑浏览。</string>
+    <string name="native_choose_folder">选择音乐文件夹</string>
+    <string name="native_build_database">建立数据库</string>
+    <string name="native_no_database">尚未建立数据库。建立后即可按艺术家、专辑和流派浏览。</string>
+    <string name="native_building">正在建立数据库…</string>
+    <string name="native_recently_played_needs_stats">开启 设置 › 媒体库和文件 › 收集运行数据，即可查看播放过的内容。</string>
+    <string name="native_shortcut_folder">文件夹</string>
+    <string name="native_shortcut_file">文件</string>
+    <string name="native_shortcut_setting">设置</string>
+    <string name="native_shortcut_sleep">睡眠定时器</string>
+    <string name="native_nothing_pinned">固定文件夹、专辑和设置，即可在此快速找到。</string>
+
+    <!-- Library -->
+    <string name="native_albums">专辑</string>
+    <string name="native_artists">艺术家</string>
+    <string name="native_songs">歌曲</string>
+    <string name="native_genres">流派</string>
+    <string name="native_composers">作曲家</string>
+    <string name="native_years">年份</string>
+    <string name="native_playlists">播放列表</string>
+    <string name="native_top_rated">评分最高</string>
+    <string name="native_most_played">播放最多</string>
+    <string name="native_unknown_album">未知专辑</string>
+    <string name="native_unknown_artist">未知艺术家</string>
+    <string name="native_unknown_year">未知年份</string>
+    <string name="native_album_count">%1$d 张专辑</string>
+    <string name="native_song_count">%1$d 首歌曲</string>
+    <string name="native_album_meta">%1$s · %2$d 首曲目 · %3$s</string>
+    <string name="native_minutes">%1$d 分钟</string>
+    <string name="native_hours_minutes">%1$d 小时 %2$d 分钟</string>
+    <string name="native_open_playlists">打开播放列表目录</string>
+    <string name="native_nothing_here">这里还没有内容。</string>
+    <string name="native_plays">播放 %1$d 次</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">播放文件夹</string>
+    <string name="native_shuffle_folder">随机播放</string>
+    <string name="native_pin">固定</string>
+    <string name="native_pinned_done">已固定到主页</string>
+    <string name="native_change_folder">更改音乐文件夹</string>
+    <string name="native_empty_folder">此文件夹中没有音乐。</string>
+    <string name="native_items">%1$d 项</string>
+
+    <!-- Search -->
+    <string name="native_search_music">搜索你的音乐</string>
+    <string name="native_top_result">最佳结果</string>
+    <string name="native_folders">文件夹</string>
+    <string name="native_no_results">未找到任何内容。</string>
+    <string name="native_search_hint">搜索艺术家、专辑、歌曲和文件夹。</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">播放来源</string>
+    <string name="native_queue">队列</string>
+    <string name="native_sound">声音</string>
+    <string name="native_sleep">睡眠</string>
+    <string name="native_lyrics">歌词</string>
+    <string name="native_bookmark">书签</string>
+    <string name="native_bookmarked">书签已保存</string>
+    <string name="native_no_lyrics">此曲目没有歌词</string>
+    <string name="native_rate">评 %1$d 星</string>
+    <string name="native_rating">评分</string>
+    <string name="native_not_in_database">评分需要该曲目已在数据库中。</string>
+    <string name="native_track_of">第 %1$d 首，共 %2$d 首</string>
+    <string name="native_nothing_playing">没有正在播放的内容</string>
+    <string name="native_repeat_off">重复已关闭</string>
+    <string name="native_repeat_all">全部重复</string>
+    <string name="native_repeat_one">单曲重复</string>
+    <string name="native_repeat_shuffle">重复并重新随机</string>
+    <string name="native_repeat_ab">A-B 重复</string>
+    <string name="native_shuffle_on">随机播放已开启</string>
+    <string name="native_shuffle_off">随机播放已关闭</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d 首曲目 · 剩余 %2$s</string>
+    <string name="native_save_queue">保存为播放列表</string>
+    <string name="native_clear_queue">清空队列</string>
+    <string name="native_up_next">接下来</string>
+    <string name="native_remove">移除</string>
+    <string name="native_drag">拖动以重新排序</string>
+    <string name="native_undo">撤销</string>
+    <string name="native_removed">已移除 %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">下一首播放</string>
+    <string name="native_add_to_queue">添加到队列</string>
+    <string name="native_add_to_playlist">添加到播放列表…</string>
+    <string name="native_go_to_album">转到专辑</string>
+    <string name="native_go_to_artist">转到艺术家</string>
+    <string name="native_show_in_folder">在文件夹中显示</string>
+    <string name="native_track_info">曲目信息</string>
+    <string name="native_delete_file">删除文件</string>
+    <string name="native_delete_confirm">要从音乐文件夹中删除“%1$s”吗？此操作无法撤销。</string>
+    <string name="native_deleted">已删除</string>
+    <string name="native_cant_delete">无法删除该文件</string>
+    <string name="native_added">已添加</string>
+    <string name="native_pitch">音调和速度</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">睡眠定时器</string>
+    <string name="native_sleep_off">关闭</string>
+    <string name="native_sleep_minutes">%1$d 分钟</string>
+    <string name="native_sleep_left">%1$s 后停止</string>
+    <string name="native_sleep_end_of_track">本曲结束时</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">全新外观</string>
+    <string name="native_offer">Folkbox 有了新外观：简洁的 Android 界面，带有标签页、专辑网格和更简单的设置。要试试吗？你随时可以在设置中切换回来。</string>
+    <string name="native_offer_yes">试用新外观</string>
+    <string name="native_offer_no">保留 Classic</string>
+</resources>

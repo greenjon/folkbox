@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Seaded</string>
+    <string name="native_search_settings">Otsi seadeid</string>
+    <string name="native_search_settings_for">Otsi seadeid: „%1$s“</string>
+    <string name="native_no_setting_matches">Ükski seade ei sobi. Proovi vana Rockboxi nime.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">Heli</string>
+    <string name="native_group_sound_about">Helitugevus, ekvalaiser, efektid</string>
+    <string name="native_group_playback">Esitus</string>
+    <string name="native_group_playback_about">Juhuesitus, ristmine, ReplayGain, hinnangud</string>
+    <string name="native_group_queue">Järjekord ja esitusloendid</string>
+    <string name="native_group_queue_about">Lugude lisamine, loendivaade</string>
+    <string name="native_group_library">Meediakogu ja failid</string>
+    <string name="native_group_library_about">Andmebaas, kaustad, sortimine</string>
+    <string name="native_group_look">Välimus</string>
+    <string name="native_group_look_about">Liides, värvid, žestid</string>
+    <string name="native_group_sleep">Uni ja jätkamine</string>
+    <string name="native_group_sleep_about">Unetaimer, järjehoidjad, jätkamine</string>
+    <string name="native_group_voice">Keel ja hääl</string>
+    <string name="native_group_voice_about">Keel, hääldatud menüüd</string>
+    <string name="native_group_system">Varundus ja süsteem</string>
+    <string name="native_group_system_about">Seadete failid, pluginad, lähtestamine</string>
+    <string name="native_group_classic">Classic-liides</string>
+    <string name="native_group_classic_about">Rockboxi teemad, klikkratas, loendid</string>
+
+    <string name="native_section_basics">Põhiseaded</string>
+    <string name="native_section_more_sound">Veel efekte</string>
+    <string name="native_section_order">Järjekord</string>
+    <string name="native_section_between_tracks">Lugude vahel</string>
+    <string name="native_section_skipping">Vahelejätmine ja kerimine</string>
+    <string name="native_section_folders">Kaustad</string>
+    <string name="native_section_ratings">Hinnangud</string>
+    <string name="native_section_headset">Peakomplekt</string>
+    <string name="native_section_advanced">Täpsemalt</string>
+    <string name="native_section_interface">Liides</string>
+    <string name="native_section_colours">Värvid</string>
+    <string name="native_section_now_playing">Praegu mängib</string>
+    <string name="native_section_feel">Juhtimine</string>
+    <string name="native_section_power">Toide</string>
+    <string name="native_section_language">Keel</string>
+    <string name="native_section_more">Rohkem</string>
+    <string name="native_section_classic_theme">Teema</string>
+    <string name="native_section_lists">Loendid</string>
+    <string name="native_section_panels">Paneelid</string>
+    <string name="native_classic_only">Neid kasutab ainult Classic-liides.</string>
+    <string name="native_interface_about">Classic toob tagasi Rockboxi ilme.</string>
+    <string name="native_reset_setting">Lähtesta vaikeväärtus</string>
+    <string name="native_pin_setting">Kinnita avalehele</string>
+    <string name="native_ok">OK</string>
+    <string name="native_cancel">Tühista</string>
+    <string name="native_done">Valmis</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Avaleht</string>
+    <string name="native_tab_library">Meediakogu</string>
+    <string name="native_tab_files">Failid</string>
+    <string name="native_tab_search">Otsing</string>
+    <string name="native_back">Tagasi</string>
+    <string name="native_more_options">Veel valikuid</string>
+    <string name="native_open_now_playing">Ava praegu mängiv</string>
+    <string name="native_play">Esita</string>
+    <string name="native_pause">Peata</string>
+    <string name="native_next">Järgmine lugu</string>
+    <string name="native_previous">Eelmine lugu</string>
+    <string name="native_shuffle">Juhuesitus</string>
+    <string name="native_close">Sule</string>
+
+    <!-- Home -->
+    <string name="native_continue">Jätka kuulamist</string>
+    <string name="native_recently_played">Hiljuti esitatud</string>
+    <string name="native_recently_added">Hiljuti lisatud</string>
+    <string name="native_pinned">Kinnitatud</string>
+    <string name="native_edit">Muuda</string>
+    <string name="native_all">Kõik</string>
+    <string name="native_resume">Jätka</string>
+    <string name="native_home_card">See on Folkboxi uus ilme. Rockboxi-stiilis Classic-liides asub jaotises Seaded › Välimus › Liides.</string>
+    <string name="native_got_it">Selge</string>
+    <string name="native_plugins_row">Pluginad</string>
+    <string name="native_plugins_about">Äratuskell, laulusõnad, juhuslik kaust, scrobbler</string>
+    <string name="native_welcome">Tere tulemast Folkboxi</string>
+    <string name="native_welcome_body">Vali kaust, kus su muusika asub. Folkbox loeb selle läbi ja koostab andmebaasi, et saaksid sirvida esitaja ja albumi järgi.</string>
+    <string name="native_choose_folder">Vali muusikakaust</string>
+    <string name="native_build_database">Koosta andmebaas</string>
+    <string name="native_no_database">Andmebaasi pole veel koostatud. Koosta see, et sirvida esitaja, albumi ja žanri järgi.</string>
+    <string name="native_building">Andmebaasi koostamine…</string>
+    <string name="native_recently_played_needs_stats">Lülita sisse Seaded › Meediakogu ja failid › Kogu kasutusandmeid, et näha, mida oled kuulanud.</string>
+    <string name="native_shortcut_folder">Kaust</string>
+    <string name="native_shortcut_file">Fail</string>
+    <string name="native_shortcut_setting">Seade</string>
+    <string name="native_shortcut_sleep">Unetaimer</string>
+    <string name="native_nothing_pinned">Kinnita kaustu, albumeid ja seadeid, et neid siit leida.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Albumid</string>
+    <string name="native_artists">Esitajad</string>
+    <string name="native_songs">Laulud</string>
+    <string name="native_genres">Žanrid</string>
+    <string name="native_composers">Heliloojad</string>
+    <string name="native_years">Aastad</string>
+    <string name="native_playlists">Esitusloendid</string>
+    <string name="native_top_rated">Kõrgeima hinnanguga</string>
+    <string name="native_most_played">Enim esitatud</string>
+    <string name="native_unknown_album">Tundmatu album</string>
+    <string name="native_unknown_artist">Tundmatu esitaja</string>
+    <string name="native_unknown_year">Tundmatu aasta</string>
+    <string name="native_album_count">%1$d albumit</string>
+    <string name="native_song_count">%1$d laulu</string>
+    <string name="native_album_meta">%1$s · %2$d lugu · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d h %2$d min</string>
+    <string name="native_open_playlists">Ava esitusloendite kataloog</string>
+    <string name="native_nothing_here">Siin pole veel midagi.</string>
+    <string name="native_plays">%1$d esitust</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Esita kaust</string>
+    <string name="native_shuffle_folder">Juhuesitus</string>
+    <string name="native_pin">Kinnita</string>
+    <string name="native_pinned_done">Avalehele kinnitatud</string>
+    <string name="native_change_folder">Muuda muusikakausta</string>
+    <string name="native_empty_folder">Selles kaustas pole muusikat.</string>
+    <string name="native_items">%1$d üksust</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Otsi oma muusikat</string>
+    <string name="native_top_result">Parim tulemus</string>
+    <string name="native_folders">Kaustad</string>
+    <string name="native_no_results">Midagi ei leitud.</string>
+    <string name="native_search_hint">Otsi esitajaid, albumeid, laule ja kaustu.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Esitatakse allikast</string>
+    <string name="native_queue">Järjekord</string>
+    <string name="native_sound">Heli</string>
+    <string name="native_sleep">Uni</string>
+    <string name="native_lyrics">Laulusõnad</string>
+    <string name="native_bookmark">Järjehoidja</string>
+    <string name="native_bookmarked">Järjehoidja salvestatud</string>
+    <string name="native_no_lyrics">Sellel lool pole laulusõnu</string>
+    <string name="native_rate">Hinda %1$d tärniga</string>
+    <string name="native_rating">Hinnang</string>
+    <string name="native_not_in_database">Hindamiseks peab lugu olema andmebaasis.</string>
+    <string name="native_track_of">Lugu %1$d / %2$d</string>
+    <string name="native_nothing_playing">Midagi ei mängi</string>
+    <string name="native_repeat_off">Kordus väljas</string>
+    <string name="native_repeat_all">Korda kõiki</string>
+    <string name="native_repeat_one">Korda ühte</string>
+    <string name="native_repeat_shuffle">Korda ja sega uuesti</string>
+    <string name="native_repeat_ab">A-B kordus</string>
+    <string name="native_shuffle_on">Juhuesitus sees</string>
+    <string name="native_shuffle_off">Juhuesitus väljas</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d lugu · jäänud %2$s</string>
+    <string name="native_save_queue">Salvesta esitusloendina</string>
+    <string name="native_clear_queue">Tühjenda järjekord</string>
+    <string name="native_up_next">Järgmisena</string>
+    <string name="native_remove">Eemalda</string>
+    <string name="native_drag">Lohista ümberjärjestamiseks</string>
+    <string name="native_undo">Võta tagasi</string>
+    <string name="native_removed">Eemaldati %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Esita järgmisena</string>
+    <string name="native_add_to_queue">Lisa järjekorda</string>
+    <string name="native_add_to_playlist">Lisa esitusloendisse…</string>
+    <string name="native_go_to_album">Mine albumile</string>
+    <string name="native_go_to_artist">Mine esitaja juurde</string>
+    <string name="native_show_in_folder">Näita kaustas</string>
+    <string name="native_track_info">Loo teave</string>
+    <string name="native_delete_file">Kustuta fail</string>
+    <string name="native_delete_confirm">Kas kustutada „%1$s“ muusikakaustast? Seda ei saa tagasi võtta.</string>
+    <string name="native_deleted">Kustutatud</string>
+    <string name="native_cant_delete">Faili ei õnnestunud kustutada</string>
+    <string name="native_added">Lisatud</string>
+    <string name="native_pitch">Helikõrgus ja kiirus</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Unetaimer</string>
+    <string name="native_sleep_off">Väljas</string>
+    <string name="native_sleep_minutes">%1$d minutit</string>
+    <string name="native_sleep_left">Peatub %1$s pärast</string>
+    <string name="native_sleep_end_of_track">Selle loo lõpus</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Uus ilme</string>
+    <string name="native_offer">Folkboxil on uus ilme: lihtne Androidi liides sakkide, albumiruudustiku ja lihtsamate seadetega. Kas proovid? Seadetes saad igal ajal tagasi lülituda.</string>
+    <string name="native_offer_yes">Proovi uut ilmet</string>
+    <string name="native_offer_no">Jäta Classic</string>
+</resources>

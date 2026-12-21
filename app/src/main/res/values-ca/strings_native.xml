@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_native.xml. -->
+<resources>
+    <!-- The Native interface (ui/nativeui/). Only English so far: see docs/native-ui-plan.md. -->
+
+    <!-- Settings groups (NativeSettingsMap.kt) -->
+    <string name="native_settings">Configuració</string>
+    <string name="native_search_settings">Cerca a la configuració</string>
+    <string name="native_search_settings_for">Cerca a la configuració: «%1$s»</string>
+    <string name="native_no_setting_matches">Cap opció coincideix. Prova el nom antic de Rockbox.</string>
+    <string name="native_rockbox_path">Rockbox: %1$s</string>
+    <string name="native_group_sound">So</string>
+    <string name="native_group_sound_about">Volum, equalitzador, efectes</string>
+    <string name="native_group_playback">Reproducció</string>
+    <string name="native_group_playback_about">Aleatori, fosa encadenada, ReplayGain, valoracions</string>
+    <string name="native_group_queue">Cua i llistes de reproducció</string>
+    <string name="native_group_queue_about">Afegir pistes, vista de la llista</string>
+    <string name="native_group_library">Biblioteca i fitxers</string>
+    <string name="native_group_library_about">Base de dades, carpetes, ordre</string>
+    <string name="native_group_look">Aparença</string>
+    <string name="native_group_look_about">Interfície, colors, gestos</string>
+    <string name="native_group_sleep">Dormir i represa</string>
+    <string name="native_group_sleep_about">Temporitzador, marcadors, represa</string>
+    <string name="native_group_voice">Idioma i veu</string>
+    <string name="native_group_voice_about">Idioma, menús parlats</string>
+    <string name="native_group_system">Còpia de seguretat i sistema</string>
+    <string name="native_group_system_about">Fitxers de configuració, plúgins, restabliment</string>
+    <string name="native_group_classic">Interfície Classic</string>
+    <string name="native_group_classic_about">Temes de Rockbox, roda de clic, llistes</string>
+
+    <string name="native_section_basics">Bàsic</string>
+    <string name="native_section_more_sound">Més efectes</string>
+    <string name="native_section_order">Ordre</string>
+    <string name="native_section_between_tracks">Entre pistes</string>
+    <string name="native_section_skipping">Salts i cerca</string>
+    <string name="native_section_folders">Carpetes</string>
+    <string name="native_section_ratings">Valoracions</string>
+    <string name="native_section_headset">Auriculars</string>
+    <string name="native_section_advanced">Avançat</string>
+    <string name="native_section_interface">Interfície</string>
+    <string name="native_section_colours">Colors</string>
+    <string name="native_section_now_playing">Es reprodueix ara</string>
+    <string name="native_section_feel">Manejament</string>
+    <string name="native_section_power">Energia</string>
+    <string name="native_section_language">Idioma</string>
+    <string name="native_section_more">Més</string>
+    <string name="native_section_classic_theme">Tema</string>
+    <string name="native_section_lists">Llistes</string>
+    <string name="native_section_panels">Panells</string>
+    <string name="native_classic_only">Només els fa servir la interfície Classic.</string>
+    <string name="native_interface_about">Classic recupera l’aspecte de Rockbox.</string>
+    <string name="native_reset_setting">Restableix el valor per defecte</string>
+    <string name="native_pin_setting">Fixa a Inici</string>
+    <string name="native_ok">D’acord</string>
+    <string name="native_cancel">Cancel·la</string>
+    <string name="native_done">Fet</string>
+
+    <!-- Tabs and shell -->
+    <string name="native_tab_home">Inici</string>
+    <string name="native_tab_library">Biblioteca</string>
+    <string name="native_tab_files">Fitxers</string>
+    <string name="native_tab_search">Cerca</string>
+    <string name="native_back">Enrere</string>
+    <string name="native_more_options">Més opcions</string>
+    <string name="native_open_now_playing">Obre la reproducció</string>
+    <string name="native_play">Reprodueix</string>
+    <string name="native_pause">Pausa</string>
+    <string name="native_next">Pista següent</string>
+    <string name="native_previous">Pista anterior</string>
+    <string name="native_shuffle">Aleatori</string>
+    <string name="native_close">Tanca</string>
+
+    <!-- Home -->
+    <string name="native_continue">Continua escoltant</string>
+    <string name="native_recently_played">Reproduït recentment</string>
+    <string name="native_recently_added">Afegit recentment</string>
+    <string name="native_pinned">Fixats</string>
+    <string name="native_edit">Edita</string>
+    <string name="native_all">Tot</string>
+    <string name="native_resume">Reprèn</string>
+    <string name="native_home_card">Aquest és el nou aspecte de Folkbox. La interfície Classic a l’estil Rockbox és a Configuració › Aparença › Interfície.</string>
+    <string name="native_got_it">Entesos</string>
+    <string name="native_plugins_row">Plúgins</string>
+    <string name="native_plugins_about">Despertador, lletres, carpeta aleatòria, scrobbler</string>
+    <string name="native_welcome">Us donem la benvinguda a Folkbox</string>
+    <string name="native_welcome_body">Trieu la carpeta on és la vostra música. Folkbox la llegeix i crea una base de dades per explorar per artista i àlbum.</string>
+    <string name="native_choose_folder">Tria la carpeta de música</string>
+    <string name="native_build_database">Crea la base de dades</string>
+    <string name="native_no_database">La base de dades encara no s’ha creat. Creeu-la per explorar per artista, àlbum i gènere.</string>
+    <string name="native_building">S’està creant la base de dades…</string>
+    <string name="native_recently_played_needs_stats">Activeu Configuració › Biblioteca i fitxers › Recull dades d’ús per veure què heu reproduït.</string>
+    <string name="native_shortcut_folder">Carpeta</string>
+    <string name="native_shortcut_file">Fitxer</string>
+    <string name="native_shortcut_setting">Opció</string>
+    <string name="native_shortcut_sleep">Temporitzador</string>
+    <string name="native_nothing_pinned">Fixeu carpetes, àlbums i opcions per trobar-los aquí.</string>
+
+    <!-- Library -->
+    <string name="native_albums">Àlbums</string>
+    <string name="native_artists">Artistes</string>
+    <string name="native_songs">Cançons</string>
+    <string name="native_genres">Gèneres</string>
+    <string name="native_composers">Compositors</string>
+    <string name="native_years">Anys</string>
+    <string name="native_playlists">Llistes de reproducció</string>
+    <string name="native_top_rated">Més ben valorades</string>
+    <string name="native_most_played">Més reproduïdes</string>
+    <string name="native_unknown_album">Àlbum desconegut</string>
+    <string name="native_unknown_artist">Artista desconegut</string>
+    <string name="native_unknown_year">Any desconegut</string>
+    <string name="native_album_count">%1$d àlbums</string>
+    <string name="native_song_count">%1$d cançons</string>
+    <string name="native_album_meta">%1$s · %2$d pistes · %3$s</string>
+    <string name="native_minutes">%1$d min</string>
+    <string name="native_hours_minutes">%1$d h %2$d min</string>
+    <string name="native_open_playlists">Obre el catàleg de llistes</string>
+    <string name="native_nothing_here">Encara no hi ha res.</string>
+    <string name="native_plays">%1$d reproduccions</string>
+
+    <!-- Files -->
+    <string name="native_play_folder">Reprodueix la carpeta</string>
+    <string name="native_shuffle_folder">Aleatori</string>
+    <string name="native_pin">Fixa</string>
+    <string name="native_pinned_done">Fixat a Inici</string>
+    <string name="native_change_folder">Canvia la carpeta de música</string>
+    <string name="native_empty_folder">Aquesta carpeta no té música.</string>
+    <string name="native_items">%1$d elements</string>
+
+    <!-- Search -->
+    <string name="native_search_music">Cerca a la teva música</string>
+    <string name="native_top_result">Millor resultat</string>
+    <string name="native_folders">Carpetes</string>
+    <string name="native_no_results">No s’ha trobat res.</string>
+    <string name="native_search_hint">Cerca artistes, àlbums, cançons i carpetes.</string>
+
+    <!-- Now Playing -->
+    <string name="native_playing_from">Es reprodueix des de</string>
+    <string name="native_queue">Cua</string>
+    <string name="native_sound">So</string>
+    <string name="native_sleep">Dormir</string>
+    <string name="native_lyrics">Lletra</string>
+    <string name="native_bookmark">Marcador</string>
+    <string name="native_bookmarked">Marcador desat</string>
+    <string name="native_no_lyrics">No hi ha lletra per a aquesta pista</string>
+    <string name="native_rate">Valora amb %1$d estrelles</string>
+    <string name="native_rating">Valoració</string>
+    <string name="native_not_in_database">Per valorar, la pista ha de ser a la base de dades.</string>
+    <string name="native_track_of">Pista %1$d de %2$d</string>
+    <string name="native_nothing_playing">No s’està reproduint res</string>
+    <string name="native_repeat_off">Repetició desactivada</string>
+    <string name="native_repeat_all">Repeteix-ho tot</string>
+    <string name="native_repeat_one">Repeteix una</string>
+    <string name="native_repeat_shuffle">Repeteix i barreja de nou</string>
+    <string name="native_repeat_ab">Repetició A-B</string>
+    <string name="native_shuffle_on">Aleatori activat</string>
+    <string name="native_shuffle_off">Aleatori desactivat</string>
+
+    <!-- Queue -->
+    <string name="native_queue_summary">%1$d pistes · queden %2$s</string>
+    <string name="native_save_queue">Desa com a llista</string>
+    <string name="native_clear_queue">Buida la cua</string>
+    <string name="native_up_next">A continuació</string>
+    <string name="native_remove">Suprimeix</string>
+    <string name="native_drag">Arrossega per reordenar</string>
+    <string name="native_undo">Desfés</string>
+    <string name="native_removed">S’ha suprimit %1$s</string>
+
+    <!-- Track menu -->
+    <string name="native_play_next">Reprodueix a continuació</string>
+    <string name="native_add_to_queue">Afegeix a la cua</string>
+    <string name="native_add_to_playlist">Afegeix a una llista…</string>
+    <string name="native_go_to_album">Ves a l’àlbum</string>
+    <string name="native_go_to_artist">Ves a l’artista</string>
+    <string name="native_show_in_folder">Mostra a la carpeta</string>
+    <string name="native_track_info">Informació de la pista</string>
+    <string name="native_delete_file">Suprimeix el fitxer</string>
+    <string name="native_delete_confirm">Voleu suprimir «%1$s» de la carpeta de música? Aquesta acció no es pot desfer.</string>
+    <string name="native_deleted">Suprimit</string>
+    <string name="native_cant_delete">No s’ha pogut suprimir el fitxer</string>
+    <string name="native_added">Afegit</string>
+    <string name="native_pitch">To i velocitat</string>
+
+    <!-- Sleep sheet -->
+    <string name="native_sleep_title">Temporitzador</string>
+    <string name="native_sleep_off">Desactivat</string>
+    <string name="native_sleep_minutes">%1$d minuts</string>
+    <string name="native_sleep_left">S’atura d’aquí a %1$s</string>
+    <string name="native_sleep_end_of_track">Al final d’aquesta pista</string>
+
+    <!-- Classic's card offering Native -->
+    <string name="native_offer_title">Un nou aspecte</string>
+    <string name="native_offer">Folkbox té un nou aspecte: una interfície Android senzilla amb pestanyes, quadrícula d’àlbums i una configuració més simple. Voleu provar-la? Podeu tornar enrere en qualsevol moment a Configuració.</string>
+    <string name="native_offer_yes">Prova el nou aspecte</string>
+    <string name="native_offer_no">Mantén Classic</string>
+</resources>
