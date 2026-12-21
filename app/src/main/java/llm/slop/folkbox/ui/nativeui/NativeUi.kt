@@ -36,15 +36,21 @@ object NativeUi {
     }
 
     /**
-     * Once, on the first start of a version with Native: an install that already has settings
-     * keeps Classic and is offered Native by a card; a new install starts in Native.
+     * Once, on the first start of a version with Native: an upgrade (settings already saved, or
+     * the app updated over an older version) keeps Classic and is offered Native by a card; a new install starts in Native.
      * Run before the first screen is drawn. [hadConfig]: config.cfg existed before the settings
      * were loaded (loading them writes one).
      */
     fun migrate(ctx: Context, hadConfig: Boolean) {
         val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (prefs.getBoolean(KEY_MIGRATED, false)) return
-        val upgrade = hadConfig
+        // config.cfg holds only changed settings, so someone who never changed one has none: an
+        // update over an older version counts as an upgrade too.
+        val updated = runCatching {
+            val pi = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
+            pi.lastUpdateTime > pi.firstInstallTime
+        }.getOrDefault(false)
+        val upgrade = hadConfig || updated
         val store = SettingsStore.get(ctx)
         if (upgrade && store.catalog.byCfg[FolkboxSettings.INTERFACE] != null) {
             val cfg = runCatching { File(ctx.filesDir, "config.cfg").readText() }.getOrDefault("")

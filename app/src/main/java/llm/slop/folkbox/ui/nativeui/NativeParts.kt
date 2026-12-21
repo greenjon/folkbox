@@ -176,6 +176,8 @@ fun List<Track>.toItems(ctx: android.content.Context): List<MediaItem> = mapNotN
 fun NoDatabase(pickRoot: () -> Unit) {
     val ctx = LocalContext.current
     val progress = TagDb.progress
+    // Still reading the database file: don't offer a full scan, which would erase the statistics.
+    if (!TagDb.loaded) return
     if (TagDb.scanning || progress != null) {
         EmptyState(NIcons.Refresh, tr(R.string.native_building), progress.orEmpty())
         return

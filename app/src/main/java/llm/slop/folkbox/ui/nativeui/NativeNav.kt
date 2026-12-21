@@ -55,7 +55,11 @@ class NativeNav {
     var settings by mutableStateOf<String?>(null)
     /** Text to search Settings for when it opens (Search's "Search settings for …"). */
     var settingsQuery by mutableStateOf("")
-    var classic by mutableStateOf<ClassicRequest?>(null)
+    private var classicState by mutableStateOf<ClassicRequest?>(null)
+    /** A Classic screen drawn over Native. Opening one closes the sheets, which would cover it. */
+    var classic: ClassicRequest?
+        get() = classicState
+        set(v) { if (v != null) { queue = false; trackMenu = null }; classicState = v }
     var trackMenu by mutableStateOf<TrackRef?>(null)
     /** The Library tab's list (Albums, Artists, ...), as an index of its chips. */
     var libraryChip by mutableStateOf(0)

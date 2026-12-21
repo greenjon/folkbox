@@ -132,7 +132,10 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
-                ask?.let { llm.slop.folkbox.ui.AskOverlay(it) }
+                ask?.let {
+                    if (native) llm.slop.folkbox.ui.nativeui.NativeTheme { llm.slop.folkbox.ui.nativeui.NativeAsk(it) }
+                    else llm.slop.folkbox.ui.AskOverlay(it)
+                }
                 askInitialize?.let { tree ->
                     val cat = SettingsStore.get(this@MainActivity).catalog
                     if (native) {

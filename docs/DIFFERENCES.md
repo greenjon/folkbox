@@ -902,5 +902,15 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   Saving opens Classic's Current Playlist menu.
 - **Pinned.** Home's pins are Rockbox's shortcuts (`shortcuts.txt`). A setting shortcut opens
   Settings searching for that setting.
-- **English only.** Native's own words (tabs, headings, buttons) are in English for now;
-  settings' names follow the Rockbox language as in Classic.
+- **Languages.** Native's own words (tabs, headings, buttons) are Folkbox text like the rest:
+  looked up in the Rockbox language, with unreviewed machine-translation drafts. Settings'
+  names are Rockbox's strings, as in Classic.
+- **Shuffle buttons.** Native's Shuffle buttons (album, folder, artist) turn Rockbox's Shuffle
+  setting on and start at a random track; Rockbox has no such button. A plain play leaves Shuffle
+  as it is, as Rockbox's browser does.
+- **Files tab.** Show Files, Show Filename Extensions, the sort settings and Max Entries apply as
+  in Classic, but the tab lists only folders, tracks and playlists, since it has no viewers for
+  other files.
+- **The player's questions** (create a bookmark? which bookmark to resume?) are Material dialogs
+  with the same answers as Rockbox's: "Don't resume" is the dialog's button instead of the first
+  line of the list.

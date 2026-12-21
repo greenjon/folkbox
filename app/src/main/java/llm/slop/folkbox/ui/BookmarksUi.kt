@@ -119,14 +119,14 @@ fun BookmarkListScreen(controller: MediaController?, nav: Nav) {
 }
 
 /** Rockbox get_bookmark_info() line 1: "Album : Track" in the recent list, else "Track". */
-private fun bookmarkLine1(bm: Bookmarks.Bookmark, showPlaylist: Boolean): String {
+internal fun bookmarkLine1(bm: Bookmarks.Bookmark, showPlaylist: Boolean): String {
     if (!showPlaylist) return bm.title
     val name = bm.playlist.trimEnd('/').substringAfterLast('/').ifEmpty { "/" }
     return "$name : ${bm.title}"
 }
 
 /** Line 2: "time, track number[, Shuffle]". */
-private fun bookmarkLine2(ctx: android.content.Context, bm: Bookmarks.Bookmark): String {
+internal fun bookmarkLine2(ctx: android.content.Context, bm: Bookmarks.Bookmark): String {
     val s = bm.elapsedMs / 1000
     val time = if (s >= 3600) "%d:%02d:%02d".format(s / 3600, (s / 60) % 60, s % 60) else "%d:%02d".format(s / 60, s % 60)
     return "$time, ${bm.index + 1}" + if (bm.shuffle) str(ctx, "LANG_BOOKMARK_SHUFFLE") else ""

@@ -101,7 +101,8 @@ fun rememberTags(item: MediaItem?, withArt: Boolean = true): Tags {
     val ctx = LocalContext.current
     val key = item?.mediaId to withArt
     val tags by produceState(lastTags?.takeIf { it.first == key }?.second ?: Tags(), key) {
-        if (lastTags?.first == key) return@produceState
+        // produceState keeps its old value when the key changes: take the cached tags over it.
+        lastTags?.takeIf { it.first == key }?.let { value = it.second; return@produceState }
         value = if (item == null) Tags() else runCatching { TagReader.read(ctx, item, withArt) }.getOrDefault(Tags())
         if (item != null) lastTags = key to value
     }
@@ -140,12 +141,16 @@ fun Track.toItem(ctx: Context): MediaItem? {
     ).build()
 }
 
-/** Plays [items] from [start], asking first when Rockbox would (Warn When Erasing Dynamic Playlist). */
+/**
+ * Plays [items] from [start], asking first when Rockbox would (Warn When Erasing Dynamic Playlist).
+ * [shuffle] (the Shuffle buttons) turns Shuffle on; a plain play leaves the setting as it is, as
+ * Rockbox's browser does.
+ */
 fun play(ctx: Context, nnav: NativeNav, controller: MediaController?, items: List<MediaItem>, start: Int = 0, shuffle: Boolean = false, open: Boolean = true) {
     val c = controller ?: return
     if (items.isEmpty()) return
     val go = {
-        c.shuffleModeEnabled = shuffle
+        if (shuffle) c.shuffleModeEnabled = true
         Queue.play(c, items, if (shuffle) items.indices.random() else start)
         if (open) nnav.openNowPlaying()
     }

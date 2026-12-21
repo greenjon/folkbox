@@ -42,7 +42,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.lifecycle.lifecycleScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -164,7 +164,8 @@ private fun QueueLine(item: MediaItem, current: Boolean, modifier: Modifier, onC
 @Composable
 fun TrackMenuSheet(ref: TrackRef, controller: MediaController?, nnav: NativeNav, browser: BrowserState) {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
+    // Outlives the sheet, which closes before the delete is confirmed.
+    val scope = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycleScope
     val item = ref.item
     val track = TagDb.track(item.mediaId)
     val tags = rememberTags(item, withArt = false)

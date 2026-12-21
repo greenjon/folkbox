@@ -11,6 +11,8 @@
  */
 package llm.slop.folkbox.ui.nativeui
 
+import llm.slop.folkbox.ui.FileView
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
@@ -63,9 +65,24 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
     }
     val dir = browser.path.last()
     var entries by remember { mutableStateOf<List<Doc>?>(null) }
-    LaunchedEffect(dir.id, browser.reload, tree) {
+    val fv = remember { llm.slop.folkbox.SettingsStore.get(ctx) }
+    var fvRev by remember { mutableStateOf(0) }
+    androidx.compose.runtime.DisposableEffect(fv) {
+        val l: () -> Unit = { fvRev++ }
+        fv.addListener(l)
+        onDispose { fv.removeListener(l) }
+    }
+    LaunchedEffect(dir.id, browser.reload, tree, fvRev) {
         entries = null
-        entries = MusicTree.list(ctx, tree, dir.id).filter { it.isDir || it.isTrack || it.isPlaylist }
+        // As Classic's browser: Show Files and Max Entries apply. Native lists only what it can
+        // open (folders, tracks and playlists), whatever Show Files allows beyond them.
+        val showFiles = fv.int("show files")
+        val all = MusicTree.list(ctx, tree, dir.id, hidden = showFiles == 0)
+            .filter { FileView.visible(it, showFiles) && (it.isDir || it.isTrack || it.isPlaylist) }
+        val max = fv.int("max files in dir")
+        if (all.size > max) Splash.show(ctx, fv.catalog.str("LANG_SHOWDIR_BUFFER_FULL"))
+        entries = all.take(max)
+        browser.remember(ctx)
     }
     val list = rememberLazyListState()
     LaunchedEffect(dir.id, entries) {
@@ -109,13 +126,13 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
                         browser.cursor[dir.id] = d.id
                         browser.path += d
                     })
-                    d.isPlaylist -> IconRow(NIcons.Playlist, d.name.substringBeforeLast('.'), onClick = {
+                    d.isPlaylist -> IconRow(NIcons.Playlist, FileView.displayName(d, fv), onClick = {
                         scope.launch { play(ctx, nnav, controller, PlaylistFiles.load(ctx, tree, d.id, d.name)) }
                     })
                     else -> {
                         val item = remember(d.id) { MusicTree.item(tree, d, dir) }
                         SongRow(
-                            title = d.name.substringBeforeLast('.'),
+                            title = FileView.displayName(d, fv),
                             subtitle = "",
                             cover = { ItemCover(item, 44.dp, 8.dp) },
                             onClick = {
