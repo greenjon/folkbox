@@ -5,6 +5,8 @@ Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
 ## 1.12.0
 
+**EXPERIMENTAL**
+
 A second interface, **Native**: a plain Android look, with Rockbox's sound, codecs, settings, database and playlists underneath. The Rockbox-style interface is now called **Classic** and is unchanged. Native is new, so treat it as experimental and please report what goes wrong.
 
 - **New installs start in Native.** If you are upgrading, Folkbox stays in Classic and offers Native once. Switch either way in *Settings › Theme Settings › Folkbox › Interface* (Classic) or *Settings › Appearance › Interface* (Native).
