@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">가사와 아티스트, 앨범, 곡 정보를 열 때 조회합니다. 아티스트, 앨범, 트랙 이름과 트랙 길이를 LRCLIB, MusicBrainz, Wikidata, Wikipedia로 보냅니다. 꺼 두면 Folkbox는 온라인에 접속하지 않습니다.</string>
+    <string name="online_artist">아티스트</string>
+    <string name="online_album">앨범</string>
+    <string name="online_song">곡</string>
+    <string name="online_loading">찾는 중…</string>
+    <string name="online_nothing">찾지 못했습니다</string>
+    <string name="online_failed">연결할 수 없습니다. 나중에 다시 시도하세요.</string>
+    <string name="online_retry">다시 시도</string>
+    <string name="online_off">온라인 정보가 꺼져 있습니다. 설정에서 켜면 조회할 수 있습니다.</string>
+    <string name="online_turn_on">온라인 정보 켜기</string>
+    <string name="online_read_more">Wikipedia에서 더 보기</string>
+    <string name="online_wikipedia_credit">텍스트 출처: Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">MusicBrainz에서 열기</string>
+    <string name="online_lyrics_lrclib">가사 출처: LRCLIB</string>
+    <string name="online_clear_cache">온라인 캐시 지우기</string>
+    <string name="online_cache_cleared">온라인 캐시를 지웠습니다</string>
+    <string name="online_fact_area">출신</string>
+    <string name="online_fact_active">활동</string>
+    <string name="online_fact_genres">장르</string>
+    <string name="online_fact_released">최초 발매</string>
+    <string name="online_fact_composers">작곡가</string>
+    <string name="online_fact_lyricists">작사가</string>
+    <string name="settings_online_info">온라인 정보</string>
+</resources>

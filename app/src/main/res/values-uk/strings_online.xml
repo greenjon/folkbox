@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Тексти пісень і відомості про виконавця, альбом і пісню, які шукаються під час відкриття. Надсилає імена виконавця, альбому й треку та тривалості треків до LRCLIB, MusicBrainz, Wikidata і Wikipedia. Коли вимкнено, Folkbox ніколи не виходить в інтернет.</string>
+    <string name="online_artist">Виконавець</string>
+    <string name="online_album">Альбом</string>
+    <string name="online_song">Пісня</string>
+    <string name="online_loading">Пошук…</string>
+    <string name="online_nothing">Нічого не знайдено</string>
+    <string name="online_failed">Не вдалося підключитися. Спробуйте пізніше.</string>
+    <string name="online_retry">Повторити</string>
+    <string name="online_off">Онлайн-відомості вимкнено. Увімкніть їх у налаштуваннях.</string>
+    <string name="online_turn_on">Увімкнути онлайн-відомості</string>
+    <string name="online_read_more">Докладніше у Вікіпедії</string>
+    <string name="online_wikipedia_credit">Текст із Вікіпедії, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Відкрити в MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Тексти пісень від LRCLIB</string>
+    <string name="online_clear_cache">Очистити онлайн-кеш</string>
+    <string name="online_cache_cleared">Онлайн-кеш очищено</string>
+    <string name="online_fact_area">Звідки</string>
+    <string name="online_fact_active">Активний</string>
+    <string name="online_fact_genres">Жанри</string>
+    <string name="online_fact_released">Перший випуск</string>
+    <string name="online_fact_composers">Композитори</string>
+    <string name="online_fact_lyricists">Автори текстів</string>
+    <string name="settings_online_info">Онлайн-відомості</string>
+</resources>

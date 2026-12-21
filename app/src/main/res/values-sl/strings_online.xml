@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Besedila in podatki o izvajalcu, albumu in skladbi, ki se poiščejo ob odprtju. Pošilja imena izvajalca, albuma in skladb ter dolžine skladb storitvam LRCLIB, MusicBrainz, Wikidata in Wikipedia. Ko je izklopljeno, se Folkbox nikoli ne poveže v splet.</string>
+    <string name="online_artist">Izvajalec</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Skladba</string>
+    <string name="online_loading">Iskanje …</string>
+    <string name="online_nothing">Nič ni najdeno</string>
+    <string name="online_failed">Povezava ni uspela. Poskusite znova pozneje.</string>
+    <string name="online_retry">Poskusi znova</string>
+    <string name="online_off">Spletni podatki so izklopljeni. Vklopite jih v Nastavitvah.</string>
+    <string name="online_turn_on">Vklopi spletne podatke</string>
+    <string name="online_read_more">Preberite več na Wikipediji</string>
+    <string name="online_wikipedia_credit">Besedilo z Wikipedije, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Odpri v MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Besedila iz LRCLIB</string>
+    <string name="online_clear_cache">Počisti spletni predpomnilnik</string>
+    <string name="online_cache_cleared">Spletni predpomnilnik počiščen</string>
+    <string name="online_fact_area">Iz</string>
+    <string name="online_fact_active">Aktiven</string>
+    <string name="online_fact_genres">Žanri</string>
+    <string name="online_fact_released">Prva izdaja</string>
+    <string name="online_fact_composers">Skladatelji</string>
+    <string name="online_fact_lyricists">Besedilopisci</string>
+    <string name="settings_online_info">Spletni podatki</string>
+</resources>

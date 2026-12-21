@@ -39,6 +39,8 @@ object Lrc {
         val artist: String? = null,
         /** [offset:] in ms, added to every time (get_time_start()). */
         val offset: Long = 0,
+        /** Folkbox: where online lyrics came from (Online Info), null for the phone's own. */
+        val source: String? = null,
     ) {
         /** Unsynced lyrics don't wipe (lrc_main()). */
         val synced: Boolean get() = type != Type.TXT && type != Type.ID3_USLT

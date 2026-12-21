@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Текстове и информация за изпълнител, албум и песен, търсени при отваряне. Изпраща имената на изпълнителя, албума и песента и дължините на песните до LRCLIB, MusicBrainz, Wikidata и Wikipedia. Когато е изключено, Folkbox никога не се свързва с интернет.</string>
+    <string name="online_artist">Изпълнител</string>
+    <string name="online_album">Албум</string>
+    <string name="online_song">Песен</string>
+    <string name="online_loading">Търсене…</string>
+    <string name="online_nothing">Не е намерено нищо</string>
+    <string name="online_failed">Връзката не успя. Опитайте по-късно.</string>
+    <string name="online_retry">Опитайте отново</string>
+    <string name="online_off">Онлайн информацията е изключена. Включете я от Настройки, за да търсите.</string>
+    <string name="online_turn_on">Включи онлайн информация</string>
+    <string name="online_read_more">Прочетете повече в Wikipedia</string>
+    <string name="online_wikipedia_credit">Текст от Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Отвори в MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Текстове от LRCLIB</string>
+    <string name="online_clear_cache">Изчисти онлайн кеша</string>
+    <string name="online_cache_cleared">Онлайн кешът е изчистен</string>
+    <string name="online_fact_area">От</string>
+    <string name="online_fact_active">Активен</string>
+    <string name="online_fact_genres">Жанрове</string>
+    <string name="online_fact_released">Първо издаване</string>
+    <string name="online_fact_composers">Композитори</string>
+    <string name="online_fact_lyricists">Автори на текста</string>
+    <string name="settings_online_info">Онлайн информация</string>
+</resources>

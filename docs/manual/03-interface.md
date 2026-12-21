@@ -98,9 +98,13 @@ through Off, All and One. Repeat-and-shuffle and A-B repeat are in
   - **Sound** opens the sound settings.
   - **Sleep** sets the sleep timer, and shows the time left while it runs.
   - **Lyrics** shows the track's lyrics in place of the cover, from an
-    `.lrc` or `.txt` file beside it or from its tags. Timed lyrics follow
-    the music, and tapping a line jumps there.
+    `.lrc` or `.txt` file beside it or from its tags (or, with Online Info
+    on, from LRCLIB). Timed lyrics follow the music, and tapping a line
+    jumps there.
   - **Bookmark** saves a bookmark at this point.
+
+With [Online Info](09-advanced.md#online-info) on, a globe button at the
+top opens the artist, album and song information.
 
 Turn the phone sideways and the cover sits beside the controls.
 
@@ -351,6 +355,8 @@ Hold any track, folder or playlist to open its context menu, Rockbox's
 - **Rename, Cut, Copy, Paste, Delete, Create Directory** (file operations
   in your music folder)
 - **Properties**, **Show Track Info**
+- **Online Info** (for a track, with [Online
+  Info](09-advanced.md#online-info) on)
 - **Open With…** hands the file to another Android app.
 - **Set As…** Start Directory or Playlist Directory
 - **Add to Shortcuts**

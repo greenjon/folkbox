@@ -224,6 +224,13 @@ fun TrackMenuSheet(ref: TrackRef, controller: MediaController?, nnav: NativeNav,
                 TrackInfoView.item = item
                 close(); nnav.classic = ClassicRequest(Screen.TrackInfo)
             }
+            if (llm.slop.folkbox.online.Online.enabled(ctx)) SheetRow(NIcons.Globe, tr(R.string.settings_online_info)) {
+                close()
+                nnav.info = llm.slop.folkbox.ui.InfoRequest.of(item).let { r ->
+                    if (track == null) r else r.copy(artist = track.artist.ifEmpty { r.artist }, album = track.album.ifEmpty { r.album },
+                        albumArtist = track.albumArtist.ifEmpty { r.albumArtist }, title = track.title.ifEmpty { r.title })
+                }
+            }
             if (tree != null && ref.queueIndex == null && item.requestMetadata.extras?.getString(MusicTree.EXTRA_DIR) != null) {
                 SheetRow(NIcons.Trash, tr(R.string.native_delete_file)) {
                     close()

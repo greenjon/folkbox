@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Letrak eta artistaren, albumaren eta abestiaren informazioa, irekitzean bilatzen direnak. Artistaren, albumaren eta pistaren izenak eta pisten iraupenak LRCLIB, MusicBrainz, Wikidata eta Wikipediara bidaltzen ditu. Desaktibatuta dagoenean, Folkboxek ez du inoiz konexiorik egiten.</string>
+    <string name="online_artist">Artista</string>
+    <string name="online_album">Albuma</string>
+    <string name="online_song">Abestia</string>
+    <string name="online_loading">Bilatzen…</string>
+    <string name="online_nothing">Ez da ezer aurkitu</string>
+    <string name="online_failed">Ezin izan da konektatu. Saiatu berriro geroago.</string>
+    <string name="online_retry">Saiatu berriro</string>
+    <string name="online_off">Lineako informazioa desaktibatuta dago. Aktibatu Ezarpenetan.</string>
+    <string name="online_turn_on">Aktibatu lineako informazioa</string>
+    <string name="online_read_more">Irakurri gehiago Wikipedian</string>
+    <string name="online_wikipedia_credit">Testua Wikipediatik, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Ireki MusicBrainzen</string>
+    <string name="online_lyrics_lrclib">Letrak LRCLIBetik</string>
+    <string name="online_clear_cache">Garbitu lineako cachea</string>
+    <string name="online_cache_cleared">Lineako cachea garbituta</string>
+    <string name="online_fact_area">Jatorria</string>
+    <string name="online_fact_active">Aktibo</string>
+    <string name="online_fact_genres">Generoak</string>
+    <string name="online_fact_released">Lehen argitalpena</string>
+    <string name="online_fact_composers">Konpositoreak</string>
+    <string name="online_fact_lyricists">Letragileak</string>
+    <string name="settings_online_info">Lineako informazioa</string>
+</resources>

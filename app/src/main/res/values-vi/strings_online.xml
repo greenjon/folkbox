@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Lời bài hát và thông tin về nghệ sĩ, album và bài hát, được tra cứu khi bạn mở chúng. Gửi tên nghệ sĩ, album và bản nhạc cùng độ dài bản nhạc tới LRCLIB, MusicBrainz, Wikidata và Wikipedia. Khi tắt, Folkbox không bao giờ kết nối mạng.</string>
+    <string name="online_artist">Nghệ sĩ</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Bài hát</string>
+    <string name="online_loading">Đang tra cứu…</string>
+    <string name="online_nothing">Không tìm thấy gì</string>
+    <string name="online_failed">Không thể kết nối. Hãy thử lại sau.</string>
+    <string name="online_retry">Thử lại</string>
+    <string name="online_off">Thông tin trực tuyến đang tắt. Bật trong Cài đặt để tra cứu.</string>
+    <string name="online_turn_on">Bật thông tin trực tuyến</string>
+    <string name="online_read_more">Đọc thêm trên Wikipedia</string>
+    <string name="online_wikipedia_credit">Văn bản từ Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Mở trong MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Lời bài hát từ LRCLIB</string>
+    <string name="online_clear_cache">Xóa bộ nhớ đệm trực tuyến</string>
+    <string name="online_cache_cleared">Đã xóa bộ nhớ đệm trực tuyến</string>
+    <string name="online_fact_area">Đến từ</string>
+    <string name="online_fact_active">Hoạt động</string>
+    <string name="online_fact_genres">Thể loại</string>
+    <string name="online_fact_released">Phát hành lần đầu</string>
+    <string name="online_fact_composers">Nhà soạn nhạc</string>
+    <string name="online_fact_lyricists">Người viết lời</string>
+    <string name="settings_online_info">Thông tin trực tuyến</string>
+</resources>

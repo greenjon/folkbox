@@ -59,7 +59,9 @@ SYLT/USLT lyrics tags in MP3 files. For a track
 `/Music/Artist/Album/Title.mp3`, it looks for `Title.lrc` (and the other
 extensions) in the track's folder and its parent folders, in a `Lyrics`
 subfolder of each, and then in the same places under the *Lrc Directory*,
-all inside your music folder.
+all inside your music folder. With [Online
+Info](09-advanced.md#online-info) on, a track with no lyrics on the phone
+gets them from LRCLIB.
 
 **Supported `.lrc` tags:** `[ti:title]`, `[ar:artist]`, `[offset:ms]`, line
 time tags `[mm:ss]`, `[mm:ss.xx]` or `[mm:ss.xxx]` (several per line

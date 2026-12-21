@@ -238,7 +238,7 @@ private fun activityOf(screen: Screen): Int = when (screen) {
     Screen.System -> 16
     Screen.Bookmarks, Screen.BookmarkList -> 18
     Screen.Shortcuts -> 19
-    Screen.TrackInfo -> 20
+    Screen.TrackInfo, Screen.OnlineInfo -> 20
 }
 
 /**

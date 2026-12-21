@@ -474,7 +474,11 @@ private fun SettingRow(
 ) {
     var menu by remember { mutableStateOf(false) }
     val value = remember(rev, s) { store.int(s) }
-    val extra = if (s.cfg == FolkboxSettings.INTERFACE) tr(R.string.native_interface_about) else null
+    val extra = when (s.cfg) {
+        FolkboxSettings.INTERFACE -> tr(R.string.native_interface_about)
+        FolkboxSettings.ONLINE_INFO -> tr(R.string.online_setting_about)
+        else -> null
+    }
     Box {
         val long = { menu = true }
         when {

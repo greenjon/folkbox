@@ -61,6 +61,8 @@ class NativeNav {
         get() = classicState
         set(v) { if (v != null) { queue = false; trackMenu = null }; classicState = v }
     var trackMenu by mutableStateOf<TrackRef?>(null)
+    /** Online Info, over everything but the track menu (it opens from there). */
+    var info by mutableStateOf<llm.slop.folkbox.ui.InfoRequest?>(null)
     /** The Library tab's list (Albums, Artists, ...), as an index of its chips. */
     var libraryChip by mutableStateOf(0)
     /** What the Search tab is searching for, kept while you look at a result. */
@@ -78,6 +80,7 @@ class NativeNav {
     }
 
     fun push(p: NPage) {
+        info = null
         stacks.getValue(tab).add(p)
         nowPlaying = false
         queue = false
@@ -85,6 +88,7 @@ class NativeNav {
 
     /** Open [p] in tab [t] (from Now Playing's "Go to album", say). */
     fun open(t: Tab, p: NPage) {
+        info = null
         tab = t
         stacks.getValue(t).add(p)
         nowPlaying = false
@@ -100,13 +104,14 @@ class NativeNav {
     }
 
     val canBack: Boolean
-        get() = confirm != null || trackMenu != null || classic != null || queue || nowPlaying || settings != null ||
+        get() = confirm != null || trackMenu != null || info != null || classic != null || queue || nowPlaying || settings != null ||
             stacks.getValue(tab).isNotEmpty() || tab != Tab.Home
 
     fun back(): Boolean {
         when {
             confirm != null -> confirm = null
             trackMenu != null -> trackMenu = null
+            info != null -> info = null
             classic != null -> classic = null
             queue -> queue = false
             // Settings opens over Now Playing (its Sound button), so it closes first.

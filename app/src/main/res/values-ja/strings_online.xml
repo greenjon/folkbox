@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">歌詞と、アーティスト・アルバム・曲の情報を、開いたときに検索します。アーティスト名、アルバム名、曲名、曲の長さを LRCLIB、MusicBrainz、Wikidata、Wikipedia に送信します。オフのとき、Folkbox がオンラインに接続することはありません。</string>
+    <string name="online_artist">アーティスト</string>
+    <string name="online_album">アルバム</string>
+    <string name="online_song">曲</string>
+    <string name="online_loading">検索中…</string>
+    <string name="online_nothing">見つかりませんでした</string>
+    <string name="online_failed">接続できませんでした。後でもう一度お試しください。</string>
+    <string name="online_retry">再試行</string>
+    <string name="online_off">オンライン情報はオフです。設定でオンにすると検索できます。</string>
+    <string name="online_turn_on">オンライン情報をオンにする</string>
+    <string name="online_read_more">Wikipedia で続きを読む</string>
+    <string name="online_wikipedia_credit">テキスト提供: Wikipedia、CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">MusicBrainz で開く</string>
+    <string name="online_lyrics_lrclib">歌詞提供: LRCLIB</string>
+    <string name="online_clear_cache">オンラインキャッシュを消去</string>
+    <string name="online_cache_cleared">オンラインキャッシュを消去しました</string>
+    <string name="online_fact_area">出身</string>
+    <string name="online_fact_active">活動期間</string>
+    <string name="online_fact_genres">ジャンル</string>
+    <string name="online_fact_released">初リリース</string>
+    <string name="online_fact_composers">作曲者</string>
+    <string name="online_fact_lyricists">作詞者</string>
+    <string name="settings_online_info">オンライン情報</string>
+</resources>

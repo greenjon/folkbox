@@ -298,6 +298,10 @@ doesn't have:
 - **Rater: Skip Rated Tracks**, **Rater: Next Track After Rating**: the
   [Rater layout](04-while-playing-screen.md#the-rater-layout)'s two
   settings, also in its context menu. On by default.
+- **Online Info**: lyrics, and artist, album and song information, looked
+  up online. Off by default; while it's off, Folkbox never goes online. In
+  Native it is under *Settings › Library and files*. See [Online
+  Info](09-advanced.md#online-info).
 
 ## Time & Date
 

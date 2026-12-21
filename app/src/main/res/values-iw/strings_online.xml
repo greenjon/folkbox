@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">מילות שירים ומידע על אמן, אלבום ושיר, נשלפים בעת הפתיחה. שולח שמות אמן, אלבום ורצועה ואורכי רצועות אל LRCLIB, MusicBrainz, Wikidata ו-Wikipedia. כשהאפשרות כבויה, Folkbox אף פעם לא מתחבר לאינטרנט.</string>
+    <string name="online_artist">אמן</string>
+    <string name="online_album">אלבום</string>
+    <string name="online_song">שיר</string>
+    <string name="online_loading">מחפש…</string>
+    <string name="online_nothing">לא נמצא דבר</string>
+    <string name="online_failed">החיבור נכשל. נסו שוב מאוחר יותר.</string>
+    <string name="online_retry">נסה שוב</string>
+    <string name="online_off">המידע המקוון כבוי. הפעילו אותו בהגדרות.</string>
+    <string name="online_turn_on">הפעל מידע מקוון</string>
+    <string name="online_read_more">קרא עוד ב-Wikipedia</string>
+    <string name="online_wikipedia_credit">טקסט מ-Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">פתח ב-MusicBrainz</string>
+    <string name="online_lyrics_lrclib">מילים מ-LRCLIB</string>
+    <string name="online_clear_cache">נקה מטמון מקוון</string>
+    <string name="online_cache_cleared">המטמון המקוון נוקה</string>
+    <string name="online_fact_area">מקור</string>
+    <string name="online_fact_active">פעיל</string>
+    <string name="online_fact_genres">סגנונות</string>
+    <string name="online_fact_released">יצא לראשונה</string>
+    <string name="online_fact_composers">מלחינים</string>
+    <string name="online_fact_lyricists">כותבי מילים</string>
+    <string name="settings_online_info">מידע מקוון</string>
+</resources>

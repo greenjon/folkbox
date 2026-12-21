@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Στίχοι και πληροφορίες για καλλιτέχνη, άλμπουμ και τραγούδι, που αναζητούνται όταν τα ανοίγετε. Στέλνει ονόματα καλλιτέχνη, άλμπουμ και κομματιού και διάρκειες κομματιών στα LRCLIB, MusicBrainz, Wikidata και Wikipedia. Όταν είναι απενεργοποιημένο, το Folkbox δεν συνδέεται ποτέ στο διαδίκτυο.</string>
+    <string name="online_artist">Καλλιτέχνης</string>
+    <string name="online_album">Άλμπουμ</string>
+    <string name="online_song">Τραγούδι</string>
+    <string name="online_loading">Αναζήτηση…</string>
+    <string name="online_nothing">Δεν βρέθηκε τίποτα</string>
+    <string name="online_failed">Αδυναμία σύνδεσης. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="online_retry">Δοκιμή ξανά</string>
+    <string name="online_off">Οι πληροφορίες online είναι ανενεργές. Ενεργοποιήστε τις στις Ρυθμίσεις.</string>
+    <string name="online_turn_on">Ενεργοποίηση πληροφοριών online</string>
+    <string name="online_read_more">Διαβάστε περισσότερα στη Wikipedia</string>
+    <string name="online_wikipedia_credit">Κείμενο από τη Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Άνοιγμα στο MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Στίχοι από το LRCLIB</string>
+    <string name="online_clear_cache">Εκκαθάριση cache online</string>
+    <string name="online_cache_cleared">Η cache online εκκαθαρίστηκε</string>
+    <string name="online_fact_area">Από</string>
+    <string name="online_fact_active">Ενεργός</string>
+    <string name="online_fact_genres">Είδη</string>
+    <string name="online_fact_released">Πρώτη κυκλοφορία</string>
+    <string name="online_fact_composers">Συνθέτες</string>
+    <string name="online_fact_lyricists">Στιχουργοί</string>
+    <string name="settings_online_info">Πληροφορίες online</string>
+</resources>

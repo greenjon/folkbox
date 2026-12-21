@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Lletres i informació de l\'artista, l\'àlbum i la cançó, que es consulten en obrir-los. Envia els noms de l\'artista, l\'àlbum i la pista i la durada de les pistes a LRCLIB, MusicBrainz, Wikidata i Wikipedia. Si està desactivat, Folkbox mai es connecta a internet.</string>
+    <string name="online_artist">Artista</string>
+    <string name="online_album">Àlbum</string>
+    <string name="online_song">Cançó</string>
+    <string name="online_loading">Cercant…</string>
+    <string name="online_nothing">No s\'ha trobat res</string>
+    <string name="online_failed">No s\'ha pogut connectar. Torna-ho a provar més tard.</string>
+    <string name="online_retry">Torna-ho a provar</string>
+    <string name="online_off">La informació en línia està desactivada. Activa-la a Configuració per consultar dades.</string>
+    <string name="online_turn_on">Activa la informació en línia</string>
+    <string name="online_read_more">Més informació a Wikipedia</string>
+    <string name="online_wikipedia_credit">Text de Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Obre a MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Lletres de LRCLIB</string>
+    <string name="online_clear_cache">Esborra la memòria cau en línia</string>
+    <string name="online_cache_cleared">Memòria cau en línia esborrada</string>
+    <string name="online_fact_area">De</string>
+    <string name="online_fact_active">Actiu</string>
+    <string name="online_fact_genres">Gèneres</string>
+    <string name="online_fact_released">Primera publicació</string>
+    <string name="online_fact_composers">Compositors</string>
+    <string name="online_fact_lyricists">Lletristes</string>
+    <string name="settings_online_info">Informació en línia</string>
+</resources>

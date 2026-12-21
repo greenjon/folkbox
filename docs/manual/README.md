@@ -19,7 +19,7 @@ are Folkbox's own.
 6. [The database](06-database.md)
 7. [Settings](07-settings.md): sound, playback, general, themes and colours, Folkbox's own settings, settings files
 8. [Plugins](08-plugins.md)
-9. [Files and advanced topics](09-advanced.md)
+9. [Files and advanced topics](09-advanced.md): where files are kept, settings files, Online Info, codecs
 10. [Appendix: the Settings menu](menu-tree.md), every item, with the ones Folkbox doesn't act on yet marked
 
 Where Folkbox behaves differently from Rockbox, the details are in

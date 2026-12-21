@@ -125,4 +125,5 @@
     <string name="settings_dark_mode_dark">Dark</string>
     <string name="settings_pure_black">Pure black in dark mode</string>
     <string name="settings_native_art">Album art colours on Now Playing</string>
+    <string name="settings_online_info">Online Info</string>
 </resources>

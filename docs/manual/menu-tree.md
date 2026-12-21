@@ -247,3 +247,4 @@ Folkbox adds a **Folkbox** menu at the end of Theme Settings:
     - Wheel Sensitivity
   - Rater: Skip Rated Tracks
   - Rater: Next Track After Rating
+  - Online Info

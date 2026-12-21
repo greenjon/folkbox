@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Dalszövegek, valamint előadó-, album- és dalinformációk, megnyitáskor lekérve. Az előadó, az album és a szám nevét, valamint a számok hosszát elküldi a LRCLIB, MusicBrainz, Wikidata és Wikipedia szolgáltatásoknak. Kikapcsolva a Folkbox soha nem megy online.</string>
+    <string name="online_artist">Előadó</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Dal</string>
+    <string name="online_loading">Keresés…</string>
+    <string name="online_nothing">Nincs találat</string>
+    <string name="online_failed">Nem sikerült csatlakozni. Próbálja újra később.</string>
+    <string name="online_retry">Újra</string>
+    <string name="online_off">Az online infó ki van kapcsolva. Kapcsolja be a Beállításokban.</string>
+    <string name="online_turn_on">Online infó bekapcsolása</string>
+    <string name="online_read_more">Bővebben a Wikipédián</string>
+    <string name="online_wikipedia_credit">Szöveg a Wikipédiáról, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Megnyitás: MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Dalszöveg: LRCLIB</string>
+    <string name="online_clear_cache">Online gyorsítótár törlése</string>
+    <string name="online_cache_cleared">Online gyorsítótár törölve</string>
+    <string name="online_fact_area">Származás</string>
+    <string name="online_fact_active">Aktív</string>
+    <string name="online_fact_genres">Műfajok</string>
+    <string name="online_fact_released">Első kiadás</string>
+    <string name="online_fact_composers">Zeneszerzők</string>
+    <string name="online_fact_lyricists">Szövegírók</string>
+    <string name="settings_online_info">Online infó</string>
+</resources>

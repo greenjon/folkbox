@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Sangtekster og oplysninger om kunstner, album og sang, som slås op, når du åbner dem. Sender navne på kunstner, album og numre samt nummerlængder til LRCLIB, MusicBrainz, Wikidata og Wikipedia. Når det er slået fra, går Folkbox aldrig online.</string>
+    <string name="online_artist">Kunstner</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Sang</string>
+    <string name="online_loading">Slår op…</string>
+    <string name="online_nothing">Intet fundet</string>
+    <string name="online_failed">Kunne ikke oprette forbindelse. Prøv igen senere.</string>
+    <string name="online_retry">Prøv igen</string>
+    <string name="online_off">Onlineinfo er slået fra. Slå det til i Indstillinger for at slå ting op.</string>
+    <string name="online_turn_on">Slå onlineinfo til</string>
+    <string name="online_read_more">Læs mere på Wikipedia</string>
+    <string name="online_wikipedia_credit">Tekst fra Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Åbn i MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Sangtekster fra LRCLIB</string>
+    <string name="online_clear_cache">Ryd online-cache</string>
+    <string name="online_cache_cleared">Online-cache ryddet</string>
+    <string name="online_fact_area">Fra</string>
+    <string name="online_fact_active">Aktiv</string>
+    <string name="online_fact_genres">Genrer</string>
+    <string name="online_fact_released">Første udgivelse</string>
+    <string name="online_fact_composers">Komponister</string>
+    <string name="online_fact_lyricists">Tekstforfattere</string>
+    <string name="settings_online_info">Onlineinfo</string>
+</resources>

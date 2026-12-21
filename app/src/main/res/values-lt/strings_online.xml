@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Dainų tekstai ir informacija apie atlikėją, albumą ir dainą, ieškoma juos atidarius. Siunčia atlikėjo, albumo ir takelio pavadinimus bei takelių trukmes į LRCLIB, MusicBrainz, Wikidata ir Wikipedia. Kai išjungta, Folkbox niekada neprisijungia prie interneto.</string>
+    <string name="online_artist">Atlikėjas</string>
+    <string name="online_album">Albumas</string>
+    <string name="online_song">Daina</string>
+    <string name="online_loading">Ieškoma…</string>
+    <string name="online_nothing">Nieko nerasta</string>
+    <string name="online_failed">Nepavyko prisijungti. Bandykite vėliau.</string>
+    <string name="online_retry">Bandyti dar kartą</string>
+    <string name="online_off">Informacija internete išjungta. Įjunkite ją Nustatymuose.</string>
+    <string name="online_turn_on">Įjungti informaciją internete</string>
+    <string name="online_read_more">Skaityti daugiau Vikipedijoje</string>
+    <string name="online_wikipedia_credit">Tekstas iš Vikipedijos, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Atidaryti MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Tekstai iš LRCLIB</string>
+    <string name="online_clear_cache">Išvalyti internetinę talpyklą</string>
+    <string name="online_cache_cleared">Internetinė talpykla išvalyta</string>
+    <string name="online_fact_area">Kilmė</string>
+    <string name="online_fact_active">Aktyvus</string>
+    <string name="online_fact_genres">Žanrai</string>
+    <string name="online_fact_released">Pirmas leidimas</string>
+    <string name="online_fact_composers">Kompozitoriai</string>
+    <string name="online_fact_lyricists">Teksto autoriai</string>
+    <string name="settings_online_info">Informacija internete</string>
+</resources>

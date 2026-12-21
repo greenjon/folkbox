@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Mga lyrics at impormasyon tungkol sa artist, album, at kanta, hinahanap kapag binuksan mo ang mga ito. Nagpapadala ng mga pangalan ng artist, album, at track at haba ng mga track sa LRCLIB, MusicBrainz, Wikidata, at Wikipedia. Kapag naka-off, hindi kailanman kumokonekta sa internet ang Folkbox.</string>
+    <string name="online_artist">Artist</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Kanta</string>
+    <string name="online_loading">Hinahanap…</string>
+    <string name="online_nothing">Walang nakita</string>
+    <string name="online_failed">Hindi makakonekta. Subukan muli mamaya.</string>
+    <string name="online_retry">Subukan Muli</string>
+    <string name="online_off">Naka-off ang Online Info. I-on ito sa Mga Setting para maghanap.</string>
+    <string name="online_turn_on">I-on ang Online Info</string>
+    <string name="online_read_more">Magbasa pa sa Wikipedia</string>
+    <string name="online_wikipedia_credit">Teksto mula sa Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Buksan sa MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Lyrics mula sa LRCLIB</string>
+    <string name="online_clear_cache">I-clear ang Online Cache</string>
+    <string name="online_cache_cleared">Na-clear ang online cache</string>
+    <string name="online_fact_area">Mula sa</string>
+    <string name="online_fact_active">Aktibo</string>
+    <string name="online_fact_genres">Mga genre</string>
+    <string name="online_fact_released">Unang inilabas</string>
+    <string name="online_fact_composers">Mga kompositor</string>
+    <string name="online_fact_lyricists">Mga lyricist</string>
+    <string name="settings_online_info">Online Info</string>
+</resources>

@@ -67,7 +67,9 @@ import kotlinx.coroutines.withContext
 import llm.slop.folkbox.FileOps
 import llm.slop.folkbox.PlaybackMemory
 import llm.slop.folkbox.PlaylistFiles
+import llm.slop.folkbox.RockboxTagFile
 import llm.slop.folkbox.SettingsStore
+import llm.slop.folkbox.online.Online
 import llm.slop.folkbox.plugins.Lrc
 import java.io.File
 import llm.slop.folkbox.R
@@ -152,9 +154,8 @@ internal suspend fun findLyrics(ctx: Context, uri: Uri, title: String?, prefs: L
         }
     }
     // read_id3(): only MP3 files.
-    if (!prefs.readId3) return@withContext null
     val ext = path.substringAfterLast('.', "").lowercase()
-    if (ext !in setOf("mp3", "mp2", "mp1", "mpa")) return@withContext null
+    if (!prefs.readId3 || ext !in setOf("mp3", "mp2", "mp1", "mpa")) return@withContext onlineLyrics(ctx, uri)
     val head = runCatching {
         ctx.contentResolver.openInputStream(uri)!!.use { s ->
             val h = ByteArray(10); if (s.read(h) < 10) return@use null
@@ -165,7 +166,20 @@ internal suspend fun findLyrics(ctx: Context, uri: Uri, title: String?, prefs: L
             h + body.copyOf(n)
         }
     }.getOrNull() ?: return@withContext null
-    runCatching { Lrc.fromId3(head, cs) }.getOrNull()
+    runCatching { Lrc.fromId3(head, cs) }.getOrNull() ?: onlineLyrics(ctx, uri)
+}
+
+/**
+ * Folkbox: with Online Info on, lyrics from LRCLIB when the phone has none (docs/online-info-plan.md).
+ * Kept in Folkbox's own storage, never written into the music folder.
+ */
+private fun onlineLyrics(ctx: Context, uri: Uri): Lrc.Lyrics? {
+    val lrclib = Online.lrclib(ctx) ?: return null
+    val tags = RockboxTagFile.read(ctx, uri)?.tags ?: return null
+    val found = runCatching { lrclib.find(tags.artist, tags.title, tags.album, tags.lengthMs) }.getOrNull() ?: return null
+    val l = runCatching { if (found.synced) Lrc.parseLrc(found.text) else Lrc.parseTxt(found.text) }.getOrNull() ?: return null
+    if (l.lines.isEmpty()) return null
+    return Lrc.Lyrics(l.type, l.lines, l.title, l.artist, l.offset, source = "LRCLIB")
 }
 
 /**
@@ -410,6 +424,11 @@ fun LrcPlayerScreen(controller: MediaController?, nav: Nav) {
                         }
                     }
                     if (prefs.autoscroll) item { BasicText(tr(R.string.plugins_lrc_end), style = Cabbie.body) }
+                    // Folkbox: online lyrics name their source (Online Info).
+                    if (lrc.source != null) item {
+                        BasicText(tr(R.string.online_lyrics_lrclib), Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                            style = Cabbie.small.copy(color = Cabbie.Dim, textAlign = align))
+                    }
                 }
             }
         }

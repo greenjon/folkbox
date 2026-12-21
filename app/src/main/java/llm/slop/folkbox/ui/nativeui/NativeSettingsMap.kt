@@ -85,6 +85,7 @@ object NativeSettingsMap {
             Section(Lang("LANG_FILE"), s("keep directory") + a("clear_start_directory") + s("follow playlist", "show files",
                 "show filename exts", "show path in browser", "sort dirs", "sort files", "sort interpret number", "sort case")),
             Section(Res(R.string.native_section_advanced), s("max files in dir", "default codepage")),
+            Section(Res(R.string.settings_online_info), s(FolkboxSettings.ONLINE_INFO)),
         )),
         Group("look", R.string.native_group_look, R.string.native_group_look_about, listOf(
             Section(Res(R.string.native_section_interface), s(FolkboxSettings.INTERFACE)),

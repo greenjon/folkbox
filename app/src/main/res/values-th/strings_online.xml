@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">เนื้อเพลงและข้อมูลศิลปิน อัลบั้ม และเพลง จะค้นหาเมื่อคุณเปิดดู ส่งชื่อศิลปิน อัลบั้ม และแทร็ก รวมถึงความยาวแทร็กไปยัง LRCLIB, MusicBrainz, Wikidata และ Wikipedia เมื่อปิดอยู่ Folkbox จะไม่ออนไลน์เลย</string>
+    <string name="online_artist">ศิลปิน</string>
+    <string name="online_album">อัลบั้ม</string>
+    <string name="online_song">เพลง</string>
+    <string name="online_loading">กำลังค้นหา…</string>
+    <string name="online_nothing">ไม่พบข้อมูล</string>
+    <string name="online_failed">เชื่อมต่อไม่ได้ ลองอีกครั้งในภายหลัง</string>
+    <string name="online_retry">ลองอีกครั้ง</string>
+    <string name="online_off">ข้อมูลออนไลน์ปิดอยู่ เปิดในการตั้งค่าเพื่อค้นหา</string>
+    <string name="online_turn_on">เปิดข้อมูลออนไลน์</string>
+    <string name="online_read_more">อ่านเพิ่มเติมที่ Wikipedia</string>
+    <string name="online_wikipedia_credit">ข้อความจาก Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">เปิดใน MusicBrainz</string>
+    <string name="online_lyrics_lrclib">เนื้อเพลงจาก LRCLIB</string>
+    <string name="online_clear_cache">ล้างแคชออนไลน์</string>
+    <string name="online_cache_cleared">ล้างแคชออนไลน์แล้ว</string>
+    <string name="online_fact_area">จาก</string>
+    <string name="online_fact_active">กำลังทำงาน</string>
+    <string name="online_fact_genres">แนวเพลง</string>
+    <string name="online_fact_released">เผยแพร่ครั้งแรก</string>
+    <string name="online_fact_composers">ผู้ประพันธ์ทำนอง</string>
+    <string name="online_fact_lyricists">ผู้แต่งเนื้อร้อง</string>
+    <string name="settings_online_info">ข้อมูลออนไลน์</string>
+</resources>

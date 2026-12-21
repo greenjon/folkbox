@@ -226,7 +226,9 @@ fun LibraryPage(page: NPage, controller: MediaController?, nnav: NativeNav) {
         when (page) {
             is NPage.Album -> {
                 val a = remember(lib, page) { lib.album(page.artist, page.album) }
-                NTopBar("", onBack = { nnav.back() })
+                NTopBar("", onBack = { nnav.back() }) {
+                    if (a != null) OnlineInfoAction { nnav.info = llm.slop.folkbox.ui.InfoRequest(artist = a.artist, album = a.name, albumArtist = a.artist) }
+                }
                 if (a == null) { EmptyState(NIcons.Disc, tr(R.string.native_nothing_here)); return@Column }
                 TrackList(a.tracks, controller, nnav, numbered = true, header = {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
@@ -243,7 +245,9 @@ fun LibraryPage(page: NPage, controller: MediaController?, nnav: NativeNav) {
             is NPage.Artist -> {
                 val tracks = remember(lib, page) { lib.tracks.filter { it.albumArtistOrArtist() == page.name || it.artist == page.name } }
                 val albums = remember(lib, page) { lib.albums.filter { it.artist == page.name }.sortedByDescending { it.year } }
-                NTopBar(page.name, onBack = { nnav.back() })
+                NTopBar(page.name, onBack = { nnav.back() }) {
+                    OnlineInfoAction { nnav.info = llm.slop.folkbox.ui.InfoRequest(artist = page.name) }
+                }
                 val sorted = remember(tracks) { tracks.sortedWith(compareBy({ it.album.lowercase() }, { it.discNum }, { it.trackNum })) }
                 TrackList(sorted, controller, nnav, header = {
                     if (albums.isNotEmpty()) {

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online Info (online/, docs/online-info-plan.md). Translations in values-*/strings_online.xml are machine drafts. -->
+    <string name="online_setting_about">Lyrics and artist, album and song information, looked up when you open them. Sends artist, album and track names and track lengths to LRCLIB, MusicBrainz, Wikidata and Wikipedia. When off, Folkbox never goes online.</string>
+    <string name="online_artist">Artist</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Song</string>
+    <string name="online_loading">Looking it up…</string>
+    <string name="online_nothing">Nothing found</string>
+    <string name="online_failed">Couldn\'t connect. Try again later.</string>
+    <string name="online_retry">Try Again</string>
+    <string name="online_off">Online Info is off. Turn it on in Settings to look things up.</string>
+    <string name="online_turn_on">Turn On Online Info</string>
+    <string name="online_read_more">Read more on Wikipedia</string>
+    <string name="online_wikipedia_credit">Text from Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Open in MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Lyrics from LRCLIB</string>
+    <string name="online_clear_cache">Clear Online Cache</string>
+    <string name="online_cache_cleared">Online cache cleared</string>
+    <string name="online_fact_area">From</string>
+    <string name="online_fact_active">Active</string>
+    <string name="online_fact_genres">Genres</string>
+    <string name="online_fact_released">First released</string>
+    <string name="online_fact_composers">Composers</string>
+    <string name="online_fact_lyricists">Lyricists</string>
+</resources>

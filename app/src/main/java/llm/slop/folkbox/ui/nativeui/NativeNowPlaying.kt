@@ -92,6 +92,10 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
     val tags = rememberTags(item)
     var lyrics by remember { mutableStateOf(false) }
     var sleep by remember { mutableStateOf(false) }
+    val ctx = LocalContext.current
+    val onlineStore = remember { SettingsStore.get(ctx) }
+    val onlineRev = rememberSettingsRevision(onlineStore)
+    val online = remember(onlineRev) { llm.slop.folkbox.online.Online.enabled(ctx) }
     ArtTheme(tags.art) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             if (item == null) {
@@ -117,6 +121,9 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
                             Text(tr(R.string.native_playing_from), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(dirName.ifEmpty { tr(R.string.native_track_of, ps.index + 1, ps.count) }, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 style = MaterialTheme.typography.labelLarge)
+                        }
+                        if (online) IconButton(onClick = { nnav.info = llm.slop.folkbox.ui.InfoRequest.of(item) }) {
+                            Icon(NIcons.Globe, tr(R.string.settings_online_info))
                         }
                         IconButton(onClick = { nnav.trackMenu = TrackRef(item, ps.index) }) { Icon(NIcons.More, tr(R.string.native_more_options)) }
                     }
@@ -331,6 +338,12 @@ private fun LyricsPane(item: MediaItem, ps: PlayState, controller: MediaControll
                                 .clickable(enabled = l.synced) { controller?.seekTo(l.timeOf(i, ps.durationMs)) }
                                 .padding(vertical = 6.dp),
                         )
+                    }
+                    // Online lyrics name their source (Online Info).
+                    if (l.source != null) item {
+                        Text(tr(R.string.online_lyrics_lrclib), style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp))
                     }
                 }
             }

@@ -46,6 +46,7 @@ object NIcons {
     val Moon by lazy { line("moon", "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z") }
     val Lyrics by lazy { line("lyrics", "M5 5h14v10H9l-4 4z M8.5 9h7 M8.5 12h4") }
     val Info by lazy { line("info", "M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z M12 11v5 M12 8h.01") }
+    val Globe by lazy { line("globe", "M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z M3.5 12h17 M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9 M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9") }
     val More by lazy { line("more", "M12 5h.01 M12 12h.01 M12 19h.01", 3f) }
     val Star by lazy { line("star", "M12 3.5l2.6 5.3l5.9.9l-4.25 4.1l1 5.8L12 16.9l-5.25 2.7l1-5.8L3.5 9.7l5.9-.9z", 1.6f) }
     val StarFilled by lazy { solid("starf", "M12 3.5l2.6 5.3l5.9.9l-4.25 4.1l1 5.8L12 16.9l-5.25 2.7l1-5.8L3.5 9.7l5.9-.9z") }

@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.media3.common.MediaItem
 import androidx.media3.session.MediaController
 
-enum class Screen { MainMenu, Browser, Database, NowPlaying, Playlist, QuickScreen, ContextMenu, TrackInfo, Sound, Settings, Bookmarks, BookmarkList, Playlists, CurrentPlaylist, AddToPlaylist, SettingsAt, AlbumArt, Cuesheet, Pitch, Shortcuts, Plugins, PluginRfa, PluginLrc, PluginScrobbler, PluginAlarm, System }
+enum class Screen { MainMenu, Browser, Database, NowPlaying, Playlist, QuickScreen, ContextMenu, TrackInfo, Sound, Settings, Bookmarks, BookmarkList, Playlists, CurrentPlaylist, AddToPlaylist, SettingsAt, AlbumArt, Cuesheet, Pitch, Shortcuts, Plugins, PluginRfa, PluginLrc, PluginScrobbler, PluginAlarm, System, OnlineInfo }
 
 /** Screen stack. Rockbox's main menu is always at the bottom. */
 class Nav {
@@ -212,6 +212,7 @@ fun ClassicScreen(screen: Screen, controller: MediaController?, nav: Nav, browse
         Screen.QuickScreen -> QuickScreen(controller, nav)
         Screen.ContextMenu -> WpsContextMenu(controller, nav, browser)
         Screen.TrackInfo -> TrackInfoScreen(controller, nav)
+        Screen.OnlineInfo -> OnlineInfoScreen(controller, nav)
         Screen.Sound -> SettingsTreeScreen(nav, pickRoot, startAt = "LANG_SOUND_SETTINGS")
         Screen.Bookmarks -> BookmarksMenu(controller, nav)
         Screen.BookmarkList -> BookmarkListScreen(controller, nav)

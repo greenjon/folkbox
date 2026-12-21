@@ -83,6 +83,8 @@ The **C** button (or a long-press) opens the WPS context menu:
 - **Minimum Stars:** pass over tracks rated below this (see
   [Playback Settings](07-settings.md#playback-settings))
 - **Bookmarks:** create a bookmark, or list this playlist's bookmarks
+- **Online Info:** the artist, album and song, from MusicBrainz and
+  Wikipedia (only with [Online Info](09-advanced.md#online-info) on)
 - **Set Song Rating** (with *Gather Runtime Data* on)
 - **Show Track Info:** every tag Rockbox's parser read, plus codec, bit
   rate, ReplayGain and file details

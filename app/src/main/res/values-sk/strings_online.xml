@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Texty a informácie o interpretovi, albume a skladbe, vyhľadávané pri ich otvorení. Odosiela mená interpreta, albumu a skladieb a dĺžky skladieb službám LRCLIB, MusicBrainz, Wikidata a Wikipedia. Keď je vypnuté, Folkbox sa nikdy nepripojí na internet.</string>
+    <string name="online_artist">Interpret</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Skladba</string>
+    <string name="online_loading">Hľadám…</string>
+    <string name="online_nothing">Nič sa nenašlo</string>
+    <string name="online_failed">Nepodarilo sa pripojiť. Skúste to neskôr.</string>
+    <string name="online_retry">Skúsiť znova</string>
+    <string name="online_off">Informácie z internetu sú vypnuté. Zapnite ich v Nastaveniach.</string>
+    <string name="online_turn_on">Zapnúť informácie z internetu</string>
+    <string name="online_read_more">Viac na Wikipédii</string>
+    <string name="online_wikipedia_credit">Text z Wikipédie, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Otvoriť v MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Texty z LRCLIB</string>
+    <string name="online_clear_cache">Vymazať online vyrovnávaciu pamäť</string>
+    <string name="online_cache_cleared">Online vyrovnávacia pamäť vymazaná</string>
+    <string name="online_fact_area">Z</string>
+    <string name="online_fact_active">Aktívny</string>
+    <string name="online_fact_genres">Žánre</string>
+    <string name="online_fact_released">Prvé vydanie</string>
+    <string name="online_fact_composers">Skladatelia</string>
+    <string name="online_fact_lyricists">Textári</string>
+    <string name="settings_online_info">Informácie z internetu</string>
+</resources>

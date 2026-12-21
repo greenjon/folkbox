@@ -22,7 +22,51 @@ Random Folder Advance's `folder_advance_list.dat`, and each plugin's
 settings (`lastfm_scrobbler.cfg`, `lrcplayer.cfg`).
 Uninstalling Folkbox deletes these. To keep your settings, save them with
 *Manage Settings › Save .cfg File* first, and your ratings and play counts
-with *Export Modifications*.
+with *Export Modifications*. Online Info's cache (`online/`) is kept here
+too.
+
+## Online Info
+
+Folkbox can look up lyrics, and information about the artist, album and
+song, online. This is off by default, and while it's off Folkbox never
+goes online. Turn it on with **Online Info**: in Native under *Settings ›
+Library and files*, in Classic at the end of *Theme Settings › Folkbox*.
+Rockbox has nothing like it.
+
+**What it does:**
+
+- **Lyrics.** When the phone has no lyrics for a track (no `.lrc` or
+  `.txt` file and no lyrics tag), Native's *Lyrics* button and the LRC
+  Player plugin get them from [LRCLIB](https://lrclib.net), timed if
+  LRCLIB has timed lyrics. The screen then says "Lyrics from LRCLIB". Your
+  own lyrics files always come first, and nothing is written into your
+  music folder.
+- **Artist, album and song.** A few facts from
+  [MusicBrainz](https://musicbrainz.org) (where the artist is from, the
+  years they were active, genres, the first release date, the song's
+  composers and lyricists) and the introduction of the Wikipedia article,
+  in Folkbox's language when Wikipedia has it, otherwise in English.
+  **Read more on Wikipedia** and **Open in MusicBrainz** open the full
+  pages in your browser. A track whose tags carry its MusicBrainz ID (as
+  MusicBrainz Picard writes them) is matched exactly; other tracks are
+  matched by their names.
+
+**Where to find it:**
+
+- Native: the globe button at the top of Now Playing, *Online Info* in a
+  track's menu, and the globe button on an artist's or album's page.
+- Classic: *Online Info* in the While Playing Screen's context menu, and
+  in the context menu of a track in the file browser or the playlist
+  viewer.
+
+**What is sent:** the artist, album and track names, and the track's
+length, to LRCLIB, MusicBrainz, Wikidata and Wikipedia, only when you open
+the lyrics or the info screen. Answers are kept on the phone for 30 days
+(7 days when nothing was found), so each one is looked up once. **Clear
+Online Cache**, at the bottom of the info screen, forgets them all.
+
+The Wikipedia text is available under the Creative Commons
+Attribution-ShareAlike licence (CC BY-SA 4.0).
 
 ## Settings files
 

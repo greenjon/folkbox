@@ -374,6 +374,10 @@ fun WpsContextMenu(controller: MediaController?, nav: Nav, browser: BrowserState
                 }
             }
             item { RockRow(str(ctx, "LANG_BOOKMARK_MENU"), icon = G.Config) { nav.pop(); nav.push(Screen.Bookmarks) } }
+            // Folkbox: Online Info, only while that setting is on.
+            if (llm.slop.folkbox.online.Online.enabled(ctx)) item {
+                RockRow(tr(R.string.settings_online_info), icon = G.Cursor) { OnlineInfoView.item = null; nav.pop(); nav.push(Screen.OnlineInfo) }
+            }
             if (cue != null) item { RockRow(str(ctx, "LANG_BROWSE_CUESHEET"), icon = G.Cursor) { nav.pop(); nav.push(Screen.Cuesheet) } }
             val ctxItems = WpsContext.items(store)
             for (i in 1 until WpsContext.ITEMS) {
@@ -668,6 +672,13 @@ fun TreeContextMenu(
                     onClose(false)
                     nav.push(Screen.TrackInfo)
                 }
+            }
+            if (doc.isTrack && llm.slop.folkbox.online.Online.enabled(ctx)) item {
+                RockRow(tr(R.string.settings_online_info), icon = G.Cursor) {
+                    OnlineInfoView.item = MusicTree.item(tree, doc, dir)
+                    onClose(false)
+                    nav.push(Screen.OnlineInfo)
+                }
             } else item { RockRow(str(ctx, "LANG_PROPERTIES"), icon = G.Cursor) { page = "properties" } }
             // onplay_add_to_shortcuts(): a "browse" shortcut to this file or folder.
             item {
@@ -794,6 +805,13 @@ fun ViewerTrackMenu(
                     TrackInfoView.item = item
                     onBack()
                     nav.push(Screen.TrackInfo)
+                }
+            }
+            if (llm.slop.folkbox.online.Online.enabled(ctx)) item {
+                RockRow(tr(R.string.settings_online_info), icon = G.Cursor) {
+                    OnlineInfoView.item = item
+                    onBack()
+                    nav.push(Screen.OnlineInfo)
                 }
             }
             item { RockRow(str(ctx, "LANG_SHUFFLE"), icon = G.Cursor) { page = "shuffle" } }

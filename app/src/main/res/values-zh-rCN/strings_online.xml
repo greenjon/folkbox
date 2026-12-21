@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">歌词以及艺术家、专辑和歌曲信息，在您打开时查询。会将艺术家、专辑和曲目名称及曲目时长发送到 LRCLIB、MusicBrainz、Wikidata 和 Wikipedia。关闭时，Folkbox 绝不联网。</string>
+    <string name="online_artist">艺术家</string>
+    <string name="online_album">专辑</string>
+    <string name="online_song">歌曲</string>
+    <string name="online_loading">正在查询…</string>
+    <string name="online_nothing">未找到任何内容</string>
+    <string name="online_failed">无法连接。请稍后再试。</string>
+    <string name="online_retry">重试</string>
+    <string name="online_off">在线信息已关闭。请在设置中开启以进行查询。</string>
+    <string name="online_turn_on">开启在线信息</string>
+    <string name="online_read_more">在 Wikipedia 上阅读更多</string>
+    <string name="online_wikipedia_credit">文本来自 Wikipedia，CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">在 MusicBrainz 中打开</string>
+    <string name="online_lyrics_lrclib">歌词来自 LRCLIB</string>
+    <string name="online_clear_cache">清除在线缓存</string>
+    <string name="online_cache_cleared">已清除在线缓存</string>
+    <string name="online_fact_area">来自</string>
+    <string name="online_fact_active">活跃时期</string>
+    <string name="online_fact_genres">流派</string>
+    <string name="online_fact_released">首次发行</string>
+    <string name="online_fact_composers">作曲</string>
+    <string name="online_fact_lyricists">作词</string>
+    <string name="settings_online_info">在线信息</string>
+</resources>

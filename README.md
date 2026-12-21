@@ -118,6 +118,12 @@ Quick Screen items. Plugins are ported one at a time in Kotlin: so far
 one tap per star, then the next unrated track; the ratings go to
 `database_changelog.txt` on the card).
 
+Folkbox works offline. The one exception is **Online Info**, which is off by
+default. When you turn it on, it fetches lyrics from LRCLIB for tracks that
+have none on the phone. It also shows artist, album and song information
+from MusicBrainz and Wikipedia. It sends only artist, album and track names
+and track lengths, and only when you open the lyrics or the info screen.
+
 ## Layout
 
 | Path | What |

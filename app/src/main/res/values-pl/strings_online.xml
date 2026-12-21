@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Teksty piosenek oraz informacje o wykonawcy, albumie i utworze, wyszukiwane po ich otwarciu. Wysyła nazwy wykonawcy, albumu i utworu oraz długości utworów do LRCLIB, MusicBrainz, Wikidata i Wikipedii. Gdy wyłączone, Folkbox nigdy nie łączy się z internetem.</string>
+    <string name="online_artist">Wykonawca</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Utwór</string>
+    <string name="online_loading">Szukam…</string>
+    <string name="online_nothing">Nic nie znaleziono</string>
+    <string name="online_failed">Nie udało się połączyć. Spróbuj ponownie później.</string>
+    <string name="online_retry">Spróbuj ponownie</string>
+    <string name="online_off">Informacje z sieci są wyłączone. Włącz je w Ustawieniach.</string>
+    <string name="online_turn_on">Włącz informacje z sieci</string>
+    <string name="online_read_more">Czytaj więcej w Wikipedii</string>
+    <string name="online_wikipedia_credit">Tekst z Wikipedii, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Otwórz w MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Teksty z LRCLIB</string>
+    <string name="online_clear_cache">Wyczyść pamięć podręczną</string>
+    <string name="online_cache_cleared">Wyczyszczono pamięć podręczną</string>
+    <string name="online_fact_area">Pochodzenie</string>
+    <string name="online_fact_active">Aktywny</string>
+    <string name="online_fact_genres">Gatunki</string>
+    <string name="online_fact_released">Pierwsze wydanie</string>
+    <string name="online_fact_composers">Kompozytorzy</string>
+    <string name="online_fact_lyricists">Autorzy tekstów</string>
+    <string name="settings_online_info">Informacje z sieci</string>
+</resources>

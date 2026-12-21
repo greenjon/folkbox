@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Dziesmu teksti un informācija par izpildītāju, albumu un dziesmu, ko meklē, tos atverot. Sūta izpildītāja, albuma un ieraksta nosaukumus un ierakstu garumus uz LRCLIB, MusicBrainz, Wikidata un Wikipedia. Kad izslēgts, Folkbox nekad neizveido savienojumu ar internetu.</string>
+    <string name="online_artist">Izpildītājs</string>
+    <string name="online_album">Albums</string>
+    <string name="online_song">Dziesma</string>
+    <string name="online_loading">Meklē…</string>
+    <string name="online_nothing">Nekas nav atrasts</string>
+    <string name="online_failed">Neizdevās izveidot savienojumu. Mēģiniet vēlāk.</string>
+    <string name="online_retry">Mēģināt vēlreiz</string>
+    <string name="online_off">Tiešsaistes informācija ir izslēgta. Ieslēdziet to iestatījumos.</string>
+    <string name="online_turn_on">Ieslēgt tiešsaistes informāciju</string>
+    <string name="online_read_more">Lasīt vairāk vietnē Wikipedia</string>
+    <string name="online_wikipedia_credit">Teksts no Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Atvērt MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Teksti no LRCLIB</string>
+    <string name="online_clear_cache">Notīrīt tiešsaistes kešatmiņu</string>
+    <string name="online_cache_cleared">Tiešsaistes kešatmiņa notīrīta</string>
+    <string name="online_fact_area">No</string>
+    <string name="online_fact_active">Aktīvs</string>
+    <string name="online_fact_genres">Žanri</string>
+    <string name="online_fact_released">Pirmais izdevums</string>
+    <string name="online_fact_composers">Komponisti</string>
+    <string name="online_fact_lyricists">Vārdu autori</string>
+    <string name="settings_online_info">Tiešsaistes informācija</string>
+</resources>

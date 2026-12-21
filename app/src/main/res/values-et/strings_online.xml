@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Laulusõnad ning esitaja, albumi ja loo teave, mida otsitakse nende avamisel. Saadab esitaja, albumi ja loo nimed ning lugude pikkused teenustele LRCLIB, MusicBrainz, Wikidata ja Wikipedia. Kui see on välja lülitatud, ei ühendu Folkbox kunagi internetiga.</string>
+    <string name="online_artist">Esitaja</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Lugu</string>
+    <string name="online_loading">Otsin…</string>
+    <string name="online_nothing">Midagi ei leitud</string>
+    <string name="online_failed">Ühendamine ebaõnnestus. Proovi hiljem uuesti.</string>
+    <string name="online_retry">Proovi uuesti</string>
+    <string name="online_off">Võrguteave on välja lülitatud. Otsimiseks lülita see sätetes sisse.</string>
+    <string name="online_turn_on">Lülita võrguteave sisse</string>
+    <string name="online_read_more">Loe edasi Vikipeediast</string>
+    <string name="online_wikipedia_credit">Tekst Vikipeediast, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Ava MusicBrainzis</string>
+    <string name="online_lyrics_lrclib">Laulusõnad: LRCLIB</string>
+    <string name="online_clear_cache">Tühjenda võrgumälu</string>
+    <string name="online_cache_cleared">Võrgumälu tühjendatud</string>
+    <string name="online_fact_area">Pärit</string>
+    <string name="online_fact_active">Aktiivne</string>
+    <string name="online_fact_genres">Žanrid</string>
+    <string name="online_fact_released">Esmakordselt ilmunud</string>
+    <string name="online_fact_composers">Heliloojad</string>
+    <string name="online_fact_lyricists">Sõnade autorid</string>
+    <string name="settings_online_info">Võrguteave</string>
+</resources>

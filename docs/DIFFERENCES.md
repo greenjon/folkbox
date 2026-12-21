@@ -420,7 +420,8 @@ Anything new goes here in the same change that introduces it.
   dimmed, rather than with "Inactive Colour". UTF-16 lyrics files are read
   but not rewritten as UTF-8. Not ported yet: the Timetag Editor (so the
   Time Offset isn't saved into the file), Playback Control, Show Statusbar,
-  Inactive Colour.
+  Inactive Colour. With Online Info on, a track with no lyrics file and no
+  lyrics tag gets lyrics from LRCLIB (see Online Info).
 - **Last.fm Logger.** `.scrobbler.log` goes at the top of the music folder
   (Rockbox: the top of the player's disk), and the playback logs it reads
   are Folkbox's own. Its `#CLIENT` line names Folkbox and its version. View
@@ -851,7 +852,8 @@ Anything new goes here in the same change that introduces it.
   Rockbox.
 - **About screen links.** About Folkbox has two lines Rockbox's doesn't: Website
   (folkbox.greenjon.com) and Donate (the maintainer's PayPal page). Each opens
-  the link in the browser; nothing else in Folkbox goes online.
+  the link in the browser. Apart from Online Info (below), which is off by
+  default, nothing else in Folkbox goes online.
 - **Quick Screen.** It shows Rockbox's four configurable items and uses
   Rockbox's touchscreen rule (a tap in the top, left, right or bottom third
   changes that item; anywhere else leaves), drawn as text rather than with
@@ -914,3 +916,23 @@ player, settings and files are the same in both. Native differs from Rockbox in 
 - **The player's questions** (create a bookmark? which bookmark to resume?) are Material dialogs
   with the same answers as Rockbox's: "Don't resume" is the dialog's button instead of the first
   line of the list.
+
+## Online Info
+
+Rockbox never goes online. Folkbox has one setting that does, **Online Info** (the last item of
+the Folkbox menu; Settings › Library and files in Native), **off by default**. The `INTERNET`
+permission is in every build, because the F-Droid and GitHub APKs are the same build, but
+nothing is sent while the setting is off. The plan is in `docs/online-info-plan.md`.
+
+- **Lyrics from LRCLIB.** When lrcplayer's own search (lyrics files, then ID3 SYLT/USLT) finds
+  nothing, the LRC Player plugin and Native's lyrics pane ask lrclib.net by artist, title, album
+  and length, preferring timed lyrics. The answer is kept in Folkbox's storage, not written into
+  the music folder, so Rockbox on the same card won't see it. Online lyrics say "Lyrics from
+  LRCLIB".
+- **Artist, album and song information.** A screen Rockbox doesn't have: facts from MusicBrainz
+  and the introduction of the Wikipedia article (found through Wikidata, in Folkbox's language
+  or else English). Classic opens it from the While Playing context menu and from the file and
+  playlist viewer context menus, as an extra item shown only while the setting is on. Native
+  opens it from Now Playing, the track menu, and artist and album pages.
+- **Caching.** Answers are cached in `files/online/` for 30 days (misses for 7) and cleared with
+  Clear Online Cache on the info screen. MusicBrainz is asked at most once a second.

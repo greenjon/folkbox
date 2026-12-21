@@ -617,7 +617,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT,
             FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED, FolkboxSettings.HEADSET_MULTI_PRESS,
             FolkboxSettings.INTERFACE, FolkboxSettings.NATIVE_COLOURS, FolkboxSettings.DARK_MODE,
-            FolkboxSettings.PURE_BLACK, FolkboxSettings.NATIVE_ART,
+            FolkboxSettings.PURE_BLACK, FolkboxSettings.NATIVE_ART, FolkboxSettings.ONLINE_INFO,
         )
 
         @Volatile private var instance: SettingsStore? = null
@@ -688,6 +688,8 @@ object FolkboxSettings {
     const val DARK_MODE = "folkbox dark mode"
     const val PURE_BLACK = "folkbox pure black"
     const val NATIVE_ART = "folkbox native art colours"
+    /** Lyrics and artist, album and song info from open online services; off = nothing goes online (online/Online.kt). */
+    const val ONLINE_INFO = "folkbox online info"
 
     val ALL: List<Extra> = listOf(
         Bool(SWIPE_TRACKS, R.string.settings_swipe_tracks, true),
@@ -720,6 +722,8 @@ object FolkboxSettings {
         // The Rater While Playing Screen's two settings (also in its context menu).
         Bool(RATER_SKIP_RATED, R.string.settings_rater_skip_rated, true),
         Bool(RATER_NEXT, R.string.settings_rater_next, true),
+        // The last item of the Folkbox menu: off by default, see docs/online-info-plan.md.
+        Bool(ONLINE_INFO, R.string.settings_online_info, false),
         // In Playback Settings, not the Folkbox menu (see [PLAYBACK]).
         Choice(MIN_STARS, R.string.settings_min_stars,
             listOf(R.string.settings_off, R.string.settings_stars_1, R.string.settings_stars_2, R.string.settings_stars_3, R.string.settings_stars_4, R.string.settings_stars_5),

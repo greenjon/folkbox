@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">Versuri și informații despre artist, album și melodie, căutate când le deschizi. Trimite numele artistului, albumului și piesei și duratele pieselor către LRCLIB, MusicBrainz, Wikidata și Wikipedia. Când este dezactivat, Folkbox nu se conectează niciodată la internet.</string>
+    <string name="online_artist">Artist</string>
+    <string name="online_album">Album</string>
+    <string name="online_song">Melodie</string>
+    <string name="online_loading">Se caută…</string>
+    <string name="online_nothing">Nu s-a găsit nimic</string>
+    <string name="online_failed">Conectare eșuată. Încearcă din nou mai târziu.</string>
+    <string name="online_retry">Încearcă din nou</string>
+    <string name="online_off">Informațiile online sunt dezactivate. Activează-le din Setări.</string>
+    <string name="online_turn_on">Activează informațiile online</string>
+    <string name="online_read_more">Citește mai mult pe Wikipedia</string>
+    <string name="online_wikipedia_credit">Text de pe Wikipedia, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">Deschide în MusicBrainz</string>
+    <string name="online_lyrics_lrclib">Versuri de la LRCLIB</string>
+    <string name="online_clear_cache">Șterge memoria cache online</string>
+    <string name="online_cache_cleared">Memoria cache online a fost ștearsă</string>
+    <string name="online_fact_area">Din</string>
+    <string name="online_fact_active">Activ</string>
+    <string name="online_fact_genres">Genuri</string>
+    <string name="online_fact_released">Prima lansare</string>
+    <string name="online_fact_composers">Compozitori</string>
+    <string name="online_fact_lyricists">Textieri</string>
+    <string name="settings_online_info">Informații online</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_online.xml and settings_online_info in values/strings_settings.xml. -->
+<resources>
+    <string name="online_setting_about">गीत के बोल और कलाकार, एल्बम व गाने की जानकारी, खोलने पर खोजी जाती है। कलाकार, एल्बम और ट्रैक के नाम तथा ट्रैक की अवधि LRCLIB, MusicBrainz, Wikidata और Wikipedia को भेजी जाती है। बंद होने पर Folkbox कभी ऑनलाइन नहीं जाता।</string>
+    <string name="online_artist">कलाकार</string>
+    <string name="online_album">एल्बम</string>
+    <string name="online_song">गाना</string>
+    <string name="online_loading">खोज रहे हैं…</string>
+    <string name="online_nothing">कुछ नहीं मिला</string>
+    <string name="online_failed">कनेक्ट नहीं हो सका। बाद में फिर कोशिश करें।</string>
+    <string name="online_retry">फिर कोशिश करें</string>
+    <string name="online_off">ऑनलाइन जानकारी बंद है। खोजने के लिए इसे सेटिंग में चालू करें।</string>
+    <string name="online_turn_on">ऑनलाइन जानकारी चालू करें</string>
+    <string name="online_read_more">Wikipedia पर और पढ़ें</string>
+    <string name="online_wikipedia_credit">Wikipedia से पाठ, CC BY-SA 4.0</string>
+    <string name="online_musicbrainz">MusicBrainz में खोलें</string>
+    <string name="online_lyrics_lrclib">LRCLIB से बोल</string>
+    <string name="online_clear_cache">ऑनलाइन कैश साफ़ करें</string>
+    <string name="online_cache_cleared">ऑनलाइन कैश साफ़ किया गया</string>
+    <string name="online_fact_area">मूल</string>
+    <string name="online_fact_active">सक्रिय</string>
+    <string name="online_fact_genres">शैलियाँ</string>
+    <string name="online_fact_released">पहली रिलीज़</string>
+    <string name="online_fact_composers">संगीतकार</string>
+    <string name="online_fact_lyricists">गीतकार</string>
+    <string name="settings_online_info">ऑनलाइन जानकारी</string>
+</resources>
