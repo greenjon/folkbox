@@ -1,5 +1,9 @@
 # 4. The While Playing Screen
 
+This chapter describes Classic's playing screen. Native's Now Playing is
+described in [The interface](03-interface.md#now-playing). Settings such as
+the gestures, A-B repeat and the pitch screen work in both.
+
 The While Playing Screen (WPS) shows what's playing. Open it with *Now
 Playing* in the main menu, or the mini-player at the bottom of any list.
 

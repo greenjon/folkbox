@@ -1,0 +1,1 @@
+A second interface, Native: a plain Android look with tabs, an album grid, a Now Playing screen coloured from the album art, and settings in a few searchable groups. New installs start in Native. Upgrades stay in the Rockbox-style Classic interface and are offered Native once. Switch any time in Settings.

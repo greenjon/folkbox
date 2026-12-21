@@ -259,6 +259,9 @@ picker warns before you save such a colour.
 The last item in Theme Settings holds Folkbox's own settings, which Rockbox
 doesn't have:
 
+- **Interface**: **Native** or **Classic** (see [The
+  interface](03-interface.md)). In Native it is under *Settings ›
+  Appearance*, with Native's own settings.
 - **Now Playing Gestures**: each gesture on the playing screen can be
   turned off. See [Touch and
   gestures](04-while-playing-screen.md#touch-and-gestures).

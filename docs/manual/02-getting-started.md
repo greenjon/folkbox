@@ -24,15 +24,19 @@ deletes Folkbox's data.
 
 ## First start
 
-The first time Folkbox opens, the main menu is shown and nothing is playing.
-Android 13 and later ask whether Folkbox may post notifications. Allow it if
-you want the playback notification with its controls.
+The first time Folkbox opens, it shows the Native interface's Home tab and
+nothing is playing. (Folkbox also has a Classic interface with Rockbox's own
+menus: see [The interface](03-interface.md). Where the steps below differ
+in Classic, they say so.) Android 13 and later ask whether Folkbox may post
+notifications. Allow it if you want the playback notification with its
+controls.
 
 ### Choosing your music folder
 
 Folkbox can only see the folder you give it, because Android doesn't let
-apps read your storage freely. Open **Files** from the main menu and tap
-**Choose music folder**. Android's folder picker opens. Go to the folder
+apps read your storage freely. On Home, tap **Choose music folder** (in
+Classic: open **Files** from the main menu and tap **Choose music
+folder**). Android's folder picker opens. Go to the folder
 that holds your music, for example `Music` on the SD card, tap **Use this
 folder**, then **Allow**.
 
@@ -42,22 +46,25 @@ Catalogue) and the files plugins write, such as `.scrobbler.log` and
 `database_changelog.txt`. Choose a folder that holds all your music, since
 Folkbox can't see anything outside it.
 
-To change it later: *Settings › General Settings › Database › Select
-directories to scan*, or the menu button in the file browser's title bar ›
-*Change Music Folder*.
+To change it later: in Native, the menu at the top of the Files tab ›
+*Change music folder*. In Classic, *Settings › General Settings › Database ›
+Select directories to scan*, or the menu button in the file browser's title
+bar › *Change Music Folder*.
 
 ### Playing something
 
-Open **Files**, go into a folder and tap a track. Folkbox plays that folder
-starting from the track you tapped, and opens the While Playing Screen. Like
+Open **Files** (the tab in Native, the main menu item in Classic), go into
+a folder and tap a track. Folkbox plays that folder starting from the track
+you tapped, and opens Now Playing (in Classic, the While Playing Screen). Like
 Rockbox, playing a file replaces the current playlist with the files in its
 folder.
 
 ### Building the database
 
 To browse by artist, album, genre and so on, Folkbox needs to read your
-tags. Open **Database** from the main menu and tap **Initialize Now** (it asks first, since it
-erases ratings and play counts). The
+tags. In Native, open the **Library** tab and tap **Build the database**. In
+Classic, open **Database** from the main menu and tap **Initialize Now** (it
+asks first, since it erases ratings and play counts). The
 first scan reads every file. It shows its progress, keeps going if you leave
 the screen, and carries on where it stopped if Folkbox is closed. A library
 of about 5,600 tracks on an SD card takes a few minutes. After that, use

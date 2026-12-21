@@ -1,6 +1,6 @@
 # Folkbox Manual
 
-For Folkbox 1.11. Folkbox is a music player for Android built on Rockbox's
+For Folkbox 1.12. Folkbox is a music player for Android built on Rockbox's
 own code: its codecs, sound processing, settings, database menus and
 playlists. This manual describes how to use it on a phone.
 
@@ -13,7 +13,7 @@ are Folkbox's own.
 
 1. [Introduction](01-introduction.md)
 2. [Getting started](02-getting-started.md): installing, choosing your music folder, first steps
-3. [The interface](03-interface.md): touch, the main menu, lists, the mini-player, the file browser, context menus, Quick Screen and Shortcuts
+3. [The interface](03-interface.md): Native and Classic, Native's tabs and Now Playing; in Classic, touch, the main menu, lists, the mini-player, the file browser, context menus, Quick Screen and Shortcuts
 4. [The While Playing Screen](04-while-playing-screen.md): controls, gestures, layouts, A-B repeat, the pitch screen
 5. [Playlists and bookmarks](05-playlists-and-bookmarks.md)
 6. [The database](06-database.md)

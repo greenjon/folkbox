@@ -3,6 +3,20 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
+## 1.12.0
+
+A second interface, **Native**: a plain Android look, with Rockbox's sound, codecs, settings, database and playlists underneath. The Rockbox-style interface is now called **Classic** and is unchanged. Native is new, so treat it as experimental and please report what goes wrong.
+
+- **New installs start in Native.** If you are upgrading, Folkbox stays in Classic and offers Native once. Switch either way in *Settings › Theme Settings › Folkbox › Interface* (Classic) or *Settings › Appearance › Interface* (Native).
+- **Tabs**: Home, Library, Files and Search, with a mini-player above them. On a tablet or a phone held sideways, the tabs move to the left side.
+- **Home**: your recent bookmarks, recently played and added albums, your pinned folders, albums and shortcuts, and the plugins.
+- **Library**: an album grid with covers, plus artists, songs, genres, composers, years, playlists, top rated and most played, all from the database.
+- **Search** finds artists, albums, songs and folders, and offers to search the settings too.
+- **Now Playing** takes its colours from the album art and has a seek bar, star ratings, the sleep timer, lyrics in place of the cover, and a bookmark button. The cover gestures follow the same settings as in Classic.
+- **Queue**: hold a track's handle and drag to move it. Save the queue as a playlist, or clear it.
+- **Settings** are in nine groups instead of Rockbox's deep menus. You can search them by name, including the Rockbox name. Native's own settings choose its colours (from your wallpaper or Folkbox green), dark mode and pure black.
+- **Languages**: Native's own words are machine translations, as are Folkbox's other own words.
+
 ## 1.11.4 (2026-12-20)
 
 A new logo and icon. Nothing else in the app has changed.

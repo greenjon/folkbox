@@ -1,7 +1,144 @@
 # 3. The interface
 
+Folkbox has two interfaces:
+
+- **Native**, a plain Android interface with tabs, an album grid, a
+  Now Playing screen coloured from the album art, and settings regrouped
+  into a few pages. New installs start in Native.
+- **Classic**, Rockbox's own screens and menus, driven by touch, with
+  Rockbox themes and the click wheel. Folkbox started out with this
+  interface, so if you are upgrading from 1.11 or earlier you stay in Classic.
+  Folkbox offers Native once.
+
+To switch, use *Settings › Appearance › Interface* in Native, or *Settings
+› Theme Settings › Folkbox › Interface* in Classic. Both interfaces play the
+same music with the same settings, playlists, bookmarks and database, so you
+can switch whenever you like.
+
+The first part of this chapter describes Native. The rest, from
+[Classic](#classic) on, describes Classic, as does most of the next chapter.
+
+## Native
+
+### Tabs
+
+The bar at the bottom has four tabs: **Home**, **Library**, **Files** and
+**Search**. On a tablet, or a phone turned sideways, the tabs are down the
+left side instead. While something is loaded, a **mini-player** sits above
+the tabs: tap it to open Now Playing, or use its play and next buttons.
+Android's Back gesture goes back one step, then to Home.
+
+The gear at the top of Home (at the top of the side bar on a wide screen)
+opens Settings.
+
+### Home
+
+- **Continue listening**: your recent bookmarks. Tap one to resume it.
+- **Recently played** and **Recently added**: albums, newest first.
+  *Recently played* needs *Settings › Library and files › Gather Runtime
+  Data*.
+- **Pinned**: folders, files, albums and settings you pinned, and your
+  Shortcuts. They are the same list as Classic's
+  [Shortcuts](#shortcuts), so a pin made in one interface shows in the
+  other.
+- **Plugins**: opens the plugin list (see [Plugins](08-plugins.md)).
+
+The first time, Home asks you to choose your music folder, and the
+Library asks you to build the database (see [Getting started](02-getting-started.md#first-start)).
+
+### Library
+
+The Library is built from the [database](06-database.md). The chips along
+the top choose what it lists: **Albums** (a grid of covers), **Artists**,
+**Songs**, **Genres**, **Composers**, **Years**, **Playlists**, **Top
+rated** and **Most played**. Tap an album for its tracks, with **Play** and
+**Shuffle** buttons; tap an artist for their albums and songs.
+
+### Files
+
+Your music folder, as Folkbox sees it. Tap a folder to go in, and the path
+at the top to go back up. **Play folder** and **Shuffle** play everything
+in the folder; tapping a track plays the folder from that track, as in
+Rockbox. The buttons at the top right pin the folder to Home and change the
+music folder.
+
+### Search
+
+Type to search your music. The results are grouped into artists, albums,
+songs and folders. The last line, **Search settings for …**, looks for the
+same words in Settings.
+
+### Playing tracks
+
+Playing an album, a folder or a song replaces the queue, as in Rockbox. If
+the queue holds changes you would lose, Folkbox asks first (see *Warn When
+Erasing Dynamic Playlist*).
+
+Hold a track, or tap its ⋮, for the **track menu**: *Play next*, *Add to
+queue*, *Add to playlist…*, *Go to album*, *Go to artist*, *Show in
+folder*, *Pin*, *Track info* and *Delete file*.
+
+### Now Playing
+
+Now Playing shows the cover, the title and artist, the format (for example
+"MP3 · 44.1 kHz · 320 kbps"), the star rating, a seek bar and the controls:
+shuffle, previous, play/pause, next and repeat. The repeat button steps
+through Off, All and One. Repeat-and-shuffle and A-B repeat are in
+*Settings › Playback*. The screen takes its colours from the album art;
+*Settings › Appearance › Album art colours on Now Playing* turns this off.
+
+- **Stars**: tap a star to rate the track (a track needs to be in the
+  database to be rated). Tap the same star again to clear it.
+- **Gestures on the cover**: swipe sideways for the next or previous
+  track, swipe up for the queue, double-tap to play or pause, hold for the
+  track menu. Each one can be turned off in *Settings › Appearance › Now
+  Playing*, the same settings Classic uses.
+- The buttons below the controls:
+  - **Queue** opens the queue.
+  - **Sound** opens the sound settings.
+  - **Sleep** sets the sleep timer, and shows the time left while it runs.
+  - **Lyrics** shows the track's lyrics in place of the cover, from an
+    `.lrc` or `.txt` file beside it or from its tags. Timed lyrics follow
+    the music, and tapping a line jumps there.
+  - **Bookmark** saves a bookmark at this point.
+
+Turn the phone sideways and the cover sits beside the controls.
+
+### The queue
+
+The queue is the current playlist. The playing track is highlighted. Hold
+the handle on the right of a track and drag to move it; use the track menu
+to remove one. **Save as playlist** saves the queue to the Playlist
+Catalogue, and **Clear queue** empties it (after asking).
+
+### Settings
+
+Native shows Rockbox's settings in nine groups: Sound, Playback, Queue and
+playlists, Library and files, Appearance, Sleep and resume, Language and
+voice, Backup and system, and Classic interface. The search box at the top
+finds a setting by its name, including its Rockbox name, and shows where it
+lives in Rockbox's menus. Settings that have no effect with the current
+choices are hidden, and a setting that depends on another is shown below
+it.
+
+Some screens, such as the equalizer, the colour pickers, the plugins and
+the playlist catalogue, open in Classic's look.
+
+Native has a few settings of its own, in *Appearance*:
+
+- **Colours**: **From wallpaper** (Android 12 and later; on older phones
+  Folkbox green is used) or **Folkbox green**.
+- **Dark mode**: follow the system, always light or always dark.
+- **Pure black**: a black background in dark mode, for OLED screens.
+- **Album art colours on Now Playing**: on by default.
+
+Classic's look settings, such as Rockbox themes, the click wheel and
+panels, are under *Classic interface*. They have no effect in Native.
+
+## Classic
+
 Rockbox players are driven with buttons: up, down, select, back, menu.
-Folkbox keeps Rockbox's screens and menus but drives them by touch.
+Classic keeps Rockbox's screens and menus but drives them by touch.
 
 ## Touch basics
 
@@ -21,7 +158,7 @@ step of a held button.
 
 ## The main menu
 
-Folkbox opens on Rockbox's main menu:
+Classic opens on Rockbox's main menu:
 
 - **Recent Bookmarks**: shown only when there are some (see
   [Bookmarks](05-playlists-and-bookmarks.md#bookmarks)).
