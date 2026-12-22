@@ -129,11 +129,11 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(tr(R.string.native_queue), style = MaterialTheme.typography.titleLarge)
-                Text(tr(R.string.native_items, items.size), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(llm.slop.folkbox.SlopText.plural(R.plurals.native_items, items.size), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             IconButton(onClick = { nnav.classic = ClassicRequest(Screen.CurrentPlaylist) }) { Icon(NIcons.Save, tr(R.string.native_save_queue)) }
             IconButton(onClick = {
-                nnav.confirm = tr(R.string.native_clear_queue) + "?" to { c.clearMediaItems(); nnav.queue = false; nnav.nowPlaying = false }
+                nnav.confirm = tr(R.string.native_clear_queue_ask) to { c.clearMediaItems(); nnav.queue = false; nnav.nowPlaying = false }
             }) { Icon(NIcons.Trash, tr(R.string.native_clear_queue)) }
         }
         Box(Modifier.fillMaxWidth().fillMaxHeight(0.85f)) {
@@ -304,7 +304,8 @@ fun TrackMenuSheet(ref: TrackRef, controller: MediaController?, nnav: NativeNav,
                 close(); nnav.classic = ClassicRequest(Screen.TrackInfo)
             }
             if (llm.slop.folkbox.online.Online.enabled(ctx)) SheetRow(NIcons.Globe, tr(R.string.settings_online_info)) {
-                close()
+                // The queue sheet is a window of its own: it would cover the info screen.
+                close(); nnav.queue = false
                 nnav.info = llm.slop.folkbox.ui.InfoRequest.of(item).let { r ->
                     if (track == null) r else r.copy(artist = track.artist.ifEmpty { r.artist }, album = track.album.ifEmpty { r.album },
                         albumArtist = track.albumArtist.ifEmpty { r.albumArtist }, title = track.title.ifEmpty { r.title })

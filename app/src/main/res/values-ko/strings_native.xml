@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">노래 %1$d곡</item>
     </plurals>
-    <string name="native_album_meta">%1$s · 트랙 %2$d개 · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · 트랙 %2$d개 · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d분</string>
     <string name="native_hours_minutes">%1$d시간 %2$d분</string>
     <string name="native_open_playlists">재생목록 카탈로그 열기</string>
     <string name="native_nothing_here">아직 아무것도 없습니다.</string>
-    <string name="native_plays">%1$d회 재생</string>
+    <plurals name="native_plays">
+        <item quantity="other">%1$d회 재생</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">폴더 재생</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">홈에 고정했습니다</string>
     <string name="native_change_folder">음악 폴더 변경</string>
     <string name="native_empty_folder">이 폴더에는 음악이 없습니다.</string>
-    <string name="native_items">항목 %1$d개</string>
+    <plurals name="native_items">
+        <item quantity="other">항목 %1$d개</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">내 음악 검색</string>

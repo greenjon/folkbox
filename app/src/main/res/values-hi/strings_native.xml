@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">%1$d गाने</item>
     </plurals>
-    <string name="native_album_meta">%1$s · %2$d ट्रैक · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · %2$d ट्रैक · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d मिनट</string>
     <string name="native_hours_minutes">%1$d घं. %2$d मिनट</string>
     <string name="native_open_playlists">प्लेलिस्ट कैटलॉग खोलें</string>
     <string name="native_nothing_here">यहाँ अभी कुछ नहीं है।</string>
-    <string name="native_plays">%1$d बार चलाया गया</string>
+    <plurals name="native_plays">
+        <item quantity="other">%1$d बार चलाया गया</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">फ़ोल्डर चलाएँ</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">होम पर पिन किया गया</string>
     <string name="native_change_folder">संगीत फ़ोल्डर बदलें</string>
     <string name="native_empty_folder">इस फ़ोल्डर में कोई संगीत नहीं है।</string>
-    <string name="native_items">%1$d आइटम</string>
+    <plurals name="native_items">
+        <item quantity="other">%1$d आइटम</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">अपना संगीत खोजें</string>

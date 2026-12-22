@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">Utwory: %1$d</item>
     </plurals>
-    <string name="native_album_meta">%1$s · utwory: %2$d · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · utwory: %2$d · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d godz. %2$d min</string>
     <string name="native_open_playlists">Otwórz katalog list odtwarzania</string>
     <string name="native_nothing_here">Na razie nic tu nie ma.</string>
-    <string name="native_plays">Odtworzenia: %1$d</string>
+    <plurals name="native_plays">
+        <item quantity="other">Odtworzenia: %1$d</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Odtwórz folder</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">Przypięto do ekranu głównego</string>
     <string name="native_change_folder">Zmień folder z muzyką</string>
     <string name="native_empty_folder">W tym folderze nie ma muzyki.</string>
-    <string name="native_items">Elementy: %1$d</string>
+    <plurals name="native_items">
+        <item quantity="other">Elementy: %1$d</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Szukaj w swojej muzyce</string>

@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">Skladby: %1$d</item>
     </plurals>
-    <string name="native_album_meta">%1$s · skladby: %2$d · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · skladby: %2$d · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d h %2$d min</string>
     <string name="native_open_playlists">Otvoriť katalóg zoznamov skladieb</string>
     <string name="native_nothing_here">Zatiaľ tu nič nie je.</string>
-    <string name="native_plays">Prehratia: %1$d</string>
+    <plurals name="native_plays">
+        <item quantity="other">Prehratia: %1$d</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Prehrať priečinok</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">Pripnuté na Domov</string>
     <string name="native_change_folder">Zmeniť priečinok s hudbou</string>
     <string name="native_empty_folder">V tomto priečinku nie je hudba.</string>
-    <string name="native_items">Položky: %1$d</string>
+    <plurals name="native_items">
+        <item quantity="other">Položky: %1$d</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Hľadať vo vašej hudbe</string>

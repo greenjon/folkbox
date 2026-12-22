@@ -48,7 +48,7 @@ class SmartPlaylistsTest {
         val b = SmartPlaylists.block(listOf(top))
         assertTrue(b, "%format \"fmt_folkbox_1\" \"%02d%s - %s\" rating canonicalartist title %sort = \"inverse\" %limit = \"10\" %strip = \"2\"" in b)
         assertTrue(b, "%menu_start \"custom\" \"Custom menu\"" in b)
-        assertTrue(b, "\"Top folk\" -> title = \"fmt_folkbox_1\" ? genre ~ \"folk\" & rating >= \"8\"" in b)
+        assertTrue(b, "\"Top folk\" -> title = \"fmt_folkbox_1\" ? genre ~ \"folk\" & rating >= \"7\"" in b)
     }
 
     @Test fun runsRules() {
@@ -75,7 +75,7 @@ class SmartPlaylistsTest {
         val p = Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.CONTAINS, "folk")), listOf(Rule(Field.YEAR, Op.LESS, "1990"))),
             exclude = listOf(Rule(Field.ARTIST, Op.IS, "Ann"), Rule(Field.RATING, Op.AT_LEAST, "4")))
         val b = SmartPlaylists.block(listOf(p))
-        assertTrue(b, "? genre ~ \"folk\" & artist != \"Ann\" & rating < \"8\" | year < \"1990\" & artist != \"Ann\" & rating < \"8\"" in b)
+        assertTrue(b, "? genre ~ \"folk\" & artist != \"Ann\" & rating < \"7\" | year < \"1990\" & artist != \"Ann\" & rating < \"7\"" in b)
         // a: Ann; c: 4 stars. b: 1985, 3 stars; d: folk rock, unrated.
         assertEquals(listOf("b", "d"), run(p))
         assertEquals(7, p.clauseCount())
@@ -86,9 +86,31 @@ class SmartPlaylistsTest {
     @Test fun includeUnrated() {
         val p = Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.CONTAINS, "folk"), Rule(Field.RATING, Op.AT_LEAST, "5"))), unrated = true)
         assertEquals(listOf("a", "d"), run(p))
-        assertTrue(SmartPlaylists.block(listOf(p)).contains("? genre ~ \"folk\" & rating >= \"10\" | genre ~ \"folk\" & rating = \"0\""))
+        assertTrue(SmartPlaylists.block(listOf(p)).contains("? genre ~ \"folk\" & rating >= \"9\" | genre ~ \"folk\" & rating = \"0\""))
         // No rating rule: nothing to add.
         assertEquals(1, Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.IS, "Rock"))), unrated = true).groups().size)
+    }
+
+    @Test fun starsCountAsShown() {
+        // A rating of 7 shows as 4 stars, so "at least 4" takes it and "less than 4" doesn't.
+        val odd = mapOf("a" to Stats(rating = 7), "b" to Stats(rating = 6))
+        fun ids(r: Rule) = SmartPlaylists.tracks(Playlist("x", listOf(listOf(r))), tracks, 1, stats = { odd[it] ?: Stats() }).map { it.id }
+        assertEquals(listOf("a"), ids(Rule(Field.RATING, Op.AT_LEAST, "4")))
+        assertEquals(listOf("b", "c", "d"), ids(Rule(Field.RATING, Op.LESS, "4")))
+        assertEquals(listOf("a"), ids(Rule(Field.RATING, Op.MORE, "3")))
+        assertEquals(listOf("b", "c", "d"), ids(Rule(Field.RATING, Op.AT_MOST, "3")))
+        // Each reads back as written.
+        val p = Playlist("x", listOf(Op.AT_LEAST, Op.MORE, Op.LESS, Op.AT_MOST, Op.IS).map { listOf(Rule(Field.RATING, it, "3")) })
+        assertEquals(listOf(p), SmartPlaylists.read(SmartPlaylists.replaceBlock(null, listOf(p))))
+    }
+
+    @Test fun rockboxLimits() {
+        assertEquals(63, SmartPlaylists.cleanName("x".repeat(80)).length)
+        assertEquals(null, SmartPlaylists.problem(top))
+        val long = Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.ONE_OF, "y".repeat(300)))))
+        assertEquals(SmartPlaylists.Problem.ValueTooLong, SmartPlaylists.problem(long))
+        val wide = Playlist("x", (1..12).map { listOf(Rule(Field.TITLE, Op.CONTAINS, "z".repeat(90))) })
+        assertTrue(SmartPlaylists.problem(wide) is SmartPlaylists.Problem.LineTooLong)
     }
 
     @Test fun lengthInMinutesAndSeconds() {

@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
@@ -145,7 +146,8 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
                 item { SectionTitle(tr(R.string.native_continue)) }
                 item {
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        items(bookmarks, key = { it.line }) { b ->
+                        // Recent bookmarks can repeat a line (two saves at one spot): key by position too.
+                        itemsIndexed(bookmarks, key = { i, b -> "$i\u0000${b.line}" }) { _, b ->
                             Card(
                                 onClick = {
                                     controller?.sendCustomCommand(SessionCommand(PlaybackService.CMD_BOOKMARK_PLAY, Bundle.EMPTY),

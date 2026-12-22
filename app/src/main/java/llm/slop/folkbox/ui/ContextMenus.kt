@@ -677,14 +677,14 @@ fun TreeContextMenu(
                     onClose(false)
                     nav.push(Screen.TrackInfo)
                 }
-            }
+            } else item { RockRow(str(ctx, "LANG_PROPERTIES"), icon = G.Cursor) { page = "properties" } }
             if (doc.isTrack && llm.slop.folkbox.online.Online.enabled(ctx)) item {
                 RockRow(tr(R.string.settings_online_info), icon = G.Cursor) {
                     OnlineInfoView.item = MusicTree.item(tree, doc, dir)
                     onClose(false)
                     nav.push(Screen.OnlineInfo)
                 }
-            } else item { RockRow(str(ctx, "LANG_PROPERTIES"), icon = G.Cursor) { page = "properties" } }
+            }
             // onplay_add_to_shortcuts(): a "browse" shortcut to this file or folder.
             item {
                 RockRow(str(ctx, "LANG_ADD_TO_FAVES"), icon = G.Cursor) {

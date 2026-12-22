@@ -111,12 +111,16 @@
     <plurals name="native_song_count">
         <item quantity="other">Песама: %1$d</item>
     </plurals>
-    <string name="native_album_meta">%1$s · нумера: %2$d · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · нумера: %2$d · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d мин</string>
     <string name="native_hours_minutes">%1$d ч %2$d мин</string>
     <string name="native_open_playlists">Отвори каталог листа нумера</string>
     <string name="native_nothing_here">Овде још нема ничега.</string>
-    <string name="native_plays">Пуштања: %1$d</string>
+    <plurals name="native_plays">
+        <item quantity="other">Пуштања: %1$d</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Пусти фасциклу</string>
@@ -125,7 +129,9 @@
     <string name="native_pinned_done">Закачено на почетну</string>
     <string name="native_change_folder">Промени фасциклу са музиком</string>
     <string name="native_empty_folder">У овој фасцикли нема музике.</string>
-    <string name="native_items">Ставки: %1$d</string>
+    <plurals name="native_items">
+        <item quantity="other">Ставки: %1$d</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Претражите музику</string>

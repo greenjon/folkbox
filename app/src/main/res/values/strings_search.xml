@@ -30,7 +30,8 @@
     <string name="song_right_playcount">Play count</string>
     <string name="song_right_year">Year</string>
     <string name="song_right_bitrate">Bitrate</string>
-    <string name="search_sort">Sort</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Sort: %1$s</string>
     <string name="search_sort_found">As found</string>
     <string name="search_sort_up">Ascending</string>
     <string name="search_sort_down">Descending</string>

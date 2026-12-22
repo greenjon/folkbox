@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">%1$d dal</item>
     </plurals>
-    <string name="native_album_meta">%1$s · %2$d szám · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · %2$d szám · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d perc</string>
     <string name="native_hours_minutes">%1$d óra %2$d perc</string>
     <string name="native_open_playlists">Lejátszási lista katalógus megnyitása</string>
     <string name="native_nothing_here">Itt még nincs semmi.</string>
-    <string name="native_plays">%1$d lejátszás</string>
+    <plurals name="native_plays">
+        <item quantity="other">%1$d lejátszás</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Mappa lejátszása</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">Rögzítve a kezdőlapon</string>
     <string name="native_change_folder">Zenemappa módosítása</string>
     <string name="native_empty_folder">Ebben a mappában nincs zene.</string>
-    <string name="native_items">%1$d elem</string>
+    <plurals name="native_items">
+        <item quantity="other">%1$d elem</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Keresés a zenéi között</string>

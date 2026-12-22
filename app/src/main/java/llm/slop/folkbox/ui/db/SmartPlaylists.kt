@@ -29,6 +29,36 @@ object SmartPlaylists {
 
     /** Rockbox's limit on one entry's clauses, each `|` included (TAGCACHE_MAX_CLAUSES in tagcache.h). */
     const val MAX_CLAUSES = 32
+    /** Rockbox reads tagnavi lines into a 1024-byte buffer (tagtree.c, tagtree_load): a longer line ends the file. */
+    const val MAX_LINE = 1023
+    /** A menu entry's name (MENUENTRY_MAX_NAME 64) and a clause's value (SEARCHSTR_SIZE 256), less the NUL. */
+    const val MAX_NAME = 63
+    const val MAX_VALUE = 255
+    /** Rockbox keeps 32 %formats (TAGMENU_MAX_FMTS); its stock tagnavi.config uses 11, and each list needs one. */
+    const val MAX_LISTS = 21
+
+    /** What stops [p] being written as Rockbox would read it, or null if nothing does. */
+    sealed interface Problem {
+        data class TooManyClauses(val count: Int) : Problem
+        data class LineTooLong(val length: Int) : Problem
+        data object ValueTooLong : Problem
+    }
+
+    fun problem(p: Playlist): Problem? {
+        val clauses = p.clauseCount()
+        if (clauses > MAX_CLAUSES) return Problem.TooManyClauses(clauses)
+        if ((p.include.flatten() + p.exclude).any { it.usable && it.written().toByteArray().size > MAX_VALUE }) return Problem.ValueTooLong
+        val longest = entry(p, "${FMT}${MAX_LISTS}").lines().maxOf { it.toByteArray().size }
+        if (longest > MAX_LINE) return Problem.LineTooLong(longest)
+        return null
+    }
+
+    /** [s] cut to Rockbox's [MAX_NAME] bytes (UTF-8), without splitting a character. */
+    fun fitName(s: String): String {
+        var out = s
+        while (out.toByteArray().size > MAX_NAME) out = out.dropLast(1)
+        return out
+    }
 
     enum class Kind { TEXT, NUMBER, STARS, TIME }
 
@@ -87,17 +117,26 @@ object SmartPlaylists {
     }
 
     data class Rule(val field: Field, val op: Op, val value: String) {
-        /** What's written: stars become Rockbox's 0-10, m:ss milliseconds, quotes go (tagnavi can't escape them). */
-        fun written(): String {
+        /**
+         * What's written with [op]: m:ss becomes milliseconds, quotes go (tagnavi can't escape them), and stars
+         * become Rockbox's 0-10 so that a rating counts as the stars Folkbox shows for it, (rating + 1) / 2:
+         * "at least 4 stars" takes in 7 as well as 8. "Is" and "is not" stay exact (2 per star).
+         */
+        fun written(op: Op = this.op): String {
             val v = value.replace("\"", "").trim()
             return when (field.kind) {
-                Kind.STARS -> v.toIntOrNull()?.let { (it * 2).toString() } ?: ""
+                Kind.STARS -> v.toIntOrNull()?.let { n ->
+                    when (op) {
+                        Op.AT_LEAST, Op.LESS -> (2 * n - 1).coerceAtLeast(0)
+                        else -> 2 * n
+                    }.toString()
+                } ?: ""
                 Kind.TIME -> parseTime(v)?.toString() ?: ""
                 else -> v
             }
         }
         val usable: Boolean get() = written().isNotEmpty() && (this.field.kind == Kind.TEXT || written().toLongOrNull() != null)
-        fun clause(op: Op = this.op) = "${field.tag} ${op.sym} \"${written()}\""
+        fun clause(op: Op = this.op) = "${field.tag} ${op.sym} \"${written(op)}\""
     }
 
     /**
@@ -132,7 +171,7 @@ object SmartPlaylists {
         fun clauseCount(): Int = groups().let { g -> g.sumOf { it.size } + (g.size - 1).coerceAtLeast(0) }
     }
 
-    fun cleanName(s: String) = s.replace("\"", "").trim()
+    fun cleanName(s: String) = fitName(s.replace("\"", "").trim())
 
     /** "3:45" (or "3") as milliseconds; null if it isn't one. */
     fun parseTime(s: String): Long? {
@@ -184,7 +223,7 @@ object SmartPlaylists {
         return "# folkbox \"${cleanName(p.name)}\" exclude $ex" + if (p.unrated) " unrated" else ""
     }
 
-    private fun entry(p: Playlist, fmt: String): String {
+    internal fun entry(p: Playlist, fmt: String): String {
         val arrow = if (p.sort == Sort.RANDOM) "~>" else "->"
         val sb = StringBuilder()
         meta(p)?.let { sb.append(it).append('\n') }
@@ -255,14 +294,14 @@ object SmartPlaylists {
             } ?: Sort.ARTIST
             Playlist(e.label, groups.filter { it.isNotEmpty() }, exclude, unrated, sort,
                 descending = sort != Sort.RANDOM && fmt?.inverse == true, limit = fmt?.limit ?: 0)
-        }
+        }.distinctBy { it.name }   // names are their keys (a hand-edited block could repeat one)
     }
 
     private fun rule(c: TagNavi.Clause): Rule? {
         val f = Field.entries.firstOrNull { it.tag == c.tag } ?: return null
         val op = f.ops.firstOrNull { it.sym == c.op || (it == Op.IS && c.op == "==") } ?: return null
         val v = when (f.kind) {
-            Kind.STARS -> ((c.value.toIntOrNull() ?: 0) / 2).toString()
+            Kind.STARS -> (c.value.toIntOrNull() ?: 0).let { if (op == Op.AT_LEAST || op == Op.LESS) (it + 1) / 2 else it / 2 }.toString()
             Kind.TIME -> c.value.toLongOrNull()?.let { formatTime(it) } ?: c.value
             else -> c.value
         }
@@ -273,15 +312,15 @@ object SmartPlaylists {
 
     /** The tracks of [p], in its order, as Rockbox's database would list them. */
     fun tracks(p: Playlist, tracks: List<Track>, commits: Int, stats: (String) -> Stats = { TagDb.statsOf(it) },
-               random: kotlin.random.Random = kotlin.random.Random): List<Track> {
+               random: kotlin.random.Random = kotlin.random.Random, natural: Boolean = true): List<Track> {
         // Random: [limit] tracks picked at random from everything that matches.
         if (p.sort == Sort.RANDOM) {
-            val all = tracks(p.copy(sort = Sort.ARTIST, limit = 0), tracks, commits, stats).shuffled(random)
+            val all = tracks(p.copy(sort = Sort.ARTIST, limit = 0), tracks, commits, stats, natural = natural).shuffled(random)
             return if (p.limit > 0) all.take(p.limit) else all
         }
         val navi = TagNavi.parse(block(listOf(p))) { null }
         val entry = navi.menu(MENU)?.entries?.firstOrNull() as? TagNavi.Entry.Chain ?: return emptyList()
-        val q = Query(navi, tracks, commits, null, stats)
+        val q = Query(navi, tracks, commits, null, stats, natural)
         return q.allTracks(Level(entry, 0, emptyList(), emptyMap(), p.name))
     }
 }

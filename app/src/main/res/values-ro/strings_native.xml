@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">Melodii: %1$d</item>
     </plurals>
-    <string name="native_album_meta">%1$s · piese: %2$d · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · piese: %2$d · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d h %2$d min</string>
     <string name="native_open_playlists">Deschide Catalogul de liste de redare</string>
     <string name="native_nothing_here">Nimic aici încă.</string>
-    <string name="native_plays">Redări: %1$d</string>
+    <plurals name="native_plays">
+        <item quantity="other">Redări: %1$d</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Redă folderul</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">Fixat pe Acasă</string>
     <string name="native_change_folder">Schimbă folderul de muzică</string>
     <string name="native_empty_folder">Acest folder nu conține muzică.</string>
-    <string name="native_items">Elemente: %1$d</string>
+    <plurals name="native_items">
+        <item quantity="other">Elemente: %1$d</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Caută în muzica ta</string>

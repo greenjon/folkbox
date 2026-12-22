@@ -170,13 +170,17 @@ object TagDb {
             val f = File(app.filesDir, FILE)
             val bak = File(app.filesDir, "$FILE.bak")
             fun tryRead(file: File) = file.exists() && runCatching { read(file) }.onFailure { Log.w(TAG, "read ${file.name} failed", it) }.getOrDefault(false)
-            if (!tryRead(f) && f.exists()) {
-                // Damaged, or from a newer Folkbox: kept aside so the next save can't write over its ratings,
-                // and the previous generation is used if it reads.
-                val kept = File(app.filesDir, "$FILE.damaged")
-                kept.delete()
-                f.renameTo(kept)
-                Log.w(TAG, "tagdb.bin unreadable, kept as ${kept.name}; backup read: ${tryRead(bak)}")
+            if (!tryRead(f)) {
+                if (f.exists()) {
+                    // Damaged, or from a newer Folkbox: kept aside so the next save can't write over its ratings.
+                    val kept = File(app.filesDir, "$FILE.damaged")
+                    kept.delete()
+                    f.renameTo(kept)
+                    Log.w(TAG, "tagdb.bin unreadable, kept as ${kept.name}")
+                }
+                // Damaged, or missing because the app died between write()'s two renames: the previous
+                // generation is used if it reads.
+                if (bak.exists()) Log.w(TAG, "tagdb.bin not read; backup read: ${tryRead(bak)}")
             }
             loaded = true
             val tree = MusicTree.root(app) ?: return@launch

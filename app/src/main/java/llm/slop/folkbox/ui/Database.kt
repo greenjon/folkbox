@@ -143,7 +143,8 @@ private fun rememberScroll(state: DatabaseState, key: String): LazyListState {
     return listState
 }
 
-private fun interpretNumbers(ctx: Context) = llm.slop.folkbox.SettingsStore.get(ctx).int("sort interpret number") == 1
+/** Rockbox Interpret Numbers: natural order for the database's lists. */
+internal fun interpretNumbers(ctx: Context) = llm.slop.folkbox.SettingsStore.get(ctx).int("sort interpret number") == 1
 
 private enum class DbAction { Play, InsertNext, InsertLast }
 

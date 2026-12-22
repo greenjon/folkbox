@@ -111,12 +111,16 @@
     <plurals name="native_song_count">
         <item quantity="other">%1$d bài hát</item>
     </plurals>
-    <string name="native_album_meta">%1$s · %2$d bài · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · %2$d bài · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d phút</string>
     <string name="native_hours_minutes">%1$d giờ %2$d phút</string>
     <string name="native_open_playlists">Mở Danh mục danh sách phát</string>
     <string name="native_nothing_here">Chưa có gì ở đây.</string>
-    <string name="native_plays">%1$d lượt phát</string>
+    <plurals name="native_plays">
+        <item quantity="other">%1$d lượt phát</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Phát thư mục</string>
@@ -125,7 +129,9 @@
     <string name="native_pinned_done">Đã ghim vào Trang chủ</string>
     <string name="native_change_folder">Đổi thư mục nhạc</string>
     <string name="native_empty_folder">Thư mục này không có nhạc.</string>
-    <string name="native_items">%1$d mục</string>
+    <plurals name="native_items">
+        <item quantity="other">%1$d mục</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Tìm trong nhạc của bạn</string>

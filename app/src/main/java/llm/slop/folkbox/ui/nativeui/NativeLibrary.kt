@@ -185,7 +185,7 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
                 }))
             }
             Chip.MostPlayed -> TrackList(remember(lib, statsRev) { lib.tracks(TrackList.MostPlayed, "") }, controller, nnav, header = null,
-                trailing = { tr(R.string.native_plays, TagDb.statsOf(it.id).playcount) })
+                trailing = { llm.slop.folkbox.SlopText.plural(R.plurals.native_plays, TagDb.statsOf(it.id).playcount) })
             Chip.Smart -> SmartList(nnav)
             Chip.Playlists -> {}
         }
@@ -276,7 +276,7 @@ fun LibraryPage(page: NPage, controller: MediaController?, nnav: NativeNav) {
                         Text(a.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(a.artist, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.clickable { nnav.push(NPage.Artist(a.artist)) })
-                        Text(tr(R.string.native_album_meta, if (a.year > 0) a.year.toString() else tr(R.string.native_unknown_year), a.tracks.size, formatLength(a.lengthMs)),
+                        Text(llm.slop.folkbox.SlopText.plural(R.plurals.native_album_meta, a.tracks.size, if (a.year > 0) a.year.toString() else tr(R.string.native_unknown_year), a.tracks.size, formatLength(a.lengthMs)),
                             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 })

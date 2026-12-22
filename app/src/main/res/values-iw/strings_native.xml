@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">%1$d שירים</item>
     </plurals>
-    <string name="native_album_meta">%1$s · %2$d שירים · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · %2$d שירים · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d דק\'</string>
     <string name="native_hours_minutes">%1$d שע\' %2$d דק\'</string>
     <string name="native_open_playlists">פתיחת קטלוג רשימות ההשמעה</string>
     <string name="native_nothing_here">אין כאן כלום עדיין.</string>
-    <string name="native_plays">%1$d השמעות</string>
+    <plurals name="native_plays">
+        <item quantity="other">%1$d השמעות</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">ניגון התיקייה</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">הוצמד למסך הבית</string>
     <string name="native_change_folder">שינוי תיקיית המוזיקה</string>
     <string name="native_empty_folder">אין מוזיקה בתיקייה הזו.</string>
-    <string name="native_items">%1$d פריטים</string>
+    <plurals name="native_items">
+        <item quantity="other">%1$d פריטים</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">חיפוש במוזיקה שלכם</string>

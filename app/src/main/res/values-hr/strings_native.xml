@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">Pjesama: %1$d</item>
     </plurals>
-    <string name="native_album_meta">%1$s · pjesama: %2$d · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · pjesama: %2$d · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d h %2$d min</string>
     <string name="native_open_playlists">Otvori katalog popisa pjesama</string>
     <string name="native_nothing_here">Ovdje još nema ničega.</string>
-    <string name="native_plays">Reprodukcija: %1$d</string>
+    <plurals name="native_plays">
+        <item quantity="other">Reprodukcija: %1$d</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Reproduciraj mapu</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">Prikvačeno na početni zaslon</string>
     <string name="native_change_folder">Promijeni mapu s glazbom</string>
     <string name="native_empty_folder">U ovoj mapi nema glazbe.</string>
-    <string name="native_items">Stavki: %1$d</string>
+    <plurals name="native_items">
+        <item quantity="other">Stavki: %1$d</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Pretraži svoju glazbu</string>

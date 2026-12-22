@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">%1$d τραγούδια</item>
     </plurals>
-    <string name="native_album_meta">%1$s · %2$d κομμάτια · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · %2$d κομμάτια · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d λεπτά</string>
     <string name="native_hours_minutes">%1$d ώ. %2$d λ.</string>
     <string name="native_open_playlists">Άνοιγμα του καταλόγου λιστών αναπαραγωγής</string>
     <string name="native_nothing_here">Δεν υπάρχει τίποτα ακόμη.</string>
-    <string name="native_plays">%1$d αναπαραγωγές</string>
+    <plurals name="native_plays">
+        <item quantity="other">%1$d αναπαραγωγές</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Αναπαραγωγή φακέλου</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">Καρφιτσώθηκε στην Αρχική</string>
     <string name="native_change_folder">Αλλαγή φακέλου μουσικής</string>
     <string name="native_empty_folder">Αυτός ο φάκελος δεν έχει μουσική.</string>
-    <string name="native_items">%1$d στοιχεία</string>
+    <plurals name="native_items">
+        <item quantity="other">%1$d στοιχεία</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Αναζήτηση στη μουσική σας</string>

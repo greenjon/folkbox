@@ -113,12 +113,16 @@
     <plurals name="native_song_count">
         <item quantity="other">Песен: %1$d</item>
     </plurals>
-    <string name="native_album_meta">%1$s · треков: %2$d · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · треков: %2$d · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d мин</string>
     <string name="native_hours_minutes">%1$d ч %2$d мин</string>
     <string name="native_open_playlists">Открыть каталог списков воспроизведения</string>
     <string name="native_nothing_here">Пока здесь пусто.</string>
-    <string name="native_plays">Прослушиваний: %1$d</string>
+    <plurals name="native_plays">
+        <item quantity="other">Прослушиваний: %1$d</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Воспроизвести папку</string>
@@ -127,7 +131,9 @@
     <string name="native_pinned_done">Закреплено на главной</string>
     <string name="native_change_folder">Сменить папку с музыкой</string>
     <string name="native_empty_folder">В этой папке нет музыки.</string>
-    <string name="native_items">Элементов: %1$d</string>
+    <plurals name="native_items">
+        <item quantity="other">Элементов: %1$d</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Поиск по музыке</string>

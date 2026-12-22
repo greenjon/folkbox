@@ -114,12 +114,16 @@
         <item quantity="one">%1$d kappale</item>
         <item quantity="other">%1$d kappaletta</item>
     </plurals>
-    <string name="native_album_meta">%1$s · %2$d kappaletta · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · %2$d kappaletta · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d t %2$d min</string>
     <string name="native_open_playlists">Avaa soittolistaluettelo</string>
     <string name="native_nothing_here">Täällä ei ole vielä mitään.</string>
-    <string name="native_plays">%1$d toistoa</string>
+    <plurals name="native_plays">
+        <item quantity="other">%1$d toistoa</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">Toista kansio</string>
@@ -128,7 +132,9 @@
     <string name="native_pinned_done">Kiinnitetty aloitusnäyttöön</string>
     <string name="native_change_folder">Vaihda musiikkikansio</string>
     <string name="native_empty_folder">Tässä kansiossa ei ole musiikkia.</string>
-    <string name="native_items">%1$d kohdetta</string>
+    <plurals name="native_items">
+        <item quantity="other">%1$d kohdetta</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Hae musiikkia</string>

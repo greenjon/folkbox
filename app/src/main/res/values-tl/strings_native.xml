@@ -111,12 +111,16 @@
     <plurals name="native_song_count">
         <item quantity="other">%1$d kanta</item>
     </plurals>
-    <string name="native_album_meta">%1$s · %2$d track · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · %2$d track · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d oras %2$d min</string>
     <string name="native_open_playlists">Buksan ang Katalogo ng Playlist</string>
     <string name="native_nothing_here">Wala pa rito.</string>
-    <string name="native_plays">%1$d beses pinatugtog</string>
+    <plurals name="native_plays">
+        <item quantity="other">%1$d beses pinatugtog</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">I-play ang folder</string>
@@ -125,7 +129,9 @@
     <string name="native_pinned_done">Na-pin sa Home</string>
     <string name="native_change_folder">Palitan ang folder ng musika</string>
     <string name="native_empty_folder">Walang musika ang folder na ito.</string>
-    <string name="native_items">%1$d item</string>
+    <plurals name="native_items">
+        <item quantity="other">%1$d item</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">Hanapin ang iyong musika</string>

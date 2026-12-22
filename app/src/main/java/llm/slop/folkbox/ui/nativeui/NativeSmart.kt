@@ -95,11 +95,16 @@ object SmartStore {
         lists = withContext(Dispatchers.IO) { SmartPlaylists.read(readFile(ctx).text) }
     }
 
-    /** Writes [new] into the file, keeping everything outside Folkbox's block. False if it couldn't. */
-    suspend fun save(ctx: Context, new: List<Playlist>): Boolean = withContext(Dispatchers.IO) {
+    /**
+     * Applies [edit] to the smart playlists as the file holds them now (not as last loaded, which could be
+     * stale or empty after a failed read) and writes the result, keeping everything outside Folkbox's block.
+     * False if it couldn't, or if [edit] returns null.
+     */
+    suspend fun save(ctx: Context, edit: (List<Playlist>) -> List<Playlist>?): Boolean = withContext(Dispatchers.IO) {
         val tree = MusicTree.root(ctx) ?: return@withContext false
         val old = readFile(ctx)
         if (!old.ok) return@withContext false
+        val new = edit(SmartPlaylists.read(old.text)) ?: return@withContext false
         val bytes = SmartPlaylists.replaceBlock(old.text, new).toByteArray()
         val ok = runCatching {
             val root = MusicTree.rootId(tree)
@@ -208,7 +213,7 @@ fun SmartList(nnav: NativeNav) {
         }
         items(lists, key = { it.name }) { p ->
             IconRow(NIcons.Sort, p.name, p.summary(), onClick = { nnav.push(NPage.Smart(p.name)) }, onLongClick = {
-                nnav.groupMenu = GroupRef(p.name, p.summary(), null, NIcons.Sort, { ctx -> SmartPlaylists.tracks(p, TagDb.tracks, TagDb.commits).toItems(ctx) })
+                nnav.groupMenu = GroupRef(p.name, p.summary(), null, NIcons.Sort, { ctx -> SmartPlaylists.tracks(p, TagDb.tracks, TagDb.commits, natural = llm.slop.folkbox.ui.interpretNumbers(ctx)).toItems(ctx) })
             })
         }
     }
@@ -222,7 +227,7 @@ fun SmartPage(name: String, controller: MediaController?, nnav: NativeNav) {
     val p = SmartStore.lists.firstOrNull { it.name == name }
     @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision
     // A random list is drawn once per visit, not again each time a play count changes.
-    val tracks = remember(p, TagDb.tracks, if (p?.sort == Sort.RANDOM) 0 else statsRev) { p?.let { SmartPlaylists.tracks(it, TagDb.tracks, TagDb.commits) }.orEmpty() }
+    val tracks = remember(p, TagDb.tracks, if (p?.sort == Sort.RANDOM) 0 else statsRev) { p?.let { SmartPlaylists.tracks(it, TagDb.tracks, TagDb.commits, natural = llm.slop.folkbox.ui.interpretNumbers(ctx)) }.orEmpty() }
     NTopBar(name, onBack = { nnav.back() }) {
         if (p != null) {
             IconButton(onClick = {
@@ -298,24 +303,45 @@ fun SmartEditor(name: String?, nnav: NativeNav) {
     val hasRating = include.any { g -> g.any { it.field == Field.RATING } }
     val draft = Playlist(SmartPlaylists.cleanName(title), include, exclude, unrated && hasRating, sort, descending,
         limit.toIntOrNull()?.coerceAtLeast(0) ?: 0)
-    val clauses = draft.clauseCount()
+    val problem = SmartPlaylists.problem(draft)
+    val problemText = when (problem) {
+        is SmartPlaylists.Problem.TooManyClauses -> tr(R.string.smart_too_many, problem.count, SmartPlaylists.MAX_CLAUSES)
+        is SmartPlaylists.Problem.LineTooLong -> tr(R.string.smart_too_long, problem.length, SmartPlaylists.MAX_LINE)
+        SmartPlaylists.Problem.ValueTooLong -> tr(R.string.smart_value_too_long, SmartPlaylists.MAX_VALUE)
+        null -> null
+    }
     @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision
-    val count = remember(draft, TagDb.tracks, statsRev) { SmartPlaylists.tracks(draft, TagDb.tracks, TagDb.commits).size }
+    // Off the main thread and after a pause in typing: it reads the whole database.
+    val tracksNow = TagDb.tracks
+    val count by androidx.compose.runtime.produceState<Int?>(null, draft, tracksNow, statsRev) {
+        kotlinx.coroutines.delay(250)
+        val commits = TagDb.commits
+        value = withContext(Dispatchers.Default) { SmartPlaylists.tracks(draft, tracksNow, commits).size }
+    }
 
     fun save() {
         val others = SmartStore.lists.filter { it.name != name }
         when {
             draft.name.isEmpty() -> { Splash.show(ctx, tr(R.string.smart_name_needed)); return }
             others.any { it.name.equals(draft.name, true) } -> { Splash.show(ctx, tr(R.string.smart_name_taken)); return }
-            clauses > SmartPlaylists.MAX_CLAUSES -> { Splash.show(ctx, tr(R.string.smart_too_many, clauses, SmartPlaylists.MAX_CLAUSES)); return }
+            problemText != null -> { Splash.show(ctx, problemText); return }
+            name == null && SmartStore.lists.size >= SmartPlaylists.MAX_LISTS ->
+                { Splash.show(ctx, tr(R.string.smart_too_many_lists, SmartPlaylists.MAX_LISTS)); return }
             MusicTree.root(ctx) == null -> { Splash.show(ctx, tr(R.string.smart_choose_folder)); return }
         }
         val clean = draft.copy(include = draft.include.map { g -> g.filter { it.usable } }.filter { it.isNotEmpty() },
             exclude = draft.exclude.filter { it.usable })
-        val i = SmartStore.lists.indexOfFirst { it.name == name }
-        val new = if (i < 0) SmartStore.lists + clean else SmartStore.lists.toMutableList().also { it[i] = clean }
         scope.launch {
-            if (SmartStore.save(ctx, new)) {
+            val saved = SmartStore.save(ctx) { cur ->
+                val i = cur.indexOfFirst { it.name == name }
+                when {
+                    cur.any { it.name != name && it.name.equals(clean.name, true) } -> null
+                    i < 0 && cur.size >= SmartPlaylists.MAX_LISTS -> null
+                    i < 0 -> cur + clean
+                    else -> cur.toMutableList().also { it[i] = clean }
+                }
+            }
+            if (saved) {
                 nnav.back()
                 if (name == null) nnav.push(NPage.Smart(clean.name))
                 else if (name != clean.name) { nnav.back(); nnav.push(NPage.Smart(clean.name)) }
@@ -331,7 +357,7 @@ fun SmartEditor(name: String?, nnav: NativeNav) {
             TextButton(onClick = { save() }) { Text(tr(R.string.smart_save)) }
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-            OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth(), label = { Text(tr(R.string.smart_name)) }, singleLine = true)
+            OutlinedTextField(title, { title = SmartPlaylists.fitName(it) }, Modifier.fillMaxWidth(), label = { Text(tr(R.string.smart_name)) }, singleLine = true)
 
             Spacer(Modifier.height(16.dp))
             Text(tr(R.string.smart_include), style = MaterialTheme.typography.titleSmall)
@@ -388,16 +414,15 @@ fun SmartEditor(name: String?, nnav: NativeNav) {
             OutlinedTextField(limit, { s -> limit = s.filter { it.isDigit() }.take(5) }, Modifier.fillMaxWidth(), singleLine = true,
                 label = { Text(tr(R.string.smart_limit)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             Spacer(Modifier.height(12.dp))
-            Text(llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, count), style = MaterialTheme.typography.titleMedium)
-            if (clauses > SmartPlaylists.MAX_CLAUSES) Text(tr(R.string.smart_too_many, clauses, SmartPlaylists.MAX_CLAUSES),
-                color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+            Text(count?.let { llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, it) } ?: "…", style = MaterialTheme.typography.titleMedium)
+            if (problemText != null) Text(problemText, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = { save() }) { Text(tr(R.string.smart_save)) }
                 if (name != null) OutlinedButton(onClick = {
                     nnav.confirm = tr(R.string.smart_delete_confirm, name) to {
                         scope.launch {
-                            if (SmartStore.save(ctx, SmartStore.lists.filter { it.name != name })) { nnav.back(); nnav.back() }
+                            if (SmartStore.save(ctx) { cur -> cur.filter { it.name != name } }) { nnav.back(); nnav.back() }
                             else Splash.show(ctx, tr(R.string.smart_cant_write))
                         }
                         Unit

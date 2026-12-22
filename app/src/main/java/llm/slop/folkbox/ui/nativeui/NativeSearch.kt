@@ -160,7 +160,7 @@ private fun SortBar(nnav: NativeNav) {
             androidx.compose.material3.TextButton(onClick = { open = true }) {
                 Icon(NIcons.Sort, null)
                 androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 8.dp))
-                Text(tr(R.string.search_sort) + ": " + tr(nnav.searchSort.label))
+                Text(tr(R.string.search_sort_label, tr(nnav.searchSort.label)))
             }
             androidx.compose.material3.DropdownMenu(open, { open = false }) {
                 for (o in SearchSort.entries) androidx.compose.material3.DropdownMenuItem(text = { Text(tr(o.label)) },

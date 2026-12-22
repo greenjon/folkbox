@@ -111,12 +111,16 @@
     <plurals name="native_song_count">
         <item quantity="other">%1$d 首歌曲</item>
     </plurals>
-    <string name="native_album_meta">%1$s · %2$d 首曲目 · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · %2$d 首曲目 · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d 分鐘</string>
     <string name="native_hours_minutes">%1$d 小時 %2$d 分鐘</string>
     <string name="native_open_playlists">開啟播放清單目錄</string>
     <string name="native_nothing_here">這裡還沒有內容。</string>
-    <string name="native_plays">播放 %1$d 次</string>
+    <plurals name="native_plays">
+        <item quantity="other">播放 %1$d 次</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">播放資料夾</string>
@@ -125,7 +129,9 @@
     <string name="native_pinned_done">已釘選到首頁</string>
     <string name="native_change_folder">變更音樂資料夾</string>
     <string name="native_empty_folder">這個資料夾中沒有音樂。</string>
-    <string name="native_items">%1$d 個項目</string>
+    <plurals name="native_items">
+        <item quantity="other">%1$d 個項目</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">搜尋你的音樂</string>

@@ -18,6 +18,9 @@
     <string name="smart_unrated">Include unrated songs</string>
     <string name="smart_exclude">Leave out songs that match any of these</string>
     <string name="smart_summary_not">not %1$s</string>
+    <string name="smart_too_long">Too long for Rockbox: %1$d of %2$d characters</string>
+    <string name="smart_value_too_long">A value is too long for Rockbox (at most %1$d characters)</string>
+    <string name="smart_too_many_lists">Rockbox can show at most %1$d smart playlists</string>
     <string name="smart_too_many">Too many rules for Rockbox: %1$d of %2$d</string>
     <string name="smart_time_hint">Minutes and seconds, such as 3:30</string>
     <string name="smart_remove_rule">Remove rule</string>

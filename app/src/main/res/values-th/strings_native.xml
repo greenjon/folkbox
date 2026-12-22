@@ -111,12 +111,16 @@
     <plurals name="native_song_count">
         <item quantity="other">%1$d เพลง</item>
     </plurals>
-    <string name="native_album_meta">%1$s · %2$d แทร็ก · %3$s</string>
+    <plurals name="native_album_meta">
+        <item quantity="other">%1$s · %2$d แทร็ก · %3$s</item>
+    </plurals>
     <string name="native_minutes">%1$d นาที</string>
     <string name="native_hours_minutes">%1$d ชม. %2$d นาที</string>
     <string name="native_open_playlists">เปิดแคตตาล็อกเพลย์ลิสต์</string>
     <string name="native_nothing_here">ยังไม่มีอะไรที่นี่</string>
-    <string name="native_plays">เล่น %1$d ครั้ง</string>
+    <plurals name="native_plays">
+        <item quantity="other">เล่น %1$d ครั้ง</item>
+    </plurals>
 
     <!-- Files -->
     <string name="native_play_folder">เล่นโฟลเดอร์</string>
@@ -125,7 +129,9 @@
     <string name="native_pinned_done">ปักหมุดไว้ที่หน้าหลักแล้ว</string>
     <string name="native_change_folder">เปลี่ยนโฟลเดอร์เพลง</string>
     <string name="native_empty_folder">โฟลเดอร์นี้ไม่มีเพลง</string>
-    <string name="native_items">%1$d รายการ</string>
+    <plurals name="native_items">
+        <item quantity="other">%1$d รายการ</item>
+    </plurals>
 
     <!-- Search -->
     <string name="native_search_music">ค้นหาเพลงของคุณ</string>
