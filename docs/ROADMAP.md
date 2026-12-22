@@ -70,6 +70,13 @@ inside Folkbox's own database don't affect Rockbox.
   (built 2026-12-21).
 - ~~Folder art thumbnails in Native's Files tab, from the database~~ (built
   2026-12-21).
+- From the phone test (2026-12-22), notes to look at:
+  - Native's Home shows nothing while the first scan runs (about 5 minutes
+    for 5,600 tracks); only the Library tab shows the progress.
+  - Import Modifications says nothing when it finishes. Rockbox only shows
+    "Wait" while it works, but here it looks as if nothing happened.
+  - Android logged "A resource failed to call close" once during Import
+    Modifications; where the unclosed stream is hasn't been found.
 - Home-screen widget and Quick Settings tile (moved from 1.2; docs/ui-plan.md
   step 16). In Native, the widget follows Native's colours.
 
