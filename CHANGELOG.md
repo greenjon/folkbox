@@ -3,7 +3,7 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
-## 1.13.0
+## 1.13.0 (2026-12-22)
 
 - **Online Info** (off unless you turn it on): lyrics from LRCLIB, and information about the artist, album and song from MusicBrainz and Wikipedia. This is the first time Folkbox goes online, so it now has Android's Internet permission. Nothing is sent while the setting is off.
 - **Smart playlists** in Native: build rules from rating, play count, genre, length and more, with "or" groups, rules that leave tracks out, Include Unrated, any sort order and a limit. They are written to `tagnavi_custom.config` as Rockbox database menus, so Classic and a Rockbox player see them too.
