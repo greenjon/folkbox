@@ -104,6 +104,7 @@
     <string name="native_years">Années</string>
     <string name="native_playlists">Playlists</string>
     <string name="native_top_rated">Les mieux notés</string>
+    <string name="native_unrated">Non notés</string>
     <string name="native_most_played">Les plus écoutés</string>
     <string name="native_unknown_album">Album inconnu</string>
     <string name="native_unknown_artist">Artiste inconnu</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Signet enregistré</string>
     <string name="native_no_lyrics">Pas de paroles pour cette piste</string>
     <string name="native_rate">Noter %1$d étoiles</string>
+    <string name="native_rate_mode">Noter</string>
+    <string name="native_skipped">Sautée</string>
     <string name="native_rating">Note</string>
     <string name="native_not_in_database">La notation nécessite que la piste soit dans la base de données.</string>
     <string name="native_track_of">Piste %1$d sur %2$d</string>

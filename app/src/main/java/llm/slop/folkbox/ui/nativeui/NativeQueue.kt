@@ -21,7 +21,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Box
@@ -71,12 +73,16 @@ import kotlinx.coroutines.launch
 import llm.slop.folkbox.FileOps
 import llm.slop.folkbox.PlaybackMemory
 import llm.slop.folkbox.R
+import llm.slop.folkbox.SettingsStore
 import llm.slop.folkbox.Shortcuts
 import llm.slop.folkbox.tr
 import llm.slop.folkbox.ui.BrowserState
 import llm.slop.folkbox.ui.MusicTree
 import llm.slop.folkbox.ui.PlaylistsView
 import llm.slop.folkbox.ui.Queue
+import llm.slop.folkbox.ui.Rater
+import llm.slop.folkbox.ui.RatingFilter
+import llm.slop.folkbox.ui.rememberSay
 import llm.slop.folkbox.ui.Screen
 import llm.slop.folkbox.ui.Splash
 import llm.slop.folkbox.ui.TrackInfoView
@@ -112,6 +118,12 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
     LaunchedEffect(undo) { if (undo != null) { kotlinx.coroutines.delay(5000); undo = null } }
     fun remove(i: Int, item: MediaItem) { undo = i to item; c.removeMediaItem(i) }
     val removeLabel = tr(R.string.native_remove)
+    // Which entries Next and the automatic track change will pass over (Minimum Stars, or Skip
+    // Rated in Rating Mode): dimmed, not hidden, since tapping one still plays it.
+    val ctx = LocalContext.current
+    val store = remember { SettingsStore.get(ctx) }
+    val settingsRev = rememberSettingsRevision(store)
+    val filtering = remember(settingsRev) { RatingFilter.minStars(store) > 0 || Rater.skipping(store) }
 
     ModalBottomSheet(onDismissRequest = { nnav.queue = false }, sheetState = state) {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -170,7 +182,9 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
                         },
                         contentAlignment = Alignment.Center,
                     ) { Icon(NIcons.Drag, tr(R.string.native_drag), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
-                    QueueLine(item, i == ps.index, Modifier.weight(1f)) { c.seekTo(i, 0); if (!c.isPlaying) c.play() }
+                    @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision   // redraw when a rating changes
+                    val passed = filtering && i != ps.index && !RatingFilter.passes(store, item.mediaId)
+                    QueueLine(item, i == ps.index, passed, Modifier.weight(1f)) { c.seekTo(i, 0); if (!c.isPlaying) c.play() }
                     IconButton(onClick = { nnav.trackMenu = TrackRef(item, i) }) { Icon(NIcons.More, tr(R.string.native_more_options)) }
                 }
             }
@@ -195,11 +209,16 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
 }
 
 @Composable
-private fun QueueLine(item: MediaItem, current: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun QueueLine(item: MediaItem, current: Boolean, passed: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val track = TagDb.track(item.mediaId)
     val title = track?.title?.ifEmpty { null } ?: item.mediaMetadata.title?.toString() ?: item.mediaId.substringAfterLast('/')
     val artist = track?.artist ?: item.mediaMetadata.artist?.toString().orEmpty()
-    Row(modifier.fillMaxHeight().clickable(onClick = onClick).padding(horizontal = 8.dp),
+    val stars = if (track != null) Rater.stars(TagDb.statsOf(track.id).rating) else 0
+    val say = rememberSay()
+    val skippedLabel = tr(R.string.native_skipped)
+    Row(modifier.fillMaxHeight().clickable(onClick = onClick).padding(horizontal = 8.dp)
+        .graphicsLayer { alpha = if (passed) 0.38f else 1f }
+        .semantics(mergeDescendants = true) { if (passed) stateDescription = skippedLabel },
         verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge,
@@ -207,6 +226,8 @@ private fun QueueLine(item: MediaItem, current: Boolean, modifier: Modifier, onC
             if (artist.isNotEmpty()) Text(artist, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        if (stars > 0) Text("★".repeat(stars), Modifier.padding(start = 8.dp).semantics { contentDescription = say.stars(stars) },
+            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         if (current) { Spacer(Modifier.width(8.dp)); Icon(NIcons.EqBars, null, tint = MaterialTheme.colorScheme.primary) }
     }
 }

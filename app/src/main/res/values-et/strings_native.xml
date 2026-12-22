@@ -104,6 +104,7 @@
     <string name="native_years">Aastad</string>
     <string name="native_playlists">Esitusloendid</string>
     <string name="native_top_rated">Kõrgeima hinnanguga</string>
+    <string name="native_unrated">Hindamata</string>
     <string name="native_most_played">Enim esitatud</string>
     <string name="native_unknown_album">Tundmatu album</string>
     <string name="native_unknown_artist">Tundmatu esitaja</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Järjehoidja salvestatud</string>
     <string name="native_no_lyrics">Sellel lool pole laulusõnu</string>
     <string name="native_rate">Hinda %1$d tärniga</string>
+    <string name="native_rate_mode">Hinda</string>
+    <string name="native_skipped">Jäetakse vahele</string>
     <string name="native_rating">Hinnang</string>
     <string name="native_not_in_database">Hindamiseks peab lugu olema andmebaasis.</string>
     <string name="native_track_of">Lugu %1$d / %2$d</string>

@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Mataas</string>
     <string name="settings_rater_skip_rated">Rater: Laktawan ang mga Na-rate na Track</string>
     <string name="settings_rater_next">Rater: Susunod na Track Pagkatapos Mag-rate</string>
+    <string name="settings_rating_mode">Mode ng pag-rate</string>
     <string name="settings_min_stars">Pinakamababang Bituin</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Mikið</string>
     <string name="settings_rater_skip_rated">Mat: sleppa metnum lögum</string>
     <string name="settings_rater_next">Mat: næsta lag eftir mat</string>
+    <string name="settings_rating_mode">Einkunnahamur</string>
     <string name="settings_min_stars">Lágmarksstjörnur</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

@@ -104,6 +104,7 @@
     <string name="native_years">Ani</string>
     <string name="native_playlists">Liste de redare</string>
     <string name="native_top_rated">Cele mai bine evaluate</string>
+    <string name="native_unrated">Neevaluate</string>
     <string name="native_most_played">Cele mai redate</string>
     <string name="native_unknown_album">Album necunoscut</string>
     <string name="native_unknown_artist">Artist necunoscut</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Marcaj salvat</string>
     <string name="native_no_lyrics">Nu există versuri pentru această piesă</string>
     <string name="native_rate">Evaluează cu %1$d stele</string>
+    <string name="native_rate_mode">Evaluează</string>
+    <string name="native_skipped">Omisă</string>
     <string name="native_rating">Evaluare</string>
     <string name="native_not_in_database">Evaluarea necesită ca piesa să fie în baza de date.</string>
     <string name="native_track_of">Piesa %1$d din %2$d</string>

@@ -104,6 +104,7 @@
     <string name="native_years">År</string>
     <string name="native_playlists">Spillelister</string>
     <string name="native_top_rated">Best vurdert</string>
+    <string name="native_unrated">Ikke vurdert</string>
     <string name="native_most_played">Mest spilt</string>
     <string name="native_unknown_album">Ukjent album</string>
     <string name="native_unknown_artist">Ukjent artist</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Bokmerke lagret</string>
     <string name="native_no_lyrics">Ingen tekst for dette sporet</string>
     <string name="native_rate">Gi %1$d stjerner</string>
+    <string name="native_rate_mode">Vurder</string>
+    <string name="native_skipped">Hoppes over</string>
     <string name="native_rating">Vurdering</string>
     <string name="native_not_in_database">Vurdering krever at sporet er i databasen.</string>
     <string name="native_track_of">Spor %1$d av %2$d</string>

@@ -180,7 +180,7 @@ Anything new goes here in the same change that introduces it.
   unrated ones with Play Unrated off. The playlist isn't changed, and a
   track picked from a list still plays. The playing screen shows the filter
   under "3 of 12", and its *Next:* line skips filtered tracks. The Rater
-  layout's Skip Rated Tracks takes precedence while it's on (previous then
+  layout's Skip Rated Tracks (in Native, Rating Mode's) takes precedence while it's on (previous then
   isn't filtered, so you can go back and rate a track again).
 - **Headphone Unplug.** Rockbox has these two settings only on players that detect headphones,
   so its settings list for Folkbox's build lacks them. Folkbox adds them under Rockbox's names
@@ -907,12 +907,12 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   left out instead of shown dimmed. A setting that depends on another is shown under it. Some
   settings change at once with a switch or slider where Rockbox opens a list.
 - **Native-only settings.** Colours (System: wallpaper colours on Android 12 and later; Album:
-  the playing cover's; Light or Dark: Folkbox green) and Pure Black are Native's own; Classic
-  ignores them.
+  the playing cover's; Light or Dark: Folkbox green), Pure Black and Rating Mode are Native's
+  own; Classic ignores them.
 - **Editors are Classic's.** The equalizer, colour picker, font and language lists, plugins,
   shortcuts, playlist catalogue, Track Info and Add to Playlist open their Classic screens.
 - **Library is built from the database.** Albums, Artists, Songs, Genres, Composers, Years, Top
-  Rated and Most Played are lists Native makes from the database rather than Rockbox's
+  Rated, Unrated (every track with no rating, in album order) and Most Played are lists Native makes from the database rather than Rockbox's
   `tagnavi.config` views (Classic's Database keeps those). An album is grouped by album artist
   (or artist) and album name.
 - **Search.** Search looks through the database's songs, albums and artists and folder names
@@ -921,10 +921,20 @@ player, settings and files are the same in both. Native differs from Rockbox in 
 - **Now Playing.** Repeat steps through Off, All and One; Shuffle and A-B repeat are set in
   Settings. Stars set the database rating (two Rockbox points a star). Lyrics show in place of
   the cover, found as the Lyrics plugin finds them; tapping a synced line seeks to it. Bookmark
-  makes a bookmark as Classic's context menu does.
+  makes a bookmark as Classic's context menu does. With the controls beside the cover
+  (landscape), they scroll when they don't fit.
+- **Rating Mode.** Now Playing's Rate button (also *Settings › Playback › Ratings*, off by
+  default) swaps the stars for the Rater layout's keys, 1 to 5 stars and Undo; tapping the lit
+  key doesn't clear the rating. It is Native's version of the Classic Rater layout: Skip Rated
+  Tracks and Next Track After Rating apply in Native only while it's on, and each rating
+  exports `database_changelog.txt`. Classic still goes by its layout alone, so a Rater layout
+  left on in Classic doesn't skip tracks in Native, and Rating Mode doesn't in Classic. Rockbox
+  has neither.
 - **Queue.** Lines are moved by holding and dragging their handle, and removed by swiping them
   left (with Undo for a few seconds) or from their menu. The playing track can't be removed.
-  Saving opens Classic's Current Playlist menu.
+  Saving opens Classic's Current Playlist menu. Lines show their tracks' stars, and the ones
+  the rating filter will pass over (Minimum Stars, or Skip Rated in Rating Mode) are dimmed;
+  Rockbox's playlist viewer shows neither.
 - **Pinned.** Home's pins are Rockbox's shortcuts (`shortcuts.txt`). A setting shortcut opens
   Settings searching for that setting.
 - **Languages.** Native's own words (tabs, headings, buttons) are Folkbox text like the rest:

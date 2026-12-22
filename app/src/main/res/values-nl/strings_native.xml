@@ -104,6 +104,7 @@
     <string name="native_years">Jaren</string>
     <string name="native_playlists">Afspeellijsten</string>
     <string name="native_top_rated">Hoogst beoordeeld</string>
+    <string name="native_unrated">Niet beoordeeld</string>
     <string name="native_most_played">Meest afgespeeld</string>
     <string name="native_unknown_album">Onbekend album</string>
     <string name="native_unknown_artist">Onbekende artiest</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Bladwijzer opgeslagen</string>
     <string name="native_no_lyrics">Geen songtekst voor dit nummer</string>
     <string name="native_rate">%1$d sterren geven</string>
+    <string name="native_rate_mode">Beoordelen</string>
+    <string name="native_skipped">Wordt overgeslagen</string>
     <string name="native_rating">Beoordeling</string>
     <string name="native_not_in_database">Beoordelen vereist dat het nummer in de database staat.</string>
     <string name="native_track_of">Nummer %1$d van %2$d</string>

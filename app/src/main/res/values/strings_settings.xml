@@ -130,5 +130,6 @@
     <string name="settings_seconds_30">30 seconds</string>
     <string name="settings_minute_1">1 minute</string>
     <string name="settings_pure_black">Pure black in dark mode</string>
+    <string name="settings_rating_mode">Rating Mode</string>
     <string name="settings_online_info">Online Info</string>
 </resources>

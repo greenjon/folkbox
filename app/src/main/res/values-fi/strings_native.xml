@@ -104,6 +104,7 @@
     <string name="native_years">Vuodet</string>
     <string name="native_playlists">Soittolistat</string>
     <string name="native_top_rated">Parhaiten arvostellut</string>
+    <string name="native_unrated">Arvioimattomat</string>
     <string name="native_most_played">Soitetuimmat</string>
     <string name="native_unknown_album">Tuntematon albumi</string>
     <string name="native_unknown_artist">Tuntematon artisti</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Kirjanmerkki tallennettu</string>
     <string name="native_no_lyrics">Tälle kappaleelle ei ole sanoituksia</string>
     <string name="native_rate">Anna %1$d tähteä</string>
+    <string name="native_rate_mode">Arvioi</string>
+    <string name="native_skipped">Ohitetaan</string>
     <string name="native_rating">Arvostelu</string>
     <string name="native_not_in_database">Arvostelu vaatii, että kappale on tietokannassa.</string>
     <string name="native_track_of">Kappale %1$d / %2$d</string>

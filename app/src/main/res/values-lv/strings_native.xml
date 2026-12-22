@@ -104,6 +104,7 @@
     <string name="native_years">Gadi</string>
     <string name="native_playlists">Atskaņošanas saraksti</string>
     <string name="native_top_rated">Augstāk vērtētie</string>
+    <string name="native_unrated">Nenovērtētie</string>
     <string name="native_most_played">Visvairāk atskaņotie</string>
     <string name="native_unknown_album">Nezināms albums</string>
     <string name="native_unknown_artist">Nezināms izpildītājs</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Grāmatzīme saglabāta</string>
     <string name="native_no_lyrics">Šim ierakstam nav teksta</string>
     <string name="native_rate">Vērtēt ar %1$d zvaigznēm</string>
+    <string name="native_rate_mode">Vērtēt</string>
+    <string name="native_skipped">Tiks izlaists</string>
     <string name="native_rating">Vērtējums</string>
     <string name="native_not_in_database">Vērtēšanai ierakstam jābūt datubāzē.</string>
     <string name="native_track_of">Ieraksts %1$d no %2$d</string>

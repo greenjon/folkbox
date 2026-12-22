@@ -104,6 +104,7 @@
     <string name="native_years">Jaroj</string>
     <string name="native_playlists">Ludlistoj</string>
     <string name="native_top_rated">Plej bone taksitaj</string>
+    <string name="native_unrated">Netaksitaj</string>
     <string name="native_most_played">Plej ofte ludataj</string>
     <string name="native_unknown_album">Nekonata albumo</string>
     <string name="native_unknown_artist">Nekonata artisto</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Legosigno konservita</string>
     <string name="native_no_lyrics">Neniu kantoteksto por ĉi tiu peco</string>
     <string name="native_rate">Taksi per %1$d steloj</string>
+    <string name="native_rate_mode">Taksi</string>
+    <string name="native_skipped">Preterpasota</string>
     <string name="native_rating">Takso</string>
     <string name="native_not_in_database">Taksi eblas nur se la peco estas en la datumbazo.</string>
     <string name="native_track_of">Peco %1$d el %2$d</string>

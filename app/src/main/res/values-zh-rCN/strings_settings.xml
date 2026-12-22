@@ -35,6 +35,7 @@
     <string name="settings_sens_high">高</string>
     <string name="settings_rater_skip_rated">评分：跳过已评分曲目</string>
     <string name="settings_rater_next">评分：评分后播放下一曲</string>
+    <string name="settings_rating_mode">评分模式</string>
     <string name="settings_min_stars">最低星级</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

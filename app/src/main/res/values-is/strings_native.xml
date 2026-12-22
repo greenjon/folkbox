@@ -104,6 +104,7 @@
     <string name="native_years">Ár</string>
     <string name="native_playlists">Spilunarlistar</string>
     <string name="native_top_rated">Hæst metið</string>
+    <string name="native_unrated">Án einkunnar</string>
     <string name="native_most_played">Mest spilað</string>
     <string name="native_unknown_album">Óþekkt plata</string>
     <string name="native_unknown_artist">Óþekktur flytjandi</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Bókamerki vistað</string>
     <string name="native_no_lyrics">Enginn texti fyrir þetta lag</string>
     <string name="native_rate">Gefa %1$d stjörnur</string>
+    <string name="native_rate_mode">Gefa einkunn</string>
+    <string name="native_skipped">Sleppt</string>
     <string name="native_rating">Einkunn</string>
     <string name="native_not_in_database">Til að gefa einkunn þarf lagið að vera í gagnagrunninum.</string>
     <string name="native_track_of">Lag %1$d af %2$d</string>

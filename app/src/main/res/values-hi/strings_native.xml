@@ -104,6 +104,7 @@
     <string name="native_years">वर्ष</string>
     <string name="native_playlists">प्लेलिस्ट</string>
     <string name="native_top_rated">सर्वोच्च रेटिंग वाले</string>
+    <string name="native_unrated">बिना रेटिंग</string>
     <string name="native_most_played">सबसे ज़्यादा चलाए गए</string>
     <string name="native_unknown_album">अज्ञात एल्बम</string>
     <string name="native_unknown_artist">अज्ञात कलाकार</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">बुकमार्क सहेजा गया</string>
     <string name="native_no_lyrics">इस ट्रैक के बोल उपलब्ध नहीं हैं</string>
     <string name="native_rate">%1$d स्टार रेटिंग दें</string>
+    <string name="native_rate_mode">रेट करें</string>
+    <string name="native_skipped">छोड़ा जाएगा</string>
     <string name="native_rating">रेटिंग</string>
     <string name="native_not_in_database">रेटिंग के लिए ट्रैक का डेटाबेस में होना ज़रूरी है।</string>
     <string name="native_track_of">ट्रैक %1$d / %2$d</string>

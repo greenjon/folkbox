@@ -104,6 +104,7 @@
     <string name="native_years">Urteak</string>
     <string name="native_playlists">Erreprodukzio-zerrendak</string>
     <string name="native_top_rated">Baloratuenak</string>
+    <string name="native_unrated">Baloratu gabeak</string>
     <string name="native_most_played">Gehien erreproduzituak</string>
     <string name="native_unknown_album">Album ezezaguna</string>
     <string name="native_unknown_artist">Artista ezezaguna</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Laster-marka gorde da</string>
     <string name="native_no_lyrics">Pista honek ez du letrarik</string>
     <string name="native_rate">Baloratu %1$d izarrekin</string>
+    <string name="native_rate_mode">Baloratu</string>
+    <string name="native_skipped">Saltatuko da</string>
     <string name="native_rating">Balorazioa</string>
     <string name="native_not_in_database">Baloratzeko, pista datu-basean egon behar da.</string>
     <string name="native_track_of">%1$d. pista, %2$d guztira</string>

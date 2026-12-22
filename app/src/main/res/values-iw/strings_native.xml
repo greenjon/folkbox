@@ -104,6 +104,7 @@
     <string name="native_years">שנים</string>
     <string name="native_playlists">רשימות השמעה</string>
     <string name="native_top_rated">מדורגים גבוה</string>
+    <string name="native_unrated">ללא דירוג</string>
     <string name="native_most_played">הכי מושמעים</string>
     <string name="native_unknown_album">אלבום לא ידוע</string>
     <string name="native_unknown_artist">אמן לא ידוע</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">הסימנייה נשמרה</string>
     <string name="native_no_lyrics">אין מילים לשיר הזה</string>
     <string name="native_rate">דירוג של %1$d כוכבים</string>
+    <string name="native_rate_mode">דירוג</string>
+    <string name="native_skipped">ידולג</string>
     <string name="native_rating">דירוג</string>
     <string name="native_not_in_database">הדירוג דורש שהשיר יהיה במסד הנתונים.</string>
     <string name="native_track_of">שיר %1$d מתוך %2$d</string>

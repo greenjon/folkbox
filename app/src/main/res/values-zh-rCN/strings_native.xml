@@ -102,6 +102,7 @@
     <string name="native_years">年份</string>
     <string name="native_playlists">播放列表</string>
     <string name="native_top_rated">评分最高</string>
+    <string name="native_unrated">未评分</string>
     <string name="native_most_played">播放最多</string>
     <string name="native_unknown_album">未知专辑</string>
     <string name="native_unknown_artist">未知艺术家</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">书签已保存</string>
     <string name="native_no_lyrics">此曲目没有歌词</string>
     <string name="native_rate">评 %1$d 星</string>
+    <string name="native_rate_mode">评分</string>
+    <string name="native_skipped">将跳过</string>
     <string name="native_rating">评分</string>
     <string name="native_not_in_database">评分需要该曲目已在数据库中。</string>
     <string name="native_track_of">第 %1$d 首，共 %2$d 首</string>

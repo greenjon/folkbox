@@ -104,6 +104,7 @@
     <string name="native_years">Metai</string>
     <string name="native_playlists">Grojaraščiai</string>
     <string name="native_top_rated">Geriausiai įvertinti</string>
+    <string name="native_unrated">Neįvertinti</string>
     <string name="native_most_played">Dažniausiai grojami</string>
     <string name="native_unknown_album">Nežinomas albumas</string>
     <string name="native_unknown_artist">Nežinomas atlikėjas</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Žymė išsaugota</string>
     <string name="native_no_lyrics">Šiam takeliui žodžių nėra</string>
     <string name="native_rate">Įvertinti %1$d žvaigždutėmis</string>
+    <string name="native_rate_mode">Vertinti</string>
+    <string name="native_skipped">Praleidžiama</string>
     <string name="native_rating">Įvertinimas</string>
     <string name="native_not_in_database">Įvertinimui takelis turi būti duomenų bazėje.</string>
     <string name="native_track_of">Takelis %1$d iš %2$d</string>

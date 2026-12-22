@@ -102,6 +102,7 @@
     <string name="native_years">Yıllar</string>
     <string name="native_playlists">Çalma listeleri</string>
     <string name="native_top_rated">En yüksek puanlılar</string>
+    <string name="native_unrated">Puanlanmamış</string>
     <string name="native_most_played">En çok çalınanlar</string>
     <string name="native_unknown_album">Bilinmeyen albüm</string>
     <string name="native_unknown_artist">Bilinmeyen sanatçı</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">Yer imi kaydedildi</string>
     <string name="native_no_lyrics">Bu parça için söz yok</string>
     <string name="native_rate">%1$d yıldız ver</string>
+    <string name="native_rate_mode">Puanla</string>
+    <string name="native_skipped">Atlanacak</string>
     <string name="native_rating">Puan</string>
     <string name="native_not_in_database">Puanlama için parçanın veritabanında olması gerekir.</string>
     <string name="native_track_of">Parça %1$d / %2$d</string>

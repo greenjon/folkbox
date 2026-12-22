@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Висока</string>
     <string name="settings_rater_skip_rated">Оцінювання: пропускати оцінені треки</string>
     <string name="settings_rater_next">Оцінювання: наступний трек після оцінки</string>
+    <string name="settings_rating_mode">Режим оцінювання</string>
     <string name="settings_min_stars">Мінімум зірок</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

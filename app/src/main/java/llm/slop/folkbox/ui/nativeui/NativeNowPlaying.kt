@@ -12,6 +12,19 @@
 package llm.slop.folkbox.ui.nativeui
 
 import android.os.Bundle
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import llm.slop.folkbox.FolkboxSettings
+import llm.slop.folkbox.ui.Rater
+import llm.slop.folkbox.ui.updateNow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -28,6 +41,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -130,14 +144,18 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
                 }
                 val controls: @Composable () -> Unit = {
                     Controls(controller, nnav, item, tags.title, titleOf(item, tags), artistOf(item, tags), ps,
-                        lyrics = lyrics, onLyrics = { lyrics = !lyrics }, onSleep = { sleep = true })
+                        lyrics = lyrics, onLyrics = { lyrics = !lyrics }, onSleep = { sleep = true }, compact = landscape)
                 }
                 if (landscape) {
                     Column(Modifier.fillMaxSize()) {
                         header()
                         Row(Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
                             art(Modifier.fillMaxHeight())
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) { controls() }
+                            // Scrolls if a short screen can't fit it all (Rating Mode's keys, a large font).
+                            BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
+                                Column(Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
+                                    verticalArrangement = Arrangement.Center) { controls() }
+                            }
                         }
                     }
                 } else {
@@ -167,6 +185,7 @@ private fun Controls(
     lyrics: Boolean,
     onLyrics: () -> Unit,
     onSleep: () -> Unit,
+    compact: Boolean = false,
 ) {
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
@@ -175,7 +194,8 @@ private fun Controls(
     if (artist.isNotEmpty()) Text(artist, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1, overflow = TextOverflow.Ellipsis)
     FormatLine(item)
-    Stars(item)
+    val rating = remember(rev) { Rater.ratingMode(store) }
+    if (rating) RatingKeys(controller, item, compact) else Stars(item)
 
     // Seek bar: dragging moves the thumb; letting go seeks.
     var dragging by remember { mutableStateOf<Float?>(null) }
@@ -232,6 +252,9 @@ private fun Controls(
         Extra(NIcons.Moon, if (sleepLeft > 0) formatTime(sleepLeft * 1000L) else tr(R.string.native_sleep),
             sleepLeft > 0 || PowerMgmt.stopAfterTrack, onSleep)
         Extra(NIcons.Lyrics, tr(R.string.native_lyrics), lyrics, onLyrics)
+        Extra(NIcons.Star, tr(R.string.native_rate_mode), rating) {
+            store.catalog.byCfg[FolkboxSettings.RATING_MODE]?.let { store.set(it, if (rating) 0 else 1) }
+        }
         Extra(NIcons.Bookmark, tr(R.string.native_bookmark)) {
             controller?.sendCustomCommand(SessionCommand(PlaybackService.CMD_BOOKMARK_CREATE, Bundle.EMPTY), Bundle.EMPTY)
         }
@@ -300,6 +323,62 @@ private fun Stars(item: MediaItem) {
                 Icon(if (n <= stars) NIcons.StarFilled else NIcons.Star, tr(R.string.native_rate, n), Modifier.size(22.dp),
                     tint = if (n <= stars) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             }
+        }
+    }
+}
+
+/**
+ * Rating Mode's keys, in the stars' place: one per rating from 1 to 5 stars in the Rater
+ * layout's colours, and Undo. They rate through [Rater], so Next Track After Rating, Skip
+ * Rated Tracks, Undo and the changelog export work as on the Rater layout. Tapping the lit
+ * key keeps the rating (the stars' tap-again-to-clear would be easy to hit going fast).
+ */
+@Composable
+private fun RatingKeys(controller: MediaController?, item: MediaItem, compact: Boolean) {
+    val ctx = LocalContext.current
+    @Suppress("UNUSED_VARIABLE") val rev = TagDb.statsRevision
+    LaunchedEffect(item.mediaId) { Rater.message = null }
+    val inDb = TagDb.track(item.mediaId) != null
+    val stars = Rater.stars(TagDb.statsOf(item.mediaId).rating)
+    val undo: @Composable (Modifier) -> Unit = { m ->
+        TextButton(onClick = { controller?.let { Rater.undoLast(ctx, it) } }, enabled = Rater.undoCount > 0, modifier = m) {
+            Text(tr(R.string.plugins_rater_undo), maxLines = 1)
+        }
+    }
+    // Landscape: shorter keys with Undo beside them, and a line under them only for a note.
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 6.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            for (n in 1..5) {
+                val word = Rater.StarWords[n - 1].let { if (it == 0) "" else tr(it) }
+                val label = tr(R.string.native_rate, n)
+                Surface(
+                    onClick = { controller?.let { Rater.rate(ctx, it, n) } },
+                    enabled = inDb,
+                    modifier = Modifier.weight(1f).height(if (compact) 52.dp else 60.dp).semantics { selected = stars == n; contentDescription = label },
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (inDb) Rater.StarColors[n - 1] else MaterialTheme.colorScheme.surfaceContainerHighest,
+                    contentColor = if (inDb) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                    border = if (stars == n) BorderStroke(3.dp, MaterialTheme.colorScheme.onSurface) else null,
+                ) {
+                    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("$n", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        if (word.isNotEmpty()) Text(word, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                    }
+                }
+            }
+            if (compact) undo(Modifier)
+        }
+        val note = when {
+            Rater.exportFailed -> tr(R.string.plugins_rater_export_failed, TagDb.CHANGELOG)
+            !inDb -> tr(R.string.plugins_rater_cant_rate, updateNow(ctx))
+            else -> Rater.message?.let { tr(it, updateNow(ctx)) }
+        }
+        val line = note ?: if (stars == 0 && !compact) tr(R.string.plugins_rater_unrated) else null
+        if (line != null || !compact) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(line.orEmpty(), Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.labelMedium,
+                color = if (note != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+            if (!compact) undo(Modifier)
         }
     }
 }

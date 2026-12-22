@@ -102,6 +102,7 @@
     <string name="native_years">År</string>
     <string name="native_playlists">Spellistor</string>
     <string name="native_top_rated">Högst betygsatta</string>
+    <string name="native_unrated">Utan betyg</string>
     <string name="native_most_played">Mest spelade</string>
     <string name="native_unknown_album">Okänt album</string>
     <string name="native_unknown_artist">Okänd artist</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">Bokmärke sparat</string>
     <string name="native_no_lyrics">Ingen sångtext för det här spåret</string>
     <string name="native_rate">Betygsätt %1$d stjärnor</string>
+    <string name="native_rate_mode">Betygsätt</string>
+    <string name="native_skipped">Hoppas över</string>
     <string name="native_rating">Betyg</string>
     <string name="native_not_in_database">Betygsättning kräver att spåret finns i databasen.</string>
     <string name="native_track_of">Spår %1$d av %2$d</string>

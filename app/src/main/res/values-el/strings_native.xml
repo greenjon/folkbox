@@ -104,6 +104,7 @@
     <string name="native_years">Έτη</string>
     <string name="native_playlists">Λίστες αναπαραγωγής</string>
     <string name="native_top_rated">Με την υψηλότερη βαθμολογία</string>
+    <string name="native_unrated">Χωρίς βαθμολογία</string>
     <string name="native_most_played">Πιο πολλές αναπαραγωγές</string>
     <string name="native_unknown_album">Άγνωστο άλμπουμ</string>
     <string name="native_unknown_artist">Άγνωστος καλλιτέχνης</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Ο σελιδοδείκτης αποθηκεύτηκε</string>
     <string name="native_no_lyrics">Δεν υπάρχουν στίχοι για αυτό το κομμάτι</string>
     <string name="native_rate">Βαθμολογία %1$d αστέρια</string>
+    <string name="native_rate_mode">Βαθμολόγηση</string>
+    <string name="native_skipped">Παραλείπεται</string>
     <string name="native_rating">Βαθμολογία</string>
     <string name="native_not_in_database">Για βαθμολόγηση, το κομμάτι πρέπει να είναι στη βάση δεδομένων.</string>
     <string name="native_track_of">Κομμάτι %1$d από %2$d</string>

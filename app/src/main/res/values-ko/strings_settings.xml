@@ -35,6 +35,7 @@
     <string name="settings_sens_high">높음</string>
     <string name="settings_rater_skip_rated">평가: 평가한 트랙 건너뛰기</string>
     <string name="settings_rater_next">평가: 평가 후 다음 트랙</string>
+    <string name="settings_rating_mode">평가 모드</string>
     <string name="settings_min_stars">최소 별점</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

@@ -104,6 +104,7 @@
     <string name="native_years">År</string>
     <string name="native_playlists">Afspilningslister</string>
     <string name="native_top_rated">Højest vurderet</string>
+    <string name="native_unrated">Ikke bedømt</string>
     <string name="native_most_played">Mest afspillet</string>
     <string name="native_unknown_album">Ukendt album</string>
     <string name="native_unknown_artist">Ukendt kunstner</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Bogmærke gemt</string>
     <string name="native_no_lyrics">Ingen sangtekst til dette nummer</string>
     <string name="native_rate">Giv %1$d stjerner</string>
+    <string name="native_rate_mode">Bedøm</string>
+    <string name="native_skipped">Springes over</string>
     <string name="native_rating">Vurdering</string>
     <string name="native_not_in_database">Vurdering kræver, at nummeret er i databasen.</string>
     <string name="native_track_of">Nummer %1$d af %2$d</string>

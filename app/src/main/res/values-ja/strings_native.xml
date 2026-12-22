@@ -104,6 +104,7 @@
     <string name="native_years">年</string>
     <string name="native_playlists">プレイリスト</string>
     <string name="native_top_rated">高評価</string>
+    <string name="native_unrated">未評価</string>
     <string name="native_most_played">よく聴く曲</string>
     <string name="native_unknown_album">不明なアルバム</string>
     <string name="native_unknown_artist">不明なアーティスト</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">ブックマークを保存しました</string>
     <string name="native_no_lyrics">このトラックの歌詞はありません</string>
     <string name="native_rate">星 %1$d 個で評価</string>
+    <string name="native_rate_mode">評価</string>
+    <string name="native_skipped">スキップ</string>
     <string name="native_rating">評価</string>
     <string name="native_not_in_database">評価するには、トラックがデータベースにある必要があります。</string>
     <string name="native_track_of">トラック %1$d / %2$d</string>

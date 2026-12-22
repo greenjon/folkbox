@@ -102,6 +102,7 @@
     <string name="native_years">Năm</string>
     <string name="native_playlists">Danh sách phát</string>
     <string name="native_top_rated">Xếp hạng cao nhất</string>
+    <string name="native_unrated">Chưa đánh giá</string>
     <string name="native_most_played">Phát nhiều nhất</string>
     <string name="native_unknown_album">Album không rõ</string>
     <string name="native_unknown_artist">Nghệ sĩ không rõ</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">Đã lưu dấu trang</string>
     <string name="native_no_lyrics">Không có lời cho bài hát này</string>
     <string name="native_rate">Đánh giá %1$d sao</string>
+    <string name="native_rate_mode">Đánh giá</string>
+    <string name="native_skipped">Sẽ bỏ qua</string>
     <string name="native_rating">Xếp hạng</string>
     <string name="native_not_in_database">Cần có bài hát trong cơ sở dữ liệu để xếp hạng.</string>
     <string name="native_track_of">Bài %1$d trên %2$d</string>

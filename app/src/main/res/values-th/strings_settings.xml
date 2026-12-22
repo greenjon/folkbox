@@ -35,6 +35,7 @@
     <string name="settings_sens_high">สูง</string>
     <string name="settings_rater_skip_rated">ให้คะแนน: ข้ามเพลงที่ให้คะแนนแล้ว</string>
     <string name="settings_rater_next">ให้คะแนน: เพลงถัดไปหลังให้คะแนน</string>
+    <string name="settings_rating_mode">โหมดให้คะแนน</string>
     <string name="settings_min_stars">ดาวขั้นต่ำ</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

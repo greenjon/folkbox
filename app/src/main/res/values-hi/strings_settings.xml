@@ -35,6 +35,7 @@
     <string name="settings_sens_high">ज़्यादा</string>
     <string name="settings_rater_skip_rated">रेटर: रेटिंग वाले ट्रैक छोड़ें</string>
     <string name="settings_rater_next">रेटर: रेटिंग के बाद अगला ट्रैक</string>
+    <string name="settings_rating_mode">रेटिंग मोड</string>
     <string name="settings_min_stars">न्यूनतम स्टार</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

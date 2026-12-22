@@ -625,7 +625,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT,
             FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED, FolkboxSettings.HEADSET_MULTI_PRESS,
             FolkboxSettings.INTERFACE, FolkboxSettings.COLOURS,
-            FolkboxSettings.PURE_BLACK, FolkboxSettings.ONLINE_INFO, FolkboxSettings.SLEEP_FADE,
+            FolkboxSettings.PURE_BLACK, FolkboxSettings.ONLINE_INFO, FolkboxSettings.SLEEP_FADE, FolkboxSettings.RATING_MODE,
             FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME,
         )
 
@@ -696,6 +696,8 @@ object FolkboxSettings {
     /** Native's colours: System (wallpaper, system dark mode), Album (the playing cover), Light or Dark (Folkbox green). */
     const val COLOURS = "folkbox colours"
     const val PURE_BLACK = "folkbox pure black"
+    /** Native's rating mode: big star keys on Now Playing, and the Rater's two settings apply (ui/Rater.kt). */
+    const val RATING_MODE = "folkbox rating mode"
     /** 1.12's Native colour settings, read once from old .cfg files into [COLOURS] (SettingsStore.loadCfg). */
     const val OLD_DARK_MODE = "folkbox dark mode"
     /** Lyrics and artist, album and song info from open online services; off = nothing goes online (online/Online.kt). */
@@ -768,6 +770,7 @@ object FolkboxSettings {
             listOf(R.string.settings_colours_system, R.string.settings_colours_album, R.string.settings_colours_light, R.string.settings_colours_dark),
             listOf("system", "album", "light", "dark"), 0),
         Bool(PURE_BLACK, R.string.settings_pure_black, false),
+        Bool(RATING_MODE, R.string.settings_rating_mode, false),
     )
 
     /** Text Size as a scale for type and line heights. */

@@ -104,6 +104,7 @@
     <string name="native_years">Évek</string>
     <string name="native_playlists">Lejátszási listák</string>
     <string name="native_top_rated">Legjobbra értékelt</string>
+    <string name="native_unrated">Értékeletlen</string>
     <string name="native_most_played">Legtöbbet játszott</string>
     <string name="native_unknown_album">Ismeretlen album</string>
     <string name="native_unknown_artist">Ismeretlen előadó</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Könyvjelző mentve</string>
     <string name="native_no_lyrics">Ehhez a számhoz nincs dalszöveg</string>
     <string name="native_rate">Értékelés %1$d csillaggal</string>
+    <string name="native_rate_mode">Értékelés</string>
+    <string name="native_skipped">Kihagyva</string>
     <string name="native_rating">Értékelés</string>
     <string name="native_not_in_database">Az értékeléshez a számnak szerepelnie kell az adatbázisban.</string>
     <string name="native_track_of">%1$d. szám, összesen %2$d</string>

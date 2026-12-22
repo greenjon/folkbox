@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Alta</string>
     <string name="settings_rater_skip_rated">Puntuador: saltar as pistas puntuadas</string>
     <string name="settings_rater_next">Puntuador: pista seguinte tras puntuar</string>
+    <string name="settings_rating_mode">Modo de valoración</string>
     <string name="settings_min_stars">Estrelas mínimas</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

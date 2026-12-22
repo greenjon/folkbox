@@ -102,6 +102,7 @@
     <string name="native_years">Anêyes</string>
     <string name="native_playlists">Djoweyes</string>
     <string name="native_top_rated">Pus bén notés</string>
+    <string name="native_unrated">Nén notés</string>
     <string name="native_most_played">Pus djouwés</string>
     <string name="native_unknown_album">Albom nén cnoxhou</string>
     <string name="native_unknown_artist">Artisse nén cnoxhou</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">Sinnaweu enregistré</string>
     <string name="native_no_lyrics">Nole parole po ci boket-chal</string>
     <string name="native_rate">Noter %1$d stoeles</string>
+    <string name="native_rate_mode">Noter</string>
+    <string name="native_skipped">Passêye</string>
     <string name="native_rating">Note</string>
     <string name="native_not_in_database">Po noter, li boket doet esse dins l\' båze di dnêyes.</string>
     <string name="native_track_of">Boket %1$d so %2$d</string>

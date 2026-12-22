@@ -32,7 +32,7 @@ sealed interface NPage {
     data class Tracks(val kind: TrackList, val value: String = "") : NPage
 }
 
-enum class TrackList { Genre, Composer, Year, TopRated, MostPlayed, RecentlyPlayed, RecentlyAdded }
+enum class TrackList { Genre, Composer, Year, TopRated, Unrated, MostPlayed, RecentlyPlayed, RecentlyAdded }
 
 /** A track the track menu is about: a queue line ([queueIndex]) or a track in a list. */
 data class TrackRef(val item: MediaItem, val queueIndex: Int? = null)

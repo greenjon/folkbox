@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Cao</string>
     <string name="settings_rater_skip_rated">Chấm điểm: Bỏ qua bài đã chấm</string>
     <string name="settings_rater_next">Chấm điểm: Bài kế tiếp sau khi chấm</string>
+    <string name="settings_rating_mode">Chế độ đánh giá</string>
     <string name="settings_min_stars">Số sao tối thiểu</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

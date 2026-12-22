@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Alta</string>
     <string name="settings_rater_skip_rated">Valutatore: Salta le Tracce Valutate</string>
     <string name="settings_rater_next">Valutatore: Traccia Successiva dopo la Valutazione</string>
+    <string name="settings_rating_mode">Modalità valutazione</string>
     <string name="settings_min_stars">Stelle Minime</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

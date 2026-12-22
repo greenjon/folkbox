@@ -252,7 +252,9 @@ database](06-database.md)). After each rating Folkbox writes
 other tools can read your ratings off the card.
 
 While Rater is the layout, the context menu has two more items, both on by
-default (they're also in *Theme Settings › Folkbox*):
+default (they're also in *Theme Settings › Folkbox*). They apply in Classic
+only while Rater is the layout; Native has its own Rating Mode that uses
+them (see [Rating a lot of tracks](03-interface.md#rating-a-lot-of-tracks)):
 
 - **Skip Rated Tracks**: whenever the player moves to another track (the
   track ends, you press ⏭, or you swipe), it passes over tracks that

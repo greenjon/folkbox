@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Visoka</string>
     <string name="settings_rater_skip_rated">Ocenjevalnik: preskoči ocenjene skladbe</string>
     <string name="settings_rater_next">Ocenjevalnik: naslednja skladba po ocenjevanju</string>
+    <string name="settings_rating_mode">Način ocenjevanja</string>
     <string name="settings_min_stars">Najmanj zvezdic</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

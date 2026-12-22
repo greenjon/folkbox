@@ -51,8 +51,11 @@ Library asks you to build the database (see [Getting started](02-getting-started
 The Library is built from the [database](06-database.md). The chips along
 the top choose what it lists: **Albums** (a grid of covers), **Artists**,
 **Songs**, **Genres**, **Composers**, **Years**, **Playlists**, **Top
-rated** and **Most played**. Tap an album for its tracks, with **Play** and
-**Shuffle** buttons; tap an artist for their albums and songs.
+rated**, **Unrated** and **Most played**. Tap an album for its tracks, with **Play** and
+**Shuffle** buttons; tap an artist for their albums and songs. **Unrated**
+lists every track without a rating, album by album, with the count at the
+top: play it to work through what's left to rate (see [Rating a lot of
+tracks](#rating-a-lot-of-tracks)).
 
 ### Files
 
@@ -108,12 +111,40 @@ album art.
     `.lrc` or `.txt` file beside it or from its tags (or, with Online Info
     on, from LRCLIB). Timed lyrics follow the music, and tapping a line
     jumps there.
+  - **Rate** turns Rating Mode on and off (below).
   - **Bookmark** saves a bookmark at this point.
 
 With [Online Info](09-advanced.md#online-info) on, a globe button at the
 top opens the artist, album and song information.
 
-Turn the phone sideways and the cover sits beside the controls.
+Turn the phone sideways and the cover sits beside the controls. If they
+don't all fit, they scroll.
+
+#### Rating a lot of tracks
+
+**Rate** puts five large keys in place of the stars, one for each rating
+from 1 to 5 stars (1 *remove*, 3 *revisit*, 5 *keep*), with **Undo**, which
+puts the last rating back. This is the Classic [Rater
+layout](04-while-playing-screen.md#the-rater-layout) in Native, and it uses
+the same two settings, in *Settings › Playback › Ratings* under **Rating
+Mode**, both on by default:
+
+- **Skip Rated Tracks**: ⏭, a swipe and the end of a track pass over tracks
+  that already have a rating, so only unrated ones play. ⏮ doesn't, so you
+  can go back and rate a track again. While it's on, *Minimum Stars* is
+  ignored.
+- **Next Track After Rating**: a rating moves on to the next track.
+
+Tapping the key that's already lit keeps the rating; the stars' tap again
+to clear doesn't apply here. After each rating Folkbox writes
+`database_changelog.txt` to your music folder, as the Rater layout does.
+Tracks must be in the database to be rated.
+
+A quick way through a collection: open **Library › Unrated**, tap
+**Play**, turn on **Rate** and tap a key for each track. The queue dims the
+tracks that will be passed over and shows each track's stars. Rating Mode
+stays on until you turn it off. It applies only in Native; Classic goes by
+whether Rater is its While Playing Screen.
 
 ### The queue
 
@@ -122,6 +153,10 @@ the handle on the left of a track and drag to move it. To remove a track,
 swipe it to the left (**Undo** brings it back for a few seconds) or use its
 menu. The playing track can't be removed. **Save as playlist** saves the queue to the Playlist
 Catalogue, and **Clear queue** empties it (after asking).
+
+A rated track shows its stars. Tracks that ⏭ and the end of a track will
+pass over, because of *Minimum Stars* or Rating Mode's *Skip Rated
+Tracks*, are dimmed; tapping one still plays it.
 
 ### Settings
 

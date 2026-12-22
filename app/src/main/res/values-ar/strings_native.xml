@@ -104,6 +104,7 @@
     <string name="native_years">السنوات</string>
     <string name="native_playlists">قوائم التشغيل</string>
     <string name="native_top_rated">الأعلى تقييمًا</string>
+    <string name="native_unrated">غير مقيّمة</string>
     <string name="native_most_played">الأكثر تشغيلًا</string>
     <string name="native_unknown_album">ألبوم غير معروف</string>
     <string name="native_unknown_artist">فنان غير معروف</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">تم حفظ العلامة</string>
     <string name="native_no_lyrics">لا توجد كلمات لهذا المقطع</string>
     <string name="native_rate">التقييم بـ %1$d نجوم</string>
+    <string name="native_rate_mode">تقييم</string>
+    <string name="native_skipped">متخطّاة</string>
     <string name="native_rating">التقييم</string>
     <string name="native_not_in_database">يتطلب التقييم أن يكون المقطع في قاعدة البيانات.</string>
     <string name="native_track_of">المقطع %1$d من %2$d</string>

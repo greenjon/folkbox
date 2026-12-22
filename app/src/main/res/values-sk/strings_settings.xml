@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Vysoká</string>
     <string name="settings_rater_skip_rated">Hodnotenie: preskakovať hodnotené stopy</string>
     <string name="settings_rater_next">Hodnotenie: nasledujúca stopa po hodnotení</string>
+    <string name="settings_rating_mode">Režim hodnotenia</string>
     <string name="settings_min_stars">Minimum hviezdičiek</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

@@ -102,6 +102,7 @@
     <string name="native_years">Роки</string>
     <string name="native_playlists">Плейлисти</string>
     <string name="native_top_rated">Найвище оцінені</string>
+    <string name="native_unrated">Без оцінки</string>
     <string name="native_most_played">Найчастіше відтворювані</string>
     <string name="native_unknown_album">Невідомий альбом</string>
     <string name="native_unknown_artist">Невідомий виконавець</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">Закладку збережено</string>
     <string name="native_no_lyrics">Для цього треку немає тексту</string>
     <string name="native_rate">Оцінити на %1$d зірок</string>
+    <string name="native_rate_mode">Оцінити</string>
+    <string name="native_skipped">Пропускається</string>
     <string name="native_rating">Оцінка</string>
     <string name="native_not_in_database">Для оцінювання трек має бути в базі даних.</string>
     <string name="native_track_of">Трек %1$d з %2$d</string>

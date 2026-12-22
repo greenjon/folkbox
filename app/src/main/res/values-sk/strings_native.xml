@@ -104,6 +104,7 @@
     <string name="native_years">Roky</string>
     <string name="native_playlists">Zoznamy skladieb</string>
     <string name="native_top_rated">Najlepšie hodnotené</string>
+    <string name="native_unrated">Nehodnotené</string>
     <string name="native_most_played">Najviac prehrávané</string>
     <string name="native_unknown_album">Neznámy album</string>
     <string name="native_unknown_artist">Neznámy interpret</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Záložka uložená</string>
     <string name="native_no_lyrics">Pre túto skladbu nie je text</string>
     <string name="native_rate">Ohodnotiť: hviezdičky %1$d</string>
+    <string name="native_rate_mode">Hodnotiť</string>
+    <string name="native_skipped">Preskočí sa</string>
     <string name="native_rating">Hodnotenie</string>
     <string name="native_not_in_database">Hodnotenie vyžaduje, aby bola skladba v databáze.</string>
     <string name="native_track_of">Skladba %1$d z %2$d</string>

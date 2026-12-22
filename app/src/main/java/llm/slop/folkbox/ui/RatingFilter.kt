@@ -21,8 +21,9 @@ import llm.slop.folkbox.ui.db.TagDb
  * Folkbox: Playback Settings › Minimum Stars and Play Unrated Tracks. Next,
  * Previous and the automatic track change pass over queue entries rated below
  * the minimum (and unrated ones, with Play Unrated off). The queue itself is
- * left alone, and a track picked from a list still plays. While the Rater
- * layout is skipping rated tracks, that takes over (only unrated ones play).
+ * left alone, and a track picked from a list still plays. While rating is on
+ * (the Rater layout, or Native's rating mode) and skipping rated tracks, that
+ * takes over (only unrated ones play).
  */
 object RatingFilter {
     /** 0 is Off, else 1 to 5 stars. */

@@ -52,6 +52,7 @@ import kotlinx.coroutines.launch
 import llm.slop.folkbox.SettingsStore
 import llm.slop.folkbox.FolkboxSettings
 import llm.slop.folkbox.ui.db.TagDb
+import llm.slop.folkbox.ui.nativeui.NativeUi
 import llm.slop.folkbox.R
 import llm.slop.folkbox.tr
 
@@ -62,15 +63,26 @@ import llm.slop.folkbox.tr
  * and database_changelog.txt is exported after each rating so a laptop can
  * read them off the card. Two settings, in the context menu while this layout
  * is on: Skip Rated Tracks (SlopPlayer passes over rated tracks) and Next
- * Track After Rating.
+ * Track After Rating. Native's Now Playing has the same keys in its rating
+ * mode ([on]), drawn by NativeNowPlaying.
  */
 object Rater {
     /** Is the Rater layout the While Playing Screen? */
     fun active(store: SettingsStore) = WpsLayout.of(store) == WpsLayout.RATER
     fun skipRated(store: SettingsStore) = store.int(FolkboxSettings.RATER_SKIP_RATED) != 0
     fun advance(store: SettingsStore) = store.int(FolkboxSettings.RATER_NEXT) != 0
+
+    /**
+     * Is rating on, in the interface in use? Classic: the Rater layout is the While Playing
+     * Screen. Native: its rating mode (Now Playing's Rate button). Each interface goes by its
+     * own, so a layout left on in Classic doesn't skip tracks unseen in Native.
+     */
+    fun on(store: SettingsStore) = rule(NativeUi.isNative(store), active(store), ratingMode(store))
+    fun ratingMode(store: SettingsStore) = store.int(FolkboxSettings.RATING_MODE) != 0
+    internal fun rule(native: Boolean, raterLayout: Boolean, ratingMode: Boolean) = if (native) ratingMode else raterLayout
+
     /** SlopPlayer: pass over rated tracks on a track change? */
-    fun skipping(store: SettingsStore) = active(store) && skipRated(store)
+    fun skipping(store: SettingsStore) = on(store) && skipRated(store)
 
     fun rated(mediaId: String) = TagDb.statsOf(mediaId).rating > 0
 
@@ -213,5 +225,5 @@ private fun RowScope.RaterKey(
 }
 
 /** Rockbox's "Database › Update Now", where a track not in the database gets added. */
-private fun updateNow(ctx: android.content.Context) =
+internal fun updateNow(ctx: android.content.Context) =
     llm.slop.folkbox.menuPath(llm.slop.folkbox.SettingsStore.get(ctx).catalog, "LANG_TAGCACHE", "LANG_TAGCACHE_UPDATE")

@@ -104,6 +104,7 @@
     <string name="native_years">Anos</string>
     <string name="native_playlists">Playlists</string>
     <string name="native_top_rated">Mais bem classificadas</string>
+    <string name="native_unrated">Sem classificação</string>
     <string name="native_most_played">Mais reproduzidas</string>
     <string name="native_unknown_album">Álbum desconhecido</string>
     <string name="native_unknown_artist">Artista desconhecido</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Marcador guardado</string>
     <string name="native_no_lyrics">Sem letra para esta faixa</string>
     <string name="native_rate">Classificar com %1$d estrelas</string>
+    <string name="native_rate_mode">Classificar</string>
+    <string name="native_skipped">Ignorada</string>
     <string name="native_rating">Classificação</string>
     <string name="native_not_in_database">Para classificar, a faixa tem de estar na base de dados.</string>
     <string name="native_track_of">Faixa %1$d de %2$d</string>

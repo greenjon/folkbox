@@ -102,6 +102,7 @@
     <string name="native_years">ปี</string>
     <string name="native_playlists">เพลย์ลิสต์</string>
     <string name="native_top_rated">คะแนนสูงสุด</string>
+    <string name="native_unrated">ยังไม่ให้คะแนน</string>
     <string name="native_most_played">เล่นบ่อยที่สุด</string>
     <string name="native_unknown_album">อัลบั้มที่ไม่รู้จัก</string>
     <string name="native_unknown_artist">ศิลปินที่ไม่รู้จัก</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">บันทึกที่คั่นหน้าแล้ว</string>
     <string name="native_no_lyrics">ไม่มีเนื้อเพลงสำหรับแทร็กนี้</string>
     <string name="native_rate">ให้ %1$d ดาว</string>
+    <string name="native_rate_mode">ให้คะแนน</string>
+    <string name="native_skipped">จะข้าม</string>
     <string name="native_rating">คะแนน</string>
     <string name="native_not_in_database">การให้คะแนนต้องมีแทร็กนี้ในฐานข้อมูล</string>
     <string name="native_track_of">แทร็ก %1$d จาก %2$d</string>

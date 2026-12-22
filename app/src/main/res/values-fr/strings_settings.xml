@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Élevée</string>
     <string name="settings_rater_skip_rated">Notation : ignorer les pistes notées</string>
     <string name="settings_rater_next">Notation : piste suivante après la note</string>
+    <string name="settings_rating_mode">Mode notation</string>
     <string name="settings_min_stars">Étoiles minimum</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

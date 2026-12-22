@@ -104,6 +104,7 @@
     <string name="native_years">Годы</string>
     <string name="native_playlists">Списки воспроизведения</string>
     <string name="native_top_rated">Лучшие по оценкам</string>
+    <string name="native_unrated">Без оценки</string>
     <string name="native_most_played">Самые прослушиваемые</string>
     <string name="native_unknown_album">Неизвестный альбом</string>
     <string name="native_unknown_artist">Неизвестный исполнитель</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Закладка сохранена</string>
     <string name="native_no_lyrics">Для этого трека нет текста</string>
     <string name="native_rate">Оценить: звёзд %1$d</string>
+    <string name="native_rate_mode">Оценить</string>
+    <string name="native_skipped">Пропускается</string>
     <string name="native_rating">Оценка</string>
     <string name="native_not_in_database">Для оценки трек должен быть в базе данных.</string>
     <string name="native_track_of">Трек %1$d из %2$d</string>

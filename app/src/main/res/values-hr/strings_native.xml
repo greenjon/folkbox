@@ -104,6 +104,7 @@
     <string name="native_years">Godine</string>
     <string name="native_playlists">Popisi pjesama</string>
     <string name="native_top_rated">Najbolje ocijenjeno</string>
+    <string name="native_unrated">Neocijenjeno</string>
     <string name="native_most_played">Najviše slušano</string>
     <string name="native_unknown_album">Nepoznati album</string>
     <string name="native_unknown_artist">Nepoznati izvođač</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Oznaka spremljena</string>
     <string name="native_no_lyrics">Nema teksta za ovu pjesmu</string>
     <string name="native_rate">Ocijeni sa %1$d zvjezdica</string>
+    <string name="native_rate_mode">Ocijeni</string>
+    <string name="native_skipped">Preskače se</string>
     <string name="native_rating">Ocjena</string>
     <string name="native_not_in_database">Za ocjenjivanje pjesma mora biti u bazi podataka.</string>
     <string name="native_track_of">Pjesma %1$d od %2$d</string>

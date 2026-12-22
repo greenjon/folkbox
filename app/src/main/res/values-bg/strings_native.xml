@@ -104,6 +104,7 @@
     <string name="native_years">Години</string>
     <string name="native_playlists">Плейлисти</string>
     <string name="native_top_rated">Най-високо оценени</string>
+    <string name="native_unrated">Неоценени</string>
     <string name="native_most_played">Най-слушани</string>
     <string name="native_unknown_album">Неизвестен албум</string>
     <string name="native_unknown_artist">Неизвестен изпълнител</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Отметката е запазена</string>
     <string name="native_no_lyrics">Няма текст за тази песен</string>
     <string name="native_rate">Оценка: %1$d звезди</string>
+    <string name="native_rate_mode">Оцени</string>
+    <string name="native_skipped">Пропусната</string>
     <string name="native_rating">Оценка</string>
     <string name="native_not_in_database">За оценяване песента трябва да е в базата данни.</string>
     <string name="native_track_of">Песен %1$d от %2$d</string>

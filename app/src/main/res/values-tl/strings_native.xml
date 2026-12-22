@@ -102,6 +102,7 @@
     <string name="native_years">Mga Taon</string>
     <string name="native_playlists">Mga Playlist</string>
     <string name="native_top_rated">Pinakamataas ang rating</string>
+    <string name="native_unrated">Walang rating</string>
     <string name="native_most_played">Pinakamadalas patugtugin</string>
     <string name="native_unknown_album">Hindi kilalang album</string>
     <string name="native_unknown_artist">Hindi kilalang artist</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">Nai-save ang bookmark</string>
     <string name="native_no_lyrics">Walang lyrics ang track na ito</string>
     <string name="native_rate">I-rate ng %1$d bituin</string>
+    <string name="native_rate_mode">I-rate</string>
+    <string name="native_skipped">Lalaktawan</string>
     <string name="native_rating">Rating</string>
     <string name="native_not_in_database">Kailangang nasa database ang track para ma-rate.</string>
     <string name="native_track_of">Track %1$d sa %2$d</string>

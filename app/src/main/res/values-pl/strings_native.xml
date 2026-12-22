@@ -104,6 +104,7 @@
     <string name="native_years">Lata</string>
     <string name="native_playlists">Listy odtwarzania</string>
     <string name="native_top_rated">Najwyżej oceniane</string>
+    <string name="native_unrated">Bez oceny</string>
     <string name="native_most_played">Najczęściej odtwarzane</string>
     <string name="native_unknown_album">Nieznany album</string>
     <string name="native_unknown_artist">Nieznany wykonawca</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Zakładka zapisana</string>
     <string name="native_no_lyrics">Brak tekstu dla tego utworu</string>
     <string name="native_rate">Oceń: %1$d gwiazdek</string>
+    <string name="native_rate_mode">Oceń</string>
+    <string name="native_skipped">Pomijany</string>
     <string name="native_rating">Ocena</string>
     <string name="native_not_in_database">Ocenianie wymaga, aby utwór był w bazie danych.</string>
     <string name="native_track_of">Utwór %1$d z %2$d</string>

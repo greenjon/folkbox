@@ -104,6 +104,7 @@
     <string name="native_years">Anys</string>
     <string name="native_playlists">Llistes de reproducció</string>
     <string name="native_top_rated">Més ben valorades</string>
+    <string name="native_unrated">Sense valorar</string>
     <string name="native_most_played">Més reproduïdes</string>
     <string name="native_unknown_album">Àlbum desconegut</string>
     <string name="native_unknown_artist">Artista desconegut</string>
@@ -143,6 +144,8 @@
     <string name="native_bookmarked">Marcador desat</string>
     <string name="native_no_lyrics">No hi ha lletra per a aquesta pista</string>
     <string name="native_rate">Valora amb %1$d estrelles</string>
+    <string name="native_rate_mode">Valora</string>
+    <string name="native_skipped">Omesa</string>
     <string name="native_rating">Valoració</string>
     <string name="native_not_in_database">Per valorar, la pista ha de ser a la base de dades.</string>
     <string name="native_track_of">Pista %1$d de %2$d</string>

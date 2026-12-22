@@ -102,6 +102,7 @@
     <string name="native_years">Године</string>
     <string name="native_playlists">Листе нумера</string>
     <string name="native_top_rated">Најбоље оцењено</string>
+    <string name="native_unrated">Неоцењено</string>
     <string name="native_most_played">Најчешће пуштано</string>
     <string name="native_unknown_album">Непознат албум</string>
     <string name="native_unknown_artist">Непознат извођач</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">Обележивач сачуван</string>
     <string name="native_no_lyrics">Нема текста за ову нумеру</string>
     <string name="native_rate">Оцени са %1$d звездица</string>
+    <string name="native_rate_mode">Оцени</string>
+    <string name="native_skipped">Прескаче се</string>
     <string name="native_rating">Оцена</string>
     <string name="native_not_in_database">За оцењивање нумера мора бити у бази података.</string>
     <string name="native_track_of">Нумера %1$d од %2$d</string>

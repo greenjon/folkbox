@@ -35,6 +35,7 @@
     <string name="settings_sens_high">Hoog</string>
     <string name="settings_rater_skip_rated">Beoordelaar: beoordeelde nummers overslaan</string>
     <string name="settings_rater_next">Beoordelaar: volgend nummer na beoordeling</string>
+    <string name="settings_rating_mode">Beoordelingsmodus</string>
     <string name="settings_min_stars">Minimum aantal sterren</string>
     <string name="settings_stars_1">★1</string>
     <string name="settings_stars_2">★2</string>

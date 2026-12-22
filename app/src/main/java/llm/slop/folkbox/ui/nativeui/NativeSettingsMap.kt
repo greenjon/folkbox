@@ -70,7 +70,7 @@ object NativeSettingsMap {
                 "resume rewind", "rewind duration on pause", "scan min step", "seek acceleration")),
             Section(Res(R.string.native_section_folders), s("folder navigation", "constrain next folder", "cuesheet support")),
             Section(Res(R.string.native_section_ratings), s(FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED,
-                FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT)),
+                FolkboxSettings.RATING_MODE) + s(FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT, dep = FolkboxSettings.RATING_MODE)),
             Section(Res(R.string.native_section_headset), s(FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME,
                 FolkboxSettings.HEADSET_MULTI_PRESS)),
         )),

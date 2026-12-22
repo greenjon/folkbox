@@ -83,11 +83,15 @@ class LibraryIndex(val tracks: List<Track>) {
         else -> emptyList()
     }
 
+    private val albumOrder = compareBy<Track>({ it.albumArtistOrArtist().lowercase() }, { it.album.lowercase() }, { it.discNum }, { it.trackNum })
+
     fun tracks(kind: TrackList, value: String): List<Track> = when (kind) {
-        TrackList.Genre -> tracks.filter { it.genre == value }.sortedWith(compareBy({ it.albumArtistOrArtist().lowercase() }, { it.album.lowercase() }, { it.discNum }, { it.trackNum }))
+        TrackList.Genre -> tracks.filter { it.genre == value }.sortedWith(albumOrder)
         TrackList.Composer -> tracks.filter { it.composer == value }.sortedWith(compareBy({ it.album.lowercase() }, { it.discNum }, { it.trackNum }))
-        TrackList.Year -> tracks.filter { it.year.toString() == value }.sortedWith(compareBy({ it.albumArtistOrArtist().lowercase() }, { it.album.lowercase() }, { it.discNum }, { it.trackNum }))
+        TrackList.Year -> tracks.filter { it.year.toString() == value }.sortedWith(albumOrder)
         TrackList.TopRated -> tracks.filter { TagDb.statsOf(it.id).rating > 0 }.sortedByDescending { TagDb.statsOf(it.id).rating }.take(200)
+        // Every unrated track in album order (not capped like the others): what's left to rate.
+        TrackList.Unrated -> tracks.filter { TagDb.statsOf(it.id).rating == 0 }.sortedWith(albumOrder)
         TrackList.MostPlayed -> tracks.filter { TagDb.statsOf(it.id).playcount > 0 }.sortedByDescending { TagDb.statsOf(it.id).playcount }.take(200)
         TrackList.RecentlyPlayed -> tracks.filter { TagDb.statsOf(it.id).lastplayed > 0 }.sortedByDescending { TagDb.statsOf(it.id).lastplayed }.take(200)
         TrackList.RecentlyAdded -> tracks.sortedByDescending { it.modified }.take(200)
@@ -107,7 +111,8 @@ fun rememberLibrary(): LibraryIndex {
 private enum class Chip(val label: Int) {
     Albums(R.string.native_albums), Artists(R.string.native_artists), Songs(R.string.native_songs),
     Genres(R.string.native_genres), Composers(R.string.native_composers), Years(R.string.native_years),
-    Playlists(R.string.native_playlists), TopRated(R.string.native_top_rated), MostPlayed(R.string.native_most_played),
+    Playlists(R.string.native_playlists), TopRated(R.string.native_top_rated), Unrated(R.string.native_unrated),
+    MostPlayed(R.string.native_most_played),
 }
 
 /** The Library tab: chips choose the list (Albums, Artists, Songs, ...). Built from the database. */
@@ -148,6 +153,13 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
                 }
             }
             Chip.TopRated -> TrackList(remember(lib, statsRev) { lib.tracks(TrackList.TopRated, "") }, controller, nnav, header = null)
+            Chip.Unrated -> {
+                val unrated = remember(lib, statsRev) { lib.tracks(TrackList.Unrated, "") }
+                TrackList(unrated, controller, nnav, header = if (unrated.isEmpty()) null else ({
+                    Text(tr(R.string.native_song_count, unrated.size), Modifier.padding(start = 16.dp, top = 12.dp),
+                        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }))
+            }
             Chip.MostPlayed -> TrackList(remember(lib, statsRev) { lib.tracks(TrackList.MostPlayed, "") }, controller, nnav, header = null,
                 trailing = { tr(R.string.native_plays, TagDb.statsOf(it.id).playcount) })
             Chip.Playlists -> {}
@@ -264,6 +276,7 @@ fun LibraryPage(page: NPage, controller: MediaController?, nnav: NativeNav) {
                 val tracks = remember(lib, page, statsRev) { lib.tracks(page.kind, page.value) }
                 val title = when (page.kind) {
                     TrackList.TopRated -> tr(R.string.native_top_rated)
+                    TrackList.Unrated -> tr(R.string.native_unrated)
                     TrackList.MostPlayed -> tr(R.string.native_most_played)
                     TrackList.RecentlyPlayed -> tr(R.string.native_recently_played)
                     TrackList.RecentlyAdded -> tr(R.string.native_recently_added)

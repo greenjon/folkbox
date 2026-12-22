@@ -102,6 +102,7 @@
     <string name="native_years">Leta</string>
     <string name="native_playlists">Seznami predvajanja</string>
     <string name="native_top_rated">Najbolje ocenjeno</string>
+    <string name="native_unrated">Neocenjeno</string>
     <string name="native_most_played">Največ predvajano</string>
     <string name="native_unknown_album">Neznan album</string>
     <string name="native_unknown_artist">Neznan izvajalec</string>
@@ -141,6 +142,8 @@
     <string name="native_bookmarked">Zaznamek shranjen</string>
     <string name="native_no_lyrics">Ni besedila za to skladbo</string>
     <string name="native_rate">Oceni z %1$d zvezdicami</string>
+    <string name="native_rate_mode">Oceni</string>
+    <string name="native_skipped">Preskočeno</string>
     <string name="native_rating">Ocena</string>
     <string name="native_not_in_database">Za ocenjevanje mora biti skladba v zbirki podatkov.</string>
     <string name="native_track_of">Skladba %1$d od %2$d</string>
