@@ -11,9 +11,16 @@
  */
 package llm.slop.folkbox.ui.nativeui
 
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import llm.slop.folkbox.ui.rememberHaptics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Snackbar
@@ -60,11 +67,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
@@ -90,6 +95,8 @@ import llm.slop.folkbox.ui.db.TagDb
 import kotlin.math.roundToInt
 
 private val ROW = 64.dp
+/** The strip at a line's start that takes hold of it. */
+private val HANDLE = 48.dp
 
 /**
  * The queue (Rockbox's current playlist), as a sheet over Now Playing: tap to play, drag the
@@ -111,9 +118,9 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val list = rememberLazyListState()
     LaunchedEffect(Unit) { list.scrollToItem((ps.index - 1).coerceAtLeast(0)) }
-    var dragFrom by remember { mutableStateOf<Int?>(null) }
-    var dragBy by remember { mutableFloatStateOf(0f) }
-    val rowPx = with(LocalDensity.current) { ROW.toPx() }
+    val reorder = rememberReorder(list, items)
+    val haptics = rememberHaptics()
+    val say = rememberSay()
     var undo by remember { mutableStateOf<Pair<Int, MediaItem>?>(null) }
     LaunchedEffect(undo) { if (undo != null) { kotlinx.coroutines.delay(5000); undo = null } }
     fun remove(i: Int, item: MediaItem) { undo = i to item; c.removeMediaItem(i) }
@@ -136,58 +143,43 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
                 nnav.confirm = tr(R.string.native_clear_queue_ask) to { c.clearMediaItems(); nnav.queue = false; nnav.nowPlaying = false }
             }) { Icon(NIcons.Trash, tr(R.string.native_clear_queue)) }
         }
-        Box(Modifier.fillMaxWidth().fillMaxHeight(0.85f)) {
-        LazyColumn(state = list, modifier = Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxWidth().fillMaxHeight(0.85f).clipToBounds()) {
+        LazyColumn(state = list, modifier = Modifier.fillMaxSize()
+            .reorderHandles(reorder, HANDLE) { from, to -> c.moveMediaItem(from, to) }) {
             items(items.size, key = { "${items[it].mediaId}#$it" }) { i ->
                 val item = items[i]
-                val moving = dragFrom == i
                 // The playing track stays (as in the track menu): removing it would skip.
                 val removable = i != ps.index
                 var dx by remember { mutableFloatStateOf(0f) }
-                Row(
-                    Modifier.fillMaxWidth().height(ROW)
-                        .zIndex(if (moving) 1f else 0f)
-                        .offset { IntOffset(dx.roundToInt(), if (moving) dragBy.roundToInt() else 0) }
-                        .graphicsLayer { alpha = if (dx < 0) (1f + dx / size.width).coerceIn(0.3f, 1f) else 1f }
+                // Rows move aside for a held one; once it's let go they are in place, so no sliding back.
+                val shift by animateIntAsState(reorder.shift(i), if (reorder.from != null) spring() else snap(), label = "reorder")
+                val actions = buildList {
+                    if (i > 0) add(CustomAccessibilityAction(say.moveUp) { c.moveMediaItem(i, i - 1); true })
+                    if (i < items.size - 1) add(CustomAccessibilityAction(say.moveDown) { c.moveMediaItem(i, i + 1); true })
+                    if (removable) add(CustomAccessibilityAction(removeLabel) { remove(i, item); true })
+                }
+                QueueRow(item, i == ps.index, filtering && i != ps.index && !RatingFilter.passes(store, item.mediaId),
+                    Modifier.offset { IntOffset(dx.roundToInt(), shift) }
+                        .graphicsLayer { alpha = when { reorder.from == i -> 0f; dx < 0 -> (1f + dx / size.width).coerceIn(0.3f, 1f); else -> 1f } }
                         .pointerInput(i, items.size, removable) {
                             // The playing track only gives a little, then springs back; the drag is still
                             // taken, so it doesn't end as a tap that restarts the track.
                             detectHorizontalDragGestures(
-                                onDragEnd = { if (removable && dx < -size.width * 0.35f) remove(i, item); dx = 0f },
+                                onDragEnd = { if (removable && dx < -size.width * 0.35f) { haptics.press(); remove(i, item) }; dx = 0f },
                                 onDragCancel = { dx = 0f },
                             ) { ch, d ->
                                 ch.consume()
                                 dx = (dx + d).coerceIn(if (removable) -size.width.toFloat() else -size.width * 0.12f, 0f)
                             }
-                        }
-                        .semantics {
-                            if (removable) customActions = listOf(CustomAccessibilityAction(removeLabel) { remove(i, item); true })
-                        }
-                        .background(if (moving) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerLow)
-                        .padding(start = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(
-                        Modifier.size(40.dp).pointerInput(i, items.size) {
-                            detectDragGesturesAfterLongPress(
-                                onDragStart = { dragFrom = i; dragBy = 0f },
-                                onDrag = { ch, d -> ch.consume(); dragBy += d.y },
-                                onDragEnd = {
-                                    val to = (i + (dragBy / rowPx).roundToInt()).coerceIn(0, items.size - 1)
-                                    if (to != i) c.moveMediaItem(i, to)
-                                    dragFrom = null; dragBy = 0f
-                                },
-                                onDragCancel = { dragFrom = null; dragBy = 0f },
-                            )
                         },
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(NIcons.Drag, tr(R.string.native_drag), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
-                    @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision   // redraw when a rating changes
-                    val passed = filtering && i != ps.index && !RatingFilter.passes(store, item.mediaId)
-                    QueueLine(item, i == ps.index, passed, Modifier.weight(1f)) { c.seekTo(i, 0); if (!c.isPlaying) c.play() }
-                    IconButton(onClick = { nnav.trackMenu = TrackRef(item, i) }) { Icon(NIcons.More, tr(R.string.native_more_options)) }
-                }
+                    lineSemantics = Modifier.semantics { customActions = actions },
+                    onMore = { nnav.trackMenu = TrackRef(item, i) }) { c.seekTo(i, 0); if (!c.isPlaying) c.play() }
             }
+        }
+        // The held row, over the list and under the finger.
+        reorder.from?.let { items.getOrNull(it) }?.let { held ->
+            QueueRow(held, reorder.from == ps.index, false,
+                Modifier.offset { IntOffset(0, reorder.top.roundToInt()) }.shadow(6.dp).clearAndSetSemantics {}, held = true, onMore = {}) {}
         }
         undo?.let { (at, item) ->
             Snackbar(
@@ -208,6 +200,25 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
     }
 }
 
+/** One line of the queue: its handle, the track, and a menu button. [held]: it's being moved. */
+@Composable
+private fun QueueRow(item: MediaItem, current: Boolean, passed: Boolean, modifier: Modifier, held: Boolean = false,
+    lineSemantics: Modifier = Modifier, onMore: () -> Unit, onClick: () -> Unit) {
+    @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision   // redraw when a rating changes
+    Row(
+        modifier.fillMaxWidth()
+            .background(if (held) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(start = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(HANDLE - 8.dp), contentAlignment = Alignment.Center) {
+            Icon(NIcons.Drag, tr(R.string.native_drag), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        QueueLine(item, current, passed, Modifier.weight(1f).then(lineSemantics), onClick)
+        IconButton(onClick = onMore) { Icon(NIcons.More, tr(R.string.native_more_options)) }
+    }
+}
+
 @Composable
 private fun QueueLine(item: MediaItem, current: Boolean, passed: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val track = TagDb.track(item.mediaId)
@@ -216,7 +227,8 @@ private fun QueueLine(item: MediaItem, current: Boolean, passed: Boolean, modifi
     val stars = if (track != null) Rater.stars(TagDb.statsOf(track.id).rating) else 0
     val say = rememberSay()
     val skippedLabel = tr(R.string.native_skipped)
-    Row(modifier.fillMaxHeight().clickable(onClick = onClick).padding(horizontal = 8.dp)
+    // At least ROW tall; taller with large text.
+    Row(modifier.heightIn(min = ROW).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 6.dp)
         .graphicsLayer { alpha = if (passed) 0.38f else 1f }
         .semantics(mergeDescendants = true) { if (passed) stateDescription = skippedLabel },
         verticalAlignment = Alignment.CenterVertically) {
@@ -233,7 +245,6 @@ private fun QueueLine(item: MediaItem, current: Boolean, passed: Boolean, modifi
 }
 
 /** What you can do with one track: from a list's menu button, a long press, or Now Playing's menu. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TrackMenuSheet(ref: TrackRef, controller: MediaController?, nnav: NativeNav, browser: BrowserState) {
     val ctx = LocalContext.current
@@ -248,7 +259,7 @@ fun TrackMenuSheet(ref: TrackRef, controller: MediaController?, nnav: NativeNav,
     val uri = item.requestMetadata.mediaUri
     fun close() { nnav.trackMenu = null }
 
-    ModalBottomSheet(onDismissRequest = { close() }) {
+    MenuSheet(onDismiss = { close() }) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             ItemCover(item, 56.dp, 8.dp)
             Spacer(Modifier.width(16.dp))
@@ -258,7 +269,7 @@ fun TrackMenuSheet(ref: TrackRef, controller: MediaController?, nnav: NativeNav,
             }
         }
         Spacer(Modifier.height(4.dp))
-        Column(Modifier.padding(bottom = 24.dp)) {
+        Column {
             // The database rating, as on Now Playing.
             if (track != null) Row(Modifier.padding(horizontal = 17.dp)) { Stars(item) }
             if (ref.queueIndex == null) {

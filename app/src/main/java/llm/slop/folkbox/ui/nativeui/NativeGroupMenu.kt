@@ -21,10 +21,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -97,7 +95,6 @@ fun insertShuffled(c: MediaController, items: List<MediaItem>) {
 }
 
 /** What you can do with a group of songs: from a long press or a menu button. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GroupMenuSheet(ref: GroupRef, controller: MediaController?, nnav: NativeNav, browser: BrowserState) {
     val ctx = LocalContext.current
@@ -114,7 +111,7 @@ fun GroupMenuSheet(ref: GroupRef, controller: MediaController?, nnav: NativeNav,
         }
     }
 
-    ModalBottomSheet(onDismissRequest = { close() }) {
+    MenuSheet(onDismiss = { close() }) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (ref.cover != null) Cover(ref.cover, 56.dp, 8.dp)
             else Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
@@ -127,7 +124,7 @@ fun GroupMenuSheet(ref: GroupRef, controller: MediaController?, nnav: NativeNav,
             }
         }
         Spacer(Modifier.height(4.dp))
-        Column(Modifier.padding(bottom = 24.dp)) {
+        Column {
             SheetRow(NIcons.Play, tr(R.string.native_play)) { with { play(ctx, nnav, controller, it) } }
             SheetRow(NIcons.Shuffle, tr(R.string.native_shuffle)) { with { play(ctx, nnav, controller, it, shuffle = true) } }
             SheetRow(NIcons.PlayNext, tr(R.string.native_play_next)) { with(added = true) { items -> controller?.let { Queue.insertNext(it, items) } } }

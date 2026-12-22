@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -89,11 +90,13 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
     }
     // The folder's path from the music root, as the database's track paths are written.
     val folderPath = browser.path.drop(1).joinToString("") { "/" + it.name }
-    val list = rememberLazyListState()
+    // A state for each folder, so a folder opened from far down a list starts at its top.
+    val list = rememberSaveable(dir.id, saver = LazyListState.Saver) { LazyListState() }
     LaunchedEffect(dir.id, entries) {
         val sel = browser.cursor[dir.id] ?: return@LaunchedEffect
         val i = entries?.indexOfFirst { it.id == sel } ?: -1
-        if (i >= 0) list.scrollToItem((i - 1).coerceAtLeast(0))
+        // Coming back to the tab, the list is already where it was.
+        if (i >= 0 && list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset == 0) list.scrollToItem((i - 1).coerceAtLeast(0))
     }
     fun tracksHere() = entries.orEmpty().filter { it.isTrack }
     fun playFolder(shuffle: Boolean) = scope.launch {

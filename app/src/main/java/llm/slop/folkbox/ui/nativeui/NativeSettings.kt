@@ -490,7 +490,7 @@ private fun SettingRow(
         else -> null
     }
     Box {
-        val long = { menu = true }
+        val long = buzzing { menu = true }
         when {
             s.kind == "bool" -> ListItem(
                 headlineContent = { Text(title) },

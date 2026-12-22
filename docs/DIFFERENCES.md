@@ -683,7 +683,8 @@ Anything new goes here in the same change that introduces it.
   SlopBox and Sockhop, with `slopbox ...` or `sockhop ...` names, still load.
 - **Haptic feedback.** In place of a player's button clicks, Folkbox
   vibrates briefly on long-presses, gestures, each step of a held seek or
-  −/+ button, Quick Screen changes, edge volume steps and each new letter
+  −/+ button, Quick Screen changes, edge volume steps, moving a line in
+  Native's queue and each new letter
   while dragging the scroll bar (Theme Settings › Folkbox › Haptic
   Feedback, on by default; Android's own touch vibration setting applies
   too). With the click wheel it also ticks for each step of the wheel and
@@ -993,7 +994,10 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   Settings. Stars set the database rating (two Rockbox points a star). Lyrics show in place of
   the cover, found as the Lyrics plugin finds them; tapping a synced line seeks to it. Bookmark
   makes a bookmark as Classic's context menu does. With the controls beside the cover
-  (landscape), they scroll when they don't fit.
+  (landscape), they scroll when they don't fit. The bottom buttons drop their labels when those
+  don't fit side by side. ⏮, ⏭ and the cover's swipes follow the player's skip rules (Skip
+  Length, Prevent Track Skipping, the rating filter) as Classic's do; in Rating Mode a swipe
+  always changes track, as on the Rater layout.
 - **Rating Mode.** Now Playing's Rate button (also *Settings › Playback › Ratings*, off by
   default) swaps the stars for the Rater layout's keys, 1 to 5 stars and Undo; tapping the lit
   key doesn't clear the rating. It is Native's version of the Classic Rater layout: Skip Rated
@@ -1001,8 +1005,9 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   exports `database_changelog.txt`. Classic still goes by its layout alone, so a Rater layout
   left on in Classic doesn't skip tracks in Native, and Rating Mode doesn't in Classic. Rockbox
   has neither.
-- **Queue.** Lines are moved by holding and dragging their handle, and removed by swiping them
-  left (with Undo for a few seconds) or from their menu. The playing track can't be removed.
+- **Queue.** Lines are moved by dragging their handle (the list scrolls when one is held at its
+  edge), and removed by swiping them left (with Undo for a few seconds) or from their menu.
+  TalkBack has Move Up, Move Down and Remove as actions. The playing track can't be removed.
   Saving opens Classic's Current Playlist menu. Lines show their tracks' stars, and the ones
   the rating filter will pass over (Minimum Stars, or Skip Rated in Rating Mode) are dimmed;
   Rockbox's playlist viewer shows neither.

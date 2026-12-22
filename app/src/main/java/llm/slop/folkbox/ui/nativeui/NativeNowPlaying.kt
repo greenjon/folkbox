@@ -25,6 +25,12 @@ import androidx.compose.ui.semantics.semantics
 import llm.slop.folkbox.FolkboxSettings
 import llm.slop.folkbox.ui.Rater
 import llm.slop.folkbox.ui.updateNow
+import llm.slop.folkbox.ui.rememberHaptics
+import llm.slop.folkbox.ui.rememberSay
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -51,13 +57,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -149,7 +153,7 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
                 if (landscape) {
                     Column(Modifier.fillMaxSize()) {
                         header()
-                        Row(Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.fillMaxSize().padding(horizontal = 16.dp).padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
                             art(Modifier.fillMaxHeight())
                             // Scrolls if a short screen can't fit it all (Rating Mode's keys, a large font).
                             BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
@@ -193,12 +197,20 @@ private fun Controls(
     Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
     if (artist.isNotEmpty()) Text(artist, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1, overflow = TextOverflow.Ellipsis)
-    FormatLine(item)
     val rating = remember(rev) { Rater.ratingMode(store) }
-    if (rating) RatingKeys(controller, item, compact) else Stars(item)
+    // Landscape has little height: the format goes beside the stars, and the controls sit closer.
+    if (compact && !rating) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) { FormatLine(item) }
+        Stars(item)
+    } else {
+        FormatLine(item)
+        if (rating) RatingKeys(controller, item, compact) else Stars(item)
+    }
 
     // Seek bar: dragging moves the thumb; letting go seeks.
     var dragging by remember { mutableStateOf<Float?>(null) }
+    val say = rememberSay()
+    val progressLabel = say.progress
     Slider(
         value = dragging ?: ps.fraction,
         onValueChange = { dragging = it },
@@ -207,6 +219,10 @@ private fun Controls(
             dragging = null
         },
         enabled = ps.durationMs > 0,
+        modifier = Modifier.semantics {
+            contentDescription = progressLabel
+            stateDescription = say.of(formatTime(dragging?.let { (it * ps.durationMs).toLong() } ?: ps.positionMs), formatTime(ps.durationMs))
+        },
     )
     Row(Modifier.fillMaxWidth()) {
         val shown = dragging?.let { (it * ps.durationMs).toLong() } ?: ps.positionMs
@@ -217,21 +233,21 @@ private fun Controls(
 
     // Transport.
     val repeat = remember(rev) { store.int("repeat") }
-    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(vertical = if (compact) 0.dp else 4.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
         Toggle(NIcons.Shuffle, tr(if (ps.shuffle) R.string.native_shuffle_on else R.string.native_shuffle_off), ps.shuffle) {
             controller?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled }
         }
-        IconButton(onClick = { controller?.seekToPrevious() }, modifier = Modifier.size(56.dp)) {
+        IconButton(onClick = { controller?.let { NativeSkip.go(ctx, it, forward = false) } }, modifier = Modifier.size(56.dp)) {
             Icon(NIcons.Prev, tr(R.string.native_previous), Modifier.size(32.dp))
         }
         FilledIconButton(
             onClick = { controller?.let { if (ps.playing) it.pause() else it.play() } },
-            modifier = Modifier.size(72.dp),
+            modifier = Modifier.size(if (compact) 60.dp else 72.dp),
             colors = IconButtonDefaults.filledIconButtonColors(),
         ) {
             Icon(if (ps.playing) NIcons.Pause else NIcons.Play, tr(if (ps.playing) R.string.native_pause else R.string.native_play), Modifier.size(36.dp))
         }
-        IconButton(onClick = { controller?.seekToNextMediaItem() }, modifier = Modifier.size(56.dp)) {
+        IconButton(onClick = { controller?.let { NativeSkip.go(ctx, it, forward = true) } }, modifier = Modifier.size(56.dp)) {
             Icon(NIcons.Next, tr(R.string.native_next), Modifier.size(32.dp))
         }
         val repeatLabel = tr(when (repeat) {
@@ -246,18 +262,26 @@ private fun Controls(
 
     // The row of extras.
     val sleepLeft by produceSleep()
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        Extra(NIcons.Queue, tr(R.string.native_queue)) { nnav.queue = true }
-        Extra(NIcons.Sound, tr(R.string.native_sound)) { nnav.openSettings("sound") }
+    val extras = listOf(
+        Extra(NIcons.Queue, tr(R.string.native_queue)) { nnav.queue = true },
+        Extra(NIcons.Sound, tr(R.string.native_sound)) { nnav.openSettings("sound") },
         Extra(NIcons.Moon, if (sleepLeft > 0) formatTime(sleepLeft * 1000L) else tr(R.string.native_sleep),
-            sleepLeft > 0 || PowerMgmt.stopAfterTrack, onSleep)
-        Extra(NIcons.Lyrics, tr(R.string.native_lyrics), lyrics, onLyrics)
+            sleepLeft > 0 || PowerMgmt.stopAfterTrack, onSleep),
+        Extra(NIcons.Lyrics, tr(R.string.native_lyrics), lyrics, onLyrics),
         Extra(NIcons.Star, tr(R.string.native_rate_mode), rating) {
             store.catalog.byCfg[FolkboxSettings.RATING_MODE]?.let { store.set(it, if (rating) 0 else 1) }
-        }
+        },
         Extra(NIcons.Bookmark, tr(R.string.native_bookmark)) {
             controller?.sendCustomCommand(SessionCommand(PlaybackService.CMD_BOOKMARK_CREATE, Bundle.EMPTY), Bundle.EMPTY)
-        }
+        },
+    )
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (compact) 0.dp else 4.dp)) {
+        // With large text or long words the labels don't fit side by side: icons alone then, all of them.
+        val measurer = rememberTextMeasurer()
+        val style = MaterialTheme.typography.labelSmall
+        val room = with(LocalDensity.current) { (maxWidth - EXTRA_PAD * 2 * extras.size).toPx() }
+        val labels = extras.sumOf { measurer.measure(it.label, style, maxLines = 1).size.width } <= room
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { for (e in extras) ExtraButton(e, labels) }
     }
 }
 
@@ -275,15 +299,24 @@ private fun Toggle(icon: ImageVector, label: String, on: Boolean, onClick: () ->
     }
 }
 
+/** One of Now Playing's bottom buttons; [on] is null for one that isn't a switch. */
+private class Extra(val icon: ImageVector, val label: String, val on: Boolean? = null, val onClick: () -> Unit)
+
+private val EXTRA_PAD = 6.dp
+
 @Composable
-private fun Extra(icon: ImageVector, label: String, on: Boolean = false, onClick: () -> Unit) {
+private fun ExtraButton(e: Extra, showLabel: Boolean) {
+    val say = rememberSay()
+    val state = e.on?.let { if (it) say.on else say.off }
     Column(
-        Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(horizontal = 6.dp, vertical = 6.dp),
+        Modifier.clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = e.onClick)
+            .semantics { if (state != null) stateDescription = state }
+            .padding(horizontal = EXTRA_PAD, vertical = if (showLabel) 6.dp else 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        val tint = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-        Icon(icon, null, tint = tint)
-        Text(label, style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 1)
+        val tint = if (e.on == true) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+        Icon(e.icon, if (showLabel) null else e.label, tint = tint)
+        if (showLabel) Text(e.label, style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 1)
     }
 }
 
@@ -319,7 +352,7 @@ internal fun Stars(item: MediaItem) {
     val stars = (TagDb.statsOf(track.id).rating + 1) / 2
     Row(Modifier.padding(top = 4.dp)) {
         for (n in 1..5) {
-            IconButton(onClick = { TagDb.setRating(ctx, track.id, if (n == stars) 0 else n * 2) }, modifier = Modifier.size(36.dp)) {
+            IconButton(onClick = { TagDb.setRating(ctx, track.id, if (n == stars) 0 else n * 2) }, modifier = Modifier.size(36.dp).semantics { selected = n == stars }) {
                 Icon(if (n <= stars) NIcons.StarFilled else NIcons.Star, tr(R.string.native_rate, n), Modifier.size(22.dp),
                     tint = if (n <= stars) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -432,12 +465,11 @@ private fun LyricsPane(item: MediaItem, ps: PlayState, controller: MediaControll
 }
 
 /** The sleep timer: off, a number of minutes, or the end of this track (Folkbox's Stop After This Track). */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SleepSheet(onDismiss: () -> Unit) {
     val left by produceSleep()
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.padding(bottom = 24.dp)) {
+    MenuSheet(onDismiss) {
+        Column {
             Text(tr(R.string.native_sleep_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp))
             if (left > 0) Text(tr(R.string.native_sleep_left, formatTime(left * 1000L)), color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
@@ -482,17 +514,18 @@ private fun Modifier.artGestures(controller: MediaController?, nnav: NativeNav, 
     val swipeQueue = remember(rev) { on(llm.slop.folkbox.FolkboxSettings.SWIPE_PLAYLIST) }
     val doubleTap = remember(rev) { on(llm.slop.folkbox.FolkboxSettings.DOUBLE_TAP) }
     val longPress = remember(rev) { on(llm.slop.folkbox.FolkboxSettings.LONG_PRESS) }
+    val haptics = rememberHaptics()
     val playing = ps.playing
     val index = ps.index
     val threshold = with(androidx.compose.ui.platform.LocalDensity.current) { 64.dp.toPx() }
     return this
-        .pointerInput(doubleTap, longPress, playing, item.mediaId, index) {
+        .pointerInput(doubleTap, longPress, playing, item.mediaId, index, controller) {
             detectTapGestures(
-                onDoubleTap = if (doubleTap) ({ controller?.let { if (playing) it.pause() else it.play() } }) else null,
-                onLongPress = if (longPress) ({ nnav.trackMenu = TrackRef(item, index) }) else null,
+                onDoubleTap = if (doubleTap) ({ haptics.press(); controller?.let { if (playing) it.pause() else it.play() } }) else null,
+                onLongPress = if (longPress) ({ haptics.press(); nnav.trackMenu = TrackRef(item, index) }) else null,
             )
         }
-        .pointerInput(swipeTracks, swipeQueue) {
+        .pointerInput(swipeTracks, swipeQueue, controller) {
             if (!swipeTracks && !swipeQueue) return@pointerInput
             var dx = 0f
             var dy = 0f
@@ -502,8 +535,8 @@ private fun Modifier.artGestures(controller: MediaController?, nnav: NativeNav, 
                 onDragEnd = {
                     when {
                         swipeTracks && kotlin.math.abs(dx) > threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) ->
-                            if (dx < 0) controller?.seekToNextMediaItem() else controller?.seekToPreviousMediaItem()
-                        swipeQueue && dy < -threshold && kotlin.math.abs(dy) > kotlin.math.abs(dx) -> nnav.queue = true
+                            { haptics.press(); controller?.let { NativeSkip.go(ctx, it, forward = dx < 0, swipe = true) } }
+                        swipeQueue && dy < -threshold && kotlin.math.abs(dy) > kotlin.math.abs(dx) -> { haptics.press(); nnav.queue = true }
                     }
                 },
             )

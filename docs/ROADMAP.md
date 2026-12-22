@@ -95,6 +95,13 @@ inside Folkbox's own database don't affect Rockbox.
 - Home-screen widget and Quick Settings tile (moved from 1.2; docs/ui-plan.md
   step 16). In Native, the widget follows Native's colours.
 
+## 1.14
+
+- Native polish (`docs/native-polish-plan.md`, written 2026-12-22): fixes
+  first (skip rules, sheets that don't scroll, landscape, large text,
+  haptics), then gestures, then a Customize page for Now Playing, Home and
+  Library.
+
 ## 2.0 (maybe)
 
 Ideas that may or may not happen.

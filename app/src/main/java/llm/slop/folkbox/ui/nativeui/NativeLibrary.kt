@@ -39,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -156,7 +157,8 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
         }
         if (lib.tracks.isEmpty()) { NoDatabase(pickRoot); return@Column }
         @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision
-        when (chip) {
+        // Each list keeps its own place while another is shown.
+        rememberSaveableStateHolder().SaveableStateProvider(chip.name) { when (chip) {
             Chip.Albums -> AlbumGrid(lib.albums, nnav)
             Chip.Artists -> LazyColumn(Modifier.fillMaxSize()) {
                 items(lib.artists, key = { it.first }) { (name, n) ->
@@ -188,7 +190,7 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
                 trailing = { llm.slop.folkbox.SlopText.plural(R.plurals.native_plays, TagDb.statsOf(it.id).playcount) })
             Chip.Smart -> SmartList(nnav)
             Chip.Playlists -> {}
-        }
+        } }
     }
 }
 
@@ -211,7 +213,7 @@ private fun AlbumGrid(albums: List<Album>, nnav: NativeNav) {
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 fun AlbumTile(a: Album, width: Dp?, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val m = if (width != null) Modifier.width(width) else Modifier.fillMaxWidth()
-    Column(m.clip(RoundedCornerShape(12.dp)).combinedClickable(onClick = onClick, onLongClick = onLongClick)) {
+    Column(m.clip(RoundedCornerShape(12.dp)).combinedClickable(onClick = onClick, onLongClick = buzzing(onLongClick))) {
         androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
             CoverFill(a.first)
         }

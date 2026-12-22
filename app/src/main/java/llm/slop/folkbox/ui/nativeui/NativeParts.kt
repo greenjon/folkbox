@@ -28,6 +28,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,6 +53,7 @@ import androidx.media3.common.MediaItem
 import llm.slop.folkbox.R
 import llm.slop.folkbox.tr
 import llm.slop.folkbox.ui.db.TagDb
+import llm.slop.folkbox.ui.rememberHaptics
 import llm.slop.folkbox.ui.db.Track
 
 /** A screen's title bar inside a tab (the tab's box already keeps clear of the status bar). */
@@ -64,6 +69,22 @@ fun NTopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable ()
         windowInsets = WindowInsets(0),
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
     )
+}
+
+/** A bottom sheet of rows. It scrolls, so the last row can be reached in landscape or with large text. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MenuSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp), content = content)
+    }
+}
+
+/** [onLongClick] with Haptic Feedback's buzz (Compose's own long press has none); null stays null. */
+@Composable
+fun buzzing(onLongClick: (() -> Unit)?): (() -> Unit)? {
+    val haptics = rememberHaptics()
+    return onLongClick?.let { { haptics.press(); it() } }
 }
 
 /** A list section's heading, with an optional action at its end ("Edit", "All"). */
@@ -89,7 +110,7 @@ fun SongRow(
 ) {
     Row(
         Modifier.fillMaxWidth()
-            .combinedClickable(onClick = onClick, onLongClick = onMore)
+            .combinedClickable(onClick = onClick, onLongClick = buzzing(onMore))
             .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

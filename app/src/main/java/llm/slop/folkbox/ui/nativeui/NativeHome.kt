@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -232,7 +233,10 @@ private fun InfoCard(text: String, button: String, title: String? = null, onClic
         Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 4.dp)) {
             if (title != null) { Text(title, style = MaterialTheme.typography.titleMedium); Spacer(Modifier.height(4.dp)) }
             Text(text, style = MaterialTheme.typography.bodyMedium)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { TextButton(onClick = onClick) { Text(button) } }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                // Not the button's usual primary: on primaryContainer it can be too close to read.
+                TextButton(onClick = onClick, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer)) { Text(button) }
+             }
         }
     }
 }

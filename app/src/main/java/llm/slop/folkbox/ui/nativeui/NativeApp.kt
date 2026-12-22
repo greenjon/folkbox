@@ -44,6 +44,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -177,16 +180,24 @@ private fun TabContent(
     ps: PlayState,
 ) {
     @Suppress("UNUSED_PARAMETER") val unused = database
-    val page = nnav.page
-    if (page != null) {
-        LibraryPage(page, controller, nnav)
-        return
+    // Tabs and the pages under the open one keep their scroll places; a closed page's is dropped.
+    val places = rememberSaveableStateHolder()
+    val open = Tab.entries.flatMap { nnav.placeKeys(it) }
+    val kept = remember { mutableSetOf<String>() }
+    LaunchedEffect(open) {
+        (kept - open.toSet()).forEach { places.removeState(it) }
+        kept.retainAll(open.toSet())
+        kept += open
     }
-    when (nnav.tab) {
-        Tab.Home -> HomeScreen(controller, nnav, browser, pickRoot, ps)
-        Tab.Library -> LibraryScreen(controller, nnav, pickRoot)
-        Tab.Files -> FilesScreen(controller, nnav, browser, pickRoot)
-        Tab.Search -> SearchScreen(controller, nnav, browser, pickRoot)
+    places.SaveableStateProvider(nnav.placeKeys(nnav.tab).last()) {
+        val page = nnav.page
+        if (page != null) LibraryPage(page, controller, nnav)
+        else when (nnav.tab) {
+            Tab.Home -> HomeScreen(controller, nnav, browser, pickRoot, ps)
+            Tab.Library -> LibraryScreen(controller, nnav, pickRoot)
+            Tab.Files -> FilesScreen(controller, nnav, browser, pickRoot)
+            Tab.Search -> SearchScreen(controller, nnav, browser, pickRoot)
+        }
     }
 }
 
@@ -194,6 +205,7 @@ private fun TabContent(
 @Composable
 private fun MiniPlayer(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
     val item = ps.item ?: return
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     val tags = rememberTags(item, withArt = false)
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
         Column {
@@ -212,7 +224,7 @@ private fun MiniPlayer(controller: MediaController?, nnav: NativeNav, ps: PlaySt
                 IconButton(onClick = { controller?.let { if (ps.playing) it.pause() else it.play() } }) {
                     Icon(if (ps.playing) NIcons.Pause else NIcons.Play, tr(if (ps.playing) R.string.native_pause else R.string.native_play))
                 }
-                IconButton(onClick = { controller?.seekToNextMediaItem() }) {
+                IconButton(onClick = { controller?.let { NativeSkip.go(ctx, it, forward = true) } }) {
                     Icon(NIcons.Next, tr(R.string.native_next))
                 }
             }

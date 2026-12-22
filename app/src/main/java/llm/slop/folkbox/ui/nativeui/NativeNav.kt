@@ -84,6 +84,9 @@ class NativeNav {
     fun stack(t: Tab = tab): List<NPage> = stacks.getValue(t)
     val page: NPage? get() = stacks.getValue(tab).lastOrNull()
 
+    /** A key for tab [t]'s own screen and for each page on it, bottom to top: what its scroll place is kept under. */
+    fun placeKeys(t: Tab): List<String> = listOf(t.name) + stack(t).mapIndexed { i, p -> "${t.name}/$i/$p" }
+
     fun select(t: Tab) {
         // Tapping the tab you're on goes back to its top.
         if (t == tab) stacks.getValue(t).clear()
