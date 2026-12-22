@@ -31,11 +31,15 @@ Anything new goes here in the same change that introduces it.
   Settings (English titles only); Rockbox has no backup of its own. The `.zip` holds
   Rockbox-format files only: `config.cfg`, the theme-size and per-output `.cfg` files, the
   plugins' `.cfg` files, `shortcuts.txt`, bookmarks, the playback log, a freshly exported
-  `database_changelog.txt`, the Playlist Catalogue's playlists and the playing queue as
-  `current_playlist.m3u8`. Folkbox's own files (the database, the resume state) aren't in
-  it. Restore replaces settings (as Reset Settings then loading `config.cfg`), bookmarks
-  and shortcuts, imports the changelog as Import Modifications does, and adds playlists
-  and logs only where none of that name exist.
+  `database_changelog.txt`, the Playlist Catalogue's playlists, `tagnavi_custom.config` and
+  the playing queue as `current_playlist.m3u8`. Folkbox's own files (the database, the
+  resume state, the Online Info cache) aren't in it. Restore replaces settings (every
+  setting from `config.cfg`, the rest at defaults, as Reset Settings then loading it would),
+  bookmarks and shortcuts, imports the changelog as Import Modifications does, and adds
+  playlists, smart playlists (from Folkbox's block only) and logs only where none of that
+  name exist. After a restore the active output's sound settings come from its restored
+  per-output set, and Play When Bluetooth Connects: This Device goes back to Off if no
+  device is remembered on this phone.
 - **Maximum Volume Limit.** Dropped: Android's media volume can't be capped,
   since the phone's volume keys go past any limit. It isn't in Sound
   Settings and isn't saved or loaded.
@@ -237,7 +241,9 @@ Anything new goes here in the same change that introduces it.
   Fade on Stop/Pause).
 - **End of this track.** Native's Sleep sheet can pause playback when the playing track ends,
   as Single Mode: Track would, once. Rockbox has no such choice, and Classic doesn't offer it.
-  It replaces a running sleep timer, and starting the timer turns it off.
+  It replaces a running sleep timer, and starting the timer turns it off. Chosen in a track's
+  last seconds, after the next track is already decoded, the next track's first moment (up to
+  a fraction of a second, longer with crossfade) is heard before the pause.
 - **Boot.** What Rockbox does at boot (the "Started" line in the playback
   log, Start Sleep Timer on Boot) happens once each time the app's process
   starts.
@@ -1032,5 +1038,6 @@ nothing is sent while the setting is off. The plan is in `docs/online-info-plan.
   or else English). Classic opens it from the While Playing context menu and from the file and
   playlist viewer context menus, as an extra item shown only while the setting is on. Native
   opens it from Now Playing, the track menu, and artist and album pages.
-- **Caching.** Answers are cached in `files/online/` for 30 days (misses for 7) and cleared with
+- **Caching.** Answers are cached in the app's cache folder (`cache/online/`, left out of Android's
+  backups) for 30 days (misses for 7), at most 4 MB with the oldest dropped first, and cleared with
   Clear Online Cache on the info screen. MusicBrainz is asked at most once a second.

@@ -7,4 +7,5 @@
     <!-- After choosing This Device: the Bluetooth device's name. -->
     <string name="bt_autoplay_device_chosen">Plays when %1$s connects</string>
     <string name="bt_autoplay_connect_first">Connect the Bluetooth device first, then choose This Device</string>
+    <string name="bt_autoplay_choose_again">Play When Bluetooth Connects is Off: choose This Device again with the device connected</string>
 </resources>

@@ -420,6 +420,16 @@ class SettingsStore private constructor(private val context: Context, initial: R
         applyLanguage()
     }
 
+    /**
+     * Restore From Backup: every setting from [text], the rest at their defaults, with one change
+     * notification (resetAll() then loadCfg() would show listeners the defaults in between).
+     */
+    fun replaceAll(text: String): Int {
+        ints.clear()
+        texts.clear()
+        return loadCfg(text)
+    }
+
     fun resetEq() {
         for (b in 0 until EQ_BANDS) catalog.byCfg["eq filter $b"]?.let { texts.remove(it.cfg) }
         applyAllToEngine()

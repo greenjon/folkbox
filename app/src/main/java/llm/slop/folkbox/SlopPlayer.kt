@@ -781,6 +781,10 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             // Repeat: Shuffle -- reshuffle the whole playlist and go again.
             applyShuffle(true, keepCurrentFirst = false)
             index = 0
+            if (current != null && singleModePause(current, entries[0], newPlaylist = false)) {
+                playWhenReady = false
+                PowerMgmt.stoppedAfterTrack()
+            }
             startCurrent(0, autoSkip = true)
         } else if (n != null) {
             if (current != null && singleModePause(current, entries[n], newPlaylist = false)) {
@@ -834,6 +838,18 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
                 loadCue(entries.getOrNull(index))
                 dropIfQueued(leaving)
                 movedOn()
+                if (p != manualSerial && PowerMgmt.stopAfterTrack) {
+                    // Stop After This Track turned on after the decoder had already moved on to this
+                    // track: queueFollowing() came too late to keep it out, so stop at its start here.
+                    stopEngine()
+                    heldPositionMs = 0
+                    playWhenReady = false
+                    PowerMgmt.stoppedAfterTrack()
+                    updateHolds()
+                    invalidateState()
+                    savePlaylist()
+                    return
+                }
                 invalidateState()
                 savePlaylist()
             }

@@ -16,7 +16,9 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.util.Log
 import llm.slop.folkbox.ui.MusicTree
+import llm.slop.folkbox.ui.db.SmartPlaylists
 import llm.slop.folkbox.ui.db.TagDb
+import llm.slop.folkbox.ui.nativeui.SmartStore
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
@@ -65,6 +67,8 @@ object Backup {
             val tree = MusicTree.root(ctx)
             val catalog = tree?.let { PlaylistFiles.catalogDir(ctx, it, create = false) }
             if (tree != null && catalog != null) playlists(ctx, tree, catalog, PLAYLISTS) { name, bytes -> put(name, bytes) }
+            // The smart playlists, kept beside the music (only their block is restored: see [restoreSmart]).
+            tree?.let { FileOps.readTopText(ctx, it, SmartPlaylists.FILE) }?.let { put(SmartPlaylists.FILE, it.toByteArray()) }
         }
     }
 
@@ -101,7 +105,7 @@ object Backup {
     /** Only names Folkbox writes: nothing reaches outside its folders. */
     fun restorable(name: String): Boolean {
         if (name.split('/').any { it.isEmpty() || it == "." || it == ".." || it.startsWith(".") }) return false
-        return FILES.matches(name) || LOGS.matches(name) || name == TagDb.CHANGELOG || name == CURRENT ||
+        return FILES.matches(name) || LOGS.matches(name) || name == TagDb.CHANGELOG || name == CURRENT || name == SmartPlaylists.FILE ||
             (name.startsWith(BOOKMARKS) && name.count { it == '/' } == 1 && name.endsWith(".bmark")) ||
             (name.startsWith(PLAYLISTS) && PlaylistFiles.isPlaylist(name.substringAfterLast('/')))
     }
@@ -136,6 +140,24 @@ object Backup {
         return added
     }
 
+    /**
+     * Smart playlists from the backup's tagnavi_custom.config that the music folder's file doesn't
+     * have (by name) are added to it, as playlists are; the file's other lines are the user's own and
+     * stay as they are. Returns how many were added.
+     */
+    suspend fun restoreSmart(ctx: Context, entries: Map<String, ByteArray>): Int {
+        val saved = entries[SmartPlaylists.FILE]?.let { SmartPlaylists.read(String(it, Charsets.UTF_8)) }.orEmpty()
+        if (saved.isEmpty()) return 0
+        var added = 0
+        val ok = SmartStore.save(ctx) { now ->
+            val names = now.map { it.name }.toSet()
+            val more = saved.filter { it.name !in names }.take((SmartPlaylists.MAX_LISTS - now.size).coerceAtLeast(0))
+            added = more.size
+            if (more.isEmpty()) null else now + more
+        }
+        return if (ok) added else 0
+    }
+
     /** Writes the playlist at [rel] in the catalog, making its folders, unless one is there already. */
     private fun addPlaylist(ctx: Context, tree: Uri, catalog: String, rel: String, bytes: ByteArray): Boolean = runCatching {
         var parent = catalog
@@ -158,9 +180,18 @@ object Backup {
         val noDatabase = changelog != null && TagDb.tracks.isEmpty()
         val n = if (changelog != null && !noDatabase) TagDb.importChangelog(ctx, changelog) else 0
         entries["config.cfg"]?.let { bytes ->
-            val store = SettingsStore.get(ctx)
-            store.resetAll()
-            store.loadCfg(String(bytes, Charsets.UTF_8))
+            // The per-output sets and This Device were restored as files: keep their listeners from
+            // treating the new settings as a change made by hand, then bring them in step.
+            OutputSets.quiet = true
+            BluetoothAutoplay.quiet = true
+            try {
+                SettingsStore.get(ctx).replaceAll(String(bytes, Charsets.UTF_8))
+            } finally {
+                OutputSets.quiet = false
+                BluetoothAutoplay.quiet = false
+                OutputSets.afterRestore(ctx)
+                BluetoothAutoplay.afterRestore(ctx)
+            }
         }
         return Result(n, playlists, noDatabase)
     }

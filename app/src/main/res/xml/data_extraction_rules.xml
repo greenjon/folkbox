@@ -6,8 +6,9 @@
         <!-- Settings, shortcuts, bookmarks, themes, plugin settings and the database (ratings,
              play counts) are backed up. Left out: what only makes sense on this phone or is
              scratch - the music folder grant ("ui" preferences; Android does not restore the
-             grant itself), the resume playlist, the playback logs and an unfinished scan. -->
+             grant itself), which output was in use, the resume playlist, the playback logs and an unfinished scan. -->
         <exclude domain="sharedpref" path="ui.xml" />
+        <exclude domain="sharedpref" path="output_sets.xml" />
         <exclude domain="file" path="resume_playlist.json" />
         <exclude domain="file" path="playback.log" />
         <exclude domain="file" path="playback_old.log" />
@@ -15,13 +16,15 @@
         <exclude domain="file" path="tagdb.partial.full" />
         <exclude domain="file" path="tagdb.bin.bak" />
         <exclude domain="file" path="tagdb.bin.tmp" />
+        <exclude domain="file" path="tagdb.bin.damaged" />
     </cloud-backup>
     <device-transfer>
         <!-- Settings, shortcuts, bookmarks, themes, plugin settings and the database (ratings,
              play counts) are backed up. Left out: what only makes sense on this phone or is
              scratch - the music folder grant ("ui" preferences; Android does not restore the
-             grant itself), the resume playlist, the playback logs and an unfinished scan. -->
+             grant itself), which output was in use, the resume playlist, the playback logs and an unfinished scan. -->
         <exclude domain="sharedpref" path="ui.xml" />
+        <exclude domain="sharedpref" path="output_sets.xml" />
         <exclude domain="file" path="resume_playlist.json" />
         <exclude domain="file" path="playback.log" />
         <exclude domain="file" path="playback_old.log" />
@@ -29,5 +32,6 @@
         <exclude domain="file" path="tagdb.partial.full" />
         <exclude domain="file" path="tagdb.bin.bak" />
         <exclude domain="file" path="tagdb.bin.tmp" />
+        <exclude domain="file" path="tagdb.bin.damaged" />
     </device-transfer>
 </data-extraction-rules>

@@ -83,13 +83,14 @@ class Http(
 
 /**
  * Answers kept on disk, one file per URL. Found answers last [okMs], misses
- * [missMs]. The first line of a file is "ok <time>" or "miss <time>".
+ * [missMs], and the whole cache stays under [maxBytes]. The first line of a file is "ok <time>" or "miss <time>".
  */
 class OnlineCache(
     private val dir: File,
     private val now: () -> Long = System::currentTimeMillis,
     private val okMs: Long = 30L * DAY,
     private val missMs: Long = 7L * DAY,
+    private val maxBytes: Long = 4L * 1024 * 1024,
 ) {
     class Hit(val body: String?)
 
@@ -119,8 +120,21 @@ class OnlineCache(
             val tmp = File(dir, f.name + ".tmp")
             tmp.writeText(text)
             if (!tmp.renameTo(f)) { f.delete(); tmp.renameTo(f) }
+            trim()
         }
         Unit
+    }
+
+    /** Over [maxBytes], the oldest answers go first: entries are only read again for tracks opened again. */
+    private fun trim() {
+        val files = dir.listFiles() ?: return
+        var total = files.sumOf { it.length() }
+        if (total <= maxBytes) return
+        for (f in files.sortedBy { it.lastModified() }) {
+            if (total <= maxBytes * 3 / 4) break
+            total -= f.length()
+            f.delete()
+        }
     }
 
     fun clear() = synchronized(this) { dir.listFiles()?.forEach { it.delete() }; Unit }

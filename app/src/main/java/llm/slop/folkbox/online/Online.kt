@@ -19,14 +19,15 @@ import java.io.File
 
 /**
  * Online Info on Android: the setting (off by default; nothing goes online
- * while it's off), the cache in Folkbox's own storage, and the clients.
+ * while it's off), the cache in Folkbox's own cache folder, and the clients.
  */
 object Online {
     @Volatile private var http: Http? = null
 
     fun enabled(ctx: Context): Boolean = SettingsStore.get(ctx).int(FolkboxSettings.ONLINE_INFO) != 0
 
-    fun cache(ctx: Context) = OnlineCache(File(ctx.applicationContext.filesDir, "online"))
+    // cacheDir: Android may clear it when space runs low, and it stays out of Auto Backup.
+    fun cache(ctx: Context) = OnlineCache(File(ctx.applicationContext.cacheDir, "online"))
 
     private fun http(ctx: Context): Http = http ?: synchronized(this) {
         http ?: run {

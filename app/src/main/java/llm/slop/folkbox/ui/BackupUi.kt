@@ -15,11 +15,11 @@ import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import llm.slop.folkbox.AppScope
 import llm.slop.folkbox.Backup
 import llm.slop.folkbox.R
 import llm.slop.folkbox.tr
@@ -39,10 +39,10 @@ class BackupActions(val backup: () -> Unit, val restore: () -> Unit) {
 @Composable
 fun rememberBackupActions(): BackupActions {
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
     val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
+        // AppScope: leaving the screen mustn't stop a backup or restore half way.
+        AppScope.launch {
             val ok = withContext(Dispatchers.IO) {
                 runCatching { ctx.contentResolver.openOutputStream(uri, "wt")!!.use { Backup.write(ctx, it) } }
                     .onFailure { android.util.Log.w("Folkbox", "backup failed", it) }.isSuccess
@@ -52,7 +52,7 @@ fun rememberBackupActions(): BackupActions {
     }
     val loader = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch { restore(ctx, uri) }
+        AppScope.launch { restore(ctx.applicationContext, uri) }
     }
     return BackupActions(backup = { saver.launch(Backup.fileName()) }, restore = { loader.launch(arrayOf("application/zip", "*/*")) })
 }
@@ -62,8 +62,15 @@ private suspend fun restore(ctx: Context, uri: android.net.Uri) {
         runCatching { ctx.contentResolver.openInputStream(uri)!!.use { Backup.read(it) } }.getOrNull()
     }
     if (entries == null) { Splash.show(ctx, tr(R.string.backup_not_a_backup), long = true); return }
-    val playlists = withContext(Dispatchers.IO) { Backup.restoreFiles(ctx, entries) }
-    val r = Backup.finish(ctx, entries, playlists)
+    val r = try {
+        val playlists = withContext(Dispatchers.IO) { Backup.restoreFiles(ctx, entries) } + Backup.restoreSmart(ctx, entries)
+        Backup.finish(ctx, entries, playlists)
+    } catch (e: Exception) {
+        if (e is kotlinx.coroutines.CancellationException) throw e
+        android.util.Log.w("Folkbox", "restore failed", e)
+        Splash.show(ctx, tr(R.string.backup_restore_failed), long = true)
+        return
+    }
     val text = tr(R.string.backup_restored, r.changelog, r.playlists) +
         if (r.noDatabase) " " + tr(R.string.backup_restored_no_database) else ""
     Splash.show(ctx, text, long = true)

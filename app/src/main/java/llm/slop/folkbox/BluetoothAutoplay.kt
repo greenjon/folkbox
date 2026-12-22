@@ -51,6 +51,7 @@ object BluetoothAutoplay {
 
     /** Choosing This Device remembers the Bluetooth output connected now, or goes back if there's none. */
     private val listener: () -> Unit = listener@{
+        if (quiet) return@listener
         val ctx = running ?: return@listener
         val store = SettingsStore.get(ctx)
         val now = store.int(FolkboxSettings.BT_AUTOPLAY)
@@ -79,6 +80,28 @@ object BluetoothAutoplay {
         val store = SettingsStore.get(app)
         last = store.int(FolkboxSettings.BT_AUTOPLAY)
         store.addListener(listener)
+        needsDevice(app)
+    }
+
+    /** Set by [Backup.finish] while it loads a backup's config.cfg. */
+    var quiet = false
+
+    /** After a restore: This Device is kept only with the device it names. */
+    fun afterRestore(ctx: Context) {
+        last = SettingsStore.get(ctx).int(FolkboxSettings.BT_AUTOPLAY)
+        needsDevice(ctx)
+    }
+
+    /**
+     * This Device with no device remembered (a backup or .cfg from another phone, the preference
+     * cleared) would never play: go back to Off and say so, so choosing it again remembers one.
+     */
+    private fun needsDevice(ctx: Context) {
+        val store = SettingsStore.get(ctx)
+        if (store.int(FolkboxSettings.BT_AUTOPLAY) != DEVICE || deviceName(ctx) != null) return
+        last = OFF
+        store.catalog.byCfg[FolkboxSettings.BT_AUTOPLAY]?.let { store.set(it, OFF) }
+        Splash.show(ctx, tr(R.string.bt_autoplay_choose_again), long = true)
     }
 
     fun stop() {

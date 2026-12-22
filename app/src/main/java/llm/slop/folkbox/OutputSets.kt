@@ -91,6 +91,7 @@ object OutputSets {
 
     /** Saves the set in use after each change; turning the setting on starts with the settings in use. */
     private val listener: () -> Unit = listener@{
+        if (quiet) return@listener
         val ctx = running ?: return@listener
         val store = SettingsStore.get(ctx)
         val now = on(store)
@@ -105,6 +106,29 @@ object OutputSets {
             setActive(ctx, null)
         }
         wasOn = now
+    }
+
+    /** Set by [Backup.finish] while it loads a backup's config.cfg. */
+    var quiet = false
+
+    /**
+     * After a restore: the set for the output in use is the one the backup holds for it (restored
+     * as a file), not the sound settings config.cfg had on whatever output the backup was made on.
+     */
+    fun afterRestore(ctx: Context) {
+        val store = SettingsStore.get(ctx)
+        lastWritten = null
+        wasOn = on(store)
+        if (!wasOn) { setActive(ctx, null); return }
+        val o = current(ctx)
+        setActive(ctx, o)
+        val text = runCatching { file(ctx, o).readText() }.getOrNull()
+        if (text != null) {
+            lastWritten = text
+            store.loadCfg(text)
+        } else {
+            save(ctx, store, o)
+        }
     }
 
     private fun save(ctx: Context, store: SettingsStore, o: Output) {
@@ -139,6 +163,7 @@ object OutputSets {
             lastWritten = text
             store.loadCfg(text)
         } else {
+            lastWritten = null   // the text last written was another output's file
             save(ctx, store, o)
         }
         Splash.show(ctx, tr(R.string.output_set_in_use, tr(o.label)))

@@ -22,8 +22,8 @@ Random Folder Advance's `folder_advance_list.dat`, and each plugin's
 settings (`lastfm_scrobbler.cfg`, `lrcplayer.cfg`).
 Uninstalling Folkbox deletes these. To keep your settings, save them with
 *Manage Settings › Save .cfg File* first, and your ratings and play counts
-with *Export Modifications*. Online Info's cache (`online/`) is kept here
-too.
+with *Export Modifications*. Online Info's cache is kept in Folkbox's cache
+folder instead, where Android may clear it when space runs low.
 
 ## Online Info
 

@@ -5,6 +5,7 @@
     <string name="backup_restore">Restore From Backup</string>
     <string name="backup_saved">Backup saved</string>
     <string name="backup_failed">Couldn\'t save the backup</string>
+    <string name="backup_restore_failed">Couldn\'t finish the restore</string>
     <string name="backup_restore_confirm">Restore replaces your settings, bookmarks and shortcuts with the backup\'s, takes its ratings and play counts for tracks you haven\'t changed since your last scan, and adds the playlists you don\'t have. Restore?</string>
     <string name="backup_not_a_backup">That file isn\'t a Folkbox backup</string>
     <!-- After a restore: tracks given ratings and play counts, playlists added. -->
