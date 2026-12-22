@@ -21,7 +21,8 @@ Classic and a real Rockbox player both show.
   contain, starts with, ends with, is one of (values separated by `|`). A file type is "file path ends with .flac".
 - Number fields: rating (stars, written as Rockbox's 0–10), play count, autoscore, year, length in minutes (`lm`), bitrate,
   scans since added (`entryage`). Operators: is, is not, more than, at least, less than, at most.
-- Match all rules (`&`) or any rule (`|`). Rockbox can mix the two, but the form doesn't.
+- Match all rules (`&`) or any rule (`|`). Rockbox can mix the two, but the form doesn't. (Replaced on 2026-12-22 by
+  include groups, leave-out rules and Include Unrated: see `docs/search-and-menus-plan.md`, Phase 4.)
 - Values can't be empty: in tagnavi an empty value means "ask the user". Double quotes are removed, because tagnavi has
   no way to escape them.
 
@@ -45,4 +46,4 @@ all matches.
 - Date rules ("played in the last 30 days", "added this month"): `lastplayed` is a serial number and `entryage` counts
   scans, not days.
 - The `comment` and `grouping` tags: the scanner doesn't read them yet.
-- Editing hand-written entries, and mixing all and any in one playlist.
+- Editing hand-written entries. (Mixing all and any came with include groups, 2026-12-22.)

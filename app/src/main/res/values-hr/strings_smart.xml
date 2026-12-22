@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Pametni popis pjesama</string>
     <string name="smart_save_playlist">Spremi kao popis pjesama</string>
     <string name="smart_name">Naziv</string>
-    <string name="smart_match_all">Sva pravila</string>
-    <string name="smart_match_any">Bilo koje pravilo</string>
     <string name="smart_add_rule">Dodaj pravilo</string>
     <string name="smart_remove_rule">Ukloni pravilo</string>
     <string name="smart_value">Vrijednost</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">barem</string>
     <string name="smart_op_less">manje od</string>
     <string name="smart_op_at_most">najviše</string>
-    <string name="smart_order_artist">Izvođač i naslov</string>
-    <string name="smart_order_rating">Najbolje ocijenjeno</string>
-    <string name="smart_order_most_played">Najviše puštano</string>
-    <string name="smart_order_least_played">Najmanje puštano</string>
-    <string name="smart_order_recent">Nedavno puštano</string>
-    <string name="smart_order_least_recent">Najdavnije puštano</string>
-    <string name="smart_order_score">Najviša autoocjena</string>
-    <string name="smart_order_newest">Najnovija godina</string>
-    <string name="smart_order_oldest">Najstarija godina</string>
-    <string name="smart_order_added">Nedavno dodano</string>
     <string name="smart_order_random">Nasumično</string>
 </resources>

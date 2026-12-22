@@ -29,6 +29,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -42,7 +44,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -67,7 +68,7 @@ import llm.slop.folkbox.ui.Splash
 import llm.slop.folkbox.ui.db.SmartPlaylists
 import llm.slop.folkbox.ui.db.SmartPlaylists.Field
 import llm.slop.folkbox.ui.db.SmartPlaylists.Op
-import llm.slop.folkbox.ui.db.SmartPlaylists.Order
+import llm.slop.folkbox.ui.db.SmartPlaylists.Sort
 import llm.slop.folkbox.ui.db.SmartPlaylists.Playlist
 import llm.slop.folkbox.ui.db.SmartPlaylists.Rule
 import llm.slop.folkbox.ui.db.TagDb
@@ -135,7 +136,8 @@ private fun Field.label(): String = tr(when (this) {
     Field.PLAYCOUNT -> R.string.smart_field_playcount
     Field.AUTOSCORE -> R.string.smart_field_autoscore
     Field.YEAR -> R.string.smart_field_year
-    Field.LENGTH -> R.string.smart_field_length
+    Field.LENGTH -> R.string.smart_field_length_time
+    Field.LENGTH_MIN -> R.string.smart_field_length
     Field.BITRATE -> R.string.smart_field_bitrate
     Field.AGE -> R.string.smart_field_age
 })
@@ -146,32 +148,50 @@ private fun Op.label(): String = tr(when (this) {
     Op.CONTAINS -> R.string.smart_op_contains
     Op.NOT_CONTAINS -> R.string.smart_op_not_contains
     Op.STARTS -> R.string.smart_op_starts
+    Op.NOT_STARTS -> R.string.smart_op_not_starts
     Op.ENDS -> R.string.smart_op_ends
+    Op.NOT_ENDS -> R.string.smart_op_not_ends
     Op.ONE_OF -> R.string.smart_op_one_of
+    Op.NOT_ONE_OF -> R.string.smart_op_not_one_of
     Op.MORE -> R.string.smart_op_more
     Op.AT_LEAST -> R.string.smart_op_at_least
     Op.LESS -> R.string.smart_op_less
     Op.AT_MOST -> R.string.smart_op_at_most
 })
 
-private fun Order.label(): String = tr(when (this) {
-    Order.ARTIST -> R.string.smart_order_artist
-    Order.RATING -> R.string.smart_order_rating
-    Order.MOST_PLAYED -> R.string.smart_order_most_played
-    Order.LEAST_PLAYED -> R.string.smart_order_least_played
-    Order.RECENT -> R.string.smart_order_recent
-    Order.LEAST_RECENT -> R.string.smart_order_least_recent
-    Order.SCORE -> R.string.smart_order_score
-    Order.NEWEST -> R.string.smart_order_newest
-    Order.OLDEST -> R.string.smart_order_oldest
-    Order.ADDED -> R.string.smart_order_added
-    Order.RANDOM -> R.string.smart_order_random
+private fun Sort.label(): String = tr(when (this) {
+    Sort.ARTIST -> R.string.smart_field_artist
+    Sort.ALBUM_ARTIST -> R.string.smart_field_albumartist
+    Sort.ALBUM -> R.string.smart_field_album
+    Sort.TITLE -> R.string.smart_field_title
+    Sort.GENRE -> R.string.smart_field_genre
+    Sort.COMPOSER -> R.string.smart_field_composer
+    Sort.YEAR -> R.string.smart_field_year
+    Sort.LENGTH -> R.string.smart_sort_length
+    Sort.RATING -> R.string.smart_field_rating
+    Sort.PLAYCOUNT -> R.string.smart_field_playcount
+    Sort.AUTOSCORE -> R.string.smart_field_autoscore
+    Sort.LAST_PLAYED -> R.string.smart_sort_last_played
+    Sort.ADDED -> R.string.smart_sort_added
+    Sort.RANDOM -> R.string.smart_order_random
 })
 
+/** The direction's words for [sort]: ascending first. */
+private fun directions(sort: Sort): Pair<String, String> = when (sort) {
+    Sort.YEAR, Sort.LAST_PLAYED, Sort.ADDED -> tr(R.string.smart_dir_old) to tr(R.string.smart_dir_new)
+    else -> if (sort.numeric) tr(R.string.smart_dir_low) to tr(R.string.smart_dir_high) else tr(R.string.smart_dir_az) to tr(R.string.smart_dir_za)
+}
+
+private fun Rule.text() = "${field.label()} ${op.label()} $value"
+
 private fun Playlist.summary(): String {
-    val rules = rules.filter { it.usable }
-    if (rules.isEmpty()) return order.label()
-    return rules.joinToString(if (any) " · " else ", ") { "${it.field.label()} ${it.op.label()} ${it.value}" }
+    val inc = include.map { g -> g.filter { it.usable } }.filter { it.isNotEmpty() }
+    val ex = exclude.filter { it.usable }
+    if (inc.isEmpty() && ex.isEmpty()) return sort.label()
+    val parts = mutableListOf<String>()
+    if (inc.isNotEmpty()) parts += inc.joinToString(" ${tr(R.string.smart_or)} ") { g -> g.joinToString(", ") { it.text() } }
+    if (ex.isNotEmpty()) parts += tr(R.string.smart_summary_not, ex.joinToString(", ") { it.text() })
+    return parts.joinToString(" · ")
 }
 
 /** The Library's Smart chip: the smart playlists, with New at the top. */
@@ -202,7 +222,7 @@ fun SmartPage(name: String, controller: MediaController?, nnav: NativeNav) {
     val p = SmartStore.lists.firstOrNull { it.name == name }
     @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision
     // A random list is drawn once per visit, not again each time a play count changes.
-    val tracks = remember(p, TagDb.tracks, if (p?.order == Order.RANDOM) 0 else statsRev) { p?.let { SmartPlaylists.tracks(it, TagDb.tracks, TagDb.commits) }.orEmpty() }
+    val tracks = remember(p, TagDb.tracks, if (p?.sort == Sort.RANDOM) 0 else statsRev) { p?.let { SmartPlaylists.tracks(it, TagDb.tracks, TagDb.commits) }.orEmpty() }
     NTopBar(name, onBack = { nnav.back() }) {
         if (p != null) {
             IconButton(onClick = {
@@ -232,18 +252,53 @@ private fun <T> Picker(current: T, options: List<T>, label: (T) -> String, modif
     }
 }
 
+/** One rule: field, operator, value, and a remove button. */
+@Composable
+private fun RuleRow(r: Rule, onChange: (Rule) -> Unit, onRemove: () -> Unit) {
+    Spacer(Modifier.height(8.dp))
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Picker(r.field, Field.offered, { it.label() }) { f ->
+            val op = if (r.op in f.ops) r.op else f.ops.first()
+            onChange(Rule(f, op, if (f.kind != r.field.kind) "" else r.value))
+        }
+        Picker(r.op, r.field.ops, { it.label() }) { onChange(r.copy(op = it)) }
+        Spacer(Modifier.weight(1f))
+        IconButton(onClick = onRemove) { Icon(NIcons.Trash, tr(R.string.smart_remove_rule)) }
+    }
+    OutlinedTextField(r.value, { onChange(r.copy(value = it)) }, Modifier.fillMaxWidth(), singleLine = true,
+        label = { Text(tr(R.string.smart_value)) },
+        supportingText = when {
+            r.op == Op.ONE_OF || r.op == Op.NOT_ONE_OF -> ({ Text(tr(R.string.smart_one_of_hint)) })
+            r.field.kind == SmartPlaylists.Kind.TIME -> ({ Text(tr(R.string.smart_time_hint)) })
+            else -> null
+        },
+        isError = r.value.isNotEmpty() && !r.usable,
+        keyboardOptions = KeyboardOptions(keyboardType = when (r.field.kind) {
+            SmartPlaylists.Kind.TEXT -> KeyboardType.Text
+            SmartPlaylists.Kind.TIME -> KeyboardType.Text
+            else -> KeyboardType.Number
+        }))
+}
+
 /** Make or change a smart playlist ([name] null: a new one). */
 @Composable
 fun SmartEditor(name: String?, nnav: NativeNav) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    val start = remember(name) { SmartStore.lists.firstOrNull { it.name == name } ?: Playlist("", listOf(Rule(Field.RATING, Op.AT_LEAST, "4"))) }
+    val start = remember(name) {
+        SmartStore.lists.firstOrNull { it.name == name } ?: Playlist("", listOf(listOf(Rule(Field.RATING, Op.AT_LEAST, "4"))))
+    }
     var title by remember(name) { mutableStateOf(start.name) }
-    var any by remember(name) { mutableStateOf(start.any) }
-    var order by remember(name) { mutableStateOf(start.order) }
+    var include by remember(name) { mutableStateOf(start.include.ifEmpty { listOf(emptyList()) }) }
+    var exclude by remember(name) { mutableStateOf(start.exclude) }
+    var unrated by remember(name) { mutableStateOf(start.unrated) }
+    var sort by remember(name) { mutableStateOf(start.sort) }
+    var descending by remember(name) { mutableStateOf(start.descending) }
     var limit by remember(name) { mutableStateOf(if (start.limit > 0) start.limit.toString() else "") }
-    val rules = remember(name) { mutableStateListOf<Rule>().apply { addAll(start.rules) } }
-    val draft = Playlist(SmartPlaylists.cleanName(title), rules.toList(), any, order, limit.toIntOrNull()?.coerceAtLeast(0) ?: 0)
+    val hasRating = include.any { g -> g.any { it.field == Field.RATING } }
+    val draft = Playlist(SmartPlaylists.cleanName(title), include, exclude, unrated && hasRating, sort, descending,
+        limit.toIntOrNull()?.coerceAtLeast(0) ?: 0)
+    val clauses = draft.clauseCount()
     @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision
     val count = remember(draft, TagDb.tracks, statsRev) { SmartPlaylists.tracks(draft, TagDb.tracks, TagDb.commits).size }
 
@@ -252,9 +307,11 @@ fun SmartEditor(name: String?, nnav: NativeNav) {
         when {
             draft.name.isEmpty() -> { Splash.show(ctx, tr(R.string.smart_name_needed)); return }
             others.any { it.name.equals(draft.name, true) } -> { Splash.show(ctx, tr(R.string.smart_name_taken)); return }
+            clauses > SmartPlaylists.MAX_CLAUSES -> { Splash.show(ctx, tr(R.string.smart_too_many, clauses, SmartPlaylists.MAX_CLAUSES)); return }
             MusicTree.root(ctx) == null -> { Splash.show(ctx, tr(R.string.smart_choose_folder)); return }
         }
-        val clean = draft.copy(rules = draft.rules.filter { it.usable })
+        val clean = draft.copy(include = draft.include.map { g -> g.filter { it.usable } }.filter { it.isNotEmpty() },
+            exclude = draft.exclude.filter { it.usable })
         val i = SmartStore.lists.indexOfFirst { it.name == name }
         val new = if (i < 0) SmartStore.lists + clean else SmartStore.lists.toMutableList().also { it[i] = clean }
         scope.launch {
@@ -266,47 +323,74 @@ fun SmartEditor(name: String?, nnav: NativeNav) {
         }
     }
 
+    fun <T> List<T>.with(i: Int, v: T) = toMutableList().also { it[i] = v }
+    fun <T> List<T>.without(i: Int) = toMutableList().also { it.removeAt(i) }
+
     Column(Modifier.fillMaxSize()) {
         NTopBar(tr(R.string.smart_edit_title), onBack = { nnav.back() }) {
             TextButton(onClick = { save() }) { Text(tr(R.string.smart_save)) }
         }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
             OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth(), label = { Text(tr(R.string.smart_name)) }, singleLine = true)
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(!any, { any = false }, label = { Text(tr(R.string.smart_match_all)) })
-                FilterChip(any, { any = true }, label = { Text(tr(R.string.smart_match_any)) })
-            }
-            rules.forEachIndexed { i, r ->
-                Spacer(Modifier.height(12.dp))
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Picker(r.field, Field.entries, { it.label() }) { f ->
-                        val op = if (r.op in f.ops) r.op else f.ops.first()
-                        rules[i] = Rule(f, op, if (f.numeric != r.field.numeric) "" else r.value)
+
+            Spacer(Modifier.height(16.dp))
+            Text(tr(R.string.smart_include), style = MaterialTheme.typography.titleSmall)
+            include.forEachIndexed { gi, g ->
+                if (gi > 0) Text(tr(R.string.smart_or), Modifier.padding(vertical = 6.dp).align(Alignment.CenterHorizontally),
+                    style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                else Spacer(Modifier.height(8.dp))
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(tr(R.string.smart_group_all), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (include.size > 1) IconButton(onClick = { include = include.without(gi) }) { Icon(NIcons.Close, tr(R.string.smart_remove_group)) }
+                        }
+                        g.forEachIndexed { ri, r ->
+                            RuleRow(r, { include = include.with(gi, g.with(ri, it)) }, { include = include.with(gi, g.without(ri)) })
+                        }
+                        TextButton(onClick = { include = include.with(gi, g + Rule(Field.GENRE, Op.IS, "")) }) {
+                            Icon(NIcons.Plus, null); Spacer(Modifier.width(8.dp)); Text(tr(R.string.smart_add_condition))
+                        }
                     }
-                    Picker(r.op, r.field.ops, { it.label() }) { rules[i] = r.copy(op = it) }
-                    Spacer(Modifier.weight(1f))
-                    IconButton(onClick = { rules.removeAt(i) }) { Icon(NIcons.Trash, tr(R.string.smart_remove_rule)) }
                 }
-                OutlinedTextField(r.value, { rules[i] = r.copy(value = it) }, Modifier.fillMaxWidth(), singleLine = true,
-                    label = { Text(tr(R.string.smart_value)) },
-                    supportingText = if (r.op == Op.ONE_OF) ({ Text(tr(R.string.smart_one_of_hint)) }) else null,
-                    isError = r.value.isNotEmpty() && !r.usable,
-                    keyboardOptions = KeyboardOptions(keyboardType = if (r.field.numeric) KeyboardType.Number else KeyboardType.Text))
             }
-            TextButton(onClick = { rules += Rule(Field.GENRE, Op.IS, "") }) {
-                Icon(NIcons.Plus, null)
-                Spacer(Modifier.width(8.dp))
-                Text(tr(R.string.smart_add_rule))
+            TextButton(onClick = { include = include + listOf(listOf(Rule(Field.GENRE, Op.IS, ""))) }) {
+                Icon(NIcons.Plus, null); Spacer(Modifier.width(8.dp)); Text(tr(R.string.smart_add_group))
             }
-            Spacer(Modifier.height(8.dp))
-            Text(tr(R.string.smart_order), style = MaterialTheme.typography.labelLarge)
-            Picker(order, Order.entries, { it.label() }) { order = it }
+            if (hasRating) Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(unrated, { unrated = it })
+                Text(tr(R.string.smart_unrated))
+            }
+
+            Spacer(Modifier.height(12.dp))
+            Text(tr(R.string.smart_exclude), style = MaterialTheme.typography.titleSmall)
+            exclude.forEachIndexed { i, r -> RuleRow(r, { exclude = exclude.with(i, it) }, { exclude = exclude.without(i) }) }
+            TextButton(onClick = { exclude = exclude + Rule(Field.GENRE, Op.IS, "") }) {
+                Icon(NIcons.Plus, null); Spacer(Modifier.width(8.dp)); Text(tr(R.string.smart_add_rule))
+            }
+
+            Spacer(Modifier.height(12.dp))
+            Text(tr(R.string.smart_order), style = MaterialTheme.typography.titleSmall)
+            Spacer(Modifier.height(4.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Picker(sort, Sort.entries, { it.label() }) {
+                    // Numbers and dates start highest and newest first, text from A.
+                    if (it != sort) descending = it.numeric
+                    sort = it
+                }
+                if (sort != Sort.RANDOM) {
+                    val (up, down) = directions(sort)
+                    Picker(descending, listOf(false, true), { d -> if (d) down else up }) { descending = it }
+                }
+            }
             Spacer(Modifier.height(12.dp))
             OutlinedTextField(limit, { s -> limit = s.filter { it.isDigit() }.take(5) }, Modifier.fillMaxWidth(), singleLine = true,
                 label = { Text(tr(R.string.smart_limit)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             Spacer(Modifier.height(12.dp))
             Text(llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, count), style = MaterialTheme.typography.titleMedium)
+            if (clauses > SmartPlaylists.MAX_CLAUSES) Text(tr(R.string.smart_too_many, clauses, SmartPlaylists.MAX_CLAUSES),
+                color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = { save() }) { Text(tr(R.string.smart_save)) }

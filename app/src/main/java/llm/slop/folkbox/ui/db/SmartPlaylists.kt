@@ -27,63 +27,123 @@ object SmartPlaylists {
     /** Bumped when Folkbox writes the file, so the database menus are read again. */
     @Volatile var revision = 0
 
-    enum class Kind { TEXT, NUMBER, STARS }
+    /** Rockbox's limit on one entry's clauses, each `|` included (TAGCACHE_MAX_CLAUSES in tagcache.h). */
+    const val MAX_CLAUSES = 32
 
-    enum class Field(val tag: String, val kind: Kind) {
+    enum class Kind { TEXT, NUMBER, STARS, TIME }
+
+    /** [legacy] fields are read back from older files but not offered for new rules. */
+    enum class Field(val tag: String, val kind: Kind, val legacy: Boolean = false) {
         TITLE("title", Kind.TEXT), ARTIST("artist", Kind.TEXT), ALBUM_ARTIST("albumartist", Kind.TEXT),
         ALBUM("album", Kind.TEXT), GENRE("genre", Kind.TEXT), COMPOSER("composer", Kind.TEXT),
         PATH("filename", Kind.TEXT),
         RATING("rating", Kind.STARS), PLAYCOUNT("playcount", Kind.NUMBER), AUTOSCORE("autoscore", Kind.NUMBER),
-        YEAR("year", Kind.NUMBER), LENGTH("lm", Kind.NUMBER), BITRATE("bitrate", Kind.NUMBER),
-        AGE("entryage", Kind.NUMBER);
+        YEAR("year", Kind.NUMBER), LENGTH("length", Kind.TIME), BITRATE("bitrate", Kind.NUMBER),
+        AGE("entryage", Kind.NUMBER),
+        /** Whole minutes (`lm`): what Folkbox wrote before lengths took seconds. */
+        LENGTH_MIN("lm", Kind.NUMBER, legacy = true);
 
         val numeric: Boolean get() = kind != Kind.TEXT
         val ops: List<Op> get() = Op.entries.filter { if (numeric) it.number else it.text }
+
+        companion object {
+            val offered: List<Field> get() = entries.filter { !it.legacy }
+        }
     }
 
     enum class Op(val sym: String, val text: Boolean, val number: Boolean) {
         IS("=", true, true), IS_NOT("!=", true, true),
         CONTAINS("~", true, false), NOT_CONTAINS("!~", true, false),
-        STARTS("^", true, false), ENDS("$", true, false), ONE_OF("@", true, false),
-        MORE(">", false, true), AT_LEAST(">=", false, true), LESS("<", false, true), AT_MOST("<=", false, true),
+        STARTS("^", true, false), NOT_STARTS("!^", true, false),
+        ENDS("$", true, false), NOT_ENDS("!$", true, false),
+        ONE_OF("@", true, false), NOT_ONE_OF("!@", true, false),
+        MORE(">", false, true), AT_LEAST(">=", false, true), LESS("<", false, true), AT_MOST("<=", false, true);
+
+        /** The operator that matches exactly what this one doesn't: how an exclude rule is written. */
+        val negated: Op get() = when (this) {
+            IS -> IS_NOT; IS_NOT -> IS
+            CONTAINS -> NOT_CONTAINS; NOT_CONTAINS -> CONTAINS
+            STARTS -> NOT_STARTS; NOT_STARTS -> STARTS
+            ENDS -> NOT_ENDS; NOT_ENDS -> ENDS
+            ONE_OF -> NOT_ONE_OF; NOT_ONE_OF -> ONE_OF
+            MORE -> AT_MOST; AT_MOST -> MORE
+            AT_LEAST -> LESS; LESS -> AT_LEAST
+        }
     }
 
     /**
-     * A sort key in front of the line (zero-padded, then stripped), or none. RANDOM is written
-     * as Rockbox's Shuffle Songs entry (`~>`), which plays what it matches shuffled.
+     * What a playlist is sorted by. A number is zero-padded in front of the line, sorted, then
+     * stripped (the stock "Recently played tracks" trick); text is the line's first field.
+     * Descending is `%sort = "inverse"`. RANDOM is written as Rockbox's Shuffle Songs entry (`~>`).
      */
-    enum class Order(val tag: String?, val width: Int, val inverse: Boolean) {
-        ARTIST(null, 0, false),
-        RATING("rating", 2, true),
-        MOST_PLAYED("playcount", 5, true),
-        LEAST_PLAYED("playcount", 5, false),
-        RECENT("lastplayed", 8, true),
-        LEAST_RECENT("lastplayed", 8, false),
-        SCORE("autoscore", 3, true),
-        NEWEST("year", 4, true),
-        OLDEST("year", 4, false),
-        ADDED("commitid", 6, true),
-        RANDOM(null, 0, false),
+    enum class Sort(val tag: String?, val width: Int) {
+        ARTIST("canonicalartist", 0), ALBUM_ARTIST("albumartist", 0), ALBUM("album", 0), TITLE("title", 0),
+        GENRE("genre", 0), COMPOSER("composer", 0),
+        YEAR("year", 4), LENGTH("length", 8), RATING("rating", 2), PLAYCOUNT("playcount", 5), AUTOSCORE("autoscore", 3),
+        LAST_PLAYED("lastplayed", 8), ADDED("commitid", 6),
+        RANDOM(null, 0);
+
+        val numeric: Boolean get() = width > 0
     }
 
     data class Rule(val field: Field, val op: Op, val value: String) {
-        /** What's written: stars become Rockbox's 0-10, quotes go (tagnavi can't escape them). */
+        /** What's written: stars become Rockbox's 0-10, m:ss milliseconds, quotes go (tagnavi can't escape them). */
         fun written(): String {
             val v = value.replace("\"", "").trim()
-            return if (field.kind == Kind.STARS) ((v.toIntOrNull() ?: 0) * 2).toString() else v
+            return when (field.kind) {
+                Kind.STARS -> v.toIntOrNull()?.let { (it * 2).toString() } ?: ""
+                Kind.TIME -> parseTime(v)?.toString() ?: ""
+                else -> v
+            }
         }
-        val usable: Boolean get() = written().isNotEmpty() && (!this.field.numeric || value.trim().toLongOrNull() != null)
+        val usable: Boolean get() = written().isNotEmpty() && (this.field.kind == Kind.TEXT || written().toLongOrNull() != null)
+        fun clause(op: Op = this.op) = "${field.tag} ${op.sym} \"${written()}\""
     }
 
+    /**
+     * A smart playlist. A song is in it when it matches every rule of at least one [include] group
+     * and no [exclude] rule. [unrated] also lets in unrated songs wherever a group asks for a rating.
+     * An empty [include] (or one empty group) matches every song.
+     */
     data class Playlist(
         val name: String,
-        val rules: List<Rule> = emptyList(),
-        val any: Boolean = false,
-        val order: Order = Order.ARTIST,
+        val include: List<List<Rule>> = emptyList(),
+        val exclude: List<Rule> = emptyList(),
+        val unrated: Boolean = false,
+        val sort: Sort = Sort.ARTIST,
+        val descending: Boolean = false,
         val limit: Int = 0,
-    )
+    ) {
+        /** The condition as `&` groups joined by `|`, excludes negated into every group. */
+        fun groups(): List<List<String>> {
+            val ex = exclude.filter { it.usable }.map { it.clause(it.op.negated) }
+            val inc = include.map { g -> g.filter { it.usable } }.filter { it.isNotEmpty() }.ifEmpty { listOf(emptyList()) }
+            val out = mutableListOf<List<String>>()
+            for (g in inc) {
+                out += g.map { it.clause() } + ex
+                if (unrated && g.any { it.field == Field.RATING }) {
+                    out += g.filter { it.field != Field.RATING }.map { it.clause() } + Rule(Field.RATING, Op.IS, "0").clause() + ex
+                }
+            }
+            return out.filter { it.isNotEmpty() }
+        }
+
+        /** Clauses Rockbox counts: each rule written, and each `|`. */
+        fun clauseCount(): Int = groups().let { g -> g.sumOf { it.size } + (g.size - 1).coerceAtLeast(0) }
+    }
 
     fun cleanName(s: String) = s.replace("\"", "").trim()
+
+    /** "3:45" (or "3") as milliseconds; null if it isn't one. */
+    fun parseTime(s: String): Long? {
+        val m = Regex("""(\d{1,4})(?::(\d{1,2}))?""").matchEntire(s.trim()) ?: return null
+        val sec = m.groupValues[2].ifEmpty { "0" }.toLong()
+        if (sec >= 60) return null
+        return (m.groupValues[1].toLong() * 60 + sec) * 1000
+    }
+
+    /** Milliseconds as "m:ss". */
+    fun formatTime(ms: Long): String = "%d:%02d".format(ms / 60000, (ms / 1000) % 60)
 
     // ---- Writing ---------------------------------------------------------
 
@@ -100,24 +160,37 @@ object SmartPlaylists {
     }
 
     private fun format(p: Playlist, name: String): String {
-        val o = p.order
+        val o = p.sort
         val sb = StringBuilder("%format \"$name\" ")
-        if (o.tag == null) sb.append("\"%s - %s\" canonicalartist title")
-        else sb.append("\"%0${o.width}d%s - %s\" ${o.tag} canonicalartist title")
-        if (o.inverse) sb.append(" %sort = \"inverse\"")
+        when {
+            o.numeric -> sb.append("\"%0${o.width}d%s - %s\" ${o.tag} canonicalartist title")
+            o == Sort.ARTIST || o == Sort.RANDOM -> sb.append("\"%s - %s\" canonicalartist title")
+            o == Sort.TITLE -> sb.append("\"%s - %s\" title canonicalartist")
+            else -> sb.append("\"%s - %s - %s\" ${o.tag} canonicalartist title")
+        }
+        if (p.descending && o != Sort.RANDOM) sb.append(" %sort = \"inverse\"")
         if (p.limit > 0) sb.append(" %limit = \"${p.limit}\"")
-        if (o.tag != null) sb.append(" %strip = \"${o.width}\"")
+        if (o.numeric) sb.append(" %strip = \"${o.width}\"")
         return sb.toString()
     }
 
+    /**
+     * What the condition alone can't say, as a comment before the entry: which clauses at the end of
+     * each group are excludes, and whether unrated songs were let in. Rockbox ignores it.
+     */
+    private fun meta(p: Playlist): String? {
+        val ex = p.exclude.count { it.usable }
+        if (ex == 0 && !p.unrated) return null
+        return "# folkbox \"${cleanName(p.name)}\" exclude $ex" + if (p.unrated) " unrated" else ""
+    }
+
     private fun entry(p: Playlist, fmt: String): String {
-        val rules = p.rules.filter { it.usable }
-        val arrow = if (p.order == Order.RANDOM) "~>" else "->"
-        val sb = StringBuilder("\"${cleanName(p.name)}\" $arrow title = \"$fmt\"")
-        if (rules.isNotEmpty()) {
-            sb.append(" ? ")
-            sb.append(rules.joinToString(if (p.any) " | " else " & ") { "${it.field.tag} ${it.op.sym} \"${it.written()}\"" })
-        }
+        val arrow = if (p.sort == Sort.RANDOM) "~>" else "->"
+        val sb = StringBuilder()
+        meta(p)?.let { sb.append(it).append('\n') }
+        sb.append("\"${cleanName(p.name)}\" $arrow title = \"$fmt\"")
+        val groups = p.groups()
+        if (groups.isNotEmpty()) sb.append(" ? ").append(groups.joinToString(" | ") { it.joinToString(" & ") })
         return sb.toString()
     }
 
@@ -159,22 +232,41 @@ object SmartPlaylists {
         if (block.isEmpty()) return emptyList()
         val navi = TagNavi.parse(block) { null }
         val menu = navi.menu(MENU) ?: return emptyList()
+        val metas = Regex("""^# folkbox "([^"]*)" exclude (\d+)( unrated)?""", RegexOption.MULTILINE).findAll(block)
+            .associate { it.groupValues[1] to (it.groupValues[2].toInt() to it.groupValues[3].isNotEmpty()) }
         return menu.entries.filterIsInstance<TagNavi.Entry.Chain>().mapNotNull { e ->
             val step = e.steps.singleOrNull() ?: return@mapNotNull null
             val fmt = step.fmt?.let { navi.formats[it]?.firstOrNull() }
-            val groups = step.cond?.groups.orEmpty()
-            val rules = groups.flatten().mapNotNull { c ->
-                val f = Field.entries.firstOrNull { it.tag == c.tag } ?: return@mapNotNull null
-                val op = f.ops.firstOrNull { it.sym == c.op || (it == Op.IS && c.op == "==") } ?: return@mapNotNull null
-                val v = if (f.kind == Kind.STARS) ((c.value.toIntOrNull() ?: 0) / 2).toString() else c.value
-                Rule(f, op, v)
+            val (nEx, unrated) = metas[e.label] ?: (0 to false)
+            var groups = step.cond?.groups.orEmpty().map { g -> g.mapNotNull { c -> rule(c) } }
+            val exclude = groups.firstOrNull()?.takeLast(nEx)?.map { it.copy(op = it.op.negated) }.orEmpty()
+            groups = groups.map { it.dropLast(nEx) }
+            if (unrated) {
+                // Drop each group's unrated twin: the group before it, rating rules swapped for rating = 0.
+                val zero = Rule(Field.RATING, Op.IS, "0")
+                groups = groups.filterIndexed { i, g ->
+                    val prev = groups.getOrNull(i - 1)
+                    !(zero in g && prev != null && prev.any { it.field == Field.RATING } && g - zero == prev.filter { it.field != Field.RATING })
+                }
             }
-            val order = if (e.shuffle) Order.RANDOM else fmt?.let { f ->
-                val key = f.tags.firstOrNull().takeIf { f.strip > 0 }
-                Order.entries.firstOrNull { it.tag == key && (key == null || it.inverse == f.inverse) }
-            } ?: Order.ARTIST
-            Playlist(e.label, rules, any = groups.size > 1, order = order, limit = fmt?.limit ?: 0)
+            val sort = if (e.shuffle) Sort.RANDOM else fmt?.let { f ->
+                val key = f.tags.firstOrNull()
+                Sort.entries.firstOrNull { it.tag == key && (it.numeric == (f.strip > 0)) }
+            } ?: Sort.ARTIST
+            Playlist(e.label, groups.filter { it.isNotEmpty() }, exclude, unrated, sort,
+                descending = sort != Sort.RANDOM && fmt?.inverse == true, limit = fmt?.limit ?: 0)
         }
+    }
+
+    private fun rule(c: TagNavi.Clause): Rule? {
+        val f = Field.entries.firstOrNull { it.tag == c.tag } ?: return null
+        val op = f.ops.firstOrNull { it.sym == c.op || (it == Op.IS && c.op == "==") } ?: return null
+        val v = when (f.kind) {
+            Kind.STARS -> ((c.value.toIntOrNull() ?: 0) / 2).toString()
+            Kind.TIME -> c.value.toLongOrNull()?.let { formatTime(it) } ?: c.value
+            else -> c.value
+        }
+        return Rule(f, op, v)
     }
 
     // ---- Running ---------------------------------------------------------
@@ -183,8 +275,8 @@ object SmartPlaylists {
     fun tracks(p: Playlist, tracks: List<Track>, commits: Int, stats: (String) -> Stats = { TagDb.statsOf(it) },
                random: kotlin.random.Random = kotlin.random.Random): List<Track> {
         // Random: [limit] tracks picked at random from everything that matches.
-        if (p.order == Order.RANDOM) {
-            val all = tracks(p.copy(order = Order.ARTIST, limit = 0), tracks, commits, stats).shuffled(random)
+        if (p.sort == Sort.RANDOM) {
+            val all = tracks(p.copy(sort = Sort.ARTIST, limit = 0), tracks, commits, stats).shuffled(random)
             return if (p.limit > 0) all.take(p.limit) else all
         }
         val navi = TagNavi.parse(block(listOf(p))) { null }

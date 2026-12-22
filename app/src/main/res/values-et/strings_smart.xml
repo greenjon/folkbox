@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Nutikas esitusloend</string>
     <string name="smart_save_playlist">Salvesta esitusloendina</string>
     <string name="smart_name">Nimi</string>
-    <string name="smart_match_all">Kõik reeglid</string>
-    <string name="smart_match_any">Mis tahes reegel</string>
     <string name="smart_add_rule">Lisa reegel</string>
     <string name="smart_remove_rule">Eemalda reegel</string>
     <string name="smart_value">Väärtus</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">vähemalt</string>
     <string name="smart_op_less">vähem kui</string>
     <string name="smart_op_at_most">kuni</string>
-    <string name="smart_order_artist">Esitaja ja pealkiri</string>
-    <string name="smart_order_rating">Kõrgeima hinnanguga</string>
-    <string name="smart_order_most_played">Enim esitatud</string>
-    <string name="smart_order_least_played">Vähim esitatud</string>
-    <string name="smart_order_recent">Hiljuti esitatud</string>
-    <string name="smart_order_least_recent">Kõige kauem esitamata</string>
-    <string name="smart_order_score">Kõrgeim autoskoor</string>
-    <string name="smart_order_newest">Uusim aasta</string>
-    <string name="smart_order_oldest">Vanim aasta</string>
-    <string name="smart_order_added">Hiljuti lisatud</string>
     <string name="smart_order_random">Juhuslik</string>
 </resources>

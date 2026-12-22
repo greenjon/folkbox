@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Danh sách phát thông minh</string>
     <string name="smart_save_playlist">Lưu thành danh sách phát</string>
     <string name="smart_name">Tên</string>
-    <string name="smart_match_all">Mọi quy tắc</string>
-    <string name="smart_match_any">Bất kỳ quy tắc nào</string>
     <string name="smart_add_rule">Thêm quy tắc</string>
     <string name="smart_remove_rule">Xóa quy tắc</string>
     <string name="smart_value">Giá trị</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">ít nhất</string>
     <string name="smart_op_less">ít hơn</string>
     <string name="smart_op_at_most">nhiều nhất</string>
-    <string name="smart_order_artist">Nghệ sĩ và tiêu đề</string>
-    <string name="smart_order_rating">Xếp hạng cao nhất</string>
-    <string name="smart_order_most_played">Phát nhiều nhất</string>
-    <string name="smart_order_least_played">Phát ít nhất</string>
-    <string name="smart_order_recent">Phát gần đây</string>
-    <string name="smart_order_least_recent">Phát lâu nhất</string>
-    <string name="smart_order_score">Điểm tự động cao nhất</string>
-    <string name="smart_order_newest">Năm mới nhất</string>
-    <string name="smart_order_oldest">Năm cũ nhất</string>
-    <string name="smart_order_added">Thêm gần đây</string>
     <string name="smart_order_random">Ngẫu nhiên</string>
 </resources>

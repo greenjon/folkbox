@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Умный список воспроизведения</string>
     <string name="smart_save_playlist">Сохранить как список воспроизведения</string>
     <string name="smart_name">Название</string>
-    <string name="smart_match_all">Все правила</string>
-    <string name="smart_match_any">Любое правило</string>
     <string name="smart_add_rule">Добавить правило</string>
     <string name="smart_remove_rule">Удалить правило</string>
     <string name="smart_value">Значение</string>
@@ -49,15 +47,5 @@
     <string name="smart_op_at_least">не менее</string>
     <string name="smart_op_less">меньше чем</string>
     <string name="smart_op_at_most">не более</string>
-    <string name="smart_order_artist">Исполнитель и название</string>
-    <string name="smart_order_rating">Высшая оценка</string>
-    <string name="smart_order_most_played">Чаще всего играли</string>
-    <string name="smart_order_least_played">Реже всего играли</string>
-    <string name="smart_order_recent">Недавно играли</string>
-    <string name="smart_order_least_recent">Давно не играли</string>
-    <string name="smart_order_score">Высшая автооценка</string>
-    <string name="smart_order_newest">Новейший год</string>
-    <string name="smart_order_oldest">Старейший год</string>
-    <string name="smart_order_added">Недавно добавленные</string>
     <string name="smart_order_random">Случайно</string>
 </resources>

@@ -8,8 +8,6 @@
     <string name="smart_edit_title">רשימת השמעה חכמה</string>
     <string name="smart_save_playlist">שמירה כרשימת השמעה</string>
     <string name="smart_name">שם</string>
-    <string name="smart_match_all">כל הכללים</string>
-    <string name="smart_match_any">כלל כלשהו</string>
     <string name="smart_add_rule">הוספת כלל</string>
     <string name="smart_remove_rule">הסרת כלל</string>
     <string name="smart_value">ערך</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">לפחות</string>
     <string name="smart_op_less">פחות מ</string>
     <string name="smart_op_at_most">לכל היותר</string>
-    <string name="smart_order_artist">אמן וכותרת</string>
-    <string name="smart_order_rating">הדירוג הגבוה ביותר</string>
-    <string name="smart_order_most_played">הושמעו הכי הרבה</string>
-    <string name="smart_order_least_played">הושמעו הכי מעט</string>
-    <string name="smart_order_recent">הושמעו לאחרונה</string>
-    <string name="smart_order_least_recent">הושמעו הכי מזמן</string>
-    <string name="smart_order_score">הציון האוטומטי הגבוה ביותר</string>
-    <string name="smart_order_newest">השנה החדשה ביותר</string>
-    <string name="smart_order_oldest">השנה הישנה ביותר</string>
-    <string name="smart_order_added">נוספו לאחרונה</string>
     <string name="smart_order_random">אקראי</string>
 </resources>

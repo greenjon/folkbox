@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Išmanusis grojaraštis</string>
     <string name="smart_save_playlist">Išsaugoti kaip grojaraštį</string>
     <string name="smart_name">Pavadinimas</string>
-    <string name="smart_match_all">Visos taisyklės</string>
-    <string name="smart_match_any">Bet kuri taisyklė</string>
     <string name="smart_add_rule">Pridėti taisyklę</string>
     <string name="smart_remove_rule">Pašalinti taisyklę</string>
     <string name="smart_value">Reikšmė</string>
@@ -49,15 +47,5 @@
     <string name="smart_op_at_least">bent</string>
     <string name="smart_op_less">mažiau nei</string>
     <string name="smart_op_at_most">daugiausia</string>
-    <string name="smart_order_artist">Autorius ir pavadinimas</string>
-    <string name="smart_order_rating">Aukščiausias įvertinimas</string>
-    <string name="smart_order_most_played">Dažniausiai grota</string>
-    <string name="smart_order_least_played">Rečiausiai grota</string>
-    <string name="smart_order_recent">Neseniai grota</string>
-    <string name="smart_order_least_recent">Seniausiai grota</string>
-    <string name="smart_order_score">Aukščiausias autobalas</string>
-    <string name="smart_order_newest">Naujausi metai</string>
-    <string name="smart_order_oldest">Seniausi metai</string>
-    <string name="smart_order_added">Neseniai pridėta</string>
     <string name="smart_order_random">Atsitiktinė</string>
 </resources>

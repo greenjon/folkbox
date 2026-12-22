@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Έξυπνη λίστα</string>
     <string name="smart_save_playlist">Αποθήκευση ως λίστα αναπαραγωγής</string>
     <string name="smart_name">Όνομα</string>
-    <string name="smart_match_all">Όλοι οι κανόνες</string>
-    <string name="smart_match_any">Οποιοσδήποτε κανόνας</string>
     <string name="smart_add_rule">Προσθήκη κανόνα</string>
     <string name="smart_remove_rule">Αφαίρεση κανόνα</string>
     <string name="smart_value">Τιμή</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">τουλάχιστον</string>
     <string name="smart_op_less">λιγότερο από</string>
     <string name="smart_op_at_most">το πολύ</string>
-    <string name="smart_order_artist">Καλλιτέχνης και τίτλος</string>
-    <string name="smart_order_rating">Υψηλότερη βαθμολογία</string>
-    <string name="smart_order_most_played">Πιο πολλές αναπαραγωγές</string>
-    <string name="smart_order_least_played">Λιγότερες αναπαραγωγές</string>
-    <string name="smart_order_recent">Πρόσφατες αναπαραγωγές</string>
-    <string name="smart_order_least_recent">Παλαιότερες αναπαραγωγές</string>
-    <string name="smart_order_score">Υψηλότερη αυτόματη βαθμολογία</string>
-    <string name="smart_order_newest">Νεότερο έτος</string>
-    <string name="smart_order_oldest">Παλαιότερο έτος</string>
-    <string name="smart_order_added">Προστέθηκαν πρόσφατα</string>
     <string name="smart_order_random">Τυχαία</string>
 </resources>

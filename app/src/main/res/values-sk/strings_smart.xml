@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Inteligentný zoznam skladieb</string>
     <string name="smart_save_playlist">Uložiť ako zoznam skladieb</string>
     <string name="smart_name">Názov</string>
-    <string name="smart_match_all">Všetky pravidlá</string>
-    <string name="smart_match_any">Ľubovoľné pravidlo</string>
     <string name="smart_add_rule">Pridať pravidlo</string>
     <string name="smart_remove_rule">Odstrániť pravidlo</string>
     <string name="smart_value">Hodnota</string>
@@ -49,15 +47,5 @@
     <string name="smart_op_at_least">aspoň</string>
     <string name="smart_op_less">menej ako</string>
     <string name="smart_op_at_most">najviac</string>
-    <string name="smart_order_artist">Interpret a názov</string>
-    <string name="smart_order_rating">Najlepšie hodnotené</string>
-    <string name="smart_order_most_played">Najviac prehrávané</string>
-    <string name="smart_order_least_played">Najmenej prehrávané</string>
-    <string name="smart_order_recent">Nedávno prehrané</string>
-    <string name="smart_order_least_recent">Dávno neprehrané</string>
-    <string name="smart_order_score">Najvyššie autoskóre</string>
-    <string name="smart_order_newest">Najnovší rok</string>
-    <string name="smart_order_oldest">Najstarší rok</string>
-    <string name="smart_order_added">Nedávno pridané</string>
     <string name="smart_order_random">Náhodne</string>
 </resources>

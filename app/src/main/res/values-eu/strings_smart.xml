@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Erreprodukzio-zerrenda adimentsua</string>
     <string name="smart_save_playlist">Gorde erreprodukzio-zerrenda gisa</string>
     <string name="smart_name">Izena</string>
-    <string name="smart_match_all">Arau guztiak</string>
-    <string name="smart_match_any">Edozein arau</string>
     <string name="smart_add_rule">Gehitu araua</string>
     <string name="smart_remove_rule">Kendu araua</string>
     <string name="smart_value">Balioa</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">gutxienez</string>
     <string name="smart_op_less">baino gutxiago</string>
     <string name="smart_op_at_most">gehienez</string>
-    <string name="smart_order_artist">Artista eta izenburua</string>
-    <string name="smart_order_rating">Balorazio onenekoak</string>
-    <string name="smart_order_most_played">Gehien entzunak</string>
-    <string name="smart_order_least_played">Gutxien entzunak</string>
-    <string name="smart_order_recent">Duela gutxi entzunak</string>
-    <string name="smart_order_least_recent">Aspaldi entzunak</string>
-    <string name="smart_order_score">Autopuntuazio altuena</string>
-    <string name="smart_order_newest">Urterik berriena</string>
-    <string name="smart_order_oldest">Urterik zaharrena</string>
-    <string name="smart_order_added">Duela gutxi gehituak</string>
     <string name="smart_order_random">Ausazkoa</string>
 </resources>

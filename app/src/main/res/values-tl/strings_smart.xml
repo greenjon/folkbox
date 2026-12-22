@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Smart playlist</string>
     <string name="smart_save_playlist">I-save bilang Playlist</string>
     <string name="smart_name">Pangalan</string>
-    <string name="smart_match_all">Lahat ng panuntunan</string>
-    <string name="smart_match_any">Anumang panuntunan</string>
     <string name="smart_add_rule">Magdagdag ng panuntunan</string>
     <string name="smart_remove_rule">Alisin ang panuntunan</string>
     <string name="smart_value">Halaga</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">hindi bababa sa</string>
     <string name="smart_op_less">mas mababa sa</string>
     <string name="smart_op_at_most">hindi hihigit sa</string>
-    <string name="smart_order_artist">Artist at pamagat</string>
-    <string name="smart_order_rating">Pinakamataas ang rating</string>
-    <string name="smart_order_most_played">Pinakamadalas i-play</string>
-    <string name="smart_order_least_played">Pinakabihirang i-play</string>
-    <string name="smart_order_recent">Kamakailang na-play</string>
-    <string name="smart_order_least_recent">Pinakamatagal nang na-play</string>
-    <string name="smart_order_score">Pinakamataas na autoscore</string>
-    <string name="smart_order_newest">Pinakabagong taon</string>
-    <string name="smart_order_oldest">Pinakalumang taon</string>
-    <string name="smart_order_added">Kamakailang idinagdag</string>
     <string name="smart_order_random">Random</string>
 </resources>

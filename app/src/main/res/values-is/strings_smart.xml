@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Snjalllisti</string>
     <string name="smart_save_playlist">Vista sem spilunarlista</string>
     <string name="smart_name">Heiti</string>
-    <string name="smart_match_all">Allar reglur</string>
-    <string name="smart_match_any">Einhver regla</string>
     <string name="smart_add_rule">Bæta við reglu</string>
     <string name="smart_remove_rule">Fjarlægja reglu</string>
     <string name="smart_value">Gildi</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">að minnsta kosti</string>
     <string name="smart_op_less">minna en</string>
     <string name="smart_op_at_most">í mesta lagi</string>
-    <string name="smart_order_artist">Flytjandi og titill</string>
-    <string name="smart_order_rating">Hæsta einkunn</string>
-    <string name="smart_order_most_played">Mest spilað</string>
-    <string name="smart_order_least_played">Minnst spilað</string>
-    <string name="smart_order_recent">Nýlega spilað</string>
-    <string name="smart_order_least_recent">Lengst síðan spilað</string>
-    <string name="smart_order_score">Hæsta sjálfvirka stigagjöf</string>
-    <string name="smart_order_newest">Nýjasta ár</string>
-    <string name="smart_order_oldest">Elsta ár</string>
-    <string name="smart_order_added">Nýlega bætt við</string>
     <string name="smart_order_random">Handahófskennt</string>
 </resources>

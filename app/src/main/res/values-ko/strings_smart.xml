@@ -8,8 +8,6 @@
     <string name="smart_edit_title">스마트 재생목록</string>
     <string name="smart_save_playlist">재생목록으로 저장</string>
     <string name="smart_name">이름</string>
-    <string name="smart_match_all">모든 규칙</string>
-    <string name="smart_match_any">아무 규칙</string>
     <string name="smart_add_rule">규칙 추가</string>
     <string name="smart_remove_rule">규칙 삭제</string>
     <string name="smart_value">값</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">이상</string>
     <string name="smart_op_less">미만</string>
     <string name="smart_op_at_most">이하</string>
-    <string name="smart_order_artist">아티스트 및 제목</string>
-    <string name="smart_order_rating">평점 높은 순</string>
-    <string name="smart_order_most_played">많이 재생한 순</string>
-    <string name="smart_order_least_played">적게 재생한 순</string>
-    <string name="smart_order_recent">최근 재생한 순</string>
-    <string name="smart_order_least_recent">오래전 재생한 순</string>
-    <string name="smart_order_score">자동 점수 높은 순</string>
-    <string name="smart_order_newest">최신 연도순</string>
-    <string name="smart_order_oldest">오래된 연도순</string>
-    <string name="smart_order_added">최근 추가한 순</string>
     <string name="smart_order_random">무작위</string>
 </resources>

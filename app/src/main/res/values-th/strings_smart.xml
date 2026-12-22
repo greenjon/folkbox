@@ -8,8 +8,6 @@
     <string name="smart_edit_title">เพลย์ลิสต์อัจฉริยะ</string>
     <string name="smart_save_playlist">บันทึกเป็นเพลย์ลิสต์</string>
     <string name="smart_name">ชื่อ</string>
-    <string name="smart_match_all">ทุกกฎ</string>
-    <string name="smart_match_any">กฎใดก็ได้</string>
     <string name="smart_add_rule">เพิ่มกฎ</string>
     <string name="smart_remove_rule">ลบกฎ</string>
     <string name="smart_value">ค่า</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">อย่างน้อย</string>
     <string name="smart_op_less">น้อยกว่า</string>
     <string name="smart_op_at_most">อย่างมาก</string>
-    <string name="smart_order_artist">ศิลปินและชื่อเพลง</string>
-    <string name="smart_order_rating">คะแนนสูงสุด</string>
-    <string name="smart_order_most_played">เล่นมากที่สุด</string>
-    <string name="smart_order_least_played">เล่นน้อยที่สุด</string>
-    <string name="smart_order_recent">เล่นล่าสุด</string>
-    <string name="smart_order_least_recent">เล่นนานที่สุดแล้ว</string>
-    <string name="smart_order_score">คะแนนอัตโนมัติสูงสุด</string>
-    <string name="smart_order_newest">ปีใหม่สุด</string>
-    <string name="smart_order_oldest">ปีเก่าสุด</string>
-    <string name="smart_order_added">เพิ่มล่าสุด</string>
     <string name="smart_order_random">สุ่ม</string>
 </resources>

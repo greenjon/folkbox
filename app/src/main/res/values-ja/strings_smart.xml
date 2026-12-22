@@ -8,8 +8,6 @@
     <string name="smart_edit_title">スマートプレイリスト</string>
     <string name="smart_save_playlist">プレイリストとして保存</string>
     <string name="smart_name">名前</string>
-    <string name="smart_match_all">すべてのルール</string>
-    <string name="smart_match_any">いずれかのルール</string>
     <string name="smart_add_rule">ルールを追加</string>
     <string name="smart_remove_rule">ルールを削除</string>
     <string name="smart_value">値</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">以上</string>
     <string name="smart_op_less">より小さい</string>
     <string name="smart_op_at_most">以下</string>
-    <string name="smart_order_artist">アーティストとタイトル</string>
-    <string name="smart_order_rating">評価が高い順</string>
-    <string name="smart_order_most_played">よく再生した順</string>
-    <string name="smart_order_least_played">あまり再生していない順</string>
-    <string name="smart_order_recent">最近再生した順</string>
-    <string name="smart_order_least_recent">再生が古い順</string>
-    <string name="smart_order_score">オートスコアが高い順</string>
-    <string name="smart_order_newest">新しい年順</string>
-    <string name="smart_order_oldest">古い年順</string>
-    <string name="smart_order_added">最近追加した順</string>
     <string name="smart_order_random">ランダム</string>
 </resources>

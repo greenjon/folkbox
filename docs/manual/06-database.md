@@ -104,22 +104,35 @@ A smart playlist is a list of tracks picked by rules, such as "rating at
 least 4 stars and play count less than 3". In Native, open the Library's
 **Smart** chip and tap **New smart playlist**:
 
-- Give it a **name**, and choose whether a track must pass **all rules**
-  or **any rule**.
-- Each rule is a field, a test and a value. Text fields (title, artist,
+- Give it a **name**.
+- **Include songs that match** holds one or more groups. A song is in the
+  playlist when it passes every condition of at least one group, so two
+  groups mean "this or that". **Add condition** adds to a group, and **Add
+  another group** starts a new one.
+- Each condition is a field, a test and a value. Text fields (title, artist,
   album artist, album, genre, composer, file path) can be tested with *is*,
-  *is not*, *contains*, *does not contain*, *starts with*, *ends with* and
-  *is one of* (values separated by `|`, such as `Folk|Jazz`). Number fields
-  (rating in stars, play count, autoscore, year, length in minutes, bitrate,
-  scans since added) can be tested with *is*, *is not*, *more than*, *at
-  least*, *less than* and *at most*. For one file type, use "file path ends
-  with `.flac`".
-- **Order** sorts the list (artist and title, highest rated, most played,
-  least played, recently played, least recently played, highest autoscore,
-  newest or oldest year, recently added, random), and **Limit** keeps only
-  the first so many tracks. With **random**, the limit picks that many tracks
-  at random from everything that matches, drawn again each time you open
-  the playlist.
+  *is not*, *contains*, *does not contain*, *starts with*, *does not start
+  with*, *ends with*, *does not end with*, *is one of* and *is not one of*
+  (values separated by `|`, such as `Folk|Jazz`). Number fields (rating in
+  stars, play count, autoscore, year, bitrate, scans since added) can be
+  tested with *is*, *is not*, *more than*, *at least*, *less than* and *at
+  most*. Length takes minutes and seconds, such as `3:30`. For one file
+  type, use "file path ends with `.flac`".
+- When a group has a rating condition, **Include unrated songs** lets in
+  songs with no rating too, as long as they pass the group's other
+  conditions.
+- **Leave out songs that match any of these** takes out songs that pass any
+  one of its rules, whichever group let them in.
+- **Order** sorts by a field (artist, album artist, album, title, genre,
+  composer, year, length, rating, play count, autoscore, last played, when
+  added) in either direction, or **Random**. **Limit** keeps only the first
+  so many tracks. With **Random**, the limit picks that many tracks at
+  random from everything that matches, drawn again each time you open the
+  playlist.
+
+Rockbox allows 32 rules in one entry, counting each "or". Leave-out rules
+count once per group, and *Include unrated songs* repeats each group that
+has a rating, so the editor shows a warning and won't save past 32.
 
 The editor shows how many songs match as you go. A smart playlist's page has
 **Play** and **Shuffle**, **Edit**, and the save button, which writes the

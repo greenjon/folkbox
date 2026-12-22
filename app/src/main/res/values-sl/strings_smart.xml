@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Pametni seznam predvajanja</string>
     <string name="smart_save_playlist">Shrani kot seznam predvajanja</string>
     <string name="smart_name">Ime</string>
-    <string name="smart_match_all">Vsa pravila</string>
-    <string name="smart_match_any">Katero koli pravilo</string>
     <string name="smart_add_rule">Dodaj pravilo</string>
     <string name="smart_remove_rule">Odstrani pravilo</string>
     <string name="smart_value">Vrednost</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">vsaj</string>
     <string name="smart_op_less">manj kot</string>
     <string name="smart_op_at_most">največ</string>
-    <string name="smart_order_artist">Izvajalec in naslov</string>
-    <string name="smart_order_rating">Najvišje ocenjeno</string>
-    <string name="smart_order_most_played">Največ predvajano</string>
-    <string name="smart_order_least_played">Najmanj predvajano</string>
-    <string name="smart_order_recent">Nedavno predvajano</string>
-    <string name="smart_order_least_recent">Najmanj nedavno predvajano</string>
-    <string name="smart_order_score">Najvišja samodejna ocena</string>
-    <string name="smart_order_newest">Najnovejše leto</string>
-    <string name="smart_order_oldest">Najstarejše leto</string>
-    <string name="smart_order_added">Nedavno dodano</string>
     <string name="smart_order_random">Naključno</string>
 </resources>

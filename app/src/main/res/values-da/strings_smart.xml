@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Smart afspilningsliste</string>
     <string name="smart_save_playlist">Gem som afspilningsliste</string>
     <string name="smart_name">Navn</string>
-    <string name="smart_match_all">Alle regler</string>
-    <string name="smart_match_any">En vilkårlig regel</string>
     <string name="smart_add_rule">Tilføj regel</string>
     <string name="smart_remove_rule">Fjern regel</string>
     <string name="smart_value">Værdi</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">mindst</string>
     <string name="smart_op_less">mindre end</string>
     <string name="smart_op_at_most">højst</string>
-    <string name="smart_order_artist">Kunstner og titel</string>
-    <string name="smart_order_rating">Højest vurderet</string>
-    <string name="smart_order_most_played">Mest afspillet</string>
-    <string name="smart_order_least_played">Mindst afspillet</string>
-    <string name="smart_order_recent">Senest afspillet</string>
-    <string name="smart_order_least_recent">Længst siden afspillet</string>
-    <string name="smart_order_score">Højeste autoscore</string>
-    <string name="smart_order_newest">Nyeste år</string>
-    <string name="smart_order_oldest">Ældste år</string>
-    <string name="smart_order_added">Senest tilføjet</string>
     <string name="smart_order_random">Tilfældig</string>
 </resources>

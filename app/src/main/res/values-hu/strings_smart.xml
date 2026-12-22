@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Okoslista</string>
     <string name="smart_save_playlist">Mentés lejátszási listaként</string>
     <string name="smart_name">Név</string>
-    <string name="smart_match_all">Minden szabály</string>
-    <string name="smart_match_any">Bármelyik szabály</string>
     <string name="smart_add_rule">Szabály hozzáadása</string>
     <string name="smart_remove_rule">Szabály törlése</string>
     <string name="smart_value">Érték</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">legalább</string>
     <string name="smart_op_less">kisebb mint</string>
     <string name="smart_op_at_most">legfeljebb</string>
-    <string name="smart_order_artist">Előadó és cím</string>
-    <string name="smart_order_rating">Legjobbra értékelt</string>
-    <string name="smart_order_most_played">Legtöbbet játszott</string>
-    <string name="smart_order_least_played">Legkevesebbet játszott</string>
-    <string name="smart_order_recent">Nemrég játszott</string>
-    <string name="smart_order_least_recent">Legrégebben játszott</string>
-    <string name="smart_order_score">Legmagasabb automatikus pontszám</string>
-    <string name="smart_order_newest">Legújabb év</string>
-    <string name="smart_order_oldest">Legrégebbi év</string>
-    <string name="smart_order_added">Nemrég hozzáadott</string>
     <string name="smart_order_random">Véletlen</string>
 </resources>

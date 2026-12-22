@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Djoweye astutêye</string>
     <string name="smart_save_playlist">Schaper come djoweye</string>
     <string name="smart_name">No</string>
-    <string name="smart_match_all">Totes les rîles</string>
-    <string name="smart_match_any">Ene rîle</string>
     <string name="smart_add_rule">Radjouter ene rîle</string>
     <string name="smart_remove_rule">Oister l\' rîle</string>
     <string name="smart_value">Valixhance</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">å mons</string>
     <string name="smart_op_less">moens di</string>
     <string name="smart_op_at_most">å pus</string>
-    <string name="smart_order_artist">Ahoteu et tite</string>
-    <string name="smart_order_rating">Mieus notés</string>
-    <string name="smart_order_most_played">Li pus djouwés</string>
-    <string name="smart_order_least_played">Li moens djouwés</string>
-    <string name="smart_order_recent">Djouwés dierinnmint</string>
-    <string name="smart_order_least_recent">Djouwés dispoy li pus lontimps</string>
-    <string name="smart_order_score">Meyeure note otomatike</string>
-    <string name="smart_order_newest">Anêye li pus noveye</string>
-    <string name="smart_order_oldest">Anêye li pus vîle</string>
-    <string name="smart_order_added">Radjoutés dierinnmint</string>
     <string name="smart_order_random">Å hasård</string>
 </resources>

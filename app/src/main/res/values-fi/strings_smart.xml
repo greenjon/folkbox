@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Älylista</string>
     <string name="smart_save_playlist">Tallenna soittolistaksi</string>
     <string name="smart_name">Nimi</string>
-    <string name="smart_match_all">Kaikki säännöt</string>
-    <string name="smart_match_any">Mikä tahansa sääntö</string>
     <string name="smart_add_rule">Lisää sääntö</string>
     <string name="smart_remove_rule">Poista sääntö</string>
     <string name="smart_value">Arvo</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">vähintään</string>
     <string name="smart_op_less">vähemmän kuin</string>
     <string name="smart_op_at_most">enintään</string>
-    <string name="smart_order_artist">Artisti ja nimi</string>
-    <string name="smart_order_rating">Parhaiten arvostellut</string>
-    <string name="smart_order_most_played">Soitetuimmat</string>
-    <string name="smart_order_least_played">Vähiten soitetut</string>
-    <string name="smart_order_recent">Äskettäin soitetut</string>
-    <string name="smart_order_least_recent">Pisimpään soittamattomat</string>
-    <string name="smart_order_score">Korkeimmat automaattipisteet</string>
-    <string name="smart_order_newest">Uusin vuosi</string>
-    <string name="smart_order_oldest">Vanhin vuosi</string>
-    <string name="smart_order_added">Äskettäin lisätyt</string>
     <string name="smart_order_random">Satunnainen</string>
 </resources>

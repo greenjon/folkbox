@@ -13,12 +13,14 @@ package llm.slop.folkbox.ui.db
 
 import llm.slop.folkbox.ui.db.SmartPlaylists.Field
 import llm.slop.folkbox.ui.db.SmartPlaylists.Op
-import llm.slop.folkbox.ui.db.SmartPlaylists.Order
+import llm.slop.folkbox.ui.db.SmartPlaylists.Sort
 import llm.slop.folkbox.ui.db.SmartPlaylists.Playlist
 import llm.slop.folkbox.ui.db.SmartPlaylists.Rule
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import llm.slop.folkbox.ui.db.SmartPlaylists.BEGIN
+import llm.slop.folkbox.ui.db.SmartPlaylists.END
 import java.io.File
 
 class SmartPlaylistsTest {
@@ -39,8 +41,8 @@ class SmartPlaylistsTest {
     )
     private fun run(p: Playlist) = SmartPlaylists.tracks(p, tracks, 1, stats = { stats[it] ?: Stats() }).map { it.id }
 
-    private val top = Playlist("Top \"folk\"", listOf(Rule(Field.GENRE, Op.CONTAINS, "folk"), Rule(Field.RATING, Op.AT_LEAST, "4")),
-        order = Order.RATING, limit = 10)
+    private val top = Playlist("Top \"folk\"", listOf(listOf(Rule(Field.GENRE, Op.CONTAINS, "folk"), Rule(Field.RATING, Op.AT_LEAST, "4"))),
+        sort = Sort.RATING, descending = true, limit = 10)
 
     @Test fun writesTagnavi() {
         val b = SmartPlaylists.block(listOf(top))
@@ -51,17 +53,58 @@ class SmartPlaylistsTest {
 
     @Test fun runsRules() {
         assertEquals(listOf("a", "c"), run(top))
-        assertEquals(listOf("a", "b"), run(Playlist("x", listOf(Rule(Field.YEAR, Op.LESS, "1990")), order = Order.ARTIST)))
-        assertEquals(listOf("c", "a", "b", "d"), run(Playlist("x", order = Order.MOST_PLAYED)))
-        assertEquals(listOf("c", "a"), run(Playlist("x", order = Order.MOST_PLAYED, limit = 2)))
-        assertEquals(listOf("b", "d"), run(Playlist("x", listOf(Rule(Field.PATH, Op.ENDS, ".mp3"), Rule(Field.ARTIST, Op.IS, "dan")), any = true)))
-        assertEquals(listOf("a", "c"), run(Playlist("x", listOf(Rule(Field.GENRE, Op.ONE_OF, "folk|jazz")))))
+        assertEquals(listOf("a", "b"), run(Playlist("x", listOf(listOf(Rule(Field.YEAR, Op.LESS, "1990"))))))
+        assertEquals(listOf("c", "a", "b", "d"), run(Playlist("x", sort = Sort.PLAYCOUNT, descending = true)))
+        assertEquals(listOf("c", "a"), run(Playlist("x", sort = Sort.PLAYCOUNT, descending = true, limit = 2)))
+        assertEquals(listOf("d", "b", "a", "c"), run(Playlist("x", sort = Sort.PLAYCOUNT)))
+        assertEquals(listOf("b", "d"), run(Playlist("x", listOf(listOf(Rule(Field.PATH, Op.ENDS, ".mp3")), listOf(Rule(Field.ARTIST, Op.IS, "dan"))))))
+        assertEquals(listOf("a", "c"), run(Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.ONE_OF, "folk|jazz"))))))
         // An empty value would ask the user in Rockbox: such a rule is left out.
-        assertEquals(4, run(Playlist("x", listOf(Rule(Field.GENRE, Op.IS, "")))).size)
+        assertEquals(4, run(Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.IS, ""))))).size)
+    }
+
+    @Test fun textSorts() {
+        val b = SmartPlaylists.block(listOf(Playlist("T", sort = Sort.TITLE, descending = true), Playlist("Y", sort = Sort.GENRE)))
+        assertTrue(b, "%format \"fmt_folkbox_1\" \"%s - %s\" title canonicalartist %sort = \"inverse\"" in b)
+        assertTrue(b, "%format \"fmt_folkbox_2\" \"%s - %s - %s\" genre canonicalartist title" in b)
+        assertEquals(listOf("b", "c", "a", "d"), run(Playlist("T", sort = Sort.TITLE, descending = true)))   // Two, Three, One, Four
+        assertEquals(listOf("a", "c", "d", "b"), run(Playlist("G", sort = Sort.GENRE)))
+    }
+
+    @Test fun excludeIsNegatedIntoEveryGroup() {
+        val p = Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.CONTAINS, "folk")), listOf(Rule(Field.YEAR, Op.LESS, "1990"))),
+            exclude = listOf(Rule(Field.ARTIST, Op.IS, "Ann"), Rule(Field.RATING, Op.AT_LEAST, "4")))
+        val b = SmartPlaylists.block(listOf(p))
+        assertTrue(b, "? genre ~ \"folk\" & artist != \"Ann\" & rating < \"8\" | year < \"1990\" & artist != \"Ann\" & rating < \"8\"" in b)
+        // a: Ann; c: 4 stars. b: 1985, 3 stars; d: folk rock, unrated.
+        assertEquals(listOf("b", "d"), run(p))
+        assertEquals(7, p.clauseCount())
+        // Exclude alone: everything but.
+        assertEquals(listOf("b", "c", "d"), run(Playlist("x", exclude = listOf(Rule(Field.ARTIST, Op.STARTS, "an")))))
+    }
+
+    @Test fun includeUnrated() {
+        val p = Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.CONTAINS, "folk"), Rule(Field.RATING, Op.AT_LEAST, "5"))), unrated = true)
+        assertEquals(listOf("a", "d"), run(p))
+        assertTrue(SmartPlaylists.block(listOf(p)).contains("? genre ~ \"folk\" & rating >= \"10\" | genre ~ \"folk\" & rating = \"0\""))
+        // No rating rule: nothing to add.
+        assertEquals(1, Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.IS, "Rock"))), unrated = true).groups().size)
+    }
+
+    @Test fun lengthInMinutesAndSeconds() {
+        val r = Rule(Field.LENGTH, Op.AT_LEAST, "2:59")
+        assertEquals("179000", r.written())
+        assertEquals(4, run(Playlist("x", listOf(listOf(r)))).size)
+        assertEquals(0, run(Playlist("x", listOf(listOf(r.copy(value = "3:01"))))).size)
+        assertTrue(!r.copy(value = "3:75").usable)
+        // Older files' whole minutes still read back.
+        val old = "$BEGIN\n%format \"fmt_folkbox_1\" \"%s - %s\" canonicalartist title\n%menu_start \"custom\" \"Custom menu\"\n" +
+            "\"Long\" -> title = \"fmt_folkbox_1\" ? lm > \"5\"\n$END\n"
+        assertEquals(listOf(Playlist("Long", listOf(listOf(Rule(Field.LENGTH_MIN, Op.MORE, "5"))))), SmartPlaylists.read(old))
     }
 
     @Test fun random() {
-        val p = Playlist("Mix", listOf(Rule(Field.GENRE, Op.CONTAINS, "folk")), order = Order.RANDOM, limit = 2)
+        val p = Playlist("Mix", listOf(listOf(Rule(Field.GENRE, Op.CONTAINS, "folk"))), sort = Sort.RANDOM, limit = 2)
         assertTrue(SmartPlaylists.block(listOf(p)), "\"Mix\" ~> title = \"fmt_folkbox_1\" ? genre ~ \"folk\"" in SmartPlaylists.block(listOf(p)))
         val seen = HashSet<List<String>>()
         repeat(40) { i ->
@@ -77,10 +120,23 @@ class SmartPlaylistsTest {
     @Test fun readsBack() {
         val lists = listOf(
             top.copy(name = "Top folk"),
-            Playlist("Fresh", listOf(Rule(Field.AGE, Op.LESS, "3"), Rule(Field.PLAYCOUNT, Op.IS, "0")), any = true, order = Order.LEAST_RECENT),
+            Playlist("Fresh", listOf(listOf(Rule(Field.AGE, Op.LESS, "3")), listOf(Rule(Field.PLAYCOUNT, Op.IS, "0"))), sort = Sort.LAST_PLAYED),
             Playlist("All"),
+            Playlist("Mixed", listOf(listOf(Rule(Field.GENRE, Op.ONE_OF, "Reggae|Dub"), Rule(Field.RATING, Op.AT_LEAST, "3")),
+                listOf(Rule(Field.ARTIST, Op.IS, "Bob"))),
+                exclude = listOf(Rule(Field.TITLE, Op.CONTAINS, "live"), Rule(Field.LENGTH, Op.MORE, "10:00")),
+                unrated = true, sort = Sort.ALBUM, descending = true),
+            Playlist("Not", exclude = listOf(Rule(Field.GENRE, Op.STARTS, "Christmas"))),
         )
         assertEquals(lists, SmartPlaylists.read(SmartPlaylists.replaceBlock(null, lists)))
+    }
+
+    @Test fun readsTheOldAnyForm() {
+        // Before include and exclude, Any was rules joined by |: each is a group of its own.
+        val old = "$BEGIN\n%format \"fmt_folkbox_1\" \"%08d%s - %s\" lastplayed canonicalartist title %strip = \"8\"\n" +
+            "%menu_start \"custom\" \"Custom menu\"\n\"Fresh\" -> title = \"fmt_folkbox_1\" ? entryage < \"3\" | playcount = \"0\"\n$END\n"
+        assertEquals(listOf(Playlist("Fresh", listOf(listOf(Rule(Field.AGE, Op.LESS, "3")), listOf(Rule(Field.PLAYCOUNT, Op.IS, "0"))),
+            sort = Sort.LAST_PLAYED)), SmartPlaylists.read(old))
     }
 
     @Test fun keepsHandWrittenLines() {

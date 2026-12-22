@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Listă de redare inteligentă</string>
     <string name="smart_save_playlist">Salvează ca listă de redare</string>
     <string name="smart_name">Nume</string>
-    <string name="smart_match_all">Toate regulile</string>
-    <string name="smart_match_any">Orice regulă</string>
     <string name="smart_add_rule">Adaugă regulă</string>
     <string name="smart_remove_rule">Elimină regula</string>
     <string name="smart_value">Valoare</string>
@@ -49,15 +47,5 @@
     <string name="smart_op_at_least">cel puțin</string>
     <string name="smart_op_less">mai puțin de</string>
     <string name="smart_op_at_most">cel mult</string>
-    <string name="smart_order_artist">Artist și titlu</string>
-    <string name="smart_order_rating">Cel mai bine evaluate</string>
-    <string name="smart_order_most_played">Cele mai redate</string>
-    <string name="smart_order_least_played">Cele mai puțin redate</string>
-    <string name="smart_order_recent">Redate recent</string>
-    <string name="smart_order_least_recent">Redate cel mai demult</string>
-    <string name="smart_order_score">Cel mai mare autoscor</string>
-    <string name="smart_order_newest">Cel mai nou an</string>
-    <string name="smart_order_oldest">Cel mai vechi an</string>
-    <string name="smart_order_added">Adăugate recent</string>
     <string name="smart_order_random">Aleatoriu</string>
 </resources>

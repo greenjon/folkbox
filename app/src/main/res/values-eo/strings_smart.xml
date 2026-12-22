@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Inteligenta ludlisto</string>
     <string name="smart_save_playlist">Konservi kiel ludlisto</string>
     <string name="smart_name">Nomo</string>
-    <string name="smart_match_all">Ĉiuj reguloj</string>
-    <string name="smart_match_any">Ajna regulo</string>
     <string name="smart_add_rule">Aldoni regulon</string>
     <string name="smart_remove_rule">Forigi regulon</string>
     <string name="smart_value">Valoro</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">almenaŭ</string>
     <string name="smart_op_less">malpli ol</string>
     <string name="smart_op_at_most">maksimume</string>
-    <string name="smart_order_artist">Artisto kaj titolo</string>
-    <string name="smart_order_rating">Plej alte taksitaj</string>
-    <string name="smart_order_most_played">Plej ofte ludataj</string>
-    <string name="smart_order_least_played">Plej malofte ludataj</string>
-    <string name="smart_order_recent">Lastatempe ludataj</string>
-    <string name="smart_order_least_recent">Plej delonge ne ludataj</string>
-    <string name="smart_order_score">Plej alta aŭtopoentaro</string>
-    <string name="smart_order_newest">Plej nova jaro</string>
-    <string name="smart_order_oldest">Plej malnova jaro</string>
-    <string name="smart_order_added">Lastatempe aldonitaj</string>
     <string name="smart_order_random">Hazarda</string>
 </resources>

@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Viedais atskaņošanas saraksts</string>
     <string name="smart_save_playlist">Saglabāt kā atskaņošanas sarakstu</string>
     <string name="smart_name">Nosaukums</string>
-    <string name="smart_match_all">Visi noteikumi</string>
-    <string name="smart_match_any">Jebkurš noteikums</string>
     <string name="smart_add_rule">Pievienot noteikumu</string>
     <string name="smart_remove_rule">Noņemt noteikumu</string>
     <string name="smart_value">Vērtība</string>
@@ -49,15 +47,5 @@
     <string name="smart_op_at_least">vismaz</string>
     <string name="smart_op_less">mazāk nekā</string>
     <string name="smart_op_at_most">ne vairāk kā</string>
-    <string name="smart_order_artist">Izpildītājs un nosaukums</string>
-    <string name="smart_order_rating">Augstākais vērtējums</string>
-    <string name="smart_order_most_played">Visvairāk atskaņotie</string>
-    <string name="smart_order_least_played">Vismazāk atskaņotie</string>
-    <string name="smart_order_recent">Nesen atskaņotie</string>
-    <string name="smart_order_least_recent">Vissenāk atskaņotie</string>
-    <string name="smart_order_score">Augstākais autovērtējums</string>
-    <string name="smart_order_newest">Jaunākais gads</string>
-    <string name="smart_order_oldest">Vecākais gads</string>
-    <string name="smart_order_added">Nesen pievienotie</string>
     <string name="smart_order_random">Nejauši</string>
 </resources>

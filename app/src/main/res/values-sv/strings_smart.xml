@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Smart spellista</string>
     <string name="smart_save_playlist">Spara som spellista</string>
     <string name="smart_name">Namn</string>
-    <string name="smart_match_all">Alla regler</string>
-    <string name="smart_match_any">Någon regel</string>
     <string name="smart_add_rule">Lägg till regel</string>
     <string name="smart_remove_rule">Ta bort regel</string>
     <string name="smart_value">Värde</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">minst</string>
     <string name="smart_op_less">mindre än</string>
     <string name="smart_op_at_most">högst</string>
-    <string name="smart_order_artist">Artist och titel</string>
-    <string name="smart_order_rating">Högst betyg</string>
-    <string name="smart_order_most_played">Mest spelade</string>
-    <string name="smart_order_least_played">Minst spelade</string>
-    <string name="smart_order_recent">Nyligen spelade</string>
-    <string name="smart_order_least_recent">Minst nyligen spelade</string>
-    <string name="smart_order_score">Högst autopoäng</string>
-    <string name="smart_order_newest">Nyaste år</string>
-    <string name="smart_order_oldest">Äldsta år</string>
-    <string name="smart_order_added">Nyligen tillagda</string>
     <string name="smart_order_random">Slumpmässig</string>
 </resources>

@@ -44,8 +44,9 @@ inside Folkbox's own database don't affect Rockbox.
 - Smart playlists, later: date rules ("played in the last 30
   days", "added this month"), which need real dates beside `lastplayed`'s
   serial and `entryage`'s scan count; the `comment` and `grouping` tags (the
-  scanner doesn't read them yet); editing hand-written entries and mixing all
-  and any in one playlist; a Classic way to make them.
+  scanner doesn't read them yet); editing hand-written entries; a Classic way
+  to make them. (Mixing all and any: built 2026-12-22 as include groups and
+  leave-out rules, `docs/search-and-menus-plan.md`.)
 - ~~Backup and restore in one step: a ZIP of `config.cfg`,
   `database_changelog.txt` (ratings, play counts), playlists, bookmarks and
   `shortcuts.txt`. Only the existing Rockbox-format files, no format of our

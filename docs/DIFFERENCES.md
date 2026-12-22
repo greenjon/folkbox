@@ -441,8 +441,16 @@ Anything new goes here in the same change that introduces it.
   the `custom` menu of `tagnavi_custom.config`, inside a block marked with
   `# >>> Folkbox smart playlists` comments, and reads that block back to
   list and edit them; lines outside it are kept. The form covers a subset of
-  `tagnavi`: all-or-any rules (no mixing), the fields and tests the manual
-  lists, and an order made with `%format`'s padded-number-and-`%strip` trick.
+  `tagnavi`: groups of rules joined by "or" (Rockbox's `&` groups joined by
+  `|`), leave-out rules written negated into every group, Include Unrated
+  written as a copy of each rated group with `rating = "0"`, the fields and
+  tests the manual lists, lengths as `length` in milliseconds, and an order
+  made with `%format` (a number padded and `%strip`ped, or a text field first
+  in the line; descending is `%sort = "inverse"`). A comment line
+  (`# folkbox "Name" exclude N unrated`) records which clauses are
+  leave-outs, because the condition alone doesn't say. The editor refuses
+  more than Rockbox's 32 clauses an entry. Older blocks' `lm` (whole
+  minutes) rules still read back.
   Rockbox has no date rules, so neither does the editor. Its random order is
   written as a Shuffle Songs entry (`~>`); with a limit, Native picks that
   many tracks at random from all that match, while Classic (like Rockbox)

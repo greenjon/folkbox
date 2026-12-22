@@ -1,6 +1,6 @@
 # Search, song rows, menus and smart playlists: plan for 1.13
 
-Status: **proposed 2026-12-22**, not agreed yet. These are ideas from Cantata (a desktop client for MPD, the Music Player
+Status: **agreed 2026-12-22**. Phases 1, 3 and 4 built the same day and checked on the emulator; Phase 2 next. These are ideas from Cantata (a desktop client for MPD, the Music Player
 Daemon), fitted to a phone. Everything here is **Native only**. Classic keeps Rockbox's look and menus. The one exception
 is smart playlists: they are still written as tagnavi entries, so Classic and Rockbox see the same playlists.
 
@@ -91,8 +91,10 @@ form can be richer without hand-editing tagnavi.
   - An All playlist becomes one include rule.
   - An Any playlist becomes one include rule per condition.
   - The "all or any" switch goes away.
-- Reading back: the parser turns the `|` groups into include rules. A condition that appears in every group, in negated
-  form, becomes an exclude rule. Anything else (hand-written entries) stays read-only, as today.
+- Reading back: the parser turns the `|` groups into include rules. As built, a comment line before the entry
+  (`# folkbox "Name" exclude N unrated`) says how many clauses at the end of each group are leave-outs, and whether
+  Include Unrated is on, because the condition alone can't tell an exclude from an "is not" rule. Hand-written
+  entries outside the block stay read-only, as today.
 
 ### Include unrated
 
@@ -102,8 +104,9 @@ form can be richer without hand-editing tagnavi.
 
 ### Length in seconds
 
-- Rockbox has `ls` (length in seconds) as well as `lm`. Length conditions take minutes and seconds (m:ss) and are
-  written with `ls`. Old `lm` rules still read back.
+- Length conditions take minutes and seconds (m:ss) and are written as Rockbox's `length` tag, in milliseconds.
+  (Rockbox's `ls` is only the seconds part, 0 to 59, not the whole length in seconds.) Old `lm` rules still read
+  back, as a field no longer offered for new rules.
 
 ### Order by any field
 

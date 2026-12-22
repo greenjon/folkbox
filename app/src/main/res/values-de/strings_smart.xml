@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Smart-Playlist</string>
     <string name="smart_save_playlist">Als Playlist speichern</string>
     <string name="smart_name">Name</string>
-    <string name="smart_match_all">Alle Regeln</string>
-    <string name="smart_match_any">Beliebige Regel</string>
     <string name="smart_add_rule">Regel hinzufügen</string>
     <string name="smart_remove_rule">Regel entfernen</string>
     <string name="smart_value">Wert</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">mindestens</string>
     <string name="smart_op_less">weniger als</string>
     <string name="smart_op_at_most">höchstens</string>
-    <string name="smart_order_artist">Interpret und Titel</string>
-    <string name="smart_order_rating">Am besten bewertet</string>
-    <string name="smart_order_most_played">Am häufigsten gespielt</string>
-    <string name="smart_order_least_played">Am seltensten gespielt</string>
-    <string name="smart_order_recent">Zuletzt gespielt</string>
-    <string name="smart_order_least_recent">Am längsten nicht gespielt</string>
-    <string name="smart_order_score">Höchster Autoscore</string>
-    <string name="smart_order_newest">Neuestes Jahr</string>
-    <string name="smart_order_oldest">Ältestes Jahr</string>
-    <string name="smart_order_added">Zuletzt hinzugefügt</string>
     <string name="smart_order_random">Zufällig</string>
 </resources>

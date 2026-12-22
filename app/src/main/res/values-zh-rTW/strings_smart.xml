@@ -8,8 +8,6 @@
     <string name="smart_edit_title">智慧播放清單</string>
     <string name="smart_save_playlist">另存為播放清單</string>
     <string name="smart_name">名稱</string>
-    <string name="smart_match_all">全部規則</string>
-    <string name="smart_match_any">任一規則</string>
     <string name="smart_add_rule">新增規則</string>
     <string name="smart_remove_rule">移除規則</string>
     <string name="smart_value">值</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">至少</string>
     <string name="smart_op_less">小於</string>
     <string name="smart_op_at_most">至多</string>
-    <string name="smart_order_artist">演出者和標題</string>
-    <string name="smart_order_rating">評分最高</string>
-    <string name="smart_order_most_played">播放最多</string>
-    <string name="smart_order_least_played">播放最少</string>
-    <string name="smart_order_recent">最近播放</string>
-    <string name="smart_order_least_recent">最久未播放</string>
-    <string name="smart_order_score">自動評分最高</string>
-    <string name="smart_order_newest">年份最新</string>
-    <string name="smart_order_oldest">年份最舊</string>
-    <string name="smart_order_added">最近加入</string>
     <string name="smart_order_random">隨機</string>
 </resources>

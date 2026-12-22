@@ -8,9 +8,18 @@
     <string name="smart_edit_title">Smart playlist</string>
     <string name="smart_save_playlist">Save as Playlist</string>
     <string name="smart_name">Name</string>
-    <string name="smart_match_all">All rules</string>
-    <string name="smart_match_any">Any rule</string>
     <string name="smart_add_rule">Add rule</string>
+    <string name="smart_include">Include songs that match</string>
+    <string name="smart_group_all">All of these</string>
+    <string name="smart_or">or</string>
+    <string name="smart_add_condition">Add condition</string>
+    <string name="smart_add_group">Add another group</string>
+    <string name="smart_remove_group">Remove group</string>
+    <string name="smart_unrated">Include unrated songs</string>
+    <string name="smart_exclude">Leave out songs that match any of these</string>
+    <string name="smart_summary_not">not %1$s</string>
+    <string name="smart_too_many">Too many rules for Rockbox: %1$d of %2$d</string>
+    <string name="smart_time_hint">Minutes and seconds, such as 3:30</string>
     <string name="smart_remove_rule">Remove rule</string>
     <string name="smart_value">Value</string>
     <string name="smart_one_of_hint">Separate values with |</string>
@@ -36,6 +45,7 @@
     <string name="smart_field_autoscore">Autoscore</string>
     <string name="smart_field_year">Year</string>
     <string name="smart_field_length">Length (minutes)</string>
+    <string name="smart_field_length_time">Length</string>
     <string name="smart_field_bitrate">Bitrate (kbps)</string>
     <string name="smart_field_age">Scans since added</string>
 
@@ -44,22 +54,24 @@
     <string name="smart_op_contains">contains</string>
     <string name="smart_op_not_contains">does not contain</string>
     <string name="smart_op_starts">starts with</string>
+    <string name="smart_op_not_starts">does not start with</string>
     <string name="smart_op_ends">ends with</string>
+    <string name="smart_op_not_ends">does not end with</string>
     <string name="smart_op_one_of">is one of</string>
+    <string name="smart_op_not_one_of">is not one of</string>
     <string name="smart_op_more">more than</string>
     <string name="smart_op_at_least">at least</string>
     <string name="smart_op_less">less than</string>
     <string name="smart_op_at_most">at most</string>
 
-    <string name="smart_order_artist">Artist and title</string>
-    <string name="smart_order_rating">Highest rated</string>
-    <string name="smart_order_most_played">Most played</string>
-    <string name="smart_order_least_played">Least played</string>
-    <string name="smart_order_recent">Recently played</string>
-    <string name="smart_order_least_recent">Least recently played</string>
-    <string name="smart_order_score">Highest autoscore</string>
-    <string name="smart_order_newest">Newest year</string>
-    <string name="smart_order_oldest">Oldest year</string>
-    <string name="smart_order_added">Recently added</string>
     <string name="smart_order_random">Random</string>
+    <string name="smart_sort_length">Length</string>
+    <string name="smart_sort_last_played">Last played</string>
+    <string name="smart_sort_added">When added</string>
+    <string name="smart_dir_az">A to Z</string>
+    <string name="smart_dir_za">Z to A</string>
+    <string name="smart_dir_low">Lowest first</string>
+    <string name="smart_dir_high">Highest first</string>
+    <string name="smart_dir_old">Oldest first</string>
+    <string name="smart_dir_new">Newest first</string>
 </resources>

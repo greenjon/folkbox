@@ -8,8 +8,6 @@
     <string name="smart_edit_title">स्मार्ट प्लेलिस्ट</string>
     <string name="smart_save_playlist">प्लेलिस्ट के रूप में सहेजें</string>
     <string name="smart_name">नाम</string>
-    <string name="smart_match_all">सभी नियम</string>
-    <string name="smart_match_any">कोई भी नियम</string>
     <string name="smart_add_rule">नियम जोड़ें</string>
     <string name="smart_remove_rule">नियम हटाएँ</string>
     <string name="smart_value">मान</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">कम से कम</string>
     <string name="smart_op_less">से कम</string>
     <string name="smart_op_at_most">अधिकतम</string>
-    <string name="smart_order_artist">कलाकार और शीर्षक</string>
-    <string name="smart_order_rating">सर्वोच्च रेटिंग</string>
-    <string name="smart_order_most_played">सबसे ज़्यादा सुने गए</string>
-    <string name="smart_order_least_played">सबसे कम सुने गए</string>
-    <string name="smart_order_recent">हाल में सुने गए</string>
-    <string name="smart_order_least_recent">सबसे पहले सुने गए</string>
-    <string name="smart_order_score">सर्वोच्च ऑटोस्कोर</string>
-    <string name="smart_order_newest">सबसे नया वर्ष</string>
-    <string name="smart_order_oldest">सबसे पुराना वर्ष</string>
-    <string name="smart_order_added">हाल में जोड़े गए</string>
     <string name="smart_order_random">यादृच्छिक</string>
 </resources>

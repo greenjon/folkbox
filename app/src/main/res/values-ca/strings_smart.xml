@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Llista intel·ligent</string>
     <string name="smart_save_playlist">Desa com a llista de reproducció</string>
     <string name="smart_name">Nom</string>
-    <string name="smart_match_all">Totes les regles</string>
-    <string name="smart_match_any">Qualsevol regla</string>
     <string name="smart_add_rule">Afegeix regla</string>
     <string name="smart_remove_rule">Elimina la regla</string>
     <string name="smart_value">Valor</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">com a mínim</string>
     <string name="smart_op_less">menys de</string>
     <string name="smart_op_at_most">com a màxim</string>
-    <string name="smart_order_artist">Artista i títol</string>
-    <string name="smart_order_rating">Més ben valorades</string>
-    <string name="smart_order_most_played">Més reproduïdes</string>
-    <string name="smart_order_least_played">Menys reproduïdes</string>
-    <string name="smart_order_recent">Reproduïdes recentment</string>
-    <string name="smart_order_least_recent">Reproduïdes fa més temps</string>
-    <string name="smart_order_score">Autopuntuació més alta</string>
-    <string name="smart_order_newest">Any més recent</string>
-    <string name="smart_order_oldest">Any més antic</string>
-    <string name="smart_order_added">Afegides recentment</string>
     <string name="smart_order_random">Aleatori</string>
 </resources>

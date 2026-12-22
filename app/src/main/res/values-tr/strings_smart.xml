@@ -8,8 +8,6 @@
     <string name="smart_edit_title">Akıllı çalma listesi</string>
     <string name="smart_save_playlist">Çalma Listesi Olarak Kaydet</string>
     <string name="smart_name">Ad</string>
-    <string name="smart_match_all">Tüm kurallar</string>
-    <string name="smart_match_any">Herhangi bir kural</string>
     <string name="smart_add_rule">Kural ekle</string>
     <string name="smart_remove_rule">Kuralı kaldır</string>
     <string name="smart_value">Değer</string>
@@ -48,15 +46,5 @@
     <string name="smart_op_at_least">en az</string>
     <string name="smart_op_less">şundan az</string>
     <string name="smart_op_at_most">en çok</string>
-    <string name="smart_order_artist">Sanatçı ve başlık</string>
-    <string name="smart_order_rating">En yüksek puanlı</string>
-    <string name="smart_order_most_played">En çok çalınan</string>
-    <string name="smart_order_least_played">En az çalınan</string>
-    <string name="smart_order_recent">Son çalınan</string>
-    <string name="smart_order_least_recent">En eski çalınan</string>
-    <string name="smart_order_score">En yüksek otomatik puan</string>
-    <string name="smart_order_newest">En yeni yıl</string>
-    <string name="smart_order_oldest">En eski yıl</string>
-    <string name="smart_order_added">Son eklenen</string>
     <string name="smart_order_random">Rastgele</string>
 </resources>
