@@ -123,14 +123,13 @@ object Scrobbler {
                 var curIsDup = false
                 val curLine = (0..i).count { marks[it] == ' ' || marks[it] == '@' }
                 lineNum = curLine
-                // Sticky, as in Rockbox: once a copy follows right after, later copies count as back to back too.
-                var b2b = cfg.removeDup == 2
                 for (j in i + 1 until entries.size) {
                     if (marks[j] != ' ') continue
                     lineNum++
                     val cmp = entries[j]!!
                     if (cur.length != cmp.length || cur.path != cmp.path) continue
-                    b2b = b2b || curLine + 1 == lineNum
+                    // Not sticky (Rockbox's is): only the copy right after, or one overlapping in time, is a resume.
+                    val b2b = cfg.removeDup == 2 || curLine + 1 == lineNum
                     if (b2b || (cur.timestamp <= cmp.timestamp + cur.length && cmp.timestamp <= cur.timestamp + cur.length)) {
                         if (cur.elapsed >= cmp.elapsed) marks[j] = '@'
                         else { curIsDup = true; break }

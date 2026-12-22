@@ -481,7 +481,11 @@ Anything new goes here in the same change that introduces it.
   (Rockbox: the top of the player's disk), and the playback logs it reads
   are Folkbox's own. Its `#CLIENT` line names Folkbox and its version. View
   log shows the playback log as a plain list rather than through the
-  separate lastfm_scrobbler_viewer plugin.
+  separate lastfm_scrobbler_viewer plugin. With Remove Duplicates on
+  Resume Playback, only the copy right after a play (or one overlapping it in
+  time) counts as a resume. In Rockbox, once one copy follows right after,
+  every later copy of that track counts too, so a resumed track played again
+  hours later is dropped; Folkbox keeps that later play.
 - **Alarm Clock.** It counts down only while its screen is showing, so it
   keeps the phone's screen on while it waits (a Rockbox player sits in the
   plugin the same way). If the screen is turned off, Android may stop the
