@@ -372,10 +372,11 @@ Severity:
 | unit tests in CI | regressions in the tested ports (pitch, cuesheet, LRC, scrobbler, tagnavi, shortcuts) | exists |
 | lint `NewApi` as fatal (`lintVitalRelease`, in release builds and CI) | a call newer than minSdk, which `runCatching` can hide (A10) | exists |
 | manual version line in `release.sh` | "For Folkbox X.Y" out of date (A11) | exists |
-| `strings_parity` | locale key sets or placeholders differ (A8) | proposed |
-| `generated_fresh` | `rockbox_settings.json`, `langs/*` or `menu-tree.md` out of date (A3, A8, A11) | proposed |
-| `no_network_permission` | `INTERNET` or another new permission in the merged manifest (A9) | proposed |
-| `rockbox_unmodified` | changes inside `third_party/rockbox` (A1, A9) | proposed |
-| `source_headers` | a source file without the GPL header (A9) | proposed |
-| `version_pins` | NDK or CMake versions that differ between Gradle, CI and the F-Droid metadata (A10) | proposed |
-| `changelog_for_version` | missing or oversize `changelogs/<versionCode>.txt` (A10) | proposed |
+| `strings_parity.py` (in `check.sh`; `--strict` in `release.sh`) | locale placeholders, extra keys, unescaped apostrophes; missing translations fail a release (A8) | exists |
+| `repo_checks.py menu_tree_fresh` | `menu-tree.md` out of date (A3, A11) | exists |
+| `generated_fresh` for `rockbox_settings.json` and `langs/*` | out of date (A3, A8); needs the `settings_dump` host build | proposed |
+| `repo_checks.py permissions` | a permission outside its list in the merged manifest (A9) | exists |
+| `repo_checks.py rockbox_unmodified` | changes inside `third_party/rockbox`, or not at the recorded commit (A1, A9) | exists |
+| `repo_checks.py source_headers` | a source file without the GPL header (A9) | exists |
+| `repo_checks.py version_pins` | NDK or CMake versions that differ between Gradle, CI and the F-Droid metadata (A10) | exists |
+| changelog check in `release.sh` | missing or oversize `changelogs/<versionCode>.txt`, before the version bump (A10) | exists |

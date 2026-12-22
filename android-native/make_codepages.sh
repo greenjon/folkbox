@@ -2,6 +2,7 @@
 # Rockbox's codepage tables (iso.cp, 932.cp, 936.cp, 949.cp, 950.cp), made by
 # Rockbox's own tools/codepages, for the engine's tag reading (Default Codepage).
 # Usage: make_codepages.sh <output dir>
+# SPDX-License-Identifier: GPL-2.0-or-later
 set -e
 here=$(cd "$(dirname "$0")/.." && pwd)
 rb="$here/third_party/rockbox/tools"

@@ -34,6 +34,11 @@ printf '%s\n\n%s\n' "$notes" \
 
 code=$(grep -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
 cur=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+# F-Droid's What's New for the versionCode this release gets: there, and under its 500-character limit.
+next=$code; [ "$cur" = "$ver" ] || next=$((code + 1))
+whatsnew="fastlane/metadata/android/en-US/changelogs/$next.txt"
+[ -f "$whatsnew" ] || { echo "no $whatsnew (F-Droid's What's New): write and commit it" >&2; exit 1; }
+[ "$(wc -m < "$whatsnew")" -le 500 ] || { echo "$whatsnew is over 500 characters" >&2; exit 1; }
 if [ "$cur" != "$ver" ]; then
   code=$((code + 1))
   sed -i -E "s/versionCode = [0-9]+/versionCode = $code/; s/versionName = \"[^\"]+\"/versionName = \"$ver\"/" app/build.gradle.kts
@@ -44,8 +49,6 @@ if ! git diff --cached --quiet; then
   git commit -q -m "Release $ver"
   echo "committed the version bump; if the build fails, undo it with: git reset --hard HEAD~1"
 fi
-[ -f "fastlane/metadata/android/en-US/changelogs/$code.txt" ] ||
-  echo "warning: no fastlane/metadata/android/en-US/changelogs/$code.txt (F-Droid's What's New)" >&2
 
 # Native code from scratch, as F-Droid builds it: stale objects would not match its build.
 rm -rf build-android app/.cxx app/build

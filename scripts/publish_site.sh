@@ -4,6 +4,7 @@
 # greenjon-web's kit/publish_site.sh pushes them.
 # Usage: scripts/publish_site.sh [--squash] [--site-repo DIR]
 #   --squash  replace the site repo's history with one commit
+# SPDX-License-Identifier: GPL-2.0-or-later
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 KIT="${GREENJON_WEB:-$ROOT/../greenjon-web}/kit"

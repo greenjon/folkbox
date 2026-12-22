@@ -3,6 +3,7 @@
 # Rockbox's "make fontzip" does, so themes find the fonts they name (served from the APK's assets,
 # not copied to storage: skin/ThemeFiles.kt).
 # Usage: make_fonts.sh <output dir>
+# SPDX-License-Identifier: GPL-2.0-or-later
 set -e
 here=$(cd "$(dirname "$0")/.." && pwd)
 rb="$here/third_party/rockbox"

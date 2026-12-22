@@ -12,6 +12,7 @@ Layout, the web ring strip, header and footer come from greenjon-web's kit (a si
 Needs Pillow and PyYAML, and mkdocs with mkdocs-material on PATH.
 Usage: python3 scripts/build_website.py [--out DIR]
 """
+# SPDX-License-Identifier: GPL-2.0-or-later
 import argparse
 import os
 import shutil

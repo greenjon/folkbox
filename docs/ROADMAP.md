@@ -30,8 +30,10 @@ inside Folkbox's own database don't affect Rockbox.
   name) rather than one for all of them, maybe together with "play when this
   Bluetooth device connects"; a lasting display of the set in use (today
   only a splash when it changes), for example in Native's Sound sheet.
-- Translations of the strings added in 1.13 (Headphone Unplug, Sleep Timer
-  Fade-Out, Sound Settings per Output and others are English only).
+- ~~Translations of the strings added in 1.13 (Headphone Unplug, Sleep Timer
+  Fade-Out, Sound Settings per Output and others are English only)~~
+  (machine drafts, 2026-12-22; `scripts/strings_parity.py --strict` now
+  stops a release with untranslated strings).
 - ~~Smart playlist editor: a Native form that builds rules (rating, play count,
   last played, genre, format...) and writes them to `tagnavi_custom.config`,
   so Classic and Rockbox see the same views. Only rules Rockbox's `tagnavi`
@@ -156,7 +158,7 @@ changelog 17.
   receiver worked on the emulator, so it was left out.
 - ~~Accept only content and file addresses from other apps' controllers
   (`PlaybackService.onAddMediaItems`)~~ (done 2026-12-22).
-- Polish: the mini-player height at large font sizes; Ocean's selector
+- ~~Polish: the mini-player height at large font sizes; Ocean's selector
   contrast; skin art scaling and theme-slot file work off the main thread;
   Interpret Numbers in database sorting; a backup of a damaged `tagdb.bin`;
   Export Modifications through the safe-save helper; Random Folder Advance
@@ -164,8 +166,16 @@ changelog 17.
   theme install messages and the "Sort by" title; Filipino matching Tagalog;
   retrying a failed text-to-speech start; File I/O still on the main thread
   in some file operations; a `.m3u` named playlist written without a BOM;
-  the AAudio stream kept open after the playlist ends.
-- Automatic checks proposed in the audit (`docs/audit.md`, Automatic checks).
+  the AAudio stream kept open after the playlist ends~~ (done 2026-12-22;
+  the skin checker's per-line notes stay English, in DIFFERENCES.md).
+- Polish still open: Folder Select's expand lists a folder on the main thread.
+- ~~Automatic checks proposed in the audit (`docs/audit.md`, Automatic
+  checks)~~ (2026-12-22: `strings_parity.py`, `repo_checks.py`, the changelog
+  check in `release.sh`).
+- Automatic checks, later: `rockbox_settings.json` and `langs/*` freshness
+  (needs the `settings_dump` host build); from the audit's findings, StrictMode
+  in debug builds for main-thread I/O, and a grep that card writes go through
+  the safe-save helper.
 - ~~New store screenshots of the current UI~~ (1.7.2).
 
 ## From the 2026-12-16 audit
@@ -173,8 +183,9 @@ changelog 17.
 - F-Droid, shelved: it doesn't take apps under 3 months old. Before
   submitting, bring `docs/fdroid/llm.slop.folkbox.yml` (it stops at 1.7.1) up
   to the current release and run `scripts/fdroid_check.sh`.
-- Polish: Screen Size loads the skin on the main thread to check it; a theme
-  in several sizes isn't picked again after Screen Size changes; the panel
-  dots are 32 dp high, under the 48 dp touch target. ~~The database menus
-  keep the old folder's `tagnavi_*.config` after the music folder changes~~
-  (fixed 2026-12-22).
+- ~~Polish: Screen Size loads the skin on the main thread to check it; a
+  theme in several sizes isn't picked again after Screen Size changes; the
+  database menus keep the old folder's `tagnavi_*.config` after the music
+  folder changes~~ (fixed 2026-12-22).
+- The panel dots are 32 dp high, under the 48 dp touch target. Undecided:
+  a taller strip takes 16 dp from the theme in portrait.

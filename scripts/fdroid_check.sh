@@ -8,6 +8,7 @@
 # Needs podman (or CONTAINER=docker) and network. The tag must be pushed and its GitHub release must carry
 # folkbox-vX.Y.Z.apk. The build runs from GitHub, not from this working tree. Output and logs go to
 # build/fdroid-check/. Exit 0 = F-Droid would publish our signed APK.
+# SPDX-License-Identifier: GPL-2.0-or-later
 set -euo pipefail
 
 APPID=llm.slop.folkbox
