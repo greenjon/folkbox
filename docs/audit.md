@@ -72,6 +72,7 @@ it out. Use `--since <rev>` to scope from somewhere else, such as a release tag.
 |---|---|---|---|
 | 2026-12-13 | `audit-2026-12-13` | full | First audit. 50 bug/wrong findings (47 distinct), all verified; fixed in 621b975 and c1574de except playback resumption (ROADMAP). Report: `.planning/audit-2026-12-13.md`. |
 | 2026-12-16 | `audit-2026-12-16` | full | 1.7.2 to 1.11.1, read inline (no reviewer agents). 6 bugs, 1 wrong doc, all fixed. Report: `.planning/audit-2026-12-16.md`. |
+| 2026-12-22 | `audit-2026-12-22` | changed lanes (all due) | 1.12.0 to 1.13 before release, four reviewer agents plus A0 inline. 13 bugs, 1 wrong doc, all fixed; owner items in ROADMAP. Report: `.planning/audit-2026-12-22.md`. |
 
 ## Testing without touching the owner's library
 

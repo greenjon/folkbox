@@ -3,6 +3,23 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
+## 1.13.0
+
+- **Online Info** (off unless you turn it on): lyrics from LRCLIB, and information about the artist, album and song from MusicBrainz and Wikipedia. This is the first time Folkbox goes online, so it now has Android's Internet permission. Nothing is sent while the setting is off.
+- **Smart playlists** in Native: build rules from rating, play count, genre, length and more, with "or" groups, rules that leave tracks out, Include Unrated, any sort order and a limit. They are written to `tagnavi_custom.config` as Rockbox database menus, so Classic and a Rockbox player see them too.
+- **Search** in Native can look in one field: Artist, Album, Title, Composer, Genre, Year, Folder or File, and sort the songs it finds.
+- **Menus** in Native: hold an album, artist, folder, genre, composer, year or smart playlist to play, shuffle, queue or insert it shuffled. The track menu gains Play Now, Insert Shuffled and star ratings.
+- **Song rows** in Native: choose the second line and the right side of each song (Settings › Appearance › Song rows).
+- **Back Up Everything** and **Restore From Backup**: one ZIP of your settings, ratings and play counts, playlists, smart playlists, bookmarks and shortcuts, all in Rockbox's own formats.
+- **Sound Settings per Output**: a set of sound settings each for the speaker, wired, Bluetooth and USB, switched when the output changes. Off by default.
+- **Play When Bluetooth Connects**: Off, Any Device, or This Device.
+- **Headphones**: Rockbox's Pause on Headphone Unplug and Disable Resume on Startup If Phones Unplugged.
+- **Sleep timer**: Sleep Timer Fade-Out, and Native's End of This Track.
+- Native also gains Rating Mode on Now Playing, swipe to remove from the queue (with Undo), folder art in the Files tab, and one Colours choice (System, Album, Light or Dark).
+- Browse EQ Presets reads AutoEq's `ParametricEQ.txt` files.
+- Audit fixes, including a safer database file (kept one generation back) and many smaller ones.
+- New strings are machine translations.
+
 ## 1.12.0 (2026-12-21)
 
 **EXPERIMENTAL**

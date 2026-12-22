@@ -1,5 +1,7 @@
 Folkbox is a music player for your own music files, built on the codecs, sound processing and settings of Rockbox, the open-source firmware for portable music players. Its idea is Rockbox's "more is more": every setting is there, nothing is hidden for your own good.
 
+Two interfaces: Native, a plain Android look with tabs, an album grid and a Now Playing screen coloured from the album art; and Classic, Rockbox's own menus and themes. Both share the same sound, settings, database and playlists.
+
 Folkbox is a derivative work (a fork) of Rockbox. It is not made, endorsed or supported by the Rockbox project; please report Folkbox problems on Folkbox's issue tracker, not to them.
 
 <b>Playback</b>
@@ -13,14 +15,17 @@ Folkbox is a derivative work (a fork) of Rockbox. It is not made, endorsed or su
 <ul>
 <li>File browser and a tag database (Artist, Album, Genre, Year…) with play counts and ratings</li>
 <li>Playlists (.m3u/.m3u8), a playlist catalogue, bookmarks, cuesheets and A-B repeat</li>
-<li>Rater layout for rating tracks a tap at a time; minimum-stars filter</li>
+<li>Smart playlists from rules (rating, play count, genre, length…), written as Rockbox database menus</li>
+<li>Search in one field (artist, album, title, composer, genre, year, folder, file)</li>
+<li>Rater layout and Rating Mode for rating tracks a tap at a time; minimum-stars filter</li>
 <li>An optional on-screen click wheel</li>
 </ul>
 
 <b>Extras</b>
 <ul>
 <li>Sleep timer, alarm clock, random folder advance, lyrics (.lrc) and a Last.fm scrobbler log file</li>
-<li>Settings saved in a plain config.cfg file</li>
+<li>Settings saved in a plain config.cfg file; Back Up Everything and Restore in one ZIP</li>
+<li>Sound settings per output (speaker, wired, Bluetooth, USB); play when Bluetooth connects</li>
 <li>Rockbox themes (experimental): load a theme's .cfg and Folkbox draws its playing screen, status bar and menus</li>
 <li>Menus in 48 languages; works with TalkBack</li>
 </ul>

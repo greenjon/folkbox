@@ -10,6 +10,7 @@ files Rockbox shares (`config.cfg` and `.cfg` files, `database_changelog.txt`,
 inside Folkbox's own database don't affect Rockbox.
 
 - Online Info (built 2026-12-21, `docs/online-info-plan.md`), not released yet.
+  Its cache moved to the app's cache folder, capped at 4 MB (audit 2026-12-22).
 - Native Colours as one choice: System (wallpaper, system dark mode), Album
   (the playing cover's colours, all through the app), Light, Dark (Folkbox
   green, fixed). Replaces 1.12's Colours, Dark Mode and Album Art Colours on
@@ -64,13 +65,26 @@ inside Folkbox's own database don't affect Rockbox.
 - Play When Bluetooth Connects, later: start Folkbox when it's closed (needs
   the Bluetooth permission and a start from the background, which Android
   limits); more than one chosen device; keep the chosen device in
-  `config.cfg` so backups carry it.
+  `config.cfg` so backups carry it (today This Device restored on another
+  phone goes back to Off with a message).
 - ~~Sleep timer: Sleep Timer Fade-Out (off, 10 s, 30 s, 1 min) and Native's
   "End of this track"~~ (built 2026-12-21).
 - ~~Native queue: swipe a line away with Undo, as Classic's queue does~~
   (built 2026-12-21).
 - ~~Folder art thumbnails in Native's Files tab, from the database~~ (built
   2026-12-21).
+- From the audit of 2026-12-22 (`.planning/audit-2026-12-22.md`), before 1.13:
+  - Read the drafted release notes (CHANGELOG `## 1.13.0`, `changelogs/28.txt`).
+  - Phone tests: a restore on the phone, Sound Settings per Output and Play
+    When Bluetooth Connects with real devices, End of This Track near a
+    track's end.
+  - Decide: Sound Settings per Output reads the route 300 ms after a device
+    change, but Bluetooth can take about 1.5 s to move (check on a real
+    device); new Native screenshots for the store; whether F-Droid wants a
+    note about Online Info's services.
+  - Later: Native Home reads bookmarks and shortcuts on the main thread at
+    each track change; the first `TagDb.coverTrack` call sorts every track on
+    the main thread.
 - From the phone test (2026-12-22), notes to look at:
   - Native's Home shows nothing while the first scan runs (about 5 minutes
     for 5,600 tracks); only the Library tab shows the progress.
