@@ -2,12 +2,19 @@
 
 What's planned next comes first, then the older lists with what's done crossed out.
 
-## 1.11 (frozen)
+## 1.13
 
-Bug fixes only. New features wait for 1.12.
+No feature freeze: features keep coming until the next plateau. Changes to
+files Rockbox shares (`config.cfg` and `.cfg` files, `database_changelog.txt`,
+`tagnavi*.config`, playlists, `.scrobbler.log`) need extra thought; changes
+inside Folkbox's own database don't affect Rockbox.
 
-## 1.12
-
+- Online Info (built 2026-12-21, `docs/online-info-plan.md`), not released yet.
+- Native Colours as one choice: System (wallpaper, system dark mode), Album
+  (the playing cover's colours, all through the app), Light, Dark (Folkbox
+  green, fixed). Replaces 1.12's Colours, Dark Mode and Album Art Colours on
+  Now Playing; an old `folkbox dark mode` of light or dark becomes Light or
+  Dark. Built 2026-12-21.
 - The big first letter while the click wheel is turned fast, as when dragging
   the scroll bar.
 - AutoEq headphone presets: check that the Rockbox `.cfg` files AutoEq writes
@@ -16,7 +23,30 @@ Bug fixes only. New features wait for 1.12.
 - Sound settings per output device (speaker, wired, Bluetooth, USB): a saved
   set for each device, loaded when the output changes. Off by default, with
   the active set shown on screen; a difference from Rockbox, so it goes in
-  `docs/DIFFERENCES.md`.
+  `docs/DIFFERENCES.md`. Save each set as an ordinary Rockbox `.cfg` file so
+  they stay readable by Rockbox. No volume limit per device: Android's media
+  volume can't be capped.
+- Smart playlist editor: a Native form that builds rules (rating, play count,
+  last played, genre, format...) and writes them to `tagnavi_custom.config`,
+  so Classic and Rockbox see the same views. Only rules Rockbox's `tagnavi`
+  can express; it has no "date added".
+- Backup and restore in one step: a ZIP of `config.cfg`,
+  `database_changelog.txt` (ratings, play counts), playlists, bookmarks and
+  `shortcuts.txt`. Only the existing Rockbox-format files, no format of our
+  own.
+- ~~Headphones: Rockbox's Pause on Headphone Unplug (Off / Pause / Pause and
+  Resume) and Disable Resume on Startup If Phones Unplugged, under Rockbox's
+  names~~ (built 2026-12-21).
+- An optional "play when this Bluetooth device connects", even when it
+  wasn't an unplug that paused (`folkbox ...` setting).
+- ~~Sleep timer: Sleep Timer Fade-Out (off, 10 s, 30 s, 1 min) and Native's
+  "End of this track"~~ (built 2026-12-21).
+- ~~Native queue: swipe a line away with Undo, as Classic's queue does~~
+  (built 2026-12-21).
+- ~~Folder art thumbnails in Native's Files tab, from the database~~ (built
+  2026-12-21).
+- Home-screen widget and Quick Settings tile (moved from 1.2; docs/ui-plan.md
+  step 16). In Native, the widget follows Native's colours.
 
 ## 2.0 (maybe)
 
@@ -28,9 +58,39 @@ Ideas that may or may not happen.
   are, so it needs no microphone permission. Related: the VU meter /
   oscilloscope / FFT plugins under 1.2.
 - Output at the device's own sample rate (usually 48 kHz) instead of always
-  44.1 kHz, so Android doesn't resample again. Maybe more than 16 bits too.
+  44.1 kHz, so Android doesn't resample again. Maybe more than 16 bits too,
+  and Android 14's bit-perfect USB mode. Matching every file's own rate
+  would mean reworking the fixed-rate DSP, so following the device (or
+  Rockbox's Frequency setting, where a target has it) is the likely form.
 - An audio path screen: the file's format, the DSP stages in use, and the
   output's rate and device.
+- Multi-value tags in Native's Library: `Artist A; Artist B` listed under
+  both artists (likewise genres and composers). Needs a database schema
+  change and rescan that keeps ratings and play counts;
+  `database_changelog.txt` must still export the original, unsplit string;
+  Classic's `tagnavi` views keep Rockbox's unsplit behaviour (or it's a new
+  `docs/DIFFERENCES.md` entry).
+- Android Auto: a `MediaLibraryService` browse tree (artists, albums,
+  playlists, folders). The manifest already declares the browse action but
+  nothing answers it. The same work likely fixes the audit's open playback
+  resumption item below.
+
+## Not planned
+
+Considered on 2026-12-21 and left out, with the reason.
+
+- Several independent queues: Rockbox has one current playlist and resumes
+  from it; bookmarks and Automatic Resume already keep a place per folder or
+  audiobook.
+- A waveform seek bar: a second decode pass of every track for little gain.
+  Fine scrubbing alone (slower when the finger moves away from the bar) could
+  come back if asked for.
+- Built-in Last.fm scrobbling: needs an API key, which the open-services rule
+  (`docs/online-info-plan.md`) and F-Droid rule out. `.scrobbler.log` and
+  apps like Pano Scrobbler (reading the media session) cover it. ListenBrainz
+  (open, no key) only if someone asks.
+- A live peek of the next cover while swiping on Now Playing: cosmetic; the
+  swipe already works.
 
 ## 1.0
 
@@ -56,7 +116,7 @@ Ideas that may or may not happen.
 - Faster database scans (5,648 tracks scan acceptably for 1.0).
 - More music plugins: metronome, VU meter / oscilloscope / FFT, pitch
   detector, cue_playlist, vbrfix.
-- Home-screen widget and Quick Settings tile (docs/ui-plan.md step 16).
+- Home-screen widget and Quick Settings tile (moved to 1.13).
 - ~~Sort the playing queue by artist, album, year or title, keeping the
   current track (the old Track Rater's Order, as a playlist feature)~~
   (1.2.0).
