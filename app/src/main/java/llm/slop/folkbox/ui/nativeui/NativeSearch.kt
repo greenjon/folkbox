@@ -12,7 +12,9 @@
 package llm.slop.folkbox.ui.nativeui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,7 +22,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,38 +51,20 @@ import llm.slop.folkbox.R
 import llm.slop.folkbox.tr
 import llm.slop.folkbox.ui.BrowserState
 import llm.slop.folkbox.ui.MusicTree
-import llm.slop.folkbox.ui.db.Track
 
-private class Results(
-    val songs: List<Track>,
-    val albums: List<Album>,
-    val artists: List<Pair<String, Int>>,
-    val folders: List<Pair<String, String>>,   // folder id to name
-) {
-    val empty get() = songs.isEmpty() && albums.isEmpty() && artists.isEmpty() && folders.isEmpty()
-}
-
-/** The Search tab: the database's songs, albums and artists, and folder names; then a link to Settings. */
+/** The Search tab: the database's songs, albums and artists, and folder names, in every field or one; then a link to Settings. */
 @Composable
 fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserState, pickRoot: () -> Unit) {
     val ctx = LocalContext.current
     val lib = rememberLibrary()
     val focus = remember { FocusRequester() }
-    var results by remember { mutableStateOf<Results?>(null) }
+    var results by remember { mutableStateOf<SearchResults?>(null) }
     val query = nnav.searchQuery
-    LaunchedEffect(query, lib) {
-        val q = query.trim().lowercase()
-        if (q.isEmpty()) { results = null; return@LaunchedEffect }
+    val field = nnav.searchField
+    LaunchedEffect(query, field, lib) {
+        if (query.isBlank()) { results = null; return@LaunchedEffect }
         delay(150)
-        results = withContext(Dispatchers.Default) {
-            fun has(s: String) = s.lowercase().contains(q)
-            Results(
-                songs = lib.songs.filter { has(it.title.ifEmpty { it.name }) || has(it.artist) }.take(50),
-                albums = lib.albums.filter { has(it.name) || has(it.artist) }.take(30),
-                artists = lib.artists.filter { has(it.first) }.take(20),
-                folders = lib.tracks.asSequence().filter { has(it.dirName) }.map { it.dir to it.dirName }.distinct().take(20).toList(),
-            )
-        }
+        results = withContext(Dispatchers.Default) { searchLibrary(lib, query, field) }
     }
     LaunchedEffect(Unit) { if (query.isEmpty()) runCatching { focus.requestFocus() } }
 
@@ -92,8 +78,12 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
             singleLine = true,
             shape = RoundedCornerShape(28.dp),
             colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent),
-            modifier = Modifier.fillMaxWidth().padding(16.dp).focusRequester(focus),
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp).focusRequester(focus),
         )
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (f in SearchField.entries) FilterChip(selected = f == field, onClick = { nnav.searchField = f }, label = { Text(tr(f.label)) })
+        }
         if (lib.tracks.isEmpty() && query.isEmpty()) { NoDatabase(pickRoot); return@Column }
         val r = results
         if (r == null) {
@@ -102,13 +92,26 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
         }
         LazyColumn(Modifier.fillMaxSize()) {
             if (r.empty) item { Text(tr(R.string.native_no_results), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(24.dp)) }
+            val any = field == SearchField.Any
+            if (r.values.isNotEmpty()) {
+                val kind = if (field == SearchField.Composer) TrackList.Composer else TrackList.Genre
+                items(r.values, key = { "v:" + it.first }) { (v, n) ->
+                    IconRow(if (kind == TrackList.Composer) NIcons.Note else NIcons.EqBars, v, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n),
+                        onClick = { nnav.push(NPage.Tracks(kind, v)) })
+                }
+            }
             if (r.artists.isNotEmpty()) {
-                item { SectionTitle(tr(R.string.native_artists)) }
-                items(r.artists.take(5), key = { "a:" + it.first }) { (name, n) ->
+                if (any) item { SectionTitle(tr(R.string.native_artists)) }
+                items(if (any) r.artists.take(5) else r.artists, key = { "a:" + it.first }) { (name, n) ->
                     IconRow(NIcons.Person, name, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) })
                 }
             }
-            if (r.albums.isNotEmpty()) {
+            if (r.albums.isNotEmpty() && !any) {
+                items(r.albums, key = { "l:" + it.artist + "\u0000" + it.name }) { a ->
+                    SongRow(a.name, a.artist, cover = { Cover(a.first, 48.dp, 8.dp) }, onClick = { nnav.push(NPage.Album(a.artist, a.name)) }, onMore = null)
+                }
+            }
+            if (r.albums.isNotEmpty() && any) {
                 item { SectionTitle(tr(R.string.native_albums)) }
                 item {
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -117,14 +120,14 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
                 }
             }
             if (r.songs.isNotEmpty()) {
-                item { SectionTitle(tr(R.string.native_songs)) }
+                if (any) item { SectionTitle(tr(R.string.native_songs)) }
                 items(r.songs, key = { "s:" + it.id }) { t ->
                     TrackRow(t, onClick = { t.toItem(ctx)?.let { play(ctx, nnav, controller, listOf(it)) } },
                         onMore = { t.toItem(ctx)?.let { nnav.trackMenu = TrackRef(it) } })
                 }
             }
             if (r.folders.isNotEmpty()) {
-                item { SectionTitle(tr(R.string.native_folders)) }
+                if (any) item { SectionTitle(tr(R.string.native_folders)) }
                 items(r.folders, key = { "f:" + it.first }) { (id, name) ->
                     IconRow(NIcons.Folder, name, onClick = {
                         val tree = MusicTree.root(ctx) ?: return@IconRow
@@ -132,7 +135,7 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
                     })
                 }
             }
-            item {
+            if (any) item {
                 IconRow(NIcons.Gear, tr(R.string.native_search_settings_for, query.trim()), onClick = { nnav.openSettings("", query.trim()) })
             }
         }

@@ -958,7 +958,10 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   `tagnavi.config` views (Classic's Database keeps those). An album is grouped by album artist
   (or artist) and album name.
 - **Search.** Search looks through the database's songs, albums and artists and folder names
-  at once. Rockbox's database search asks for one tag at a time. Searching settings is in
+  at once (Any), or through one field chosen with a chip: artist, album, title, composer,
+  genre, year, folder or file path. Rockbox's database search asks for one tag at a time and
+  has no every-field search. Native's Year matches the start of the year, and Any shows at most
+  50 songs, 30 albums, 5 artists and 20 folders (one field: 500). Searching settings is in
   Settings; Search ends with a link to it.
 - **Now Playing.** Repeat steps through Off, All and One; Shuffle and A-B repeat are set in
   Settings. Stars set the database rating (two Rockbox points a star). Lyrics show in place of

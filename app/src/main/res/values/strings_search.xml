@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native search fields, song rows and group menus (docs/search-and-menus-plan.md). -->
+<resources>
+    <string name="search_field_any">Any</string>
+    <string name="search_field_artist">Artist</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Title</string>
+    <string name="search_field_composer">Composer</string>
+    <string name="search_field_genre">Genre</string>
+    <string name="search_field_year">Year</string>
+    <string name="search_field_folder">Folder</string>
+    <string name="search_field_file">File</string>
+</resources>

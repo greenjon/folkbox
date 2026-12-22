@@ -72,9 +72,23 @@ icon.
 
 ### Search
 
-Type to search your music. The results are grouped into artists, albums,
-songs and folders. The last line, **Search settings for …**, looks for the
-same words in Settings.
+Type to search your music. With **Any** chosen (the first chip under the
+box) the results are grouped into artists, albums, songs and folders. Songs
+match on title, artist, album, album artist, composer or genre. The last
+line, **Search settings for …**, looks for the same words in Settings.
+
+The other chips search one field and show one list:
+
+- **Artist**, **Album**, **Composer** and **Genre** list the matching
+  entries. Tap one to open it.
+- **Title** lists the matching songs.
+- **Year** lists the songs whose year starts with what you typed, so
+  `199` finds the nineties.
+- **Folder** lists matching folders, which open in Files.
+- **File** matches anywhere in a song's path from the music folder, such
+  as `live/` or `.opus`.
+
+The chip you choose stays until you close Folkbox.
 
 ### Playing tracks
 
