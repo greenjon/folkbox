@@ -153,17 +153,22 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
     fun exportChangelog() {
         if (MusicTree.root(ctx) == null) { message = tr(R.string.settings_choose_music_folder); return }
         toast(cat.str("LANG_CREATING"))
-        if (!TagDb.exportChangelog(ctx)) toast(cat.str("LANG_FAILED"))
+        scope.launch {
+            if (!kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { TagDb.exportChangelog(ctx) }) toast(cat.str("LANG_FAILED"))
+        }
     }
 
     fun importChangelog() {
         val tree = MusicTree.root(ctx) ?: run { message = tr(R.string.settings_choose_music_folder); return }
-        val f = llm.slop.folkbox.FileOps.children(ctx, tree, MusicTree.rootId(tree)).firstOrNull { it.name == CHANGELOG }
-        val text = f?.let { runCatching {
-            ctx.contentResolver.openInputStream(MusicTree.docUri(tree, it.id))!!.bufferedReader().readText()
-        }.getOrNull() }
-        if (text == null) { toast(cat.str("LANG_FAILED")); return }
-        TagDb.importChangelog(ctx, text)
+        scope.launch {
+            val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                val f = llm.slop.folkbox.FileOps.children(ctx, tree, MusicTree.rootId(tree)).firstOrNull { it.name == CHANGELOG }
+                f?.let { runCatching {
+                    ctx.contentResolver.openInputStream(MusicTree.docUri(tree, it.id))!!.bufferedReader().use { r -> r.readText() }
+                }.getOrNull() }
+            }
+            if (text == null) toast(cat.str("LANG_FAILED")) else TagDb.importChangelog(ctx, text)
+        }
     }
 
     fun runFunction(item: RbMenuItem) {

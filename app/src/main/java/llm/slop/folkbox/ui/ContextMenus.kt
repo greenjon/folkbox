@@ -234,6 +234,7 @@ fun WpsContextMenu(controller: MediaController?, nav: Nav, browser: BrowserState
     var pitchMenu by remember { mutableStateOf(false) }
     var rating by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf<PlayingFile?>(null) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // Rockbox: with pitch or speed changed, the item reads "Pitch 110.0% / 105.0%"
     // and opens a submenu (pitch_menu: Pitch, Reset Setting).
     val pitchChanged = llm.slop.folkbox.Pitch.pitch != llm.slop.folkbox.Pitch.P100 ||
@@ -276,8 +277,8 @@ fun WpsContextMenu(controller: MediaController?, nav: Nav, browser: BrowserState
     confirmDelete?.let { f ->
         YesNo(f.name, listOf(str(ctx, "LANG_REALLY_DELETE"), PlaybackMemory.pathOf(f.uri))) { yes ->
             confirmDelete = null
-            if (yes) {
-                if (FileOps.delete(ctx, f.tree, f.id)) { browser.reload++; nav.pop() }
+            if (yes) scope.launch {
+                if (withContext(Dispatchers.IO) { FileOps.delete(ctx, f.tree, f.id) }) { browser.reload++; nav.pop() }
                 else toast(ctx, str(ctx, "LANG_DELETE") + " " + str(ctx, "LANG_FAILED"))
             }
         }
@@ -576,8 +577,10 @@ fun TreeContextMenu(
             NameEntry(str(ctx, "LANG_RENAME"), base) { n ->
                 if (n == null) { page = "menu"; return@NameEntry }
                 val newName = if (catalog) n + "." + doc.name.substringAfterLast('.') else n
-                if (FileOps.rename(ctx, tree, dir.id, doc, newName) == null) fail("LANG_RENAME")
-                onClose(true)
+                scope.launch {
+                    if (withContext(Dispatchers.IO) { FileOps.rename(ctx, tree, dir.id, doc, newName) } == null) fail("LANG_RENAME")
+                    onClose(true)
+                }
             }
             return
         }
@@ -596,8 +599,10 @@ fun TreeContextMenu(
         "mkdir" -> {
             NameEntry(str(ctx, "LANG_CREATE_DIR"), "") { n ->
                 if (n == null) { page = "menu"; return@NameEntry }
-                if (FileOps.mkdir(ctx, tree, dir.id, n) == null) fail("LANG_CREATE_DIR")
-                onClose(true)
+                scope.launch {
+                    if (withContext(Dispatchers.IO) { FileOps.mkdir(ctx, tree, dir.id, n) } == null) fail("LANG_CREATE_DIR")
+                    onClose(true)
+                }
             }
             return
         }

@@ -217,12 +217,16 @@ private fun PlaylistFileScreen(controller: MediaController?, nav: Nav, tree: Uri
     var confirmPlay by remember { mutableStateOf<(() -> Unit)?>(null) }
     LaunchedEffect(doc.id) { items = PlaylistFiles.load(ctx, tree, doc.id, doc.name) }
     fun paths() = items.orEmpty().mapNotNull { it.requestMetadata.mediaUri }.map { PlaybackMemory.pathOf(it) }
-    fun saveTo(name: String): Boolean {
-        val base = doc.name.substringBeforeLast('.')
-        val target = if (name == base) MusicTree.docUri(tree, doc.id) to doc.name
-            else PlaylistFiles.create(ctx, tree, name)?.let { it.first to "$name.m3u8" }
-        return target != null && PlaylistFiles.write(ctx, target.first, target.second, paths())
+    suspend fun saveTo(name: String): Boolean {
+        val paths = paths()
+        return withContext(Dispatchers.IO) {
+            val base = doc.name.substringBeforeLast('.')
+            val target = if (name == base) MusicTree.docUri(tree, doc.id) to doc.name
+                else PlaylistFiles.create(ctx, tree, name)?.let { it.first to PlaylistFiles.fileName(name) }
+            target != null && PlaylistFiles.write(ctx, target.first, target.second, paths)
+        }
     }
+    fun failed() = toast(ctx, str(ctx, "LANG_SAVE") + " " + str(ctx, "LANG_FAILED"))
     fun leave() { if (modified) askSave = true else onBack() }
     // Rockbox warn_on_pl_erase() before the playlist replaces a changed one.
     fun start(play: (MediaController) -> Unit) {
@@ -240,7 +244,7 @@ private fun PlaylistFileScreen(controller: MediaController?, nav: Nav, tree: Uri
     if (askSave) {
         YesNo(str(ctx, "LANG_SAVE_CHANGES")) { yes ->
             askSave = false
-            if (yes && !saveTo(doc.name.substringBeforeLast('.'))) toast(ctx, str(ctx, "LANG_SAVE") + " " + str(ctx, "LANG_FAILED"))
+            if (yes) llm.slop.folkbox.AppScope.launch { if (!saveTo(doc.name.substringBeforeLast('.'))) failed() }
             onBack()
         }
         return
@@ -249,10 +253,7 @@ private fun PlaylistFileScreen(controller: MediaController?, nav: Nav, tree: Uri
         // Rockbox save_playlist_screen(): suggests the playlist's own name.
         NameEntry(str(ctx, "LANG_SAVE_DYNAMIC_PLAYLIST"), doc.name.substringBeforeLast('.')) { n ->
             naming = false
-            if (n != null) {
-                if (saveTo(n)) modified = false
-                else toast(ctx, str(ctx, "LANG_SAVE") + " " + str(ctx, "LANG_FAILED"))
-            }
+            if (n != null) llm.slop.folkbox.AppScope.launch { if (saveTo(n)) modified = false else failed() }
         }
         return
     }
@@ -335,17 +336,19 @@ fun SavePlaylistScreen(onDone: () -> Unit) {
     }
     var name by remember { mutableStateOf(suggested) }
     var askOverwrite by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     fun save() {
         if (tree == null || player == null) { onDone(); return }
-        val existing = PlaylistFiles.catalog(ctx, tree).firstOrNull { it.first.name.substringBeforeLast('.') == name.trim() }?.first
-        val target = existing?.let { MusicTree.docUri(tree, it.id) to it.id } ?: PlaylistFiles.create(ctx, tree, name.trim())
-        if (target == null) {
-            toast(ctx, tr(R.string.browse_cant_save))
-        } else {
-            val fileName = existing?.name ?: "${name.trim()}.m3u8"
-            val paths = player.playlistPaths()
-            if (PlaylistFiles.write(ctx, target.first, fileName, paths)) {
-                player.namePlaylist(PlaylistFiles.pathOf(target.second))
+        val n = name.trim()
+        val paths = player.playlistPaths()
+        llm.slop.folkbox.AppScope.launch {
+            val written = withContext(Dispatchers.IO) {
+                val existing = PlaylistFiles.catalog(ctx, tree).firstOrNull { it.first.name.substringBeforeLast('.') == n }?.first
+                val target = existing?.let { MusicTree.docUri(tree, it.id) to it.id } ?: PlaylistFiles.create(ctx, tree, n)
+                target?.takeIf { PlaylistFiles.write(ctx, it.first, existing?.name ?: PlaylistFiles.fileName(n), paths) }
+            }
+            if (written != null) {
+                player.namePlaylist(PlaylistFiles.pathOf(written.second))
                 toast(ctx, str(ctx, "LANG_PLAYLIST_SAVE_COUNT").replace("%d", paths.size.toString()).replace("%s", ""))
             } else toast(ctx, tr(R.string.browse_cant_save))
         }
@@ -361,9 +364,12 @@ fun SavePlaylistScreen(onDone: () -> Unit) {
         BasicTextField(name, { name = it }, singleLine = true, textStyle = Cabbie.body,
             cursorBrush = SolidColor(Cabbie.Text), modifier = Modifier.fillMaxWidth().padding(16.dp))
         RockRow(str(ctx, "LANG_SAVE"), icon = G.Cursor, selected = true) {
-            val existing = if (tree == null) null
-                else PlaylistFiles.catalog(ctx, tree).firstOrNull { it.first.name.substringBeforeLast('.') == name.trim() }?.first
-            if (existing != null && PlaylistFiles.pathOf(existing.id) != current) askOverwrite = true else save()
+            scope.launch {
+                val existing = if (tree == null) null else withContext(Dispatchers.IO) {
+                    PlaylistFiles.catalog(ctx, tree).firstOrNull { it.first.name.substringBeforeLast('.') == name.trim() }?.first
+                }
+                if (existing != null && PlaylistFiles.pathOf(existing.id) != current) askOverwrite = true else save()
+            }
         }
     }
 }
@@ -389,7 +395,7 @@ private fun CreatePlaylistScreen(onDone: () -> Unit) {
             val root = Doc(MusicTree.rootId(tree), "/", true)
             val paths = MusicTree.walk(ctx, tree, root, limit = Int.MAX_VALUE).map { (f, _) -> PlaylistFiles.pathOf(f.id) }
             val t = withContext(Dispatchers.IO) { PlaylistFiles.create(ctx, tree, name) }
-            val ok = t != null && withContext(Dispatchers.IO) { PlaylistFiles.write(ctx, t.first, "$name.m3u8", paths) }
+            val ok = t != null && withContext(Dispatchers.IO) { PlaylistFiles.write(ctx, t.first, PlaylistFiles.fileName(name), paths) }
             toast(ctx, if (ok) str(ctx, "LANG_PLAYLIST_INSERT_COUNT").replace("%d", paths.size.toString()).replace("%s", "")
                 else tr(R.string.browse_cant_write))
             onDone()
@@ -425,8 +431,13 @@ fun AddToPlaylistScreen(nav: Nav) {
                 BasicTextField(name, { name = it }, singleLine = true, textStyle = Cabbie.body,
                     cursorBrush = SolidColor(Cabbie.Text), modifier = Modifier.fillMaxWidth().padding(16.dp))
                 RockRow(str(ctx, "LANG_SAVE"), icon = G.Cursor, selected = true) {
-                    val t = PlaylistFiles.create(ctx, tree, name.trim().ifEmpty { "Playlist" })
-                    done(t != null && PlaylistFiles.write(ctx, t.first, "${name.trim()}.m3u8", paths))
+                    val n = name.trim().ifEmpty { "Playlist" }
+                    scope.launch {
+                        done(withContext(Dispatchers.IO) {
+                            val t = PlaylistFiles.create(ctx, tree, n)
+                            t != null && PlaylistFiles.write(ctx, t.first, PlaylistFiles.fileName(n), paths)
+                        })
+                    }
                 }
             }
             else -> {

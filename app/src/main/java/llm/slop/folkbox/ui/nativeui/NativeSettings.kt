@@ -17,6 +17,7 @@
 
 package llm.slop.folkbox.ui.nativeui
 
+import kotlinx.coroutines.launch
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -195,11 +196,16 @@ fun NativeSettingsScreen(nnav: NativeNav, pickRoot: () -> Unit) {
                 }
             "text:LANG_TAGCACHE_EXPORT" -> if (tree == null) pickRoot() else {
                 Splash.show(ctx, cat.str("LANG_CREATING"))
-                if (!TagDb.exportChangelog(ctx)) Splash.show(ctx, cat.str("LANG_FAILED"))
+                llm.slop.folkbox.AppScope.launch {
+                    val ok = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { TagDb.exportChangelog(ctx) }
+                    if (!ok) Splash.show(ctx, cat.str("LANG_FAILED"))
+                }
             }
-            "text:LANG_TAGCACHE_IMPORT" -> if (tree == null) pickRoot() else {
-                val f = llm.slop.folkbox.FileOps.children(ctx, tree, MusicTree.rootId(tree)).firstOrNull { it.name == TagDb.CHANGELOG }
-                val text = f?.let { runCatching { ctx.contentResolver.openInputStream(MusicTree.docUri(tree, it.id))!!.bufferedReader().readText() }.getOrNull() }
+            "text:LANG_TAGCACHE_IMPORT" -> if (tree == null) pickRoot() else llm.slop.folkbox.AppScope.launch {
+                val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    val f = llm.slop.folkbox.FileOps.children(ctx, tree, MusicTree.rootId(tree)).firstOrNull { it.name == TagDb.CHANGELOG }
+                    f?.let { runCatching { ctx.contentResolver.openInputStream(MusicTree.docUri(tree, it.id))!!.bufferedReader().use { r -> r.readText() } }.getOrNull() }
+                }
                 if (text == null) Splash.show(ctx, cat.str("LANG_FAILED")) else TagDb.importChangelog(ctx, text)
             }
             "eq_save_preset" -> { saveMode = SettingsStore.SAVE_EQ; saver.launch("eq.cfg") }

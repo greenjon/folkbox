@@ -362,8 +362,13 @@ private fun BrowserMenuScreen(
         NameEntry(cat.str("LANG_CREATE_DIR"), "") { n ->
             naming = false
             if (n != null) {
-                if (llm.slop.folkbox.FileOps.mkdir(ctx, tree, dir.id, n) == null) failed("LANG_CREATE_DIR")
-                onClose(true)
+                scope.launch {
+                    val made = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        llm.slop.folkbox.FileOps.mkdir(ctx, tree, dir.id, n)
+                    }
+                    if (made == null) failed("LANG_CREATE_DIR")
+                    onClose(true)
+                }
             }
         }
         return

@@ -220,10 +220,13 @@ object PlaylistFiles {
         return dirs.sortedBy { it.name.lowercase() } to files
     }
 
+    /** The file name a new playlist called [name] gets: Rockbox adds .m3u8 unless it has a playlist extension. */
+    fun fileName(name: String) = if (isPlaylist(name)) name else "$name.m3u8"
+
     /** A new playlist file in the catalog (Rockbox adds .m3u8). Null if it can't. */
     fun create(ctx: Context, tree: Uri, name: String): Pair<Uri, String>? {
         val dir = catalogDir(ctx, tree, create = true) ?: return null
-        val file = if (isPlaylist(name)) name else "$name.m3u8"
+        val file = fileName(name)
         val uri = runCatching {
             DocumentsContract.createDocument(ctx.contentResolver, MusicTree.docUri(tree, dir), "audio/x-mpegurl", file)
         }.getOrNull() ?: return null
