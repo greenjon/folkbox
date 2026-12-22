@@ -126,7 +126,7 @@ private fun TitleRow(
     actions: @Composable RowScope.() -> Unit,
 ) {
         Row(
-            Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 4.dp),
+            Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBack != null) {
