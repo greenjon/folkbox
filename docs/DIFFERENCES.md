@@ -279,6 +279,8 @@ Anything new goes here in the same change that introduces it.
   music folder, not `/Playlists` at the root of the storage. Android only
   grants Folkbox the folder you picked. Absolute paths in playlist files are
   still storage paths (`/Music/...`), as in Rockbox.
+- **"Inserted N tracks".** Adding to a playlist shows the count when it is done,
+  without Rockbox's "(OFF to abort)": there is no progress to cancel.
 - **Write access.** Saving or adding to a playlist needs write permission for
   the music folder. A folder picked before playlists existed was granted
   read-only, so you have to pick it again (General Settings › Database ›

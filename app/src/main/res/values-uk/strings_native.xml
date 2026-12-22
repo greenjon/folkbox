@@ -108,7 +108,9 @@
     <string name="native_unknown_artist">Невідомий виконавець</string>
     <string name="native_unknown_year">Невідомий рік</string>
     <string name="native_album_count">Альбомів: %1$d</string>
-    <string name="native_song_count">Пісень: %1$d</string>
+    <plurals name="native_song_count">
+        <item quantity="other">Пісень: %1$d</item>
+    </plurals>
     <string name="native_album_meta">%1$s · треків: %2$d · %3$s</string>
     <string name="native_minutes">%1$d хв</string>
     <string name="native_hours_minutes">%1$d год %2$d хв</string>

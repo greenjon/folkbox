@@ -105,7 +105,7 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
             if (r.artists.isNotEmpty()) {
                 item { SectionTitle(tr(R.string.native_artists)) }
                 items(r.artists.take(5), key = { "a:" + it.first }) { (name, n) ->
-                    IconRow(NIcons.Person, name, tr(R.string.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) })
+                    IconRow(NIcons.Person, name, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) })
                 }
             }
             if (r.albums.isNotEmpty()) {

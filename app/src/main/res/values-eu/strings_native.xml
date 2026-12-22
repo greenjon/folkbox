@@ -110,7 +110,9 @@
     <string name="native_unknown_artist">Artista ezezaguna</string>
     <string name="native_unknown_year">Urte ezezaguna</string>
     <string name="native_album_count">%1$d album</string>
-    <string name="native_song_count">%1$d kanta</string>
+    <plurals name="native_song_count">
+        <item quantity="other">%1$d kanta</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d pista · %3$s</string>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d h %2$d min</string>

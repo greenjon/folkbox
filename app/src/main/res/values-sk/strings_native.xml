@@ -110,7 +110,9 @@
     <string name="native_unknown_artist">Neznámy interpret</string>
     <string name="native_unknown_year">Neznámy rok</string>
     <string name="native_album_count">Albumy: %1$d</string>
-    <string name="native_song_count">Skladby: %1$d</string>
+    <plurals name="native_song_count">
+        <item quantity="other">Skladby: %1$d</item>
+    </plurals>
     <string name="native_album_meta">%1$s · skladby: %2$d · %3$s</string>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d h %2$d min</string>

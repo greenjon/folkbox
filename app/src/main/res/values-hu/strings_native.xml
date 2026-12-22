@@ -110,7 +110,9 @@
     <string name="native_unknown_artist">Ismeretlen előadó</string>
     <string name="native_unknown_year">Ismeretlen év</string>
     <string name="native_album_count">%1$d album</string>
-    <string name="native_song_count">%1$d dal</string>
+    <plurals name="native_song_count">
+        <item quantity="other">%1$d dal</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d szám · %3$s</string>
     <string name="native_minutes">%1$d perc</string>
     <string name="native_hours_minutes">%1$d óra %2$d perc</string>

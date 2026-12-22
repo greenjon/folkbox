@@ -108,7 +108,9 @@
     <string name="native_unknown_artist">未知演出者</string>
     <string name="native_unknown_year">未知年份</string>
     <string name="native_album_count">%1$d 張專輯</string>
-    <string name="native_song_count">%1$d 首歌曲</string>
+    <plurals name="native_song_count">
+        <item quantity="other">%1$d 首歌曲</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d 首曲目 · %3$s</string>
     <string name="native_minutes">%1$d 分鐘</string>
     <string name="native_hours_minutes">%1$d 小時 %2$d 分鐘</string>

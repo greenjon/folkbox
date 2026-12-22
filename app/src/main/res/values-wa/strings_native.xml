@@ -108,7 +108,9 @@
     <string name="native_unknown_artist">Artisse nén cnoxhou</string>
     <string name="native_unknown_year">Anêye nén cnoxhowe</string>
     <string name="native_album_count">%1$d albôms</string>
-    <string name="native_song_count">%1$d tchansons</string>
+    <plurals name="native_song_count">
+        <item quantity="other">%1$d tchansons</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d bokets · %3$s</string>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d h %2$d min</string>

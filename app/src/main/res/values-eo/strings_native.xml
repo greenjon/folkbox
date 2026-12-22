@@ -110,7 +110,10 @@
     <string name="native_unknown_artist">Nekonata artisto</string>
     <string name="native_unknown_year">Nekonata jaro</string>
     <string name="native_album_count">%1$d albumoj</string>
-    <string name="native_song_count">%1$d kantoj</string>
+    <plurals name="native_song_count">
+        <item quantity="one">%1$d kanto</item>
+        <item quantity="other">%1$d kantoj</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d pecoj · %3$s</string>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d h %2$d min</string>

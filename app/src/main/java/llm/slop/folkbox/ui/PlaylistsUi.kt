@@ -396,12 +396,18 @@ private fun CreatePlaylistScreen(onDone: () -> Unit) {
             val paths = MusicTree.walk(ctx, tree, root, limit = Int.MAX_VALUE).map { (f, _) -> PlaylistFiles.pathOf(f.id) }
             val t = withContext(Dispatchers.IO) { PlaylistFiles.create(ctx, tree, name) }
             val ok = t != null && withContext(Dispatchers.IO) { PlaylistFiles.write(ctx, t.first, PlaylistFiles.fileName(name), paths) }
-            toast(ctx, if (ok) str(ctx, "LANG_PLAYLIST_INSERT_COUNT").replace("%d", paths.size.toString()).replace("%s", "")
+            toast(ctx, if (ok) insertCount(ctx, paths.size)
                 else tr(R.string.browse_cant_write))
             onDone()
         }
     }
 }
+
+/** "Inserted %d tracks (%s)": Rockbox fills %s with its "OFF to abort" hint; there is nothing to abort here, so it goes. */
+internal fun insertCountText(template: String, count: Int): String =
+    template.replace(Regex("""\s*[(（]%[sS][)）]"""), "").replace(Regex("%[sS]"), "").replace("%d", count.toString()).trim()
+
+private fun insertCount(ctx: android.content.Context, count: Int) = insertCountText(str(ctx, "LANG_PLAYLIST_INSERT_COUNT"), count)
 
 /** Rockbox "Add to Playlist...": Add to Existing Playlist / Add to New Playlist. */
 @Composable
@@ -416,7 +422,7 @@ fun AddToPlaylistScreen(nav: Nav) {
     BackHandler(enabled = picking || naming) { picking = false; naming = false }
     val paths = PlaylistsView.addPaths
     fun done(ok: Boolean) {
-        toast(ctx, if (ok) str(ctx, "LANG_PLAYLIST_INSERT_COUNT").replace("%d", paths.size.toString()).replace("%s", "")
+        toast(ctx, if (ok) insertCount(ctx, paths.size)
             else tr(R.string.browse_cant_write))
         nav.pop()
     }

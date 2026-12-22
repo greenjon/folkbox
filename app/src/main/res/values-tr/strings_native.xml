@@ -108,7 +108,9 @@
     <string name="native_unknown_artist">Bilinmeyen sanatçı</string>
     <string name="native_unknown_year">Bilinmeyen yıl</string>
     <string name="native_album_count">%1$d albüm</string>
-    <string name="native_song_count">%1$d şarkı</string>
+    <plurals name="native_song_count">
+        <item quantity="other">%1$d şarkı</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d parça · %3$s</string>
     <string name="native_minutes">%1$d dk</string>
     <string name="native_hours_minutes">%1$d sa %2$d dk</string>

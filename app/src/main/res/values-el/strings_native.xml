@@ -110,7 +110,9 @@
     <string name="native_unknown_artist">Άγνωστος καλλιτέχνης</string>
     <string name="native_unknown_year">Άγνωστο έτος</string>
     <string name="native_album_count">%1$d άλμπουμ</string>
-    <string name="native_song_count">%1$d τραγούδια</string>
+    <plurals name="native_song_count">
+        <item quantity="other">%1$d τραγούδια</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d κομμάτια · %3$s</string>
     <string name="native_minutes">%1$d λεπτά</string>
     <string name="native_hours_minutes">%1$d ώ. %2$d λ.</string>

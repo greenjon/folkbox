@@ -110,7 +110,9 @@
     <string name="native_unknown_artist">Неизвестный исполнитель</string>
     <string name="native_unknown_year">Неизвестный год</string>
     <string name="native_album_count">Альбомов: %1$d</string>
-    <string name="native_song_count">Песен: %1$d</string>
+    <plurals name="native_song_count">
+        <item quantity="other">Песен: %1$d</item>
+    </plurals>
     <string name="native_album_meta">%1$s · треков: %2$d · %3$s</string>
     <string name="native_minutes">%1$d мин</string>
     <string name="native_hours_minutes">%1$d ч %2$d мин</string>

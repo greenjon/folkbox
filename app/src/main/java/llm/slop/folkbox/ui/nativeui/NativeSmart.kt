@@ -103,7 +103,11 @@ object SmartStore {
         val ok = runCatching {
             val root = MusicTree.rootId(tree)
             val doc = FileOps.children(ctx, tree, root).firstOrNull { !it.isDir && it.name == SmartPlaylists.FILE }
-            if (doc != null) FileOps.replaceDocument(ctx, tree, doc.id, bytes) != null
+            if (doc != null && bytes.isEmpty()) {
+                // Nothing left in it (the last list deleted, no lines of the user's own): remove the file.
+                DocumentsContract.deleteDocument(ctx.contentResolver, MusicTree.docUri(tree, doc.id))
+            } else if (doc != null) FileOps.replaceDocument(ctx, tree, doc.id, bytes) != null
+            else if (bytes.isEmpty()) true
             else {
                 val uri = DocumentsContract.createDocument(ctx.contentResolver, MusicTree.docUri(tree, root),
                     "application/octet-stream", SmartPlaylists.FILE)!!
@@ -209,7 +213,7 @@ fun SmartPage(name: String, controller: MediaController?, nnav: NativeNav) {
     }
     if (p == null) { EmptyState(NIcons.Sort, tr(R.string.native_nothing_here)); return }
     TrackList(tracks, controller, nnav, header = {
-        Text(tr(R.string.native_song_count, tracks.size), Modifier.padding(start = 16.dp, top = 12.dp),
+        Text(llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, tracks.size), Modifier.padding(start = 16.dp, top = 12.dp),
             style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     })
 }
@@ -300,7 +304,7 @@ fun SmartEditor(name: String?, nnav: NativeNav) {
             OutlinedTextField(limit, { s -> limit = s.filter { it.isDigit() }.take(5) }, Modifier.fillMaxWidth(), singleLine = true,
                 label = { Text(tr(R.string.smart_limit)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             Spacer(Modifier.height(12.dp))
-            Text(tr(R.string.native_song_count, count), style = MaterialTheme.typography.titleMedium)
+            Text(llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, count), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = { save() }) { Text(tr(R.string.smart_save)) }

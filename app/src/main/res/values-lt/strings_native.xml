@@ -110,7 +110,9 @@
     <string name="native_unknown_artist">Nežinomas atlikėjas</string>
     <string name="native_unknown_year">Nežinomi metai</string>
     <string name="native_album_count">Albumų: %1$d</string>
-    <string name="native_song_count">Dainų: %1$d</string>
+    <plurals name="native_song_count">
+        <item quantity="other">Dainų: %1$d</item>
+    </plurals>
     <string name="native_album_meta">%1$s · takelių: %2$d · %3$s</string>
     <string name="native_minutes">%1$d min.</string>
     <string name="native_hours_minutes">%1$d val. %2$d min.</string>

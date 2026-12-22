@@ -108,7 +108,9 @@
     <string name="native_unknown_artist">Nghệ sĩ không rõ</string>
     <string name="native_unknown_year">Năm không rõ</string>
     <string name="native_album_count">%1$d album</string>
-    <string name="native_song_count">%1$d bài hát</string>
+    <plurals name="native_song_count">
+        <item quantity="other">%1$d bài hát</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d bài · %3$s</string>
     <string name="native_minutes">%1$d phút</string>
     <string name="native_hours_minutes">%1$d giờ %2$d phút</string>

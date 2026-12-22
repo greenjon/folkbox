@@ -18,6 +18,7 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -136,7 +137,9 @@ fun MiniPlayer(controller: MediaController?, nav: Nav, atTop: Boolean) {
         Row(
             Modifier
                 .fillMaxWidth()
+                // Grows with large fonts; the intrinsic height keeps the fillMaxHeight play button from taking the screen.
                 .heightIn(min = 56.dp)
+                .height(IntrinsicSize.Min)
                 .pointerInput(atTop) {
                     detectTapGestures { nav.toNowPlaying() }
                 }

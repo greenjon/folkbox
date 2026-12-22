@@ -597,8 +597,12 @@ object TagDb {
             fos.fd.sync() // on flash before the rename, so a power cut can't leave an empty file
         }
         // The previous file stays as tagdb.bin.bak, read if the new one turns out damaged.
-        val bak = File(f.path + ".bak")
-        if (f.exists()) { bak.delete(); if (!f.renameTo(bak)) Log.w(TAG, "keeping ${bak.name} failed") }
+        // A scan's checkpoint file needs no copy: a lost checkpoint only means rereading some tags.
+        if (f.name == FILE && f.exists()) {
+            val bak = File(f.path + ".bak")
+            bak.delete()
+            if (!f.renameTo(bak)) Log.w(TAG, "keeping ${bak.name} failed")
+        }
         if (!tmp.renameTo(f)) Log.w(TAG, "saving ${f.name} failed")
     }
 

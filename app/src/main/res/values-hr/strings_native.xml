@@ -110,7 +110,9 @@
     <string name="native_unknown_artist">Nepoznati izvođač</string>
     <string name="native_unknown_year">Nepoznata godina</string>
     <string name="native_album_count">Albuma: %1$d</string>
-    <string name="native_song_count">Pjesama: %1$d</string>
+    <plurals name="native_song_count">
+        <item quantity="other">Pjesama: %1$d</item>
+    </plurals>
     <string name="native_album_meta">%1$s · pjesama: %2$d · %3$s</string>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d h %2$d min</string>

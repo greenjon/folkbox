@@ -108,7 +108,9 @@
     <string name="native_unknown_artist">Непознат извођач</string>
     <string name="native_unknown_year">Непозната година</string>
     <string name="native_album_count">Албума: %1$d</string>
-    <string name="native_song_count">Песама: %1$d</string>
+    <plurals name="native_song_count">
+        <item quantity="other">Песама: %1$d</item>
+    </plurals>
     <string name="native_album_meta">%1$s · нумера: %2$d · %3$s</string>
     <string name="native_minutes">%1$d мин</string>
     <string name="native_hours_minutes">%1$d ч %2$d мин</string>

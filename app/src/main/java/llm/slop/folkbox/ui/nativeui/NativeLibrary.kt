@@ -138,7 +138,7 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
             Chip.Albums -> AlbumGrid(lib.albums, nnav)
             Chip.Artists -> LazyColumn(Modifier.fillMaxSize()) {
                 items(lib.artists, key = { it.first }) { (name, n) ->
-                    IconRow(NIcons.Person, name, tr(R.string.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) })
+                    IconRow(NIcons.Person, name, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) })
                 }
             }
             Chip.Songs -> TrackList(lib.songs, controller, nnav, header = null)
@@ -148,7 +148,7 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
                 LazyColumn(Modifier.fillMaxSize()) {
                     items(values, key = { it.first }) { (v, n) ->
                         IconRow(when (kind) { TrackList.Year -> NIcons.Clock; TrackList.Composer -> NIcons.Note; else -> NIcons.EqBars },
-                            v, tr(R.string.native_song_count, n), onClick = { nnav.push(NPage.Tracks(kind, v)) })
+                            v, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Tracks(kind, v)) })
                     }
                 }
             }
@@ -156,7 +156,7 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
             Chip.Unrated -> {
                 val unrated = remember(lib, statsRev) { lib.tracks(TrackList.Unrated, "") }
                 TrackList(unrated, controller, nnav, header = if (unrated.isEmpty()) null else ({
-                    Text(tr(R.string.native_song_count, unrated.size), Modifier.padding(start = 16.dp, top = 12.dp),
+                    Text(llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, unrated.size), Modifier.padding(start = 16.dp, top = 12.dp),
                         style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }))
             }

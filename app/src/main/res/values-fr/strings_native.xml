@@ -110,7 +110,10 @@
     <string name="native_unknown_artist">Artiste inconnu</string>
     <string name="native_unknown_year">Année inconnue</string>
     <string name="native_album_count">%1$d albums</string>
-    <string name="native_song_count">%1$d titres</string>
+    <plurals name="native_song_count">
+        <item quantity="one">%1$d titre</item>
+        <item quantity="other">%1$d titres</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d pistes · %3$s</string>
     <string name="native_minutes">%1$d min</string>
     <string name="native_hours_minutes">%1$d h %2$d min</string>

@@ -108,7 +108,9 @@
     <string name="native_unknown_artist">ศิลปินที่ไม่รู้จัก</string>
     <string name="native_unknown_year">ปีที่ไม่ทราบ</string>
     <string name="native_album_count">%1$d อัลบั้ม</string>
-    <string name="native_song_count">%1$d เพลง</string>
+    <plurals name="native_song_count">
+        <item quantity="other">%1$d เพลง</item>
+    </plurals>
     <string name="native_album_meta">%1$s · %2$d แทร็ก · %3$s</string>
     <string name="native_minutes">%1$d นาที</string>
     <string name="native_hours_minutes">%1$d ชม. %2$d นาที</string>
