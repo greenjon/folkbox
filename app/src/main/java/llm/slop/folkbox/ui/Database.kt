@@ -88,12 +88,16 @@ class DatabaseState {
      * [reload] re-reads them (an entry of `%reload`) and goes back to the top.
      */
     private var loadedRevision = -1
+    private var loadedRoot: String? = null
 
     suspend fun load(ctx: Context, reload: Boolean = false) {
-        // Folkbox wrote tagnavi_custom.config (a smart playlist): read the menus again.
+        // Read the menus again when Folkbox wrote tagnavi_custom.config (a smart playlist)
+        // or the music folder changed, since the tagnavi files are looked for in it.
         val rev = llm.slop.folkbox.ui.db.SmartPlaylists.revision
-        if (navi != null && !reload && rev == loadedRevision) return
+        val root = MusicTree.root(ctx)?.toString()
+        if (navi != null && !reload && rev == loadedRevision && root == loadedRoot) return
         loadedRevision = rev
+        loadedRoot = root
         val n = withContext(Dispatchers.IO) {
             val tree = MusicTree.root(ctx)
             fun user(name: String) = tree?.let { FileOps.readTopText(ctx, it, name) }
