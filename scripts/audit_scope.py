@@ -32,14 +32,19 @@ LANES = {
         P + "FolderWalk.kt", P + "HeadsetButton.kt", P + "PowerMgmt.kt", P + "Bookmarks.kt", P + "Cuesheet.kt",
         P + "Pitch.kt", P + "Engine.kt", P + "MainActivity.kt", UI + "BookmarksUi.kt", UI + "PlaylistsUi.kt",
         UI + "PlaylistMenu.kt", UI + "PitchScreen.kt", T + "CuesheetTest.kt", T + "PitchTest.kt",
-        "app/src/test/resources/pitch_vectors.txt"]),
+        "app/src/test/resources/pitch_vectors.txt", P + "AppScope.kt", P + "Headphones.kt", P + "BluetoothAutoplay.kt",
+        P + "OutputSets.kt", T + "BluetoothAutoplayTest.kt", T + "OutputSetsTest.kt", T + "PlayableSchemeTest.kt",
+        UI + "nativeui/NativeQueue.kt", UI + "nativeui/NativeGroupMenu.kt", UI + "nativeui/NativeCommon.kt"]),
     "A3": ("Settings, config.cfg, shortcuts", [
         P + "RockboxSettings.kt", A + "rockbox_settings.json", "settings-gen/*", "engine/sb_settings.*",
         UI + "SettingsTree.kt", UI + "GraphicalEq.kt", P + "Shortcuts.kt", UI + "ShortcutsUi.kt",
-        T + "ShortcutsTest.kt", "scripts/manual_menu_tree.py"]),
+        T + "ShortcutsTest.kt", "scripts/manual_menu_tree.py", P + "OutputSets.kt", P + "ParametricEq.kt", P + "Backup.kt",
+        T + "OutputSetsTest.kt", T + "ParametricEqTest.kt", T + "BackupTest.kt", UI + "nativeui/NativeSettings.kt",
+        UI + "nativeui/NativeSettingsMap.kt", T + "ui/nativeui/NativeSettingsMapTest.kt"]),
     "A4": ("Database, tagnavi, ratings", [
         UI + "db/*", P + "RockboxTagFile.kt", UI + "Database.kt", UI + "Rater.kt", UI + "RatingFilter.kt",
-        T + "ui/db/*"]),
+        T + "ui/db/*", UI + "nativeui/NativeSmart.kt", UI + "nativeui/NativeLibrary.kt", UI + "nativeui/SearchFilter.kt",
+        T + "ui/nativeui/SearchFilterTest.kt"]),
     "A5": ("Files on the card, data safety", [
         P + "FileOps.kt", UI + "Browser.kt", UI + "Files.kt", UI + "FileView.kt", UI + "FolderSelect.kt",
         UI + "ContextMenus.kt", T + "ui/FileViewTest.kt",
@@ -47,29 +52,31 @@ LANES = {
         P + "PlaylistFiles.kt", P + "PlaybackMemory.kt", P + "Bookmarks.kt", P + "RockboxSettings.kt",
         P + "Shortcuts.kt", UI + "db/TagDb.kt", P + "plugins/RandomFolderAdvance.kt", P + "plugins/Scrobbler.kt",
         UI + "ScrobblerScreen.kt", UI + "SettingsTree.kt", UI + "LrcPlayerScreen.kt", UI + "ThemeSizes.kt",
-        P + "skin/ThemeFiles.kt"]),
+        P + "skin/ThemeFiles.kt", P + "Backup.kt", T + "BackupTest.kt", T + "RenameTest.kt", P + "OutputSets.kt",
+        P + "online/*", UI + "nativeui/NativeSmart.kt", UI + "nativeui/NativeFiles.kt", UI + "nativeui/NativeQueue.kt",
+        "app/src/main/res/xml/*"]),
     "A6": ("Plugins", [
         P + "plugins/*", UI + "PluginsUi.kt", UI + "LrcPlayerScreen.kt", UI + "ScrobblerScreen.kt",
-        UI + "AlarmClockScreen.kt", T + "plugins/*"]),
+        UI + "AlarmClockScreen.kt", T + "plugins/*", P + "online/*", T + "online/*", UI + "nativeui/NativeInfo.kt"]),
     "A7": ("UI shell, themes, accessibility", [
         UI + "[A-Z]*", P + "MainActivity.kt", A + "themes/*", "app/src/main/res/drawable*",
         "app/src/main/res/mipmap*", "app/src/main/res/values/ic_launcher.xml", "app/src/main/ic_launcher-*",
         T + "ColourCfgTest.kt", T + "ui/[A-Z]*", P + "skin/*", T + "skin/*", "app/src/test/resources/skin/*",
         A + "rockbox/*", A + "rockbox_default_icons.bmp", "scripts/bundle_cabbiev2.sh",
-        "scripts/debrand_cabbiev2.py", "scripts/skin_fixtures.sh"]),
+        "scripts/debrand_cabbiev2.py", "scripts/skin_fixtures.sh", UI + "nativeui/*", T + "ui/nativeui/*"]),
     "A8": ("Languages, text, speech", [
         "app/src/main/res/values*/strings*.xml", A + "langs/*", P + "Languages.kt", P + "Talk.kt",
-        "settings-gen/gen_langs.py", T + "LanguagesTest.kt", UI + "A11y.kt"]),
+        "settings-gen/gen_langs.py", T + "LanguagesTest.kt", UI + "A11y.kt", "scripts/strings_parity.py"]),
     "A9": ("Permissions, privacy, licensing", [
         "*AndroidManifest.xml", "LICENSE", "docs/manual/COPYING-MANUAL", "third_party/rockbox", ".gitmodules",
-        A + "rockbox/*", "scripts/debrand_cabbiev2.py"]),
+        A + "rockbox/*", "scripts/debrand_cabbiev2.py", P + "online/*", "app/src/main/res/xml/*", "scripts/repo_checks.py"]),
     "A10": ("Build, release, F-Droid", [
         "*build.gradle.kts", "settings.gradle.kts", "gradle/*", "gradlew*", "gradle.properties", ".github/*",
         "scripts/release.sh", "scripts/fdroid_check.sh", "docs/fdroid/*", "android-native/*",
-        "app/src/main/cpp/CMakeLists.txt", ".gitignore", ".gitmodules"]),
+        "app/src/main/cpp/CMakeLists.txt", ".gitignore", ".gitmodules", "scripts/check.sh", "scripts/repo_checks.py"]),
     "A11": ("Docs, manual, store text", [
         "README.md", "CHANGELOG.md", "docs/*", "fastlane/metadata/*", "scripts/audit_scope.py", "scripts/manual_menu_tree.py",
-        "website/*", "scripts/build_website.py", "scripts/publish_site.sh"]),
+        "website/*", "scripts/build_website.py", "scripts/publish_site.sh", "CLAUDE.md"]),
 }
 
 # Touching any of these needs a full audit: they can break every area.
