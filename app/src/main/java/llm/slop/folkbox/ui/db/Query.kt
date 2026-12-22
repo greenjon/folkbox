@@ -98,8 +98,11 @@ class Level(
 class Query(
     private val navi: TagNavi, private val tracks: List<Track>, commits: Int, private val playing: Track?,
     stats: (String) -> Stats = { TagDb.statsOf(it) },
+    /** Rockbox's Interpret Numbers ("sort interpret number"): natural order, else plain case-insensitive. */
+    natural: Boolean = true,
 ) {
     val tags = Tags(commits, stats)
+    private val order: Comparator<String> = if (natural) NaturalOrder else String.CASE_INSENSITIVE_ORDER
 
     private fun resolve(c: Clause, inputs: Map<Clause, String>): String {
         if (c.value.isEmpty()) return inputs[c] ?: ""
@@ -177,7 +180,7 @@ class Query(
             seen.putIfAbsent(v.lowercase(), v)
         }
         // tagcache.c sorts <Untagged> before everything else.
-        return seen.values.sortedWith(compareBy<String> { it != UNTAGGED }.then(NaturalOrder))
+        return seen.values.sortedWith(compareBy<String> { it != UNTAGGED }.then(order))
     }
 
     /** Lines of a track list: (label, track), formatted and sorted as the step's %format says. */
@@ -189,7 +192,7 @@ class Query(
         val fmtName = step.fmt ?: level.entry.steps.drop(level.step).firstNotNullOfOrNull { it.fmt }
         val fmts = fmtName?.let { navi.formats[it] }
         if (fmts.isNullOrEmpty()) {
-            return list.map { tags.shown(it, step.tag) to it }.sortedWith(compareBy(NaturalOrder) { it.first })
+            return list.map { tags.shown(it, step.tag) to it }.sortedWith(compareBy(order) { it.first })
         }
         var opts: Format? = null
         val lines = list.map { t ->
@@ -200,8 +203,8 @@ class Query(
         val o = opts ?: return lines
         // tagtree.c compare_with_albums(): by album name, then by the line.
         var sorted = if (level.byAlbum) lines.sortedWith(
-            compareBy<Pair<String, Track>, String>(NaturalOrder) { it.second.album }.thenBy(NaturalOrder) { it.first })
-        else lines.sortedWith(compareBy(NaturalOrder) { it.first })
+            compareBy<Pair<String, Track>, String>(order) { it.second.album }.thenBy(order) { it.first })
+        else lines.sortedWith(compareBy(order) { it.first })
         if (o.inverse) sorted = sorted.reversed()
         if (o.limit > 0) sorted = sorted.take(o.limit)
         if (o.strip > 0) sorted = sorted.map { (s, t) -> s.drop(o.strip) to t }

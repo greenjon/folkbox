@@ -237,7 +237,7 @@ class TagNavi private constructor() {
     }
 }
 
-/** Natural, case-insensitive order ("Track 2" before "Track 10"), like Rockbox's "interpret numbers". */
+/** Natural, case-insensitive order ("Track 2" before "Track 10"): Rockbox's Interpret Numbers on (strnatcasecmp). */
 object NaturalOrder : Comparator<String> {
     override fun compare(a: String, b: String): Int {
         var i = 0

@@ -143,6 +143,8 @@ private fun rememberScroll(state: DatabaseState, key: String): LazyListState {
     return listState
 }
 
+private fun interpretNumbers(ctx: Context) = llm.slop.folkbox.SettingsStore.get(ctx).int("sort interpret number") == 1
+
 private enum class DbAction { Play, InsertNext, InsertLast }
 
 @Composable
@@ -277,7 +279,7 @@ private fun open(
     val level = Level(entry, 0, emptyList(), inputs, entry.label)
     if (entry.shuffle) {
         // "Shuffle Songs": everything the entry matches, shuffled, playing now.
-        val q = Query(state.navi ?: return, TagDb.tracks, TagDb.commits, playing(controller))
+        val q = Query(state.navi ?: return, TagDb.tracks, TagDb.commits, playing(controller), natural = interpretNumbers(ctx))
         play(q.allTracks(level).shuffled())
         return
     }
@@ -297,7 +299,7 @@ private fun LevelList(
     val tracks = TagDb.tracks
     val playingTrack = playing(controller)
     val statsRev = TagDb.statsRevision
-    val query = remember(tracks, navi, playingTrack?.id, statsRev) { Query(navi, tracks, TagDb.commits, playingTrack) }
+    val query = remember(tracks, navi, playingTrack?.id, statsRev) { Query(navi, tracks, TagDb.commits, playingTrack, natural = interpretNumbers(ctx)) }
     val key = level.entry.label + "/" + level.step + (if (level.byAlbum) "/album" else "") + "/" + level.picks.joinToString("\u0001")
     val listState = rememberScroll(state, "level\u0001" + key)
 

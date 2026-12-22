@@ -47,6 +47,20 @@ class TagNaviTest {
         assertEquals(28, navi.menu("custom_artist")!!.entries.size) // Numeric, A-Z, Special
     }
 
+    @Test fun interpretNumbersOff() {
+        val plain = Query(navi, tracks, commits = 3, playing = tracks[0], stats = { Stats() }, natural = false)
+        val e = entry("main", "Artist")
+        val l2 = Level(e, 2, listOf("alpha", "Alpha One"), emptyMap(), "Alpha One")
+        // Rockbox strncasecmp: digit by digit, so "Track 10" before "Track 9" by title.
+        assertEquals(listOf("09. Track 9 - 02:05", "10. Track 10 - 02:05"), plain.trackLines(l2).map { it.first })
+        val mini = TagNavi.parse("%menu_start \"m\" \"M\"\n\"T\" -> title\n") { null }
+        val t = mini.menu("m")!!.entries.first() as TagNavi.Entry.Chain
+        fun titles(natural: Boolean) = Query(mini, tracks, 3, null, { Stats() }, natural)
+            .trackLines(Level(t, 0, emptyList(), emptyMap(), "T")).map { it.first }.filter { it.startsWith("Track") }
+        assertEquals(listOf("Track 10", "Track 9"), titles(false))
+        assertEquals(listOf("Track 9", "Track 10"), titles(true))
+    }
+
     @Test fun artistAlbumTitle() {
         val e = entry("main", "Artist")
         val l0 = Level(e, 0, emptyList(), emptyMap(), "Artist")
