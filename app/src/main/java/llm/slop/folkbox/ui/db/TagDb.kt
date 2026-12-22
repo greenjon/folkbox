@@ -124,6 +124,31 @@ object TagDb {
         return ix.second[id]
     }
 
+    private var byPath: Pair<List<Track>, List<Track>>? = null
+
+    /**
+     * A track to take a folder's cover from (Native's Files tab): the first one in the folder
+     * [dir] itself, else the first one below it, by [path] ("/Artist", from the music root).
+     */
+    fun coverTrack(dir: String, path: String): Track? {
+        val list = tracks
+        val sorted = byPath?.takeIf { it.first === list }?.second ?: list.sortedBy { it.path }.also { byPath = list to it }
+        val prefix = path.trimEnd('/') + "/"
+        var lo = 0
+        var hi = sorted.size
+        while (lo < hi) { val mid = (lo + hi) ushr 1; if (sorted[mid].path < prefix) lo = mid + 1 else hi = mid }
+        var first: Track? = null
+        for (i in lo until sorted.size) {
+            val t = sorted[i]
+            if (!t.path.startsWith(prefix)) break
+            if (t.dir == dir) return t
+            if (first == null) first = t
+            // Tracks right in the folder sort among its subfolders; looking a little further finds them.
+            if (i - lo > 200) break
+        }
+        return first
+    }
+
     /** Rockbox LANG_BUILDING_DATABASE, without the button hint. */
     private fun building(n: Int) = llm.slop.folkbox.tr(llm.slop.folkbox.R.string.browse_building_database, n)
 

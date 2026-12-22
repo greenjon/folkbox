@@ -62,6 +62,10 @@ in the folder; tapping a track plays the folder from that track, as in
 Rockbox. The buttons at the top right pin the folder to Home and change the
 music folder.
 
+Folders show the album art of a track in them, once the database has been
+built (*Settings › Library and files*); before that they show a folder
+icon.
+
 ### Search
 
 Type to search your music. The results are grouped into artists, albums,

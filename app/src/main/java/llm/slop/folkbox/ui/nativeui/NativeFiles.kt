@@ -15,7 +15,10 @@ import llm.slop.folkbox.ui.FileView
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import llm.slop.folkbox.ui.db.TagDb
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -84,6 +87,8 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
         entries = all.take(max)
         browser.remember(ctx)
     }
+    // The folder's path from the music root, as the database's track paths are written.
+    val folderPath = browser.path.drop(1).joinToString("") { "/" + it.name }
     val list = rememberLazyListState()
     LaunchedEffect(dir.id, entries) {
         val sel = browser.cursor[dir.id] ?: return@LaunchedEffect
@@ -122,10 +127,10 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
             item { PlayShuffle(onPlay = { playFolder(false) }, onShuffle = { playFolder(true) }) }
             itemsIndexed(es, key = { _, d -> d.id }) { _, d ->
                 when {
-                    d.isDir -> IconRow(NIcons.Folder, d.name, onClick = {
+                    d.isDir -> SongRow(d.name, "", cover = { FolderCover(d, folderPath + "/" + d.name) }, onClick = {
                         browser.cursor[dir.id] = d.id
                         browser.path += d
-                    })
+                    }, onMore = null)
                     d.isPlaylist -> IconRow(NIcons.Playlist, FileView.displayName(d, fv), onClick = {
                         scope.launch { play(ctx, nnav, controller, PlaylistFiles.load(ctx, tree, d.id, d.name)) }
                     })
@@ -147,5 +152,21 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
                 }
             }
         }
+    }
+}
+
+/** A folder's album art from a track in it (or below it) in the database; the folder icon without one. */
+@Composable
+private fun FolderCover(d: Doc, path: String) {
+    val ctx = LocalContext.current
+    val track = remember(d.id, TagDb.commits) { TagDb.coverTrack(d.id, path) }
+    val key = track?.dir
+    val art by androidx.compose.runtime.produceState(key?.let { Thumbs.cached(it) }, key) {
+        if (track != null && key != null && value == null) value = Thumbs.load(ctx, key) { track.toItem(ctx) }
+    }
+    val a = art
+    if (a != null) Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { CoverImage(a, 44.dp, 8.dp) }
+    else Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+        Icon(NIcons.Folder, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
