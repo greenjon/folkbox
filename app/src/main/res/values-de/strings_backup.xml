@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Alles sichern</string>
+    <string name="backup_restore">Aus Backup wiederherstellen</string>
+    <string name="backup_saved">Backup gespeichert</string>
+    <string name="backup_failed">Backup konnte nicht gespeichert werden</string>
+    <string name="backup_restore_confirm">Das Wiederherstellen ersetzt deine Einstellungen, Lesezeichen und Verknüpfungen durch die des Backups, übernimmt dessen Bewertungen und Wiedergabezähler für Titel, die du seit dem letzten Scan nicht geändert hast, und fügt die Playlists hinzu, die du nicht hast. Wiederherstellen?</string>
+    <string name="backup_not_a_backup">Diese Datei ist kein Folkbox-Backup</string>
+    <string name="backup_restored">Wiederhergestellt. Bewertungen und Wiedergabezähler: %1$d Titel. Playlists hinzugefügt: %2$d.</string>
+    <string name="backup_restored_no_database">Es gibt noch keine Datenbank, daher wurden Bewertungen und Wiedergabezähler nicht wiederhergestellt: Scanne deinen Musikordner und stelle dann erneut wieder her.</string>
+</resources>

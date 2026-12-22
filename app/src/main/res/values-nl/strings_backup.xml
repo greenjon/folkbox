@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Alles back-uppen</string>
+    <string name="backup_restore">Herstellen vanuit back-up</string>
+    <string name="backup_saved">Back-up opgeslagen</string>
+    <string name="backup_failed">Kon de back-up niet opslaan</string>
+    <string name="backup_restore_confirm">Herstellen vervangt je instellingen, bladwijzers en snelkoppelingen door die van de back-up, neemt beoordelingen en aantallen keer afgespeeld over voor nummers die je sinds je laatste scan niet hebt gewijzigd, en voegt de afspeellijsten toe die je niet hebt. Herstellen?</string>
+    <string name="backup_not_a_backup">Dat bestand is geen Folkbox-back-up</string>
+    <string name="backup_restored">Hersteld. Beoordelingen en aantallen keer afgespeeld: %1$d nummers. Afspeellijsten toegevoegd: %2$d.</string>
+    <string name="backup_restored_no_database">Er is nog geen database, dus beoordelingen en aantallen keer afgespeeld zijn niet hersteld: scan je muziekmap en herstel opnieuw.</string>
+</resources>

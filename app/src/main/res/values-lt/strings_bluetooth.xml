@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Groti prisijungus Bluetooth</string>
+    <string name="bt_autoplay_any">Bet kuris įrenginys</string>
+    <string name="bt_autoplay_device">Šis įrenginys</string>
+    <string name="bt_autoplay_device_chosen">Grojama prisijungus %1$s</string>
+    <string name="bt_autoplay_connect_first">Pirmiausia prijunkite Bluetooth įrenginį, tada pasirinkite Šis įrenginys</string>
+</resources>

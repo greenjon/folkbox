@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">สำรองข้อมูลทั้งหมด</string>
+    <string name="backup_restore">กู้คืนจากข้อมูลสำรอง</string>
+    <string name="backup_saved">บันทึกข้อมูลสำรองแล้ว</string>
+    <string name="backup_failed">บันทึกข้อมูลสำรองไม่ได้</string>
+    <string name="backup_restore_confirm">การกู้คืนจะแทนที่การตั้งค่า บุ๊กมาร์ก และทางลัดของคุณด้วยของข้อมูลสำรอง นำคะแนนและจำนวนครั้งที่เล่นมาใช้กับแทร็กที่คุณไม่ได้เปลี่ยนตั้งแต่สแกนครั้งล่าสุด และเพิ่มเพลย์ลิสต์ที่คุณยังไม่มี กู้คืนหรือไม่</string>
+    <string name="backup_not_a_backup">ไฟล์นั้นไม่ใช่ข้อมูลสำรองของ Folkbox</string>
+    <string name="backup_restored">กู้คืนแล้ว คะแนนและจำนวนครั้งที่เล่น: %1$d แทร็ก เพิ่มเพลย์ลิสต์: %2$d</string>
+    <string name="backup_restored_no_database">ยังไม่มีฐานข้อมูล จึงไม่ได้กู้คืนคะแนนและจำนวนครั้งที่เล่น: สแกนโฟลเดอร์เพลงแล้วกู้คืนอีกครั้ง</string>
+</resources>

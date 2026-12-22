@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">I-back Up ang Lahat</string>
+    <string name="backup_restore">I-restore Mula sa Backup</string>
+    <string name="backup_saved">Na-save ang backup</string>
+    <string name="backup_failed">Hindi ma-save ang backup</string>
+    <string name="backup_restore_confirm">Pinapalitan ng restore ang iyong mga setting, bookmark at shortcut ng sa backup, kinukuha ang mga rating at bilang ng play para sa mga track na hindi mo pa nababago mula sa huling scan, at idinadagdag ang mga playlist na wala ka. I-restore?</string>
+    <string name="backup_not_a_backup">Hindi Folkbox backup ang file na iyon</string>
+    <string name="backup_restored">Na-restore. Mga rating at bilang ng play: %1$d track. Mga playlist na naidagdag: %2$d.</string>
+    <string name="backup_restored_no_database">Wala pang database, kaya hindi na-restore ang mga rating at bilang ng play: i-scan ang iyong music folder, tapos mag-restore ulit.</string>
+</resources>

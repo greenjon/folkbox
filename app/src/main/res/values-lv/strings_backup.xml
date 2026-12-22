@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Dublēt visu</string>
+    <string name="backup_restore">Atjaunot no dublējuma</string>
+    <string name="backup_saved">Dublējums saglabāts</string>
+    <string name="backup_failed">Neizdevās saglabāt dublējumu</string>
+    <string name="backup_restore_confirm">Atjaunošana aizstāj jūsu iestatījumus, grāmatzīmes un saīsnes ar dublējuma datiem, pārņem vērtējumus un atskaņojumu skaitu ierakstiem, kurus neesat mainījis kopš pēdējās skenēšanas, un pievieno atskaņošanas sarakstus, kuru jums nav. Atjaunot?</string>
+    <string name="backup_not_a_backup">Šis nav Folkbox dublējums</string>
+    <string name="backup_restored">Atjaunots. Vērtējumi un atskaņojumu skaits: %1$d ieraksti. Pievienoti atskaņošanas saraksti: %2$d.</string>
+    <string name="backup_restored_no_database">Datubāzes vēl nav, tāpēc vērtējumi un atskaņojumu skaits netika atjaunoti: skenējiet mūzikas mapi un atjaunojiet vēlreiz.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">备份全部内容</string>
+    <string name="backup_restore">从备份恢复</string>
+    <string name="backup_saved">备份已保存</string>
+    <string name="backup_failed">无法保存备份</string>
+    <string name="backup_restore_confirm">恢复会用备份中的设置、书签和快捷方式替换现有内容，对自上次扫描后未更改的曲目采用备份中的评分和播放次数，并添加你还没有的播放列表。要恢复吗？</string>
+    <string name="backup_not_a_backup">该文件不是 Folkbox 备份</string>
+    <string name="backup_restored">已恢复。评分和播放次数：%1$d 首曲目。已添加播放列表：%2$d 个。</string>
+    <string name="backup_restored_no_database">尚无媒体库，因此评分和播放次数未恢复：请先扫描音乐文件夹，再重新恢复。</string>
+</resources>

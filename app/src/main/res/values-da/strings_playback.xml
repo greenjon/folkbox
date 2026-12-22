@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Filsti</string>
     <string name="playback_no_debug_screens">Folkbox har ingen fejlsøgningsskærme.</string>
     <string name="playback_cant_reboot">Folkbox kan ikke genstarte telefonen.</string>
+    <string name="playback_sort_by">Sortér efter %1$s</string>
 </resources>

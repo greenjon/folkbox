@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Utwórz kopię zapasową wszystkiego</string>
+    <string name="backup_restore">Przywróć z kopii zapasowej</string>
+    <string name="backup_saved">Zapisano kopię zapasową</string>
+    <string name="backup_failed">Nie udało się zapisać kopii zapasowej</string>
+    <string name="backup_restore_confirm">Przywracanie zastępuje ustawienia, zakładki i skróty danymi z kopii, przejmuje oceny i liczbę odtworzeń utworów, których nie zmieniono od ostatniego skanowania, oraz dodaje listy odtwarzania, których nie masz. Przywrócić?</string>
+    <string name="backup_not_a_backup">Ten plik nie jest kopią zapasową Folkbox</string>
+    <string name="backup_restored">Przywrócono. Oceny i liczba odtworzeń: %1$d utworów. Dodane listy odtwarzania: %2$d.</string>
+    <string name="backup_restored_no_database">Nie ma jeszcze bazy danych, więc oceny i liczba odtworzeń nie zostały przywrócone: przeskanuj folder z muzyką i przywróć ponownie.</string>
+</resources>

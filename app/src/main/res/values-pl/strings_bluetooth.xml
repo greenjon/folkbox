@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Odtwarzaj po połączeniu Bluetooth</string>
+    <string name="bt_autoplay_any">Dowolne urządzenie</string>
+    <string name="bt_autoplay_device">To urządzenie</string>
+    <string name="bt_autoplay_device_chosen">Odtwarzanie po połączeniu z %1$s</string>
+    <string name="bt_autoplay_connect_first">Najpierw połącz urządzenie Bluetooth, potem wybierz To urządzenie</string>
+</resources>

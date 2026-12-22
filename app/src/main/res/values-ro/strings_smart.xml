@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Inteligente</string>
+    <string name="smart_new">Listă de redare inteligentă nouă</string>
+    <string name="smart_empty_body">Sunt salvate în tagnavi_custom.config din dosarul tău de muzică, așa că meniul Bază de date › Custom din Classic le arată și el.</string>
+    <string name="smart_edit">Editează</string>
+    <string name="smart_edit_title">Listă de redare inteligentă</string>
+    <string name="smart_save_playlist">Salvează ca listă de redare</string>
+    <string name="smart_name">Nume</string>
+    <string name="smart_match_all">Toate regulile</string>
+    <string name="smart_match_any">Orice regulă</string>
+    <string name="smart_add_rule">Adaugă regulă</string>
+    <string name="smart_remove_rule">Elimină regula</string>
+    <string name="smart_value">Valoare</string>
+    <string name="smart_one_of_hint">Separă valorile cu |</string>
+    <string name="smart_order">Ordine</string>
+    <string name="smart_limit">Limită (0 pentru nelimitat)</string>
+    <string name="smart_save">Salvează</string>
+    <string name="smart_delete">Șterge</string>
+    <string name="smart_delete_confirm">Ștergi %1$s?</string>
+    <string name="smart_name_taken">Există deja o listă de redare inteligentă cu acest nume</string>
+    <string name="smart_name_needed">Dă-i un nume</string>
+    <string name="smart_cant_write">Nu s-a putut scrie tagnavi_custom.config</string>
+    <string name="smart_choose_folder">Alege mai întâi dosarul de muzică</string>
+
+    <string name="smart_field_title">Titlu</string>
+    <string name="smart_field_artist">Artist</string>
+    <string name="smart_field_albumartist">Artistul albumului</string>
+    <string name="smart_field_album">Album</string>
+    <string name="smart_field_genre">Gen</string>
+    <string name="smart_field_composer">Compozitor</string>
+    <string name="smart_field_path">Calea fișierului</string>
+    <string name="smart_field_rating">Evaluare (stele)</string>
+    <string name="smart_field_playcount">Număr de redări</string>
+    <string name="smart_field_autoscore">Autoscor</string>
+    <string name="smart_field_year">An</string>
+    <string name="smart_field_length">Durată (minute)</string>
+    <string name="smart_field_bitrate">Rată de biți (kbps)</string>
+    <string name="smart_field_age">Scanări de la adăugare</string>
+    <string name="smart_op_is">este</string>
+    <string name="smart_op_is_not">nu este</string>
+    <string name="smart_op_contains">conține</string>
+    <string name="smart_op_not_contains">nu conține</string>
+    <string name="smart_op_starts">începe cu</string>
+    <string name="smart_op_ends">se termină cu</string>
+    <string name="smart_op_one_of">este una dintre</string>
+    <string name="smart_op_more">mai mult de</string>
+    <string name="smart_op_at_least">cel puțin</string>
+    <string name="smart_op_less">mai puțin de</string>
+    <string name="smart_op_at_most">cel mult</string>
+    <string name="smart_order_artist">Artist și titlu</string>
+    <string name="smart_order_rating">Cel mai bine evaluate</string>
+    <string name="smart_order_most_played">Cele mai redate</string>
+    <string name="smart_order_least_played">Cele mai puțin redate</string>
+    <string name="smart_order_recent">Redate recent</string>
+    <string name="smart_order_least_recent">Redate cel mai demult</string>
+    <string name="smart_order_score">Cel mai mare autoscor</string>
+    <string name="smart_order_newest">Cel mai nou an</string>
+    <string name="smart_order_oldest">Cel mai vechi an</string>
+    <string name="smart_order_added">Adăugate recent</string>
+    <string name="smart_order_random">Aleatoriu</string>
+</resources>

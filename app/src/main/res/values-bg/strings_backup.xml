@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Архивиране на всичко</string>
+    <string name="backup_restore">Възстановяване от архив</string>
+    <string name="backup_saved">Архивът е запазен</string>
+    <string name="backup_failed">Архивът не може да се запази</string>
+    <string name="backup_restore_confirm">Възстановяването заменя настройките, отметките и преките ви пътища с тези от архива, взема оценките и броя възпроизвеждания за песни, които не сте променяли от последното сканиране, и добавя плейлистите, които нямате. Да се възстанови ли?</string>
+    <string name="backup_not_a_backup">Този файл не е архив на Folkbox</string>
+    <string name="backup_restored">Възстановено. Оценки и брой възпроизвеждания: %1$d песни. Добавени плейлисти: %2$d.</string>
+    <string name="backup_restored_no_database">Още няма база данни, затова оценките и броят възпроизвеждания не са възстановени: сканирайте музикалната папка и възстановете отново.</string>
+</resources>

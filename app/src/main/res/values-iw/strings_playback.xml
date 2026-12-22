@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">נתיב קובץ</string>
     <string name="playback_no_debug_screens">ל-Folkbox אין מסכי ניפוי שגיאות.</string>
     <string name="playback_cant_reboot">Folkbox לא יכול לאתחל את הטלפון.</string>
+    <string name="playback_sort_by">מיון לפי %1$s</string>
 </resources>

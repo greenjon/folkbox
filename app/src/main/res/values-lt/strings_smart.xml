@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Išmanieji</string>
+    <string name="smart_new">Naujas išmanusis grojaraštis</string>
+    <string name="smart_empty_body">Jie išsaugomi tagnavi_custom.config faile jūsų muzikos aplanke, todėl Classic meniu Duomenų bazė › Custom juos taip pat rodo.</string>
+    <string name="smart_edit">Redaguoti</string>
+    <string name="smart_edit_title">Išmanusis grojaraštis</string>
+    <string name="smart_save_playlist">Išsaugoti kaip grojaraštį</string>
+    <string name="smart_name">Pavadinimas</string>
+    <string name="smart_match_all">Visos taisyklės</string>
+    <string name="smart_match_any">Bet kuri taisyklė</string>
+    <string name="smart_add_rule">Pridėti taisyklę</string>
+    <string name="smart_remove_rule">Pašalinti taisyklę</string>
+    <string name="smart_value">Reikšmė</string>
+    <string name="smart_one_of_hint">Reikšmes atskirkite |</string>
+    <string name="smart_order">Tvarka</string>
+    <string name="smart_limit">Riba (0 – be ribos)</string>
+    <string name="smart_save">Išsaugoti</string>
+    <string name="smart_delete">Ištrinti</string>
+    <string name="smart_delete_confirm">Ištrinti %1$s?</string>
+    <string name="smart_name_taken">Išmanusis grojaraštis tokiu pavadinimu jau yra</string>
+    <string name="smart_name_needed">Įveskite pavadinimą</string>
+    <string name="smart_cant_write">Nepavyko įrašyti tagnavi_custom.config</string>
+    <string name="smart_choose_folder">Pirmiausia pasirinkite muzikos aplanką</string>
+
+    <string name="smart_field_title">Pavadinimas</string>
+    <string name="smart_field_artist">Autorius</string>
+    <string name="smart_field_albumartist">Albumo autorius</string>
+    <string name="smart_field_album">Albumas</string>
+    <string name="smart_field_genre">Žanras</string>
+    <string name="smart_field_composer">Kompozitorius</string>
+    <string name="smart_field_path">Failo kelias</string>
+    <string name="smart_field_rating">Įvertinimas (žvaigždutės)</string>
+    <string name="smart_field_playcount">Grojimų skaičius</string>
+    <string name="smart_field_autoscore">Autobalas</string>
+    <string name="smart_field_year">Metai</string>
+    <string name="smart_field_length">Trukmė (minutės)</string>
+    <string name="smart_field_bitrate">Bitų sparta (kbps)</string>
+    <string name="smart_field_age">Skenavimų nuo pridėjimo</string>
+    <string name="smart_op_is">yra</string>
+    <string name="smart_op_is_not">nėra</string>
+    <string name="smart_op_contains">turi</string>
+    <string name="smart_op_not_contains">neturi</string>
+    <string name="smart_op_starts">prasideda</string>
+    <string name="smart_op_ends">baigiasi</string>
+    <string name="smart_op_one_of">yra viena iš</string>
+    <string name="smart_op_more">daugiau nei</string>
+    <string name="smart_op_at_least">bent</string>
+    <string name="smart_op_less">mažiau nei</string>
+    <string name="smart_op_at_most">daugiausia</string>
+    <string name="smart_order_artist">Autorius ir pavadinimas</string>
+    <string name="smart_order_rating">Aukščiausias įvertinimas</string>
+    <string name="smart_order_most_played">Dažniausiai grota</string>
+    <string name="smart_order_least_played">Rečiausiai grota</string>
+    <string name="smart_order_recent">Neseniai grota</string>
+    <string name="smart_order_least_recent">Seniausiai grota</string>
+    <string name="smart_order_score">Aukščiausias autobalas</string>
+    <string name="smart_order_newest">Naujausi metai</string>
+    <string name="smart_order_oldest">Seniausi metai</string>
+    <string name="smart_order_added">Neseniai pridėta</string>
+    <string name="smart_order_random">Atsitiktinė</string>
+</resources>

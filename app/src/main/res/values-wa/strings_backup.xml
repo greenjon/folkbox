@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Fé ene copeye di tot</string>
+    <string name="backup_restore">Rimete d\' ene copeye</string>
+    <string name="backup_saved">Copeye schapêye</string>
+    <string name="backup_failed">Nén moyén di schaper l\' copeye</string>
+    <string name="backup_restore_confirm">Rimete candje vos apontiaedjes, rimåkes et rascourtis avou ci di l\' copeye, prind les notes et nombes di djouwaedjes des bokets ki vos n\' avoz nén candjî dispoy l\' dierin scanaedje, et radjoute les djoweyes ki vos n\' avoz nén. Rimete ?</string>
+    <string name="backup_not_a_backup">Ci fitchî la n\' est nén ene copeye di Folkbox</string>
+    <string name="backup_restored">Rimetou. Notes et djouwaedjes : %1$d bokets. Djoweyes radjoutêyes : %2$d.</string>
+    <string name="backup_restored_no_database">I gn a nén co d\' båze di dnêyes, adon les notes et nombes di djouwaedjes n\' ont nén stî rimetous : scanez vosse ridant di muzike, adon rimetoz co ene feye.</string>
+</resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Viedie</string>
+    <string name="smart_new">Jauns viedais atskaņošanas saraksts</string>
+    <string name="smart_empty_body">Tie tiek saglabāti failā tagnavi_custom.config jūsu mūzikas mapē, tāpēc Classic izvēlnē Datubāze › Custom tie arī ir redzami.</string>
+    <string name="smart_edit">Labot</string>
+    <string name="smart_edit_title">Viedais atskaņošanas saraksts</string>
+    <string name="smart_save_playlist">Saglabāt kā atskaņošanas sarakstu</string>
+    <string name="smart_name">Nosaukums</string>
+    <string name="smart_match_all">Visi noteikumi</string>
+    <string name="smart_match_any">Jebkurš noteikums</string>
+    <string name="smart_add_rule">Pievienot noteikumu</string>
+    <string name="smart_remove_rule">Noņemt noteikumu</string>
+    <string name="smart_value">Vērtība</string>
+    <string name="smart_one_of_hint">Atdaliet vērtības ar |</string>
+    <string name="smart_order">Secība</string>
+    <string name="smart_limit">Ierobežojums (0 – bez ierobežojuma)</string>
+    <string name="smart_save">Saglabāt</string>
+    <string name="smart_delete">Dzēst</string>
+    <string name="smart_delete_confirm">Dzēst %1$s?</string>
+    <string name="smart_name_taken">Viedais atskaņošanas saraksts ar šādu nosaukumu jau pastāv</string>
+    <string name="smart_name_needed">Ievadiet nosaukumu</string>
+    <string name="smart_cant_write">Neizdevās ierakstīt tagnavi_custom.config</string>
+    <string name="smart_choose_folder">Vispirms izvēlieties mūzikas mapi</string>
+
+    <string name="smart_field_title">Nosaukums</string>
+    <string name="smart_field_artist">Izpildītājs</string>
+    <string name="smart_field_albumartist">Albuma izpildītājs</string>
+    <string name="smart_field_album">Albums</string>
+    <string name="smart_field_genre">Žanrs</string>
+    <string name="smart_field_composer">Komponists</string>
+    <string name="smart_field_path">Faila ceļš</string>
+    <string name="smart_field_rating">Vērtējums (zvaigznes)</string>
+    <string name="smart_field_playcount">Atskaņojumu skaits</string>
+    <string name="smart_field_autoscore">Autovērtējums</string>
+    <string name="smart_field_year">Gads</string>
+    <string name="smart_field_length">Ilgums (minūtes)</string>
+    <string name="smart_field_bitrate">Bitu pārraides ātrums (kbps)</string>
+    <string name="smart_field_age">Skenēšanas kopš pievienošanas</string>
+    <string name="smart_op_is">ir</string>
+    <string name="smart_op_is_not">nav</string>
+    <string name="smart_op_contains">satur</string>
+    <string name="smart_op_not_contains">nesatur</string>
+    <string name="smart_op_starts">sākas ar</string>
+    <string name="smart_op_ends">beidzas ar</string>
+    <string name="smart_op_one_of">ir viens no</string>
+    <string name="smart_op_more">vairāk nekā</string>
+    <string name="smart_op_at_least">vismaz</string>
+    <string name="smart_op_less">mazāk nekā</string>
+    <string name="smart_op_at_most">ne vairāk kā</string>
+    <string name="smart_order_artist">Izpildītājs un nosaukums</string>
+    <string name="smart_order_rating">Augstākais vērtējums</string>
+    <string name="smart_order_most_played">Visvairāk atskaņotie</string>
+    <string name="smart_order_least_played">Vismazāk atskaņotie</string>
+    <string name="smart_order_recent">Nesen atskaņotie</string>
+    <string name="smart_order_least_recent">Vissenāk atskaņotie</string>
+    <string name="smart_order_score">Augstākais autovērtējums</string>
+    <string name="smart_order_newest">Jaunākais gads</string>
+    <string name="smart_order_oldest">Vecākais gads</string>
+    <string name="smart_order_added">Nesen pievienotie</string>
+    <string name="smart_order_random">Nejauši</string>
+</resources>

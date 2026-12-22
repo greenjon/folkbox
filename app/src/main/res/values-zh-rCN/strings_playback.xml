@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">文件路径</string>
     <string name="playback_no_debug_screens">Folkbox 没有调试界面。</string>
     <string name="playback_cant_reboot">Folkbox 无法重启手机。</string>
+    <string name="playback_sort_by">按%1$s排序</string>
 </resources>

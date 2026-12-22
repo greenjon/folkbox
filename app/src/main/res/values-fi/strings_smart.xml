@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Älykäs</string>
+    <string name="smart_new">Uusi älylista</string>
+    <string name="smart_empty_body">Ne tallennetaan musiikkikansion tiedostoon tagnavi_custom.config, joten Classicin Tietokanta › Mukautettu -valikko listaa ne myös.</string>
+    <string name="smart_edit">Muokkaa</string>
+    <string name="smart_edit_title">Älylista</string>
+    <string name="smart_save_playlist">Tallenna soittolistaksi</string>
+    <string name="smart_name">Nimi</string>
+    <string name="smart_match_all">Kaikki säännöt</string>
+    <string name="smart_match_any">Mikä tahansa sääntö</string>
+    <string name="smart_add_rule">Lisää sääntö</string>
+    <string name="smart_remove_rule">Poista sääntö</string>
+    <string name="smart_value">Arvo</string>
+    <string name="smart_one_of_hint">Erota arvot merkillä |</string>
+    <string name="smart_order">Järjestys</string>
+    <string name="smart_limit">Raja (0 = ei rajaa)</string>
+    <string name="smart_save">Tallenna</string>
+    <string name="smart_delete">Poista</string>
+    <string name="smart_delete_confirm">Poistetaanko %1$s?</string>
+    <string name="smart_name_taken">Samanniminen älylista on jo olemassa</string>
+    <string name="smart_name_needed">Anna nimi</string>
+    <string name="smart_cant_write">Tiedostoa tagnavi_custom.config ei voitu kirjoittaa</string>
+    <string name="smart_choose_folder">Valitse ensin musiikkikansio</string>
+    <string name="smart_field_title">Nimi</string>
+    <string name="smart_field_artist">Artisti</string>
+    <string name="smart_field_albumartist">Albumin artisti</string>
+    <string name="smart_field_album">Albumi</string>
+    <string name="smart_field_genre">Tyylilaji</string>
+    <string name="smart_field_composer">Säveltäjä</string>
+    <string name="smart_field_path">Tiedostopolku</string>
+    <string name="smart_field_rating">Arvostelu (tähdet)</string>
+    <string name="smart_field_playcount">Soittokerrat</string>
+    <string name="smart_field_autoscore">Automaattipisteet</string>
+    <string name="smart_field_year">Vuosi</string>
+    <string name="smart_field_length">Kesto (minuuttia)</string>
+    <string name="smart_field_bitrate">Bittinopeus (kbps)</string>
+    <string name="smart_field_age">Skannauksia lisäyksestä</string>
+    <string name="smart_op_is">on</string>
+    <string name="smart_op_is_not">ei ole</string>
+    <string name="smart_op_contains">sisältää</string>
+    <string name="smart_op_not_contains">ei sisällä</string>
+    <string name="smart_op_starts">alkaa</string>
+    <string name="smart_op_ends">päättyy</string>
+    <string name="smart_op_one_of">on jokin näistä</string>
+    <string name="smart_op_more">enemmän kuin</string>
+    <string name="smart_op_at_least">vähintään</string>
+    <string name="smart_op_less">vähemmän kuin</string>
+    <string name="smart_op_at_most">enintään</string>
+    <string name="smart_order_artist">Artisti ja nimi</string>
+    <string name="smart_order_rating">Parhaiten arvostellut</string>
+    <string name="smart_order_most_played">Soitetuimmat</string>
+    <string name="smart_order_least_played">Vähiten soitetut</string>
+    <string name="smart_order_recent">Äskettäin soitetut</string>
+    <string name="smart_order_least_recent">Pisimpään soittamattomat</string>
+    <string name="smart_order_score">Korkeimmat automaattipisteet</string>
+    <string name="smart_order_newest">Uusin vuosi</string>
+    <string name="smart_order_oldest">Vanhin vuosi</string>
+    <string name="smart_order_added">Äskettäin lisätyt</string>
+    <string name="smart_order_random">Satunnainen</string>
+</resources>

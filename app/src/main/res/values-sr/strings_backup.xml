@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Направи резервну копију свега</string>
+    <string name="backup_restore">Врати из резервне копије</string>
+    <string name="backup_saved">Резервна копија сачувана</string>
+    <string name="backup_failed">Није могуће сачувати резервну копију</string>
+    <string name="backup_restore_confirm">Враћање замењује ваша подешавања, обележиваче и пречице онима из копије, преузима оцене и бројеве пуштања за нумере које нисте мењали од последњег скенирања и додаје листе нумера које немате. Вратити?</string>
+    <string name="backup_not_a_backup">Та датотека није резервна копија програма Folkbox</string>
+    <string name="backup_restored">Враћено. Оцене и бројеви пуштања: %1$d нумера. Додато листи нумера: %2$d.</string>
+    <string name="backup_restored_no_database">База података још не постоји, па оцене и бројеви пуштања нису враћени: скенирајте музичку фасциклу, па поново вратите.</string>
+</resources>

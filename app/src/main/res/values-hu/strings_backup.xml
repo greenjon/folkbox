@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Mindenről biztonsági mentés</string>
+    <string name="backup_restore">Visszaállítás mentésből</string>
+    <string name="backup_saved">Mentés elkészült</string>
+    <string name="backup_failed">A mentést nem sikerült elmenteni</string>
+    <string name="backup_restore_confirm">A visszaállítás lecseréli a beállításait, könyvjelzőit és parancsikonjait a mentésben lévőkre, átveszi az értékeléseket és lejátszásszámokat azoknál a számoknál, amelyeket az utolsó keresés óta nem módosított, és hozzáadja a hiányzó lejátszási listákat. Visszaállítja?</string>
+    <string name="backup_not_a_backup">Ez a fájl nem Folkbox-mentés</string>
+    <string name="backup_restored">Visszaállítva. Értékelések és lejátszásszámok: %1$d szám. Hozzáadott lejátszási listák: %2$d.</string>
+    <string name="backup_restored_no_database">Még nincs adatbázis, ezért az értékelések és lejátszásszámok nem álltak vissza: keresse át a zenemappát, majd állítsa vissza újra.</string>
+</resources>

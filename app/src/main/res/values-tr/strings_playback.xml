@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Dosya Yolu</string>
     <string name="playback_no_debug_screens">Folkbox\'ın hata ayıklama ekranları yok.</string>
     <string name="playback_cant_reboot">Folkbox telefonu yeniden başlatamaz.</string>
+    <string name="playback_sort_by">%1$s ile sırala</string>
 </resources>

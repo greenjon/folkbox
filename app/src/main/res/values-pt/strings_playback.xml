@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Caminho do Ficheiro</string>
     <string name="playback_no_debug_screens">O Folkbox não tem ecrãs de depuração.</string>
     <string name="playback_cant_reboot">O Folkbox não pode reiniciar o telemóvel.</string>
+    <string name="playback_sort_by">Ordenar por %1$s</string>
 </resources>

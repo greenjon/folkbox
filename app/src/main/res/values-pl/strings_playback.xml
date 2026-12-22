@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Ścieżka pliku</string>
     <string name="playback_no_debug_screens">Folkbox nie ma ekranów debugowania.</string>
     <string name="playback_cant_reboot">Folkbox nie może zrestartować telefonu.</string>
+    <string name="playback_sort_by">Sortuj według: %1$s</string>
 </resources>

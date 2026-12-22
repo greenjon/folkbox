@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Sikkerhedskopiér alt</string>
+    <string name="backup_restore">Gendan fra sikkerhedskopi</string>
+    <string name="backup_saved">Sikkerhedskopi gemt</string>
+    <string name="backup_failed">Kunne ikke gemme sikkerhedskopien</string>
+    <string name="backup_restore_confirm">Gendannelse erstatter dine indstillinger, bogmærker og genveje med sikkerhedskopiens, overtager dens vurderinger og antal afspilninger for numre, du ikke har ændret siden din seneste scanning, og tilføjer de afspilningslister, du ikke har. Gendan?</string>
+    <string name="backup_not_a_backup">Den fil er ikke en Folkbox-sikkerhedskopi</string>
+    <string name="backup_restored">Gendannet. Vurderinger og antal afspilninger: %1$d numre. Afspilningslister tilføjet: %2$d.</string>
+    <string name="backup_restored_no_database">Der er endnu ingen database, så vurderinger og antal afspilninger blev ikke gendannet: scan din musikmappe, og gendan igen.</string>
+</resources>

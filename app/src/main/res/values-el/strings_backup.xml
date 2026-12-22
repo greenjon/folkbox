@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Αντίγραφο ασφαλείας όλων</string>
+    <string name="backup_restore">Επαναφορά από αντίγραφο</string>
+    <string name="backup_saved">Το αντίγραφο αποθηκεύτηκε</string>
+    <string name="backup_failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου</string>
+    <string name="backup_restore_confirm">Η επαναφορά αντικαθιστά τις ρυθμίσεις, τους σελιδοδείκτες και τις συντομεύσεις σας με αυτά του αντιγράφου, παίρνει τις βαθμολογίες και τους αριθμούς αναπαραγωγών για κομμάτια που δεν έχετε αλλάξει από την τελευταία σάρωση και προσθέτει τις λίστες αναπαραγωγής που δεν έχετε. Επαναφορά;</string>
+    <string name="backup_not_a_backup">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Folkbox</string>
+    <string name="backup_restored">Έγινε επαναφορά. Βαθμολογίες και αναπαραγωγές: %1$d κομμάτια. Προστέθηκαν λίστες: %2$d.</string>
+    <string name="backup_restored_no_database">Δεν υπάρχει ακόμη βάση δεδομένων, οπότε δεν επαναφέρθηκαν βαθμολογίες και αναπαραγωγές: σαρώστε τον φάκελο μουσικής και κάντε ξανά επαναφορά.</string>
+</resources>

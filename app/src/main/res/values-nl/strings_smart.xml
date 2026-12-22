@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Slim</string>
+    <string name="smart_new">Nieuwe slimme afspeellijst</string>
+    <string name="smart_empty_body">Ze worden opgeslagen in tagnavi_custom.config in je muziekmap, dus het menu Database › Custom van Classic toont ze ook.</string>
+    <string name="smart_edit">Bewerken</string>
+    <string name="smart_edit_title">Slimme afspeellijst</string>
+    <string name="smart_save_playlist">Opslaan als afspeellijst</string>
+    <string name="smart_name">Naam</string>
+    <string name="smart_match_all">Alle regels</string>
+    <string name="smart_match_any">Een van de regels</string>
+    <string name="smart_add_rule">Regel toevoegen</string>
+    <string name="smart_remove_rule">Regel verwijderen</string>
+    <string name="smart_value">Waarde</string>
+    <string name="smart_one_of_hint">Scheid waarden met |</string>
+    <string name="smart_order">Volgorde</string>
+    <string name="smart_limit">Limiet (0 voor geen)</string>
+    <string name="smart_save">Opslaan</string>
+    <string name="smart_delete">Verwijderen</string>
+    <string name="smart_delete_confirm">%1$s verwijderen?</string>
+    <string name="smart_name_taken">Er bestaat al een slimme afspeellijst met die naam</string>
+    <string name="smart_name_needed">Geef een naam op</string>
+    <string name="smart_cant_write">Kon tagnavi_custom.config niet schrijven</string>
+    <string name="smart_choose_folder">Kies eerst je muziekmap</string>
+
+    <string name="smart_field_title">Titel</string>
+    <string name="smart_field_artist">Artiest</string>
+    <string name="smart_field_albumartist">Artiest van album</string>
+    <string name="smart_field_album">Album</string>
+    <string name="smart_field_genre">Genre</string>
+    <string name="smart_field_composer">Componist</string>
+    <string name="smart_field_path">Bestandspad</string>
+    <string name="smart_field_rating">Beoordeling (sterren)</string>
+    <string name="smart_field_playcount">Aantal keer afgespeeld</string>
+    <string name="smart_field_autoscore">Autoscore</string>
+    <string name="smart_field_year">Jaar</string>
+    <string name="smart_field_length">Lengte (minuten)</string>
+    <string name="smart_field_bitrate">Bitrate (kbps)</string>
+    <string name="smart_field_age">Scans sinds toegevoegd</string>
+    <string name="smart_op_is">is</string>
+    <string name="smart_op_is_not">is niet</string>
+    <string name="smart_op_contains">bevat</string>
+    <string name="smart_op_not_contains">bevat niet</string>
+    <string name="smart_op_starts">begint met</string>
+    <string name="smart_op_ends">eindigt op</string>
+    <string name="smart_op_one_of">is een van</string>
+    <string name="smart_op_more">meer dan</string>
+    <string name="smart_op_at_least">minstens</string>
+    <string name="smart_op_less">minder dan</string>
+    <string name="smart_op_at_most">hoogstens</string>
+    <string name="smart_order_artist">Artiest en titel</string>
+    <string name="smart_order_rating">Hoogst beoordeeld</string>
+    <string name="smart_order_most_played">Meest afgespeeld</string>
+    <string name="smart_order_least_played">Minst afgespeeld</string>
+    <string name="smart_order_recent">Onlangs afgespeeld</string>
+    <string name="smart_order_least_recent">Langst geleden afgespeeld</string>
+    <string name="smart_order_score">Hoogste autoscore</string>
+    <string name="smart_order_newest">Nieuwste jaar</string>
+    <string name="smart_order_oldest">Oudste jaar</string>
+    <string name="smart_order_added">Onlangs toegevoegd</string>
+    <string name="smart_order_random">Willekeurig</string>
+</resources>

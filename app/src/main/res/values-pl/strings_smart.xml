@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Inteligentne</string>
+    <string name="smart_new">Nowa inteligentna lista odtwarzania</string>
+    <string name="smart_empty_body">Są zapisywane w pliku tagnavi_custom.config w folderze z muzyką, więc menu Classic Baza danych › Custom także je wyświetla.</string>
+    <string name="smart_edit">Edytuj</string>
+    <string name="smart_edit_title">Inteligentna lista odtwarzania</string>
+    <string name="smart_save_playlist">Zapisz jako listę odtwarzania</string>
+    <string name="smart_name">Nazwa</string>
+    <string name="smart_match_all">Wszystkie reguły</string>
+    <string name="smart_match_any">Dowolna reguła</string>
+    <string name="smart_add_rule">Dodaj regułę</string>
+    <string name="smart_remove_rule">Usuń regułę</string>
+    <string name="smart_value">Wartość</string>
+    <string name="smart_one_of_hint">Rozdziel wartości znakiem |</string>
+    <string name="smart_order">Kolejność</string>
+    <string name="smart_limit">Limit (0 – bez limitu)</string>
+    <string name="smart_save">Zapisz</string>
+    <string name="smart_delete">Usuń</string>
+    <string name="smart_delete_confirm">Usunąć %1$s?</string>
+    <string name="smart_name_taken">Inteligentna lista odtwarzania o tej nazwie już istnieje</string>
+    <string name="smart_name_needed">Podaj nazwę</string>
+    <string name="smart_cant_write">Nie udało się zapisać tagnavi_custom.config</string>
+    <string name="smart_choose_folder">Najpierw wybierz folder z muzyką</string>
+
+    <string name="smart_field_title">Tytuł</string>
+    <string name="smart_field_artist">Wykonawca</string>
+    <string name="smart_field_albumartist">Wykonawca albumu</string>
+    <string name="smart_field_album">Album</string>
+    <string name="smart_field_genre">Gatunek</string>
+    <string name="smart_field_composer">Kompozytor</string>
+    <string name="smart_field_path">Ścieżka pliku</string>
+    <string name="smart_field_rating">Ocena (gwiazdki)</string>
+    <string name="smart_field_playcount">Liczba odtworzeń</string>
+    <string name="smart_field_autoscore">Autowynik</string>
+    <string name="smart_field_year">Rok</string>
+    <string name="smart_field_length">Długość (minuty)</string>
+    <string name="smart_field_bitrate">Przepływność (kb/s)</string>
+    <string name="smart_field_age">Skanowania od dodania</string>
+    <string name="smart_op_is">jest</string>
+    <string name="smart_op_is_not">nie jest</string>
+    <string name="smart_op_contains">zawiera</string>
+    <string name="smart_op_not_contains">nie zawiera</string>
+    <string name="smart_op_starts">zaczyna się od</string>
+    <string name="smart_op_ends">kończy się na</string>
+    <string name="smart_op_one_of">jest jednym z</string>
+    <string name="smart_op_more">więcej niż</string>
+    <string name="smart_op_at_least">co najmniej</string>
+    <string name="smart_op_less">mniej niż</string>
+    <string name="smart_op_at_most">najwyżej</string>
+    <string name="smart_order_artist">Wykonawca i tytuł</string>
+    <string name="smart_order_rating">Najwyżej oceniane</string>
+    <string name="smart_order_most_played">Najczęściej odtwarzane</string>
+    <string name="smart_order_least_played">Najrzadziej odtwarzane</string>
+    <string name="smart_order_recent">Ostatnio odtwarzane</string>
+    <string name="smart_order_least_recent">Najdawniej odtwarzane</string>
+    <string name="smart_order_score">Najwyższy autowynik</string>
+    <string name="smart_order_newest">Najnowszy rok</string>
+    <string name="smart_order_oldest">Najstarszy rok</string>
+    <string name="smart_order_added">Ostatnio dodane</string>
+    <string name="smart_order_random">Losowo</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">נגן כש-Bluetooth מתחבר</string>
+    <string name="bt_autoplay_any">כל מכשיר</string>
+    <string name="bt_autoplay_device">מכשיר זה</string>
+    <string name="bt_autoplay_device_chosen">ינגן כש-%1$s מתחבר</string>
+    <string name="bt_autoplay_connect_first">חבר קודם את מכשיר ה-Bluetooth ואז בחר מכשיר זה</string>
+</resources>

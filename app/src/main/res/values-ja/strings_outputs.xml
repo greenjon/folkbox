@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">出力ごとのサウンド設定</string>
+    <string name="native_section_outputs">出力</string>
+    <string name="output_set_in_use">%1$s のサウンド設定</string>
+    <string name="output_speaker">スピーカー</string>
+    <string name="output_wired">有線</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

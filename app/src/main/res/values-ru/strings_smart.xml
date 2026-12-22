@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Умные</string>
+    <string name="smart_new">Новый умный список воспроизведения</string>
+    <string name="smart_empty_body">Они сохраняются в tagnavi_custom.config в вашей папке с музыкой, поэтому меню Classic База данных › Custom тоже их показывает.</string>
+    <string name="smart_edit">Изменить</string>
+    <string name="smart_edit_title">Умный список воспроизведения</string>
+    <string name="smart_save_playlist">Сохранить как список воспроизведения</string>
+    <string name="smart_name">Название</string>
+    <string name="smart_match_all">Все правила</string>
+    <string name="smart_match_any">Любое правило</string>
+    <string name="smart_add_rule">Добавить правило</string>
+    <string name="smart_remove_rule">Удалить правило</string>
+    <string name="smart_value">Значение</string>
+    <string name="smart_one_of_hint">Разделяйте значения знаком |</string>
+    <string name="smart_order">Порядок</string>
+    <string name="smart_limit">Лимит (0 — без лимита)</string>
+    <string name="smart_save">Сохранить</string>
+    <string name="smart_delete">Удалить</string>
+    <string name="smart_delete_confirm">Удалить %1$s?</string>
+    <string name="smart_name_taken">Умный список воспроизведения с таким названием уже есть</string>
+    <string name="smart_name_needed">Укажите название</string>
+    <string name="smart_cant_write">Не удалось записать tagnavi_custom.config</string>
+    <string name="smart_choose_folder">Сначала выберите папку с музыкой</string>
+
+    <string name="smart_field_title">Название</string>
+    <string name="smart_field_artist">Исполнитель</string>
+    <string name="smart_field_albumartist">Исполнитель альбома</string>
+    <string name="smart_field_album">Альбом</string>
+    <string name="smart_field_genre">Жанр</string>
+    <string name="smart_field_composer">Композитор</string>
+    <string name="smart_field_path">Путь к файлу</string>
+    <string name="smart_field_rating">Оценка (звёзды)</string>
+    <string name="smart_field_playcount">Число воспроизведений</string>
+    <string name="smart_field_autoscore">Автооценка</string>
+    <string name="smart_field_year">Год</string>
+    <string name="smart_field_length">Длительность (минуты)</string>
+    <string name="smart_field_bitrate">Битрейт (кбит/с)</string>
+    <string name="smart_field_age">Сканирований с добавления</string>
+    <string name="smart_op_is">равно</string>
+    <string name="smart_op_is_not">не равно</string>
+    <string name="smart_op_contains">содержит</string>
+    <string name="smart_op_not_contains">не содержит</string>
+    <string name="smart_op_starts">начинается с</string>
+    <string name="smart_op_ends">заканчивается на</string>
+    <string name="smart_op_one_of">одно из</string>
+    <string name="smart_op_more">больше чем</string>
+    <string name="smart_op_at_least">не менее</string>
+    <string name="smart_op_less">меньше чем</string>
+    <string name="smart_op_at_most">не более</string>
+    <string name="smart_order_artist">Исполнитель и название</string>
+    <string name="smart_order_rating">Высшая оценка</string>
+    <string name="smart_order_most_played">Чаще всего играли</string>
+    <string name="smart_order_least_played">Реже всего играли</string>
+    <string name="smart_order_recent">Недавно играли</string>
+    <string name="smart_order_least_recent">Давно не играли</string>
+    <string name="smart_order_score">Высшая автооценка</string>
+    <string name="smart_order_newest">Новейший год</string>
+    <string name="smart_order_oldest">Старейший год</string>
+    <string name="smart_order_added">Недавно добавленные</string>
+    <string name="smart_order_random">Случайно</string>
+</resources>

@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Filsökväg</string>
     <string name="playback_no_debug_screens">Folkbox har inga felsökningsskärmar.</string>
     <string name="playback_cant_reboot">Folkbox kan inte starta om telefonen.</string>
+    <string name="playback_sort_by">Sortera efter %1$s</string>
 </resources>

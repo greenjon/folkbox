@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Bluetooth जुड़ने पर चलाएँ</string>
+    <string name="bt_autoplay_any">कोई भी डिवाइस</string>
+    <string name="bt_autoplay_device">यह डिवाइस</string>
+    <string name="bt_autoplay_device_chosen">%1$s के जुड़ने पर चलेगा</string>
+    <string name="bt_autoplay_connect_first">पहले Bluetooth डिवाइस जोड़ें, फिर यह डिवाइस चुनें</string>
+</resources>

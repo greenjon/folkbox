@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Nutikad</string>
+    <string name="smart_new">Uus nutikas esitusloend</string>
+    <string name="smart_empty_body">Need salvestatakse muusikakausta faili tagnavi_custom.config, nii et ka Classicu menüü Andmebaas › Kohandatud loetleb need.</string>
+    <string name="smart_edit">Muuda</string>
+    <string name="smart_edit_title">Nutikas esitusloend</string>
+    <string name="smart_save_playlist">Salvesta esitusloendina</string>
+    <string name="smart_name">Nimi</string>
+    <string name="smart_match_all">Kõik reeglid</string>
+    <string name="smart_match_any">Mis tahes reegel</string>
+    <string name="smart_add_rule">Lisa reegel</string>
+    <string name="smart_remove_rule">Eemalda reegel</string>
+    <string name="smart_value">Väärtus</string>
+    <string name="smart_one_of_hint">Eralda väärtused märgiga |</string>
+    <string name="smart_order">Järjekord</string>
+    <string name="smart_limit">Piir (0 = piiranguta)</string>
+    <string name="smart_save">Salvesta</string>
+    <string name="smart_delete">Kustuta</string>
+    <string name="smart_delete_confirm">Kas kustutada %1$s?</string>
+    <string name="smart_name_taken">Selle nimega nutikas esitusloend on juba olemas</string>
+    <string name="smart_name_needed">Anna sellele nimi</string>
+    <string name="smart_cant_write">Faili tagnavi_custom.config ei saanud kirjutada</string>
+    <string name="smart_choose_folder">Vali kõigepealt oma muusikakaust</string>
+    <string name="smart_field_title">Pealkiri</string>
+    <string name="smart_field_artist">Esitaja</string>
+    <string name="smart_field_albumartist">Albumi esitaja</string>
+    <string name="smart_field_album">Album</string>
+    <string name="smart_field_genre">Žanr</string>
+    <string name="smart_field_composer">Helilooja</string>
+    <string name="smart_field_path">Faili tee</string>
+    <string name="smart_field_rating">Hinnang (tähed)</string>
+    <string name="smart_field_playcount">Esituskordi</string>
+    <string name="smart_field_autoscore">Autoskoor</string>
+    <string name="smart_field_year">Aasta</string>
+    <string name="smart_field_length">Pikkus (minutit)</string>
+    <string name="smart_field_bitrate">Bitikiirus (kbps)</string>
+    <string name="smart_field_age">Skannimisi lisamisest</string>
+    <string name="smart_op_is">on</string>
+    <string name="smart_op_is_not">ei ole</string>
+    <string name="smart_op_contains">sisaldab</string>
+    <string name="smart_op_not_contains">ei sisalda</string>
+    <string name="smart_op_starts">algab</string>
+    <string name="smart_op_ends">lõpeb</string>
+    <string name="smart_op_one_of">on üks neist</string>
+    <string name="smart_op_more">rohkem kui</string>
+    <string name="smart_op_at_least">vähemalt</string>
+    <string name="smart_op_less">vähem kui</string>
+    <string name="smart_op_at_most">kuni</string>
+    <string name="smart_order_artist">Esitaja ja pealkiri</string>
+    <string name="smart_order_rating">Kõrgeima hinnanguga</string>
+    <string name="smart_order_most_played">Enim esitatud</string>
+    <string name="smart_order_least_played">Vähim esitatud</string>
+    <string name="smart_order_recent">Hiljuti esitatud</string>
+    <string name="smart_order_least_recent">Kõige kauem esitamata</string>
+    <string name="smart_order_score">Kõrgeim autoskoor</string>
+    <string name="smart_order_newest">Uusim aasta</string>
+    <string name="smart_order_oldest">Vanim aasta</string>
+    <string name="smart_order_added">Hiljuti lisatud</string>
+    <string name="smart_order_random">Juhuslik</string>
+</resources>

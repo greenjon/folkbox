@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Spel når Bluetooth koplar til</string>
+    <string name="bt_autoplay_any">Alle einingar</string>
+    <string name="bt_autoplay_device">Denne eininga</string>
+    <string name="bt_autoplay_device_chosen">Spelar når %1$s koplar til</string>
+    <string name="bt_autoplay_connect_first">Kopl til Bluetooth-eininga først, og vel så Denne eininga</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">備份全部內容</string>
+    <string name="backup_restore">從備份還原</string>
+    <string name="backup_saved">備份已儲存</string>
+    <string name="backup_failed">無法儲存備份</string>
+    <string name="backup_restore_confirm">還原會用備份中的設定、書籤和捷徑取代現有內容，對自上次掃描後未變更的曲目採用備份中的評分和播放次數，並加入你還沒有的播放清單。要還原嗎？</string>
+    <string name="backup_not_a_backup">該檔案不是 Folkbox 備份</string>
+    <string name="backup_restored">已還原。評分和播放次數：%1$d 首曲目。已加入播放清單：%2$d 個。</string>
+    <string name="backup_restored_no_database">尚無資料庫，因此評分和播放次數未還原：請先掃描音樂資料夾，再重新還原。</string>
+</resources>

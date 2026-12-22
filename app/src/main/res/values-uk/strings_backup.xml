@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Резервна копія всього</string>
+    <string name="backup_restore">Відновити з копії</string>
+    <string name="backup_saved">Резервну копію збережено</string>
+    <string name="backup_failed">Не вдалося зберегти резервну копію</string>
+    <string name="backup_restore_confirm">Відновлення замінює ваші налаштування, закладки та ярлики даними з копії, переймає оцінки й кількість відтворень для треків, яких ви не змінювали після останнього сканування, і додає плейлисти, яких у вас немає. Відновити?</string>
+    <string name="backup_not_a_backup">Цей файл не є резервною копією Folkbox</string>
+    <string name="backup_restored">Відновлено. Оцінки й відтворення: %1$d треків. Додано плейлистів: %2$d.</string>
+    <string name="backup_restored_no_database">Бази даних ще немає, тому оцінки й кількість відтворень не відновлено: скануйте музичну теку, потім відновіть ще раз.</string>
+</resources>

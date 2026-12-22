@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Copia de seguridad de todo</string>
+    <string name="backup_restore">Restaurar copia de seguridad</string>
+    <string name="backup_saved">Copia guardada</string>
+    <string name="backup_failed">No se pudo guardar la copia de seguridad</string>
+    <string name="backup_restore_confirm">Restaurar sustituye tus ajustes, marcadores y accesos directos por los de la copia, toma sus valoraciones y reproducciones de las pistas que no has cambiado desde tu último escaneo, y añade las listas de reproducción que no tienes. ¿Restaurar?</string>
+    <string name="backup_not_a_backup">Ese archivo no es una copia de seguridad de Folkbox</string>
+    <string name="backup_restored">Restaurado. Valoraciones y reproducciones: %1$d pistas. Listas añadidas: %2$d.</string>
+    <string name="backup_restored_no_database">Aún no hay base de datos, así que no se restauraron valoraciones ni reproducciones: escanea tu carpeta de música y restaura de nuevo.</string>
+</resources>

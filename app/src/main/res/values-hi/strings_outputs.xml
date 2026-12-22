@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">प्रति आउटपुट साउंड सेटिंग</string>
+    <string name="native_section_outputs">आउटपुट</string>
+    <string name="output_set_in_use">%1$s साउंड सेटिंग</string>
+    <string name="output_speaker">स्पीकर</string>
+    <string name="output_wired">वायर्ड</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

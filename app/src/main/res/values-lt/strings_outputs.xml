@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">Garso nustatymai pagal išvestį</string>
+    <string name="native_section_outputs">Išvestys</string>
+    <string name="output_set_in_use">%1$s garso nustatymai</string>
+    <string name="output_speaker">Garsiakalbis</string>
+    <string name="output_wired">Laidinė</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

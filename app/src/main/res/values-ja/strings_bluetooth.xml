@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Bluetooth 接続時に再生</string>
+    <string name="bt_autoplay_any">すべてのデバイス</string>
+    <string name="bt_autoplay_device">このデバイス</string>
+    <string name="bt_autoplay_device_chosen">%1$s が接続したときに再生します</string>
+    <string name="bt_autoplay_connect_first">先に Bluetooth デバイスを接続してから、「このデバイス」を選んでください</string>
+</resources>

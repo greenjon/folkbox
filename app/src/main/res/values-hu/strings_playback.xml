@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Fájl elérési útja</string>
     <string name="playback_no_debug_screens">A Folkboxnak nincsenek hibakereső képernyői.</string>
     <string name="playback_cant_reboot">A Folkbox nem tudja újraindítani a telefont.</string>
+    <string name="playback_sort_by">Rendezés: %1$s</string>
 </resources>

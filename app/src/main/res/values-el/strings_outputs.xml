@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">Ρυθμίσεις ήχου ανά έξοδο</string>
+    <string name="native_section_outputs">Έξοδοι</string>
+    <string name="output_set_in_use">Ρυθμίσεις ήχου: %1$s</string>
+    <string name="output_speaker">Ηχείο</string>
+    <string name="output_wired">Ενσύρματη</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

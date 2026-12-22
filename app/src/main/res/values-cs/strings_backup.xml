@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Zálohovat vše</string>
+    <string name="backup_restore">Obnovit ze zálohy</string>
+    <string name="backup_saved">Záloha uložena</string>
+    <string name="backup_failed">Zálohu se nepodařilo uložit</string>
+    <string name="backup_restore_confirm">Obnovení nahradí vaše nastavení, záložky a zástupce těmi ze zálohy, převezme hodnocení a počty přehrání skladeb, které jste od posledního skenování nezměnili, a přidá seznamy skladeb, které nemáte. Obnovit?</string>
+    <string name="backup_not_a_backup">Tento soubor není záloha Folkboxu</string>
+    <string name="backup_restored">Obnoveno. Hodnocení a počty přehrání: %1$d skladeb. Přidané seznamy: %2$d.</string>
+    <string name="backup_restored_no_database">Databáze zatím neexistuje, proto se hodnocení a počty přehrání neobnovily: naskenujte hudební složku a obnovte znovu.</string>
+</resources>

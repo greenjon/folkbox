@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Copie de rezervă completă</string>
+    <string name="backup_restore">Restaurează din copie de rezervă</string>
+    <string name="backup_saved">Copie de rezervă salvată</string>
+    <string name="backup_failed">Nu s-a putut salva copia de rezervă</string>
+    <string name="backup_restore_confirm">Restaurarea îți înlocuiește setările, marcajele și scurtăturile cu cele din copie, preia evaluările și numărul de redări pentru piesele pe care nu le-ai modificat de la ultima scanare și adaugă listele de redare pe care nu le ai. Restaurezi?</string>
+    <string name="backup_not_a_backup">Acest fișier nu este o copie de rezervă Folkbox</string>
+    <string name="backup_restored">Restaurat. Evaluări și redări: %1$d piese. Liste de redare adăugate: %2$d.</string>
+    <string name="backup_restored_no_database">Nu există încă o bază de date, așa că evaluările și numărul de redări nu au fost restaurate: scanează dosarul de muzică și restaurează din nou.</string>
+</resources>

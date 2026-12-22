@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">גיבוי של הכול</string>
+    <string name="backup_restore">שחזור מגיבוי</string>
+    <string name="backup_saved">הגיבוי נשמר</string>
+    <string name="backup_failed">לא ניתן היה לשמור את הגיבוי</string>
+    <string name="backup_restore_confirm">השחזור מחליף את ההגדרות, הסימניות והקיצורים שלך באלה שבגיבוי, לוקח ממנו דירוגים ומספרי השמעות עבור רצועות שלא שינית מאז הסריקה האחרונה, ומוסיף רשימות השמעה שאין לך. לשחזר?</string>
+    <string name="backup_not_a_backup">הקובץ הזה אינו גיבוי של Folkbox</string>
+    <string name="backup_restored">שוחזר. דירוגים ומספרי השמעות: %1$d רצועות. רשימות השמעה שנוספו: %2$d.</string>
+    <string name="backup_restored_no_database">עדיין אין מסד נתונים, ולכן דירוגים ומספרי השמעות לא שוחזרו: סרוק את תיקיית המוזיקה ושחזר שוב.</string>
+</resources>

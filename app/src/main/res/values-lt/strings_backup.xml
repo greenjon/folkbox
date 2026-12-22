@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Sukurti visų duomenų kopiją</string>
+    <string name="backup_restore">Atkurti iš kopijos</string>
+    <string name="backup_saved">Kopija išsaugota</string>
+    <string name="backup_failed">Nepavyko išsaugoti kopijos</string>
+    <string name="backup_restore_confirm">Atkūrimas pakeičia jūsų nustatymus, žymes ir sparčiuosius klavišus kopijos duomenimis, perima įvertinimus ir grojimų skaičių takeliams, kurių nekeitėte nuo paskutinio skenavimo, ir prideda grojaraščius, kurių neturite. Atkurti?</string>
+    <string name="backup_not_a_backup">Tai nėra Folkbox kopija</string>
+    <string name="backup_restored">Atkurta. Įvertinimai ir grojimų skaičius: %1$d takelių. Pridėta grojaraščių: %2$d.</string>
+    <string name="backup_restored_no_database">Duomenų bazės dar nėra, todėl įvertinimai ir grojimų skaičius neatkurti: nuskenuokite muzikos aplanką ir atkurkite dar kartą.</string>
+</resources>

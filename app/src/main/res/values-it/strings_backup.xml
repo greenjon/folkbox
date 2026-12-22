@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Backup di tutto</string>
+    <string name="backup_restore">Ripristina da backup</string>
+    <string name="backup_saved">Backup salvato</string>
+    <string name="backup_failed">Impossibile salvare il backup</string>
+    <string name="backup_restore_confirm">Il ripristino sostituisce impostazioni, segnalibri e scorciatoie con quelli del backup, ne prende valutazioni e riproduzioni per i brani che non hai modificato dall\'ultima scansione e aggiunge le playlist che non hai. Ripristinare?</string>
+    <string name="backup_not_a_backup">Quel file non è un backup di Folkbox</string>
+    <string name="backup_restored">Ripristinato. Valutazioni e riproduzioni: %1$d brani. Playlist aggiunte: %2$d.</string>
+    <string name="backup_restored_no_database">Non c\'è ancora un database, quindi valutazioni e riproduzioni non sono state ripristinate: scansiona la cartella della musica, poi ripristina di nuovo.</string>
+</resources>

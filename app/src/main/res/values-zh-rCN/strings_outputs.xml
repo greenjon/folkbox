@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">按输出设置音效</string>
+    <string name="native_section_outputs">输出</string>
+    <string name="output_set_in_use">%1$s 音效设置</string>
+    <string name="output_speaker">扬声器</string>
+    <string name="output_wired">有线</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

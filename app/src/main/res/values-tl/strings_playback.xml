@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Path ng File</string>
     <string name="playback_no_debug_screens">Walang debug screen ang Folkbox.</string>
     <string name="playback_cant_reboot">Hindi kayang i-reboot ng Folkbox ang telepono.</string>
+    <string name="playback_sort_by">I-sort ayon sa %1$s</string>
 </resources>

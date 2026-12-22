@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Reproduzir ao ligar Bluetooth</string>
+    <string name="bt_autoplay_any">Qualquer dispositivo</string>
+    <string name="bt_autoplay_device">Este dispositivo</string>
+    <string name="bt_autoplay_device_chosen">Reproduz quando %1$s ligar</string>
+    <string name="bt_autoplay_connect_first">Ligue primeiro o dispositivo Bluetooth e depois escolha Este dispositivo</string>
+</resources>

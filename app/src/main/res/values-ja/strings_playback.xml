@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">ファイルパス</string>
     <string name="playback_no_debug_screens">Folkbox にデバッグ画面はありません。</string>
     <string name="playback_cant_reboot">Folkbox はスマートフォンを再起動できません。</string>
+    <string name="playback_sort_by">%1$s で並べ替え</string>
 </resources>

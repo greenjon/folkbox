@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">फ़ाइल पाथ</string>
     <string name="playback_no_debug_screens">Folkbox में कोई डीबग स्क्रीन नहीं है।</string>
     <string name="playback_cant_reboot">Folkbox फ़ोन को रीबूट नहीं कर सकता।</string>
+    <string name="playback_sort_by">%1$s के अनुसार क्रमबद्ध करें</string>
 </resources>

@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Fitxategi Bidea</string>
     <string name="playback_no_debug_screens">Folkbox-ek ez du arazketa pantailarik.</string>
     <string name="playback_cant_reboot">Folkbox-ek ezin du telefonoa berrabiarazi.</string>
+    <string name="playback_sort_by">Ordenatu %1$s arabera</string>
 </resources>

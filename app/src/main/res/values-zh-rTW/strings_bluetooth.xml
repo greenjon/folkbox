@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Bluetooth連線時播放</string>
+    <string name="bt_autoplay_any">任何裝置</string>
+    <string name="bt_autoplay_device">此裝置</string>
+    <string name="bt_autoplay_device_chosen">%1$s 連線時播放</string>
+    <string name="bt_autoplay_connect_first">請先連接Bluetooth裝置，再選擇「此裝置」</string>
+</resources>

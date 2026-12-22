@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Spela när Bluetooth ansluts</string>
+    <string name="bt_autoplay_any">Valfri enhet</string>
+    <string name="bt_autoplay_device">Den här enheten</string>
+    <string name="bt_autoplay_device_chosen">Spelar när %1$s ansluts</string>
+    <string name="bt_autoplay_connect_first">Anslut Bluetooth-enheten först och välj sedan Den här enheten</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Savkopii ĉion</string>
+    <string name="backup_restore">Restarigi el savkopio</string>
+    <string name="backup_saved">Savkopio konservita</string>
+    <string name="backup_failed">Ne eblis konservi la savkopion</string>
+    <string name="backup_restore_confirm">Restarigo anstataŭigas viajn agordojn, legosignojn kaj ŝparvojojn per tiuj de la savkopio, prenas ĝiajn taksojn kaj nombrojn de ludoj por pecoj, kiujn vi ne ŝanĝis ekde via lasta skanado, kaj aldonas la ludlistojn, kiujn vi ne havas. Ĉu restarigi?</string>
+    <string name="backup_not_a_backup">Tiu dosiero ne estas Folkbox-savkopio</string>
+    <string name="backup_restored">Restarigite. Taksoj kaj nombroj de ludoj: %1$d pecoj. Aldonitaj ludlistoj: %2$d.</string>
+    <string name="backup_restored_no_database">Ankoraŭ ne ekzistas datumbazo, do taksoj kaj nombroj de ludoj ne estis restarigitaj: skanu vian muzikan dosierujon, poste restarigu denove.</string>
+</resources>

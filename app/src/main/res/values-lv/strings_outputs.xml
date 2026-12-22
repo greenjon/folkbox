@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">Skaņas iestatījumi katrai izejai</string>
+    <string name="native_section_outputs">Izejas</string>
+    <string name="output_set_in_use">%1$s skaņas iestatījumi</string>
+    <string name="output_speaker">Skaļrunis</string>
+    <string name="output_wired">Vadu</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

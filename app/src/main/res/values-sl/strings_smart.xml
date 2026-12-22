@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Pametno</string>
+    <string name="smart_new">Nov pametni seznam predvajanja</string>
+    <string name="smart_empty_body">Shranjeni so v tagnavi_custom.config v vaši glasbeni mapi, zato jih navaja tudi meni Zbirka podatkov › Po meri v načinu Classic.</string>
+    <string name="smart_edit">Uredi</string>
+    <string name="smart_edit_title">Pametni seznam predvajanja</string>
+    <string name="smart_save_playlist">Shrani kot seznam predvajanja</string>
+    <string name="smart_name">Ime</string>
+    <string name="smart_match_all">Vsa pravila</string>
+    <string name="smart_match_any">Katero koli pravilo</string>
+    <string name="smart_add_rule">Dodaj pravilo</string>
+    <string name="smart_remove_rule">Odstrani pravilo</string>
+    <string name="smart_value">Vrednost</string>
+    <string name="smart_one_of_hint">Vrednosti ločite z |</string>
+    <string name="smart_order">Vrstni red</string>
+    <string name="smart_limit">Omejitev (0 = brez)</string>
+    <string name="smart_save">Shrani</string>
+    <string name="smart_delete">Izbriši</string>
+    <string name="smart_delete_confirm">Izbrišem %1$s?</string>
+    <string name="smart_name_taken">Pametni seznam s tem imenom že obstaja</string>
+    <string name="smart_name_needed">Vnesite ime</string>
+    <string name="smart_cant_write">Datoteke tagnavi_custom.config ni bilo mogoče zapisati</string>
+    <string name="smart_choose_folder">Najprej izberite glasbeno mapo</string>
+    <string name="smart_field_title">Naslov</string>
+    <string name="smart_field_artist">Izvajalec</string>
+    <string name="smart_field_albumartist">Izvajalec albuma</string>
+    <string name="smart_field_album">Album</string>
+    <string name="smart_field_genre">Zvrst</string>
+    <string name="smart_field_composer">Skladatelj</string>
+    <string name="smart_field_path">Pot datoteke</string>
+    <string name="smart_field_rating">Ocena (zvezdice)</string>
+    <string name="smart_field_playcount">Število predvajanj</string>
+    <string name="smart_field_autoscore">Samodejna ocena</string>
+    <string name="smart_field_year">Leto</string>
+    <string name="smart_field_length">Dolžina (minute)</string>
+    <string name="smart_field_bitrate">Bitna hitrost (kbps)</string>
+    <string name="smart_field_age">Pregledov od dodajanja</string>
+    <string name="smart_op_is">je</string>
+    <string name="smart_op_is_not">ni</string>
+    <string name="smart_op_contains">vsebuje</string>
+    <string name="smart_op_not_contains">ne vsebuje</string>
+    <string name="smart_op_starts">se začne z</string>
+    <string name="smart_op_ends">se konča z</string>
+    <string name="smart_op_one_of">je eno od</string>
+    <string name="smart_op_more">več kot</string>
+    <string name="smart_op_at_least">vsaj</string>
+    <string name="smart_op_less">manj kot</string>
+    <string name="smart_op_at_most">največ</string>
+    <string name="smart_order_artist">Izvajalec in naslov</string>
+    <string name="smart_order_rating">Najvišje ocenjeno</string>
+    <string name="smart_order_most_played">Največ predvajano</string>
+    <string name="smart_order_least_played">Najmanj predvajano</string>
+    <string name="smart_order_recent">Nedavno predvajano</string>
+    <string name="smart_order_least_recent">Najmanj nedavno predvajano</string>
+    <string name="smart_order_score">Najvišja samodejna ocena</string>
+    <string name="smart_order_newest">Najnovejše leto</string>
+    <string name="smart_order_oldest">Najstarejše leto</string>
+    <string name="smart_order_added">Nedavno dodano</string>
+    <string name="smart_order_random">Naključno</string>
+</resources>

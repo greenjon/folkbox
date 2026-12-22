@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Tout sauvegarder</string>
+    <string name="backup_restore">Restaurer une sauvegarde</string>
+    <string name="backup_saved">Sauvegarde enregistrée</string>
+    <string name="backup_failed">Impossible d\'enregistrer la sauvegarde</string>
+    <string name="backup_restore_confirm">La restauration remplace vos réglages, signets et raccourcis par ceux de la sauvegarde, reprend ses notes et nombres de lectures pour les titres que vous n\'avez pas modifiés depuis votre dernier scan, et ajoute les playlists que vous n\'avez pas. Restaurer ?</string>
+    <string name="backup_not_a_backup">Ce fichier n\'est pas une sauvegarde Folkbox</string>
+    <string name="backup_restored">Restauré. Notes et nombres de lectures : %1$d titres. Playlists ajoutées : %2$d.</string>
+    <string name="backup_restored_no_database">Il n\'y a pas encore de base de données, donc les notes et nombres de lectures n\'ont pas été restaurés : scannez votre dossier de musique, puis restaurez à nouveau.</string>
+</resources>

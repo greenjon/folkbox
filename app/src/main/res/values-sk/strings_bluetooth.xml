@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Prehrať po pripojení Bluetooth</string>
+    <string name="bt_autoplay_any">Ľubovoľné zariadenie</string>
+    <string name="bt_autoplay_device">Toto zariadenie</string>
+    <string name="bt_autoplay_device_chosen">Prehrá sa po pripojení %1$s</string>
+    <string name="bt_autoplay_connect_first">Najprv pripojte zariadenie Bluetooth, potom vyberte Toto zariadenie</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">Axustes de son por saída</string>
+    <string name="native_section_outputs">Saídas</string>
+    <string name="output_set_in_use">Axustes de son de %1$s</string>
+    <string name="output_speaker">Altofalante</string>
+    <string name="output_wired">Con cable</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

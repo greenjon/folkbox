@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Dosiervojo</string>
     <string name="playback_no_debug_screens">Folkbox ne havas sencimigajn ekranojn.</string>
     <string name="playback_cant_reboot">Folkbox ne povas relanĉi la telefonon.</string>
+    <string name="playback_sort_by">Ordigi laŭ %1$s</string>
 </resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Smart</string>
+    <string name="smart_new">Ny smart spelleliste</string>
+    <string name="smart_empty_body">Dei vert lagra i tagnavi_custom.config i musikkmappa di, så Classics meny Database › Custom viser dei òg.</string>
+    <string name="smart_edit">Rediger</string>
+    <string name="smart_edit_title">Smart spelleliste</string>
+    <string name="smart_save_playlist">Lagre som spelleliste</string>
+    <string name="smart_name">Namn</string>
+    <string name="smart_match_all">Alle reglar</string>
+    <string name="smart_match_any">Ein av reglane</string>
+    <string name="smart_add_rule">Legg til regel</string>
+    <string name="smart_remove_rule">Fjern regel</string>
+    <string name="smart_value">Verdi</string>
+    <string name="smart_one_of_hint">Skil verdiane med |</string>
+    <string name="smart_order">Rekkjefølgje</string>
+    <string name="smart_limit">Grense (0 for ingen)</string>
+    <string name="smart_save">Lagre</string>
+    <string name="smart_delete">Slett</string>
+    <string name="smart_delete_confirm">Slette %1$s?</string>
+    <string name="smart_name_taken">Det finst allereie ei smart spelleliste med det namnet</string>
+    <string name="smart_name_needed">Gi ho eit namn</string>
+    <string name="smart_cant_write">Kunne ikkje skrive tagnavi_custom.config</string>
+    <string name="smart_choose_folder">Vel musikkmappa først</string>
+
+    <string name="smart_field_title">Tittel</string>
+    <string name="smart_field_artist">Artist</string>
+    <string name="smart_field_albumartist">Albumartist</string>
+    <string name="smart_field_album">Album</string>
+    <string name="smart_field_genre">Sjanger</string>
+    <string name="smart_field_composer">Komponist</string>
+    <string name="smart_field_path">Filsti</string>
+    <string name="smart_field_rating">Vurdering (stjerner)</string>
+    <string name="smart_field_playcount">Tal avspelingar</string>
+    <string name="smart_field_autoscore">Autopoeng</string>
+    <string name="smart_field_year">År</string>
+    <string name="smart_field_length">Lengd (minutt)</string>
+    <string name="smart_field_bitrate">Bitrate (kbps)</string>
+    <string name="smart_field_age">Skanningar sidan lagt til</string>
+    <string name="smart_op_is">er</string>
+    <string name="smart_op_is_not">er ikkje</string>
+    <string name="smart_op_contains">inneheld</string>
+    <string name="smart_op_not_contains">inneheld ikkje</string>
+    <string name="smart_op_starts">byrjar med</string>
+    <string name="smart_op_ends">sluttar med</string>
+    <string name="smart_op_one_of">er ein av</string>
+    <string name="smart_op_more">meir enn</string>
+    <string name="smart_op_at_least">minst</string>
+    <string name="smart_op_less">mindre enn</string>
+    <string name="smart_op_at_most">høgst</string>
+    <string name="smart_order_artist">Artist og tittel</string>
+    <string name="smart_order_rating">Høgast vurdert</string>
+    <string name="smart_order_most_played">Mest spelt</string>
+    <string name="smart_order_least_played">Minst spelt</string>
+    <string name="smart_order_recent">Nyleg spelt</string>
+    <string name="smart_order_least_recent">Lengst sidan spelt</string>
+    <string name="smart_order_score">Høgast autopoeng</string>
+    <string name="smart_order_newest">Nyaste år</string>
+    <string name="smart_order_oldest">Eldste år</string>
+    <string name="smart_order_added">Nyleg lagt til</string>
+    <string name="smart_order_random">Tilfeldig</string>
+</resources>

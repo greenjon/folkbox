@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Esita Bluetoothi ühendamisel</string>
+    <string name="bt_autoplay_any">Mis tahes seade</string>
+    <string name="bt_autoplay_device">See seade</string>
+    <string name="bt_autoplay_device_chosen">Esitab, kui %1$s ühendub</string>
+    <string name="bt_autoplay_connect_first">Ühenda kõigepealt Bluetoothi seade, seejärel vali See seade</string>
+</resources>

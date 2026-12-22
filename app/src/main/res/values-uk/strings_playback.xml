@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Шлях до файлу</string>
     <string name="playback_no_debug_screens">У Folkbox немає екранів налагодження.</string>
     <string name="playback_cant_reboot">Folkbox не може перезавантажити телефон.</string>
+    <string name="playback_sort_by">Сортувати за: %1$s</string>
 </resources>

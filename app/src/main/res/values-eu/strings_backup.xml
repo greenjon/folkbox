@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_backup.xml. -->
+<resources>
+    <string name="backup_create">Egin dena babeskopia</string>
+    <string name="backup_restore">Leheneratu babeskopia</string>
+    <string name="backup_saved">Babeskopia gordeta</string>
+    <string name="backup_failed">Ezin izan da babeskopia gorde</string>
+    <string name="backup_restore_confirm">Leheneratzeak zure ezarpenak, laster-markak eta lasterbideak babeskopiakoekin ordezkatzen ditu, azken azterketatik aldatu ez dituzun pistetan babeskopiako balorazioak eta erreprodukzio kopuruak hartzen ditu, eta ez dituzun erreprodukzio-zerrendak gehitzen ditu. Leheneratu?</string>
+    <string name="backup_not_a_backup">Fitxategi hori ez da Folkbox-en babeskopia bat</string>
+    <string name="backup_restored">Leheneratuta. Balorazioak eta erreprodukzio kopuruak: %1$d pista. Gehitutako zerrendak: %2$d.</string>
+    <string name="backup_restored_no_database">Oraindik ez dago datu-baserik, beraz balorazioak eta erreprodukzio kopuruak ez dira leheneratu: aztertu zure musika-karpeta eta leheneratu berriro.</string>
+</resources>

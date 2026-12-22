@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Паметно</string>
+    <string name="smart_new">Нова паметна листа нумера</string>
+    <string name="smart_empty_body">Чувају се у tagnavi_custom.config у вашој музичкој фасцикли, па их и мени База података › Прилагођено у режиму Classic приказује.</string>
+    <string name="smart_edit">Измени</string>
+    <string name="smart_edit_title">Паметна листа нумера</string>
+    <string name="smart_save_playlist">Сачувај као листу нумера</string>
+    <string name="smart_name">Назив</string>
+    <string name="smart_match_all">Сва правила</string>
+    <string name="smart_match_any">Било које правило</string>
+    <string name="smart_add_rule">Додај правило</string>
+    <string name="smart_remove_rule">Уклони правило</string>
+    <string name="smart_value">Вредност</string>
+    <string name="smart_one_of_hint">Раздвојите вредности са |</string>
+    <string name="smart_order">Редослед</string>
+    <string name="smart_limit">Ограничење (0 = без)</string>
+    <string name="smart_save">Сачувај</string>
+    <string name="smart_delete">Обриши</string>
+    <string name="smart_delete_confirm">Обрисати %1$s?</string>
+    <string name="smart_name_taken">Паметна листа с тим називом већ постоји</string>
+    <string name="smart_name_needed">Унесите назив</string>
+    <string name="smart_cant_write">Није могуће записати tagnavi_custom.config</string>
+    <string name="smart_choose_folder">Прво изаберите музичку фасциклу</string>
+    <string name="smart_field_title">Наслов</string>
+    <string name="smart_field_artist">Извођач</string>
+    <string name="smart_field_albumartist">Извођач албума</string>
+    <string name="smart_field_album">Албум</string>
+    <string name="smart_field_genre">Жанр</string>
+    <string name="smart_field_composer">Композитор</string>
+    <string name="smart_field_path">Путања датотеке</string>
+    <string name="smart_field_rating">Оцена (звездице)</string>
+    <string name="smart_field_playcount">Број пуштања</string>
+    <string name="smart_field_autoscore">Аутоматска оцена</string>
+    <string name="smart_field_year">Година</string>
+    <string name="smart_field_length">Дужина (минути)</string>
+    <string name="smart_field_bitrate">Битрејт (kbps)</string>
+    <string name="smart_field_age">Скенирања од додавања</string>
+    <string name="smart_op_is">је</string>
+    <string name="smart_op_is_not">није</string>
+    <string name="smart_op_contains">садржи</string>
+    <string name="smart_op_not_contains">не садржи</string>
+    <string name="smart_op_starts">почиње са</string>
+    <string name="smart_op_ends">завршава се са</string>
+    <string name="smart_op_one_of">је једно од</string>
+    <string name="smart_op_more">више од</string>
+    <string name="smart_op_at_least">најмање</string>
+    <string name="smart_op_less">мање од</string>
+    <string name="smart_op_at_most">највише</string>
+    <string name="smart_order_artist">Извођач и наслов</string>
+    <string name="smart_order_rating">Највише оцењено</string>
+    <string name="smart_order_most_played">Најчешће пуштано</string>
+    <string name="smart_order_least_played">Најређе пуштано</string>
+    <string name="smart_order_recent">Недавно пуштано</string>
+    <string name="smart_order_least_recent">Најдавније пуштано</string>
+    <string name="smart_order_score">Највећа аутоматска оцена</string>
+    <string name="smart_order_newest">Најновија година</string>
+    <string name="smart_order_oldest">Најстарија година</string>
+    <string name="smart_order_added">Недавно додато</string>
+    <string name="smart_order_random">Насумично</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">Apontiaedjes di sô pa moirtiesse</string>
+    <string name="native_section_outputs">Moirtiesses</string>
+    <string name="output_set_in_use">Apontiaedjes di sô di %1$s</string>
+    <string name="output_speaker">Aroudeu</string>
+    <string name="output_wired">Avou fil</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

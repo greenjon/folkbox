@@ -30,4 +30,5 @@
     <string name="playback_sort_file_path">Tchimin do fitchî</string>
     <string name="playback_no_debug_screens">Folkbox n\' a nén di waitroûles di dibug.</string>
     <string name="playback_cant_reboot">Folkbox n\' sait nén ridimarer l\' télé.</string>
+    <string name="playback_sort_by">Rindjî pa %1$s</string>
 </resources>

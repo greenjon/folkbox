@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Lecture à la connexion Bluetooth</string>
+    <string name="bt_autoplay_any">N\'importe quel appareil</string>
+    <string name="bt_autoplay_device">Cet appareil</string>
+    <string name="bt_autoplay_device_chosen">Lecture quand %1$s se connecte</string>
+    <string name="bt_autoplay_connect_first">Connectez d\'abord l\'appareil Bluetooth, puis choisissez Cet appareil</string>
+</resources>

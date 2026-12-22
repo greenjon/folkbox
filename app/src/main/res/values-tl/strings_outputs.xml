@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">Mga Setting ng Tunog bawat Output</string>
+    <string name="native_section_outputs">Mga Output</string>
+    <string name="output_set_in_use">Mga setting ng tunog ng %1$s</string>
+    <string name="output_speaker">Speaker</string>
+    <string name="output_wired">May wire</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

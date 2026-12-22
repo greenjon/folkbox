@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_outputs.xml. -->
+<resources>
+    <string name="settings_sound_per_output">Nastavitve zvoka po izhodu</string>
+    <string name="native_section_outputs">Izhodi</string>
+    <string name="output_set_in_use">Nastavitve zvoka: %1$s</string>
+    <string name="output_speaker">Zvočnik</string>
+    <string name="output_wired">Žični</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

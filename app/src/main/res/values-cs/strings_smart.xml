@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_smart.xml. -->
+<resources>
+    <string name="native_smart">Chytré</string>
+    <string name="smart_new">Nový chytrý seznam</string>
+    <string name="smart_empty_body">Ukládají se do tagnavi_custom.config ve vaší hudební složce, takže je zobrazí i nabídka Databáze › Vlastní v Classic.</string>
+    <string name="smart_edit">Upravit</string>
+    <string name="smart_edit_title">Chytrý seznam</string>
+    <string name="smart_save_playlist">Uložit jako seznam skladeb</string>
+    <string name="smart_name">Název</string>
+    <string name="smart_match_all">Všechna pravidla</string>
+    <string name="smart_match_any">Libovolné pravidlo</string>
+    <string name="smart_add_rule">Přidat pravidlo</string>
+    <string name="smart_remove_rule">Odebrat pravidlo</string>
+    <string name="smart_value">Hodnota</string>
+    <string name="smart_one_of_hint">Hodnoty oddělte znakem |</string>
+    <string name="smart_order">Pořadí</string>
+    <string name="smart_limit">Limit (0 = bez limitu)</string>
+    <string name="smart_save">Uložit</string>
+    <string name="smart_delete">Smazat</string>
+    <string name="smart_delete_confirm">Smazat %1$s?</string>
+    <string name="smart_name_taken">Chytrý seznam s tímto názvem již existuje</string>
+    <string name="smart_name_needed">Zadejte název</string>
+    <string name="smart_cant_write">Nelze zapsat tagnavi_custom.config</string>
+    <string name="smart_choose_folder">Nejprve vyberte hudební složku</string>
+    <string name="smart_field_title">Název</string>
+    <string name="smart_field_artist">Interpret</string>
+    <string name="smart_field_albumartist">Interpret alba</string>
+    <string name="smart_field_album">Album</string>
+    <string name="smart_field_genre">Žánr</string>
+    <string name="smart_field_composer">Skladatel</string>
+    <string name="smart_field_path">Cesta k souboru</string>
+    <string name="smart_field_rating">Hodnocení (hvězdy)</string>
+    <string name="smart_field_playcount">Počet přehrání</string>
+    <string name="smart_field_autoscore">Autoskóre</string>
+    <string name="smart_field_year">Rok</string>
+    <string name="smart_field_length">Délka (minuty)</string>
+    <string name="smart_field_bitrate">Datový tok (kbps)</string>
+    <string name="smart_field_age">Skenování od přidání</string>
+    <string name="smart_op_is">je</string>
+    <string name="smart_op_is_not">není</string>
+    <string name="smart_op_contains">obsahuje</string>
+    <string name="smart_op_not_contains">neobsahuje</string>
+    <string name="smart_op_starts">začíná na</string>
+    <string name="smart_op_ends">končí na</string>
+    <string name="smart_op_one_of">je jedno z</string>
+    <string name="smart_op_more">více než</string>
+    <string name="smart_op_at_least">alespoň</string>
+    <string name="smart_op_less">méně než</string>
+    <string name="smart_op_at_most">nejvýše</string>
+    <string name="smart_order_artist">Interpret a název</string>
+    <string name="smart_order_rating">Nejlépe hodnocené</string>
+    <string name="smart_order_most_played">Nejčastěji hrané</string>
+    <string name="smart_order_least_played">Nejméně hrané</string>
+    <string name="smart_order_recent">Nedávno hrané</string>
+    <string name="smart_order_least_recent">Nejdéle nehrané</string>
+    <string name="smart_order_score">Nejvyšší autoskóre</string>
+    <string name="smart_order_newest">Nejnovější rok</string>
+    <string name="smart_order_oldest">Nejstarší rok</string>
+    <string name="smart_order_added">Nedávno přidané</string>
+    <string name="smart_order_random">Náhodně</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_bluetooth.xml. -->
+<resources>
+    <string name="settings_bt_autoplay">Lejátszás Bluetooth-csatlakozáskor</string>
+    <string name="bt_autoplay_any">Bármely eszköz</string>
+    <string name="bt_autoplay_device">Ez az eszköz</string>
+    <string name="bt_autoplay_device_chosen">Lejátszik, ha %1$s csatlakozik</string>
+    <string name="bt_autoplay_connect_first">Előbb csatlakoztassa a Bluetooth-eszközt, majd válassza az Ez az eszköz lehetőséget</string>
+</resources>
