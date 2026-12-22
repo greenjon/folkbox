@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">任何</string>
+    <string name="search_field_artist">演出者</string>
+    <string name="search_field_album">專輯</string>
+    <string name="search_field_title">標題</string>
+    <string name="search_field_composer">作曲者</string>
+    <string name="search_field_genre">類型</string>
+    <string name="search_field_year">年份</string>
+    <string name="search_field_folder">資料夾</string>
+    <string name="search_field_file">檔案</string>
+    <string name="native_insert_shuffled">隨機插入</string>
+    <string name="native_play_now">立即播放</string>
+    <string name="native_section_song_rows">歌曲列</string>
+    <string name="settings_song_line">歌曲：第二行</string>
+    <string name="song_line_artist_album">演出者 · 專輯</string>
+    <string name="song_line_artist">演出者</string>
+    <string name="song_line_artist_year">演出者 · 年份</string>
+    <string name="song_line_album_year">專輯 · 年份</string>
+    <string name="song_line_albumartist_album">專輯演出者 · 專輯</string>
+    <string name="song_line_composer_album">作曲者 · 專輯</string>
+    <string name="song_line_genre_year">類型 · 年份</string>
+    <string name="song_line_artist_album_year">演出者 · 專輯 · 年份</string>
+    <string name="settings_song_right">歌曲：右側</string>
+    <string name="settings_song_right_none">無</string>
+    <string name="song_right_length">長度</string>
+    <string name="song_right_tracknum">曲目編號</string>
+    <string name="song_right_rating">評分</string>
+    <string name="song_right_playcount">播放次數</string>
+    <string name="song_right_year">年份</string>
+    <string name="song_right_bitrate">位元率</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">排序：%1$s</string>
+    <string name="search_sort_found">依尋找順序</string>
+    <string name="search_sort_up">遞增</string>
+    <string name="search_sort_down">遞減</string>
+</resources>

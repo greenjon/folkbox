@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Bu Cihaz</string>
     <string name="bt_autoplay_device_chosen">%1$s bağlanınca çalar</string>
     <string name="bt_autoplay_connect_first">Önce Bluetooth cihazını bağlayın, sonra Bu Cihaz\'ı seçin</string>
+    <string name="bt_autoplay_choose_again">Bluetooth Bağlanınca Çal kapalı: cihaz bağlıyken Bu Cihaz seçeneğini yeniden seçin</string>
 </resources>

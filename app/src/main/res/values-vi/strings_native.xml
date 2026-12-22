@@ -201,4 +201,5 @@
     <string name="native_offer">Folkbox có diện mạo mới: giao diện Android đơn giản với các tab, lưới album và cài đặt gọn hơn. Dùng thử không? Bạn có thể chuyển lại bất cứ lúc nào trong Cài đặt.</string>
     <string name="native_offer_yes">Dùng thử diện mạo mới</string>
     <string name="native_offer_no">Giữ Classic</string>
+    <string name="native_clear_queue_ask">Xóa hàng đợi?</string>
 </resources>

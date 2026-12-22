@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Ten plik nie jest kopią zapasową Folkbox</string>
     <string name="backup_restored">Przywrócono. Oceny i liczba odtworzeń: %1$d utworów. Dodane listy odtwarzania: %2$d.</string>
     <string name="backup_restored_no_database">Nie ma jeszcze bazy danych, więc oceny i liczba odtworzeń nie zostały przywrócone: przeskanuj folder z muzyką i przywróć ponownie.</string>
+    <string name="backup_restore_failed">Nie udało się dokończyć przywracania</string>
 </resources>

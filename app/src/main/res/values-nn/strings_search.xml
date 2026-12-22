@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Alle</string>
+    <string name="search_field_artist">Artist</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Tittel</string>
+    <string name="search_field_composer">Komponist</string>
+    <string name="search_field_genre">Sjanger</string>
+    <string name="search_field_year">År</string>
+    <string name="search_field_folder">Mappe</string>
+    <string name="search_field_file">Fil</string>
+    <string name="native_insert_shuffled">Set inn blanda</string>
+    <string name="native_play_now">Spel no</string>
+    <string name="native_section_song_rows">Songrader</string>
+    <string name="settings_song_line">Songar: andre linje</string>
+    <string name="song_line_artist_album">Artist · Album</string>
+    <string name="song_line_artist">Artist</string>
+    <string name="song_line_artist_year">Artist · År</string>
+    <string name="song_line_album_year">Album · År</string>
+    <string name="song_line_albumartist_album">Albumartist · Album</string>
+    <string name="song_line_composer_album">Komponist · Album</string>
+    <string name="song_line_genre_year">Sjanger · År</string>
+    <string name="song_line_artist_album_year">Artist · Album · År</string>
+    <string name="settings_song_right">Songar: høgre side</string>
+    <string name="settings_song_right_none">Ingenting</string>
+    <string name="song_right_length">Lengd</string>
+    <string name="song_right_tracknum">Sportnummer</string>
+    <string name="song_right_rating">Vurdering</string>
+    <string name="song_right_playcount">Tal på avspelingar</string>
+    <string name="song_right_year">År</string>
+    <string name="song_right_bitrate">Bitrate</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Sorter: %1$s</string>
+    <string name="search_sort_found">Som funne</string>
+    <string name="search_sort_up">Stigande</string>
+    <string name="search_sort_down">Søkkande</string>
+</resources>

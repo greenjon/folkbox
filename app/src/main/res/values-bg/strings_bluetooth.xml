@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Това устройство</string>
     <string name="bt_autoplay_device_chosen">Пуска се при свързване на %1$s</string>
     <string name="bt_autoplay_connect_first">Първо свържете Bluetooth устройството, после изберете Това устройство</string>
+    <string name="bt_autoplay_choose_again">Пускане при свързване на Bluetooth е изключено: изберете отново Това устройство, докато устройството е свързано</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Dit apparaat</string>
     <string name="bt_autoplay_device_chosen">Speelt af wanneer %1$s verbindt</string>
     <string name="bt_autoplay_connect_first">Verbind eerst het Bluetooth-apparaat en kies dan Dit apparaat</string>
+    <string name="bt_autoplay_choose_again">Afspelen bij Bluetooth-verbinding is uit: kies Dit apparaat opnieuw terwijl het apparaat verbonden is</string>
 </resources>

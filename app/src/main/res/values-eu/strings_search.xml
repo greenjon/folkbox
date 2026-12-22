@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Edozein</string>
+    <string name="search_field_artist">Artista</string>
+    <string name="search_field_album">Albuma</string>
+    <string name="search_field_title">Izenburua</string>
+    <string name="search_field_composer">Konpositorea</string>
+    <string name="search_field_genre">Generoa</string>
+    <string name="search_field_year">Urtea</string>
+    <string name="search_field_folder">Karpeta</string>
+    <string name="search_field_file">Fitxategia</string>
+    <string name="native_insert_shuffled">Txertatu nahastuta</string>
+    <string name="native_play_now">Erreproduzitu orain</string>
+    <string name="native_section_song_rows">Abesti-lerroak</string>
+    <string name="settings_song_line">Abestiak: bigarren lerroa</string>
+    <string name="song_line_artist_album">Artista · Albuma</string>
+    <string name="song_line_artist">Artista</string>
+    <string name="song_line_artist_year">Artista · Urtea</string>
+    <string name="song_line_album_year">Albuma · Urtea</string>
+    <string name="song_line_albumartist_album">Albumaren artista · Albuma</string>
+    <string name="song_line_composer_album">Konpositorea · Albuma</string>
+    <string name="song_line_genre_year">Generoa · Urtea</string>
+    <string name="song_line_artist_album_year">Artista · Albuma · Urtea</string>
+    <string name="settings_song_right">Abestiak: eskuineko aldea</string>
+    <string name="settings_song_right_none">Ezer ez</string>
+    <string name="song_right_length">Iraupena</string>
+    <string name="song_right_tracknum">Pista zenbakia</string>
+    <string name="song_right_rating">Balorazioa</string>
+    <string name="song_right_playcount">Erreprodukzio kopurua</string>
+    <string name="song_right_year">Urtea</string>
+    <string name="song_right_bitrate">Bit-tasa</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Ordenatu: %1$s</string>
+    <string name="search_sort_found">Aurkitu bezala</string>
+    <string name="search_sort_up">Gorantz</string>
+    <string name="search_sort_down">Beherantz</string>
+</resources>

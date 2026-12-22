@@ -112,6 +112,9 @@
         <item quantity="other">Skladb: %1$d</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · skladb: %2$d · %3$s</item>
+        <item quantity="two">%1$s · skladb: %2$d · %3$s</item>
+        <item quantity="few">%1$s · skladb: %2$d · %3$s</item>
         <item quantity="other">%1$s · skladb: %2$d · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d min</string>
@@ -119,6 +122,9 @@
     <string name="native_open_playlists">Odpri katalog seznamov predvajanja</string>
     <string name="native_nothing_here">Tukaj še ni ničesar.</string>
     <plurals name="native_plays">
+        <item quantity="one">Predvajanj: %1$d</item>
+        <item quantity="two">Predvajanj: %1$d</item>
+        <item quantity="few">Predvajanj: %1$d</item>
         <item quantity="other">Predvajanj: %1$d</item>
     </plurals>
 
@@ -130,6 +136,9 @@
     <string name="native_change_folder">Zamenjaj glasbeno mapo</string>
     <string name="native_empty_folder">V tej mapi ni glasbe.</string>
     <plurals name="native_items">
+        <item quantity="one">Elementov: %1$d</item>
+        <item quantity="two">Elementov: %1$d</item>
+        <item quantity="few">Elementov: %1$d</item>
         <item quantity="other">Elementov: %1$d</item>
     </plurals>
 
@@ -201,4 +210,5 @@
     <string name="native_offer">Folkbox ima nov videz: preprost androidni vmesnik z zavihki, mrežo albumov in enostavnejšimi nastavitvami. Ga želite preizkusiti? Kadar koli se lahko vrnete v Nastavitvah.</string>
     <string name="native_offer_yes">Preizkusi nov videz</string>
     <string name="native_offer_no">Ohrani Classic</string>
+    <string name="native_clear_queue_ask">Izprazni čakalno vrsto?</string>
 </resources>

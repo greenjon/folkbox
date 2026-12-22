@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">任意</string>
+    <string name="search_field_artist">艺术家</string>
+    <string name="search_field_album">专辑</string>
+    <string name="search_field_title">标题</string>
+    <string name="search_field_composer">作曲家</string>
+    <string name="search_field_genre">流派</string>
+    <string name="search_field_year">年份</string>
+    <string name="search_field_folder">文件夹</string>
+    <string name="search_field_file">文件</string>
+    <string name="native_insert_shuffled">随机插入</string>
+    <string name="native_play_now">立即播放</string>
+    <string name="native_section_song_rows">歌曲行</string>
+    <string name="settings_song_line">歌曲：第二行</string>
+    <string name="song_line_artist_album">艺术家 · 专辑</string>
+    <string name="song_line_artist">艺术家</string>
+    <string name="song_line_artist_year">艺术家 · 年份</string>
+    <string name="song_line_album_year">专辑 · 年份</string>
+    <string name="song_line_albumartist_album">专辑艺术家 · 专辑</string>
+    <string name="song_line_composer_album">作曲家 · 专辑</string>
+    <string name="song_line_genre_year">流派 · 年份</string>
+    <string name="song_line_artist_album_year">艺术家 · 专辑 · 年份</string>
+    <string name="settings_song_right">歌曲：右侧</string>
+    <string name="settings_song_right_none">无</string>
+    <string name="song_right_length">时长</string>
+    <string name="song_right_tracknum">曲目编号</string>
+    <string name="song_right_rating">评分</string>
+    <string name="song_right_playcount">播放次数</string>
+    <string name="song_right_year">年份</string>
+    <string name="song_right_bitrate">比特率</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">排序：%1$s</string>
+    <string name="search_sort_found">按查找顺序</string>
+    <string name="search_sort_up">升序</string>
+    <string name="search_sort_down">降序</string>
+</resources>

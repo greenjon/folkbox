@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Mis tahes</string>
+    <string name="search_field_artist">Esitaja</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Pealkiri</string>
+    <string name="search_field_composer">Helilooja</string>
+    <string name="search_field_genre">Žanr</string>
+    <string name="search_field_year">Aasta</string>
+    <string name="search_field_folder">Kaust</string>
+    <string name="search_field_file">Fail</string>
+    <string name="native_insert_shuffled">Lisa segatult</string>
+    <string name="native_play_now">Esita kohe</string>
+    <string name="native_section_song_rows">Laulude read</string>
+    <string name="settings_song_line">Laulud: teine rida</string>
+    <string name="song_line_artist_album">Esitaja · Album</string>
+    <string name="song_line_artist">Esitaja</string>
+    <string name="song_line_artist_year">Esitaja · Aasta</string>
+    <string name="song_line_album_year">Album · Aasta</string>
+    <string name="song_line_albumartist_album">Albumi esitaja · Album</string>
+    <string name="song_line_composer_album">Helilooja · Album</string>
+    <string name="song_line_genre_year">Žanr · Aasta</string>
+    <string name="song_line_artist_album_year">Esitaja · Album · Aasta</string>
+    <string name="settings_song_right">Laulud: parem külg</string>
+    <string name="settings_song_right_none">Mitte midagi</string>
+    <string name="song_right_length">Pikkus</string>
+    <string name="song_right_tracknum">Loo number</string>
+    <string name="song_right_rating">Hinnang</string>
+    <string name="song_right_playcount">Esituskordi</string>
+    <string name="song_right_year">Aasta</string>
+    <string name="song_right_bitrate">Bitikiirus</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Sortimine: %1$s</string>
+    <string name="search_sort_found">Leitud järjekorras</string>
+    <string name="search_sort_up">Kasvav</string>
+    <string name="search_sort_down">Kahanev</string>
+</resources>

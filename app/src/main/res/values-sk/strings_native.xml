@@ -114,6 +114,9 @@
         <item quantity="other">Skladby: %1$d</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · skladby: %2$d · %3$s</item>
+        <item quantity="few">%1$s · skladby: %2$d · %3$s</item>
+        <item quantity="many">%1$s · skladby: %2$d · %3$s</item>
         <item quantity="other">%1$s · skladby: %2$d · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d min</string>
@@ -121,6 +124,9 @@
     <string name="native_open_playlists">Otvoriť katalóg zoznamov skladieb</string>
     <string name="native_nothing_here">Zatiaľ tu nič nie je.</string>
     <plurals name="native_plays">
+        <item quantity="one">Prehratia: %1$d</item>
+        <item quantity="few">Prehratia: %1$d</item>
+        <item quantity="many">Prehratia: %1$d</item>
         <item quantity="other">Prehratia: %1$d</item>
     </plurals>
 
@@ -132,6 +138,9 @@
     <string name="native_change_folder">Zmeniť priečinok s hudbou</string>
     <string name="native_empty_folder">V tomto priečinku nie je hudba.</string>
     <plurals name="native_items">
+        <item quantity="one">Položky: %1$d</item>
+        <item quantity="few">Položky: %1$d</item>
+        <item quantity="many">Položky: %1$d</item>
         <item quantity="other">Položky: %1$d</item>
     </plurals>
 
@@ -203,4 +212,5 @@
     <string name="native_offer">Folkbox má nový vzhľad: jednoduché rozhranie Androidu s kartami, mriežkou albumov a jednoduchšími nastaveniami. Chcete ho vyskúšať? V Nastaveniach sa môžete kedykoľvek vrátiť.</string>
     <string name="native_offer_yes">Vyskúšať nový vzhľad</string>
     <string name="native_offer_no">Ponechať Classic</string>
+    <string name="native_clear_queue_ask">Vymazať poradie?</string>
 </resources>

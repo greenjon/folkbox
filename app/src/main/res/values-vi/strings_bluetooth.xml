@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Thiết bị này</string>
     <string name="bt_autoplay_device_chosen">Phát khi %1$s kết nối</string>
     <string name="bt_autoplay_connect_first">Hãy kết nối thiết bị Bluetooth trước, rồi chọn Thiết bị này</string>
+    <string name="bt_autoplay_choose_again">Phát khi Bluetooth kết nối đang tắt: hãy chọn lại Thiết bị này khi thiết bị đã kết nối</string>
 </resources>

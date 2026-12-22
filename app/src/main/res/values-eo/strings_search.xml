@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Ajna</string>
+    <string name="search_field_artist">Artisto</string>
+    <string name="search_field_album">Albumo</string>
+    <string name="search_field_title">Titolo</string>
+    <string name="search_field_composer">Komponisto</string>
+    <string name="search_field_genre">Ĝenro</string>
+    <string name="search_field_year">Jaro</string>
+    <string name="search_field_folder">Dosierujo</string>
+    <string name="search_field_file">Dosiero</string>
+    <string name="native_insert_shuffled">Enmeti miksite</string>
+    <string name="native_play_now">Ludi nun</string>
+    <string name="native_section_song_rows">Kantvicoj</string>
+    <string name="settings_song_line">Kantoj: dua linio</string>
+    <string name="song_line_artist_album">Artisto · Albumo</string>
+    <string name="song_line_artist">Artisto</string>
+    <string name="song_line_artist_year">Artisto · Jaro</string>
+    <string name="song_line_album_year">Albumo · Jaro</string>
+    <string name="song_line_albumartist_album">Albuma artisto · Albumo</string>
+    <string name="song_line_composer_album">Komponisto · Albumo</string>
+    <string name="song_line_genre_year">Ĝenro · Jaro</string>
+    <string name="song_line_artist_album_year">Artisto · Albumo · Jaro</string>
+    <string name="settings_song_right">Kantoj: dekstra flanko</string>
+    <string name="settings_song_right_none">Nenio</string>
+    <string name="song_right_length">Daŭro</string>
+    <string name="song_right_tracknum">Numero de peco</string>
+    <string name="song_right_rating">Takso</string>
+    <string name="song_right_playcount">Nombro de ludoj</string>
+    <string name="song_right_year">Jaro</string>
+    <string name="song_right_bitrate">Bitrapido</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Ordigo: %1$s</string>
+    <string name="search_sort_found">Kiel trovite</string>
+    <string name="search_sort_up">Kreskanta</string>
+    <string name="search_sort_down">Malkreskanta</string>
+</resources>

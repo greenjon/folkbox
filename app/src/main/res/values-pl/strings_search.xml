@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Dowolne</string>
+    <string name="search_field_artist">Wykonawca</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Tytuł</string>
+    <string name="search_field_composer">Kompozytor</string>
+    <string name="search_field_genre">Gatunek</string>
+    <string name="search_field_year">Rok</string>
+    <string name="search_field_folder">Folder</string>
+    <string name="search_field_file">Plik</string>
+    <string name="native_insert_shuffled">Wstaw losowo</string>
+    <string name="native_play_now">Odtwórz teraz</string>
+    <string name="native_section_song_rows">Wiersze utworów</string>
+    <string name="settings_song_line">Utwory: drugi wiersz</string>
+    <string name="song_line_artist_album">Wykonawca · Album</string>
+    <string name="song_line_artist">Wykonawca</string>
+    <string name="song_line_artist_year">Wykonawca · Rok</string>
+    <string name="song_line_album_year">Album · Rok</string>
+    <string name="song_line_albumartist_album">Wykonawca albumu · Album</string>
+    <string name="song_line_composer_album">Kompozytor · Album</string>
+    <string name="song_line_genre_year">Gatunek · Rok</string>
+    <string name="song_line_artist_album_year">Wykonawca · Album · Rok</string>
+    <string name="settings_song_right">Utwory: prawa strona</string>
+    <string name="settings_song_right_none">Nic</string>
+    <string name="song_right_length">Długość</string>
+    <string name="song_right_tracknum">Numer utworu</string>
+    <string name="song_right_rating">Ocena</string>
+    <string name="song_right_playcount">Liczba odtworzeń</string>
+    <string name="song_right_year">Rok</string>
+    <string name="song_right_bitrate">Przepływność</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Sortowanie: %1$s</string>
+    <string name="search_sort_found">Jak znaleziono</string>
+    <string name="search_sort_up">Rosnąco</string>
+    <string name="search_sort_down">Malejąco</string>
+</resources>

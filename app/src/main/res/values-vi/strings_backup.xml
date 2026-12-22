@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Tệp đó không phải bản sao lưu Folkbox</string>
     <string name="backup_restored">Đã khôi phục. Xếp hạng và số lần phát: %1$d bài. Danh sách phát đã thêm: %2$d.</string>
     <string name="backup_restored_no_database">Chưa có cơ sở dữ liệu nên xếp hạng và số lần phát chưa được khôi phục: hãy quét thư mục nhạc, rồi khôi phục lại.</string>
+    <string name="backup_restore_failed">Không thể hoàn tất việc khôi phục</string>
 </resources>

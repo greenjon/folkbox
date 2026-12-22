@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Ci fitchî la n\' est nén ene copeye di Folkbox</string>
     <string name="backup_restored">Rimetou. Notes et djouwaedjes : %1$d bokets. Djoweyes radjoutêyes : %2$d.</string>
     <string name="backup_restored_no_database">I gn a nén co d\' båze di dnêyes, adon les notes et nombes di djouwaedjes n\' ont nén stî rimetous : scanez vosse ridant di muzike, adon rimetoz co ene feye.</string>
+    <string name="backup_restore_failed">Li rastaurâcion n\' a nén polou finir</string>
 </resources>

@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Šis nav Folkbox dublējums</string>
     <string name="backup_restored">Atjaunots. Vērtējumi un atskaņojumu skaits: %1$d ieraksti. Pievienoti atskaņošanas saraksti: %2$d.</string>
     <string name="backup_restored_no_database">Datubāzes vēl nav, tāpēc vērtējumi un atskaņojumu skaits netika atjaunoti: skenējiet mūzikas mapi un atjaunojiet vēlreiz.</string>
+    <string name="backup_restore_failed">Atjaunošanu neizdevās pabeigt</string>
 </resources>

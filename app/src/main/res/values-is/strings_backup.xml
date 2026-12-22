@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Þessi skrá er ekki Folkbox öryggisafrit</string>
     <string name="backup_restored">Endurheimt. Einkunnir og fjöldi spilana: %1$d lög. Spilunarlistum bætt við: %2$d.</string>
     <string name="backup_restored_no_database">Enginn gagnagrunnur er til enn, því einkunnir og fjöldi spilana voru ekki endurheimt: skannaðu tónlistarmöppuna og endurheimtu aftur.</string>
+    <string name="backup_restore_failed">Ekki tókst að ljúka endurheimtinni</string>
 </resources>

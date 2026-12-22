@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">यह डिवाइस</string>
     <string name="bt_autoplay_device_chosen">%1$s के जुड़ने पर चलेगा</string>
     <string name="bt_autoplay_connect_first">पहले Bluetooth डिवाइस जोड़ें, फिर यह डिवाइस चुनें</string>
+    <string name="bt_autoplay_choose_again">ब्लूटूथ जुड़ने पर चलाएँ बंद है: डिवाइस जुड़ा होने पर फिर से यह डिवाइस चुनें</string>
 </resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Qualsiasi</string>
+    <string name="search_field_artist">Artista</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Titolo</string>
+    <string name="search_field_composer">Compositore</string>
+    <string name="search_field_genre">Genere</string>
+    <string name="search_field_year">Anno</string>
+    <string name="search_field_folder">Cartella</string>
+    <string name="search_field_file">File</string>
+    <string name="native_insert_shuffled">Inserisci in ordine casuale</string>
+    <string name="native_play_now">Riproduci ora</string>
+    <string name="native_section_song_rows">Righe dei brani</string>
+    <string name="settings_song_line">Brani: seconda riga</string>
+    <string name="song_line_artist_album">Artista · Album</string>
+    <string name="song_line_artist">Artista</string>
+    <string name="song_line_artist_year">Artista · Anno</string>
+    <string name="song_line_album_year">Album · Anno</string>
+    <string name="song_line_albumartist_album">Artista dell\'album · Album</string>
+    <string name="song_line_composer_album">Compositore · Album</string>
+    <string name="song_line_genre_year">Genere · Anno</string>
+    <string name="song_line_artist_album_year">Artista · Album · Anno</string>
+    <string name="settings_song_right">Brani: lato destro</string>
+    <string name="settings_song_right_none">Niente</string>
+    <string name="song_right_length">Durata</string>
+    <string name="song_right_tracknum">Numero traccia</string>
+    <string name="song_right_rating">Valutazione</string>
+    <string name="song_right_playcount">Riproduzioni</string>
+    <string name="song_right_year">Anno</string>
+    <string name="song_right_bitrate">Bitrate</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Ordina: %1$s</string>
+    <string name="search_sort_found">Come trovati</string>
+    <string name="search_sort_up">Crescente</string>
+    <string name="search_sort_down">Decrescente</string>
+</resources>

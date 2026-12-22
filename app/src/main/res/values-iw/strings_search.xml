@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">כל שדה</string>
+    <string name="search_field_artist">אמן</string>
+    <string name="search_field_album">אלבום</string>
+    <string name="search_field_title">שם</string>
+    <string name="search_field_composer">מלחין</string>
+    <string name="search_field_genre">ז\'אנר</string>
+    <string name="search_field_year">שנה</string>
+    <string name="search_field_folder">תיקייה</string>
+    <string name="search_field_file">קובץ</string>
+    <string name="native_insert_shuffled">הוספה בערבוב</string>
+    <string name="native_play_now">נגן עכשיו</string>
+    <string name="native_section_song_rows">שורות שירים</string>
+    <string name="settings_song_line">שירים: שורה שנייה</string>
+    <string name="song_line_artist_album">אמן · אלבום</string>
+    <string name="song_line_artist">אמן</string>
+    <string name="song_line_artist_year">אמן · שנה</string>
+    <string name="song_line_album_year">אלבום · שנה</string>
+    <string name="song_line_albumartist_album">אמן האלבום · אלבום</string>
+    <string name="song_line_composer_album">מלחין · אלבום</string>
+    <string name="song_line_genre_year">ז\'אנר · שנה</string>
+    <string name="song_line_artist_album_year">אמן · אלבום · שנה</string>
+    <string name="settings_song_right">שירים: צד ימין</string>
+    <string name="settings_song_right_none">כלום</string>
+    <string name="song_right_length">אורך</string>
+    <string name="song_right_tracknum">מספר רצועה</string>
+    <string name="song_right_rating">דירוג</string>
+    <string name="song_right_playcount">מספר השמעות</string>
+    <string name="song_right_year">שנה</string>
+    <string name="song_right_bitrate">קצב סיביות</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">מיון: %1$s</string>
+    <string name="search_sort_found">כפי שנמצאו</string>
+    <string name="search_sort_up">עולה</string>
+    <string name="search_sort_down">יורד</string>
+</resources>

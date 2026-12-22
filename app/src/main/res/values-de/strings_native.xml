@@ -114,6 +114,7 @@
         <item quantity="other">%1$d Titel</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · %2$d Titel · %3$s</item>
         <item quantity="other">%1$s · %2$d Titel · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d Min.</string>
@@ -121,6 +122,7 @@
     <string name="native_open_playlists">Wiedergabelisten-Katalog öffnen</string>
     <string name="native_nothing_here">Noch nichts da.</string>
     <plurals name="native_plays">
+        <item quantity="one">%1$d Wiedergabe</item>
         <item quantity="other">%1$d Wiedergaben</item>
     </plurals>
 
@@ -132,6 +134,7 @@
     <string name="native_change_folder">Musikordner ändern</string>
     <string name="native_empty_folder">Dieser Ordner enthält keine Musik.</string>
     <plurals name="native_items">
+        <item quantity="one">%1$d Eintrag</item>
         <item quantity="other">%1$d Einträge</item>
     </plurals>
 
@@ -203,4 +206,5 @@
     <string name="native_offer">Folkbox hat ein neues Aussehen: eine schlichte Android-Oberfläche mit Tabs, Albumraster und einfacheren Einstellungen. Ausprobieren? Du kannst jederzeit in den Einstellungen zurückwechseln.</string>
     <string name="native_offer_yes">Neues Aussehen testen</string>
     <string name="native_offer_no">Classic behalten</string>
+    <string name="native_clear_queue_ask">Warteschlange leeren?</string>
 </resources>

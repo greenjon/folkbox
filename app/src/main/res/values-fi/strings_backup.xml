@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Tämä tiedosto ei ole Folkbox-varmuuskopio</string>
     <string name="backup_restored">Palautettu. Arvostelut ja soittokerrat: %1$d kappaletta. Lisättyjä soittolistoja: %2$d.</string>
     <string name="backup_restored_no_database">Tietokantaa ei ole vielä, joten arvosteluja ja soittokertoja ei palautettu: skannaa musiikkikansio ja palauta uudelleen.</string>
+    <string name="backup_restore_failed">Palautusta ei voitu viimeistellä</string>
 </resources>

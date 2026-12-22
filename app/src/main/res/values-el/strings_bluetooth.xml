@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Αυτή η συσκευή</string>
     <string name="bt_autoplay_device_chosen">Παίζει όταν συνδεθεί το %1$s</string>
     <string name="bt_autoplay_connect_first">Συνδέστε πρώτα τη συσκευή Bluetooth και μετά επιλέξτε Αυτή η συσκευή</string>
+    <string name="bt_autoplay_choose_again">Η αναπαραγωγή κατά τη σύνδεση Bluetooth είναι ανενεργή: επιλέξτε ξανά Αυτή η συσκευή με τη συσκευή συνδεδεμένη</string>
 </resources>

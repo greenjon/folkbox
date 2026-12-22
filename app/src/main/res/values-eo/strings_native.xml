@@ -115,6 +115,7 @@
         <item quantity="other">%1$d kantoj</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · %2$d peco · %3$s</item>
         <item quantity="other">%1$s · %2$d pecoj · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d min</string>
@@ -122,6 +123,7 @@
     <string name="native_open_playlists">Malfermi la katalogon de ludlistoj</string>
     <string name="native_nothing_here">Ankoraŭ nenio ĉi tie.</string>
     <plurals name="native_plays">
+        <item quantity="one">%1$d ludo</item>
         <item quantity="other">%1$d ludoj</item>
     </plurals>
 
@@ -133,6 +135,7 @@
     <string name="native_change_folder">Ŝanĝi muzikan dosierujon</string>
     <string name="native_empty_folder">Ĉi tiu dosierujo ne havas muzikon.</string>
     <plurals name="native_items">
+        <item quantity="one">%1$d ero</item>
         <item quantity="other">%1$d eroj</item>
     </plurals>
 
@@ -204,4 +207,5 @@
     <string name="native_offer">Folkbox havas novan aspekton: simplan Android-interfacon kun langetoj, albuma krado kaj pli simplaj agordoj. Ĉu provi? Vi povas reiri iam ajn en Agordoj.</string>
     <string name="native_offer_yes">Provi la novan aspekton</string>
     <string name="native_offer_no">Teni Classic</string>
+    <string name="native_clear_queue_ask">Ĉu malplenigi la atendovicon?</string>
 </resources>

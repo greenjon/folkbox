@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Fitxategi hori ez da Folkbox-en babeskopia bat</string>
     <string name="backup_restored">Leheneratuta. Balorazioak eta erreprodukzio kopuruak: %1$d pista. Gehitutako zerrendak: %2$d.</string>
     <string name="backup_restored_no_database">Oraindik ez dago datu-baserik, beraz balorazioak eta erreprodukzio kopuruak ez dira leheneratu: aztertu zure musika-karpeta eta leheneratu berriro.</string>
+    <string name="backup_restore_failed">Ezin izan da berrezarpena amaitu</string>
 </resources>

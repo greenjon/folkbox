@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Este dispositivo</string>
     <string name="bt_autoplay_device_chosen">Se reproduce cuando se conecta %1$s</string>
     <string name="bt_autoplay_connect_first">Conecta primero el dispositivo Bluetooth y luego elige Este dispositivo</string>
+    <string name="bt_autoplay_choose_again">Reproducir al conectar Bluetooth está desactivado: elige de nuevo Este dispositivo con el dispositivo conectado</string>
 </resources>

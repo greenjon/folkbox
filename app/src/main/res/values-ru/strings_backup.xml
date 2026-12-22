@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Этот файл не является копией Folkbox</string>
     <string name="backup_restored">Восстановлено. Оценки и воспроизведения: треков %1$d. Добавлено списков воспроизведения: %2$d.</string>
     <string name="backup_restored_no_database">Базы данных пока нет, поэтому оценки и число воспроизведений не восстановлены: просканируйте папку с музыкой и восстановите снова.</string>
+    <string name="backup_restore_failed">Не удалось завершить восстановление</string>
 </resources>

@@ -112,6 +112,7 @@
         <item quantity="other">%1$d tchansons</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · %2$d boket · %3$s</item>
         <item quantity="other">%1$s · %2$d bokets · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d min</string>
@@ -119,6 +120,7 @@
     <string name="native_open_playlists">Drovi l\' catalogue des djoweyes</string>
     <string name="native_nothing_here">Rén chal po l\' moumint.</string>
     <plurals name="native_plays">
+        <item quantity="one">%1$d djouwaedje</item>
         <item quantity="other">%1$d djouwaedjes</item>
     </plurals>
 
@@ -130,6 +132,7 @@
     <string name="native_change_folder">Candjî l\' ridant del musike</string>
     <string name="native_empty_folder">Ci ridant n\' a nole musike.</string>
     <plurals name="native_items">
+        <item quantity="one">%1$d élémint</item>
         <item quantity="other">%1$d élémints</item>
     </plurals>
 
@@ -201,4 +204,5 @@
     <string name="native_offer">Folkbox a ene nouve aparince: ene eterface Android simpe avou des linwetes, ene grile d\' albôms et des apontiaedjes pus simpes. L\' sayî? Vos poloz rivenir a tot moumint dins Apontiaedjes.</string>
     <string name="native_offer_yes">Sayî l\' nouve aparince</string>
     <string name="native_offer_no">Waurder Classic</string>
+    <string name="native_clear_queue_ask">Vûdî l\' cawêye?</string>
 </resources>

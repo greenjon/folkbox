@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Herhangi biri</string>
+    <string name="search_field_artist">Sanatçı</string>
+    <string name="search_field_album">Albüm</string>
+    <string name="search_field_title">Başlık</string>
+    <string name="search_field_composer">Besteci</string>
+    <string name="search_field_genre">Tür</string>
+    <string name="search_field_year">Yıl</string>
+    <string name="search_field_folder">Klasör</string>
+    <string name="search_field_file">Dosya</string>
+    <string name="native_insert_shuffled">Karıştırarak ekle</string>
+    <string name="native_play_now">Şimdi çal</string>
+    <string name="native_section_song_rows">Şarkı satırları</string>
+    <string name="settings_song_line">Şarkılar: ikinci satır</string>
+    <string name="song_line_artist_album">Sanatçı · Albüm</string>
+    <string name="song_line_artist">Sanatçı</string>
+    <string name="song_line_artist_year">Sanatçı · Yıl</string>
+    <string name="song_line_album_year">Albüm · Yıl</string>
+    <string name="song_line_albumartist_album">Albüm sanatçısı · Albüm</string>
+    <string name="song_line_composer_album">Besteci · Albüm</string>
+    <string name="song_line_genre_year">Tür · Yıl</string>
+    <string name="song_line_artist_album_year">Sanatçı · Albüm · Yıl</string>
+    <string name="settings_song_right">Şarkılar: sağ taraf</string>
+    <string name="settings_song_right_none">Hiçbiri</string>
+    <string name="song_right_length">Süre</string>
+    <string name="song_right_tracknum">Parça numarası</string>
+    <string name="song_right_rating">Puan</string>
+    <string name="song_right_playcount">Çalınma sayısı</string>
+    <string name="song_right_year">Yıl</string>
+    <string name="song_right_bitrate">Bit hızı</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Sırala: %1$s</string>
+    <string name="search_sort_found">Bulunduğu gibi</string>
+    <string name="search_sort_up">Artan</string>
+    <string name="search_sort_down">Azalan</string>
+</resources>

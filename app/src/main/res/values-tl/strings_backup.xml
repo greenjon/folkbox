@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Hindi Folkbox backup ang file na iyon</string>
     <string name="backup_restored">Na-restore. Mga rating at bilang ng play: %1$d track. Mga playlist na naidagdag: %2$d.</string>
     <string name="backup_restored_no_database">Wala pang database, kaya hindi na-restore ang mga rating at bilang ng play: i-scan ang iyong music folder, tapos mag-restore ulit.</string>
+    <string name="backup_restore_failed">Hindi natapos ang pag-restore</string>
 </resources>

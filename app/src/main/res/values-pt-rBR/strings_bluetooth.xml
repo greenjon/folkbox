@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Este dispositivo</string>
     <string name="bt_autoplay_device_chosen">Toca quando %1$s conectar</string>
     <string name="bt_autoplay_connect_first">Conecte primeiro o dispositivo Bluetooth e depois escolha Este dispositivo</string>
+    <string name="bt_autoplay_choose_again">Tocar ao conectar Bluetooth está desativado: escolha Este dispositivo novamente com o dispositivo conectado</string>
 </resources>

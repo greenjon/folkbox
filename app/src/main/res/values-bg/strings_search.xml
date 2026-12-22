@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Всички</string>
+    <string name="search_field_artist">Изпълнител</string>
+    <string name="search_field_album">Албум</string>
+    <string name="search_field_title">Заглавие</string>
+    <string name="search_field_composer">Композитор</string>
+    <string name="search_field_genre">Жанр</string>
+    <string name="search_field_year">Година</string>
+    <string name="search_field_folder">Папка</string>
+    <string name="search_field_file">Файл</string>
+    <string name="native_insert_shuffled">Вмъкване разбъркано</string>
+    <string name="native_play_now">Пусни сега</string>
+    <string name="native_section_song_rows">Редове с песни</string>
+    <string name="settings_song_line">Песни: втори ред</string>
+    <string name="song_line_artist_album">Изпълнител · Албум</string>
+    <string name="song_line_artist">Изпълнител</string>
+    <string name="song_line_artist_year">Изпълнител · Година</string>
+    <string name="song_line_album_year">Албум · Година</string>
+    <string name="song_line_albumartist_album">Изпълнител на албума · Албум</string>
+    <string name="song_line_composer_album">Композитор · Албум</string>
+    <string name="song_line_genre_year">Жанр · Година</string>
+    <string name="song_line_artist_album_year">Изпълнител · Албум · Година</string>
+    <string name="settings_song_right">Песни: дясна страна</string>
+    <string name="settings_song_right_none">Нищо</string>
+    <string name="song_right_length">Продължителност</string>
+    <string name="song_right_tracknum">Номер на песента</string>
+    <string name="song_right_rating">Оценка</string>
+    <string name="song_right_playcount">Брой възпроизвеждания</string>
+    <string name="song_right_year">Година</string>
+    <string name="song_right_bitrate">Битрейт</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Сортиране: %1$s</string>
+    <string name="search_sort_found">Както са намерени</string>
+    <string name="search_sort_up">Възходящо</string>
+    <string name="search_sort_down">Низходящо</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Alles</string>
+    <string name="search_field_artist">Artiest</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Titel</string>
+    <string name="search_field_composer">Componist</string>
+    <string name="search_field_genre">Genre</string>
+    <string name="search_field_year">Jaar</string>
+    <string name="search_field_folder">Map</string>
+    <string name="search_field_file">Bestand</string>
+    <string name="native_insert_shuffled">Willekeurig invoegen</string>
+    <string name="native_play_now">Nu afspelen</string>
+    <string name="native_section_song_rows">Nummerrijen</string>
+    <string name="settings_song_line">Nummers: tweede regel</string>
+    <string name="song_line_artist_album">Artiest · Album</string>
+    <string name="song_line_artist">Artiest</string>
+    <string name="song_line_artist_year">Artiest · Jaar</string>
+    <string name="song_line_album_year">Album · Jaar</string>
+    <string name="song_line_albumartist_album">Albumartiest · Album</string>
+    <string name="song_line_composer_album">Componist · Album</string>
+    <string name="song_line_genre_year">Genre · Jaar</string>
+    <string name="song_line_artist_album_year">Artiest · Album · Jaar</string>
+    <string name="settings_song_right">Nummers: rechterkant</string>
+    <string name="settings_song_right_none">Niets</string>
+    <string name="song_right_length">Lengte</string>
+    <string name="song_right_tracknum">Nummer in album</string>
+    <string name="song_right_rating">Beoordeling</string>
+    <string name="song_right_playcount">Aantal keer afgespeeld</string>
+    <string name="song_right_year">Jaar</string>
+    <string name="song_right_bitrate">Bitrate</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Sorteren: %1$s</string>
+    <string name="search_sort_found">Zoals gevonden</string>
+    <string name="search_sort_up">Oplopend</string>
+    <string name="search_sort_down">Aflopend</string>
+</resources>

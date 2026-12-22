@@ -114,6 +114,8 @@
         <item quantity="other">%1$d שירים</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · %2$d שיר · %3$s</item>
+        <item quantity="two">%1$s · %2$d שירים · %3$s</item>
         <item quantity="other">%1$s · %2$d שירים · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d דק\'</string>
@@ -121,6 +123,8 @@
     <string name="native_open_playlists">פתיחת קטלוג רשימות ההשמעה</string>
     <string name="native_nothing_here">אין כאן כלום עדיין.</string>
     <plurals name="native_plays">
+        <item quantity="one">%1$d השמעה</item>
+        <item quantity="two">%1$d השמעות</item>
         <item quantity="other">%1$d השמעות</item>
     </plurals>
 
@@ -132,6 +136,8 @@
     <string name="native_change_folder">שינוי תיקיית המוזיקה</string>
     <string name="native_empty_folder">אין מוזיקה בתיקייה הזו.</string>
     <plurals name="native_items">
+        <item quantity="one">%1$d פריט</item>
+        <item quantity="two">%1$d פריטים</item>
         <item quantity="other">%1$d פריטים</item>
     </plurals>
 
@@ -203,4 +209,5 @@
     <string name="native_offer">ל-Folkbox יש מראה חדש: ממשק Android פשוט עם לשוניות, רשת אלבומים והגדרות פשוטות יותר. לנסות? אפשר לחזור בכל עת בהגדרות.</string>
     <string name="native_offer_yes">לנסות את המראה החדש</string>
     <string name="native_offer_no">להישאר עם Classic</string>
+    <string name="native_clear_queue_ask">לנקות את התור?</string>
 </resources>

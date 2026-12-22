@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Овај уређај</string>
     <string name="bt_autoplay_device_chosen">Пушта када се повеже %1$s</string>
     <string name="bt_autoplay_connect_first">Прво повежите Bluetooth уређај, па изаберите Овај уређај</string>
+    <string name="bt_autoplay_choose_again">Пуштање при повезивању Bluetooth-а је искључено: поново изаберите Овај уређај док је уређај повезан</string>
 </resources>

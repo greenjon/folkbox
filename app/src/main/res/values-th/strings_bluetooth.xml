@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">อุปกรณ์นี้</string>
     <string name="bt_autoplay_device_chosen">เล่นเมื่อ %1$s เชื่อมต่อ</string>
     <string name="bt_autoplay_connect_first">เชื่อมต่ออุปกรณ์ Bluetooth ก่อน แล้วเลือกอุปกรณ์นี้</string>
+    <string name="bt_autoplay_choose_again">เล่นเมื่อเชื่อมต่อบลูทูธปิดอยู่: เลือก อุปกรณ์นี้ อีกครั้งขณะที่เชื่อมต่ออุปกรณ์อยู่</string>
 </resources>

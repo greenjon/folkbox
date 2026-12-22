@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Это устройство</string>
     <string name="bt_autoplay_device_chosen">Будет играть при подключении %1$s</string>
     <string name="bt_autoplay_connect_first">Сначала подключите устройство Bluetooth, затем выберите Это устройство</string>
+    <string name="bt_autoplay_choose_again">Воспроизведение при подключении Bluetooth выключено: выберите «Это устройство» ещё раз, когда устройство подключено</string>
 </resources>

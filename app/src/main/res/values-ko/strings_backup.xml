@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">이 파일은 Folkbox 백업이 아닙니다</string>
     <string name="backup_restored">복원했습니다. 평점과 재생 횟수: %1$d곡. 추가된 재생목록: %2$d개.</string>
     <string name="backup_restored_no_database">아직 데이터베이스가 없어 평점과 재생 횟수는 복원되지 않았습니다. 음악 폴더를 스캔한 뒤 다시 복원하세요.</string>
+    <string name="backup_restore_failed">복원을 완료하지 못했습니다</string>
 </resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Будь-яке</string>
+    <string name="search_field_artist">Виконавець</string>
+    <string name="search_field_album">Альбом</string>
+    <string name="search_field_title">Назва</string>
+    <string name="search_field_composer">Композитор</string>
+    <string name="search_field_genre">Жанр</string>
+    <string name="search_field_year">Рік</string>
+    <string name="search_field_folder">Тека</string>
+    <string name="search_field_file">Файл</string>
+    <string name="native_insert_shuffled">Вставити вперемішку</string>
+    <string name="native_play_now">Відтворити зараз</string>
+    <string name="native_section_song_rows">Рядки пісень</string>
+    <string name="settings_song_line">Пісні: другий рядок</string>
+    <string name="song_line_artist_album">Виконавець · Альбом</string>
+    <string name="song_line_artist">Виконавець</string>
+    <string name="song_line_artist_year">Виконавець · Рік</string>
+    <string name="song_line_album_year">Альбом · Рік</string>
+    <string name="song_line_albumartist_album">Виконавець альбому · Альбом</string>
+    <string name="song_line_composer_album">Композитор · Альбом</string>
+    <string name="song_line_genre_year">Жанр · Рік</string>
+    <string name="song_line_artist_album_year">Виконавець · Альбом · Рік</string>
+    <string name="settings_song_right">Пісні: праворуч</string>
+    <string name="settings_song_right_none">Нічого</string>
+    <string name="song_right_length">Тривалість</string>
+    <string name="song_right_tracknum">Номер доріжки</string>
+    <string name="song_right_rating">Рейтинг</string>
+    <string name="song_right_playcount">Кількість відтворень</string>
+    <string name="song_right_year">Рік</string>
+    <string name="song_right_bitrate">Бітрейт</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Сортування: %1$s</string>
+    <string name="search_sort_found">Як знайдено</string>
+    <string name="search_sort_up">За зростанням</string>
+    <string name="search_sort_down">За спаданням</string>
+</resources>

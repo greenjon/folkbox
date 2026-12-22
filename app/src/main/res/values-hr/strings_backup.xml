@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Ta datoteka nije Folkbox sigurnosna kopija</string>
     <string name="backup_restored">Vraćeno. Ocjene i brojevi reprodukcija: %1$d pjesama. Dodani popisi pjesama: %2$d.</string>
     <string name="backup_restored_no_database">Baza podataka još ne postoji, pa ocjene i brojevi reprodukcija nisu vraćeni: skenirajte mapu s glazbom pa ponovno vratite.</string>
+    <string name="backup_restore_failed">Vraćanje nije moglo biti dovršeno</string>
 </resources>

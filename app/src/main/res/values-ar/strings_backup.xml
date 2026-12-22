@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">هذا الملف ليس نسخة احتياطية من Folkbox</string>
     <string name="backup_restored">تمت الاستعادة. التقييمات وعدد مرات التشغيل: %1$d مقطعًا. قوائم التشغيل المضافة: %2$d.</string>
     <string name="backup_restored_no_database">لا توجد قاعدة بيانات بعد، لذا لم تُستعد التقييمات وعدد مرات التشغيل: امسح مجلد الموسيقى ثم أعد الاستعادة.</string>
+    <string name="backup_restore_failed">تعذّر إكمال الاستعادة</string>
 </resources>

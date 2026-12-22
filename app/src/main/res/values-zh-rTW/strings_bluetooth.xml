@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">此裝置</string>
     <string name="bt_autoplay_device_chosen">%1$s 連線時播放</string>
     <string name="bt_autoplay_connect_first">請先連接Bluetooth裝置，再選擇「此裝置」</string>
+    <string name="bt_autoplay_choose_again">藍牙連線時播放已關閉：請在裝置已連線的情況下重新選擇「此裝置」</string>
 </resources>

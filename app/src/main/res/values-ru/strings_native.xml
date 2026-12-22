@@ -114,6 +114,9 @@
         <item quantity="other">Песен: %1$d</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · треков: %2$d · %3$s</item>
+        <item quantity="few">%1$s · треков: %2$d · %3$s</item>
+        <item quantity="many">%1$s · треков: %2$d · %3$s</item>
         <item quantity="other">%1$s · треков: %2$d · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d мин</string>
@@ -121,6 +124,9 @@
     <string name="native_open_playlists">Открыть каталог списков воспроизведения</string>
     <string name="native_nothing_here">Пока здесь пусто.</string>
     <plurals name="native_plays">
+        <item quantity="one">Прослушиваний: %1$d</item>
+        <item quantity="few">Прослушиваний: %1$d</item>
+        <item quantity="many">Прослушиваний: %1$d</item>
         <item quantity="other">Прослушиваний: %1$d</item>
     </plurals>
 
@@ -132,6 +138,9 @@
     <string name="native_change_folder">Сменить папку с музыкой</string>
     <string name="native_empty_folder">В этой папке нет музыки.</string>
     <plurals name="native_items">
+        <item quantity="one">Элементов: %1$d</item>
+        <item quantity="few">Элементов: %1$d</item>
+        <item quantity="many">Элементов: %1$d</item>
         <item quantity="other">Элементов: %1$d</item>
     </plurals>
 
@@ -203,4 +212,5 @@
     <string name="native_offer">У Folkbox новый облик: простой интерфейс Android с вкладками, сеткой альбомов и более простыми настройками. Попробовать? Вернуться можно в любой момент в настройках.</string>
     <string name="native_offer_yes">Попробовать новый облик</string>
     <string name="native_offer_no">Оставить Classic</string>
+    <string name="native_clear_queue_ask">Очистить очередь?</string>
 </resources>

@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Acest fișier nu este o copie de rezervă Folkbox</string>
     <string name="backup_restored">Restaurat. Evaluări și redări: %1$d piese. Liste de redare adăugate: %2$d.</string>
     <string name="backup_restored_no_database">Nu există încă o bază de date, așa că evaluările și numărul de redări nu au fost restaurate: scanează dosarul de muzică și restaurează din nou.</string>
+    <string name="backup_restore_failed">Restaurarea nu a putut fi finalizată</string>
 </resources>

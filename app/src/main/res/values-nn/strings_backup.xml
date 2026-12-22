@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Den fila er ikkje ein Folkbox-tryggingskopi</string>
     <string name="backup_restored">Gjenoppretta. Vurderingar og tal avspelingar: %1$d spor. Spelelister lagde til: %2$d.</string>
     <string name="backup_restored_no_database">Det finst inga database enno, så vurderingar og tal avspelingar vart ikkje gjenoppretta: skann musikkmappa og gjenopprett på nytt.</string>
+    <string name="backup_restore_failed">Gjenoppbygginga kunne ikkje fullførast</string>
 </resources>

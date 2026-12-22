@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Ez a fájl nem Folkbox-mentés</string>
     <string name="backup_restored">Visszaállítva. Értékelések és lejátszásszámok: %1$d szám. Hozzáadott lejátszási listák: %2$d.</string>
     <string name="backup_restored_no_database">Még nincs adatbázis, ezért az értékelések és lejátszásszámok nem álltak vissza: keresse át a zenemappát, majd állítsa vissza újra.</string>
+    <string name="backup_restore_failed">A visszaállítást nem sikerült befejezni</string>
 </resources>

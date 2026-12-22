@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Denne eininga</string>
     <string name="bt_autoplay_device_chosen">Spelar når %1$s koplar til</string>
     <string name="bt_autoplay_connect_first">Kopl til Bluetooth-eininga først, og vel så Denne eininga</string>
+    <string name="bt_autoplay_choose_again">Spel av ved Bluetooth-tilkopling er av: vel Denne eininga på nytt medan eininga er tilkopla</string>
 </resources>

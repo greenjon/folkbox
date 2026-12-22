@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">أي حقل</string>
+    <string name="search_field_artist">الفنان</string>
+    <string name="search_field_album">الألبوم</string>
+    <string name="search_field_title">العنوان</string>
+    <string name="search_field_composer">المؤلف الموسيقي</string>
+    <string name="search_field_genre">النوع</string>
+    <string name="search_field_year">السنة</string>
+    <string name="search_field_folder">المجلد</string>
+    <string name="search_field_file">الملف</string>
+    <string name="native_insert_shuffled">إدراج عشوائي</string>
+    <string name="native_play_now">تشغيل الآن</string>
+    <string name="native_section_song_rows">صفوف الأغاني</string>
+    <string name="settings_song_line">الأغاني: السطر الثاني</string>
+    <string name="song_line_artist_album">الفنان · الألبوم</string>
+    <string name="song_line_artist">الفنان</string>
+    <string name="song_line_artist_year">الفنان · السنة</string>
+    <string name="song_line_album_year">الألبوم · السنة</string>
+    <string name="song_line_albumartist_album">فنان الألبوم · الألبوم</string>
+    <string name="song_line_composer_album">المؤلف · الألبوم</string>
+    <string name="song_line_genre_year">النوع · السنة</string>
+    <string name="song_line_artist_album_year">الفنان · الألبوم · السنة</string>
+    <string name="settings_song_right">الأغاني: الجانب الأيمن</string>
+    <string name="settings_song_right_none">لا شيء</string>
+    <string name="song_right_length">المدة</string>
+    <string name="song_right_tracknum">رقم المقطع</string>
+    <string name="song_right_rating">التقييم</string>
+    <string name="song_right_playcount">عدد مرات التشغيل</string>
+    <string name="song_right_year">السنة</string>
+    <string name="song_right_bitrate">معدل البت</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">الترتيب: %1$s</string>
+    <string name="search_sort_found">كما وُجدت</string>
+    <string name="search_sort_up">تصاعدي</string>
+    <string name="search_sort_down">تنازلي</string>
+</resources>

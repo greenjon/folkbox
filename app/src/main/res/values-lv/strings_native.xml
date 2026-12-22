@@ -114,6 +114,8 @@
         <item quantity="other">Dziesmas: %1$d</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="zero">%1$s · ieraksti: %2$d · %3$s</item>
+        <item quantity="one">%1$s · ieraksti: %2$d · %3$s</item>
         <item quantity="other">%1$s · ieraksti: %2$d · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d min</string>
@@ -121,6 +123,8 @@
     <string name="native_open_playlists">Atvērt atskaņošanas sarakstu katalogu</string>
     <string name="native_nothing_here">Šeit vēl nekā nav.</string>
     <plurals name="native_plays">
+        <item quantity="zero">Atskaņots: %1$d</item>
+        <item quantity="one">Atskaņots: %1$d</item>
         <item quantity="other">Atskaņots: %1$d</item>
     </plurals>
 
@@ -132,6 +136,8 @@
     <string name="native_change_folder">Mainīt mūzikas mapi</string>
     <string name="native_empty_folder">Šajā mapē nav mūzikas.</string>
     <plurals name="native_items">
+        <item quantity="zero">Vienumi: %1$d</item>
+        <item quantity="one">Vienumi: %1$d</item>
         <item quantity="other">Vienumi: %1$d</item>
     </plurals>
 
@@ -203,4 +209,5 @@
     <string name="native_offer">Folkbox ir jauns izskats: vienkārša Android saskarne ar cilnēm, albumu režģi un vienkāršākiem iestatījumiem. Izmēģināt? Iestatījumos jebkurā laikā varēsit atgriezties.</string>
     <string name="native_offer_yes">Izmēģināt jauno izskatu</string>
     <string name="native_offer_no">Paturēt Classic</string>
+    <string name="native_clear_queue_ask">Notīrīt rindu?</string>
 </resources>

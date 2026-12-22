@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Ta datoteka ni varnostna kopija Folkbox</string>
     <string name="backup_restored">Obnovljeno. Ocene in števila predvajanj: %1$d skladb. Dodani seznami predvajanja: %2$d.</string>
     <string name="backup_restored_no_database">Zbirke podatkov še ni, zato ocene in števila predvajanj niso bili obnovljeni: preglejte glasbeno mapo in nato znova obnovite.</string>
+    <string name="backup_restore_failed">Obnovitve ni bilo mogoče dokončati</string>
 </resources>

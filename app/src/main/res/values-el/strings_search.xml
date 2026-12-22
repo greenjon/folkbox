@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Οποιοδήποτε</string>
+    <string name="search_field_artist">Καλλιτέχνης</string>
+    <string name="search_field_album">Άλμπουμ</string>
+    <string name="search_field_title">Τίτλος</string>
+    <string name="search_field_composer">Συνθέτης</string>
+    <string name="search_field_genre">Είδος</string>
+    <string name="search_field_year">Έτος</string>
+    <string name="search_field_folder">Φάκελος</string>
+    <string name="search_field_file">Αρχείο</string>
+    <string name="native_insert_shuffled">Τυχαία εισαγωγή</string>
+    <string name="native_play_now">Αναπαραγωγή τώρα</string>
+    <string name="native_section_song_rows">Γραμμές τραγουδιών</string>
+    <string name="settings_song_line">Τραγούδια: δεύτερη γραμμή</string>
+    <string name="song_line_artist_album">Καλλιτέχνης · Άλμπουμ</string>
+    <string name="song_line_artist">Καλλιτέχνης</string>
+    <string name="song_line_artist_year">Καλλιτέχνης · Έτος</string>
+    <string name="song_line_album_year">Άλμπουμ · Έτος</string>
+    <string name="song_line_albumartist_album">Καλλιτέχνης άλμπουμ · Άλμπουμ</string>
+    <string name="song_line_composer_album">Συνθέτης · Άλμπουμ</string>
+    <string name="song_line_genre_year">Είδος · Έτος</string>
+    <string name="song_line_artist_album_year">Καλλιτέχνης · Άλμπουμ · Έτος</string>
+    <string name="settings_song_right">Τραγούδια: δεξιά πλευρά</string>
+    <string name="settings_song_right_none">Τίποτα</string>
+    <string name="song_right_length">Διάρκεια</string>
+    <string name="song_right_tracknum">Αριθμός κομματιού</string>
+    <string name="song_right_rating">Βαθμολογία</string>
+    <string name="song_right_playcount">Αριθμός αναπαραγωγών</string>
+    <string name="song_right_year">Έτος</string>
+    <string name="song_right_bitrate">Ρυθμός bit</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Ταξινόμηση: %1$s</string>
+    <string name="search_sort_found">Όπως βρέθηκαν</string>
+    <string name="search_sort_up">Αύξουσα</string>
+    <string name="search_sort_down">Φθίνουσα</string>
+</resources>

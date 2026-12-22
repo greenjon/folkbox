@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Ese archivo no es una copia de seguridad de Folkbox</string>
     <string name="backup_restored">Restaurado. Valoraciones y reproducciones: %1$d pistas. Listas añadidas: %2$d.</string>
     <string name="backup_restored_no_database">Aún no hay base de datos, así que no se restauraron valoraciones ni reproducciones: escanea tu carpeta de música y restaura de nuevo.</string>
+    <string name="backup_restore_failed">No se pudo terminar la restauración</string>
 </resources>

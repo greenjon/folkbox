@@ -115,6 +115,7 @@
         <item quantity="other">%1$d músicas</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · %2$d faixa · %3$s</item>
         <item quantity="other">%1$s · %2$d faixas · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d min</string>
@@ -122,6 +123,7 @@
     <string name="native_open_playlists">Abrir o Catálogo de Playlists</string>
     <string name="native_nothing_here">Ainda não há nada aqui.</string>
     <plurals name="native_plays">
+        <item quantity="one">%1$d reprodução</item>
         <item quantity="other">%1$d reproduções</item>
     </plurals>
 
@@ -133,6 +135,7 @@
     <string name="native_change_folder">Alterar pasta de música</string>
     <string name="native_empty_folder">Esta pasta não tem música.</string>
     <plurals name="native_items">
+        <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d itens</item>
     </plurals>
 
@@ -204,4 +207,5 @@
     <string name="native_offer">O Folkbox tem um novo visual: uma interface Android simples com abas, grade de álbuns e configurações mais simples. Quer experimentar? Você pode voltar a qualquer momento nas Configurações.</string>
     <string name="native_offer_yes">Experimentar o novo visual</string>
     <string name="native_offer_no">Manter o Classic</string>
+    <string name="native_clear_queue_ask">Limpar a fila?</string>
 </resources>

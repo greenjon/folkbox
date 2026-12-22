@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Den filen er ikke en Folkbox-sikkerhetskopi</string>
     <string name="backup_restored">Gjenopprettet. Vurderinger og antall avspillinger: %1$d spor. Spillelister lagt til: %2$d.</string>
     <string name="backup_restored_no_database">Det finnes ingen database ennå, så vurderinger og antall avspillinger ble ikke gjenopprettet: skann musikkmappen og gjenopprett på nytt.</string>
+    <string name="backup_restore_failed">Gjenopprettingen kunne ikke fullføres</string>
 </resources>

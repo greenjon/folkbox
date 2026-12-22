@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Ovaj uređaj</string>
     <string name="bt_autoplay_device_chosen">Svira kad se poveže %1$s</string>
     <string name="bt_autoplay_connect_first">Prvo povežite Bluetooth uređaj, a zatim odaberite Ovaj uređaj</string>
+    <string name="bt_autoplay_choose_again">Reprodukcija pri povezivanju Bluetootha je isključena: ponovno odaberite Ovaj uređaj dok je uređaj povezan</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Šī ierīce</string>
     <string name="bt_autoplay_device_chosen">Atskaņos, kad pieslēgsies %1$s</string>
     <string name="bt_autoplay_connect_first">Vispirms pieslēdziet Bluetooth ierīci, pēc tam izvēlieties Šī ierīce</string>
+    <string name="bt_autoplay_choose_again">Atskaņot, kad pievienojas Bluetooth, ir izslēgts: vēlreiz izvēlieties Šī ierīce, kamēr ierīce ir pievienota</string>
 </resources>

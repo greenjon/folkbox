@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Den här enheten</string>
     <string name="bt_autoplay_device_chosen">Spelar när %1$s ansluts</string>
     <string name="bt_autoplay_connect_first">Anslut Bluetooth-enheten först och välj sedan Den här enheten</string>
+    <string name="bt_autoplay_choose_again">Spela vid Bluetooth-anslutning är av: välj Den här enheten igen medan enheten är ansluten</string>
 </resources>

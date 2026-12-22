@@ -201,4 +201,5 @@
     <string name="native_offer">Folkbox 有了新外觀：簡潔的 Android 介面，具備分頁標籤、專輯格狀檢視和更簡單的設定。要試試看嗎？你隨時可以在設定中切換回來。</string>
     <string name="native_offer_yes">試用新外觀</string>
     <string name="native_offer_no">保留 Classic</string>
+    <string name="native_clear_queue_ask">清除佇列？</string>
 </resources>

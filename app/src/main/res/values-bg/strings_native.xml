@@ -114,6 +114,7 @@
         <item quantity="other">%1$d песни</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · %2$d песен · %3$s</item>
         <item quantity="other">%1$s · %2$d песни · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d мин</string>
@@ -121,6 +122,7 @@
     <string name="native_open_playlists">Отваряне на каталога с плейлисти</string>
     <string name="native_nothing_here">Още няма нищо тук.</string>
     <plurals name="native_plays">
+        <item quantity="one">%1$d възпроизвеждане</item>
         <item quantity="other">%1$d възпроизвеждания</item>
     </plurals>
 
@@ -132,6 +134,7 @@
     <string name="native_change_folder">Смяна на папката с музика</string>
     <string name="native_empty_folder">Тази папка няма музика.</string>
     <plurals name="native_items">
+        <item quantity="one">%1$d елемент</item>
         <item quantity="other">%1$d елемента</item>
     </plurals>
 
@@ -203,4 +206,5 @@
     <string name="native_offer">Folkbox има нов вид: прост интерфейс на Android с раздели, мрежа от албуми и по-лесни настройки. Искате ли да го опитате? Можете да се върнете по всяко време от Настройки.</string>
     <string name="native_offer_yes">Опитайте новия вид</string>
     <string name="native_offer_no">Запазване на Classic</string>
+    <string name="native_clear_queue_ask">Да се изчисти ли опашката?</string>
 </resources>

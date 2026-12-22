@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Bármelyik</string>
+    <string name="search_field_artist">Előadó</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Cím</string>
+    <string name="search_field_composer">Zeneszerző</string>
+    <string name="search_field_genre">Műfaj</string>
+    <string name="search_field_year">Év</string>
+    <string name="search_field_folder">Mappa</string>
+    <string name="search_field_file">Fájl</string>
+    <string name="native_insert_shuffled">Beszúrás keverve</string>
+    <string name="native_play_now">Lejátszás most</string>
+    <string name="native_section_song_rows">Dalsorok</string>
+    <string name="settings_song_line">Dalok: második sor</string>
+    <string name="song_line_artist_album">Előadó · Album</string>
+    <string name="song_line_artist">Előadó</string>
+    <string name="song_line_artist_year">Előadó · Év</string>
+    <string name="song_line_album_year">Album · Év</string>
+    <string name="song_line_albumartist_album">Albumelőadó · Album</string>
+    <string name="song_line_composer_album">Zeneszerző · Album</string>
+    <string name="song_line_genre_year">Műfaj · Év</string>
+    <string name="song_line_artist_album_year">Előadó · Album · Év</string>
+    <string name="settings_song_right">Dalok: jobb oldal</string>
+    <string name="settings_song_right_none">Semmi</string>
+    <string name="song_right_length">Hossz</string>
+    <string name="song_right_tracknum">Sávszám</string>
+    <string name="song_right_rating">Értékelés</string>
+    <string name="song_right_playcount">Lejátszások száma</string>
+    <string name="song_right_year">Év</string>
+    <string name="song_right_bitrate">Bitráta</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Rendezés: %1$s</string>
+    <string name="search_sort_found">Találati sorrend</string>
+    <string name="search_sort_up">Növekvő</string>
+    <string name="search_sort_down">Csökkenő</string>
+</resources>

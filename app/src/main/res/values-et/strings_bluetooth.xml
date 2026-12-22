@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">See seade</string>
     <string name="bt_autoplay_device_chosen">Esitab, kui %1$s ühendub</string>
     <string name="bt_autoplay_connect_first">Ühenda kõigepealt Bluetoothi seade, seejärel vali See seade</string>
+    <string name="bt_autoplay_choose_again">Esita Bluetoothi ühendamisel on välja lülitatud: vali Käesolev seade uuesti, kui seade on ühendatud</string>
 </resources>

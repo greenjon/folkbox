@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">该文件不是 Folkbox 备份</string>
     <string name="backup_restored">已恢复。评分和播放次数：%1$d 首曲目。已添加播放列表：%2$d 个。</string>
     <string name="backup_restored_no_database">尚无媒体库，因此评分和播放次数未恢复：请先扫描音乐文件夹，再重新恢复。</string>
+    <string name="backup_restore_failed">无法完成恢复</string>
 </resources>

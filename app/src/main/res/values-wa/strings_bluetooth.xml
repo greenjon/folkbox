@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Cist aparey ci</string>
     <string name="bt_autoplay_device_chosen">Djouwe cwand %1$s si raloye</string>
     <string name="bt_autoplay_connect_first">Raloyîz d\' abord l\' aparey Bluetooth, adon tchoezixhoz Cist aparey ci</string>
+    <string name="bt_autoplay_choose_again">Djouwer cwand Bluetooth si raloye est distoutchî: tchoezixhoz ritoû Cist éndjin-ci cwand l\' éndjin est raloyî</string>
 </resources>

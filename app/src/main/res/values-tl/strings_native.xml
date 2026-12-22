@@ -112,6 +112,7 @@
         <item quantity="other">%1$d kanta</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · %2$d track · %3$s</item>
         <item quantity="other">%1$s · %2$d track · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d min</string>
@@ -119,6 +120,7 @@
     <string name="native_open_playlists">Buksan ang Katalogo ng Playlist</string>
     <string name="native_nothing_here">Wala pa rito.</string>
     <plurals name="native_plays">
+        <item quantity="one">%1$d beses pinatugtog</item>
         <item quantity="other">%1$d beses pinatugtog</item>
     </plurals>
 
@@ -130,6 +132,7 @@
     <string name="native_change_folder">Palitan ang folder ng musika</string>
     <string name="native_empty_folder">Walang musika ang folder na ito.</string>
     <plurals name="native_items">
+        <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d item</item>
     </plurals>
 
@@ -201,4 +204,5 @@
     <string name="native_offer">May bagong hitsura ang Folkbox: simpleng interface ng Android na may mga tab, grid ng album at mas simpleng mga setting. Subukan? Maaari kang bumalik anumang oras sa Mga Setting.</string>
     <string name="native_offer_yes">Subukan ang bagong hitsura</string>
     <string name="native_offer_no">Panatilihin ang Classic</string>
+    <string name="native_clear_queue_ask">I-clear ang pila?</string>
 </resources>

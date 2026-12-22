@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Toto zariadenie</string>
     <string name="bt_autoplay_device_chosen">Prehrá sa po pripojení %1$s</string>
     <string name="bt_autoplay_connect_first">Najprv pripojte zariadenie Bluetooth, potom vyberte Toto zariadenie</string>
+    <string name="bt_autoplay_choose_again">Prehrať pri pripojení Bluetooth je vypnuté: vyberte znova Toto zariadenie, keď je zariadenie pripojené</string>
 </resources>

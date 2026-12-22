@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Qualsevol</string>
+    <string name="search_field_artist">Artista</string>
+    <string name="search_field_album">Àlbum</string>
+    <string name="search_field_title">Títol</string>
+    <string name="search_field_composer">Compositor</string>
+    <string name="search_field_genre">Gènere</string>
+    <string name="search_field_year">Any</string>
+    <string name="search_field_folder">Carpeta</string>
+    <string name="search_field_file">Fitxer</string>
+    <string name="native_insert_shuffled">Insereix aleatòriament</string>
+    <string name="native_play_now">Reprodueix ara</string>
+    <string name="native_section_song_rows">Files de cançons</string>
+    <string name="settings_song_line">Cançons: segona línia</string>
+    <string name="song_line_artist_album">Artista · Àlbum</string>
+    <string name="song_line_artist">Artista</string>
+    <string name="song_line_artist_year">Artista · Any</string>
+    <string name="song_line_album_year">Àlbum · Any</string>
+    <string name="song_line_albumartist_album">Artista de l\'àlbum · Àlbum</string>
+    <string name="song_line_composer_album">Compositor · Àlbum</string>
+    <string name="song_line_genre_year">Gènere · Any</string>
+    <string name="song_line_artist_album_year">Artista · Àlbum · Any</string>
+    <string name="settings_song_right">Cançons: costat dret</string>
+    <string name="settings_song_right_none">Res</string>
+    <string name="song_right_length">Durada</string>
+    <string name="song_right_tracknum">Número de pista</string>
+    <string name="song_right_rating">Valoració</string>
+    <string name="song_right_playcount">Nombre de reproduccions</string>
+    <string name="song_right_year">Any</string>
+    <string name="song_right_bitrate">Taxa de bits</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Ordena: %1$s</string>
+    <string name="search_sort_found">Tal com es troben</string>
+    <string name="search_sort_up">Ascendent</string>
+    <string name="search_sort_down">Descendent</string>
+</resources>

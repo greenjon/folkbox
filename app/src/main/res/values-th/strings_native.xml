@@ -201,4 +201,5 @@
     <string name="native_offer">Folkbox มีรูปลักษณ์ใหม่ เป็นอินเทอร์เฟซ Android เรียบง่ายที่มีแท็บ ตารางอัลบั้ม และการตั้งค่าที่ง่ายขึ้น ลองใช้ดูไหม คุณสลับกลับได้ทุกเมื่อในการตั้งค่า</string>
     <string name="native_offer_yes">ลองรูปลักษณ์ใหม่</string>
     <string name="native_offer_no">ใช้ Classic ต่อไป</string>
+    <string name="native_clear_queue_ask">ล้างคิวหรือไม่</string>
 </resources>

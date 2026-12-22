@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Tot</string>
+    <string name="search_field_artist">Artisse</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Tite</string>
+    <string name="search_field_composer">Compôzeu</string>
+    <string name="search_field_genre">Sôre</string>
+    <string name="search_field_year">Anêye</string>
+    <string name="search_field_folder">Ridant</string>
+    <string name="search_field_file">Fitchî</string>
+    <string name="native_insert_shuffled">Mete di dvins mescler</string>
+    <string name="native_play_now">Djouwer asteure</string>
+    <string name="native_section_song_rows">Rindjeas di tchansons</string>
+    <string name="settings_song_line">Tchansons: deujhinme linne</string>
+    <string name="song_line_artist_album">Artisse · Album</string>
+    <string name="song_line_artist">Artisse</string>
+    <string name="song_line_artist_year">Artisse · Anêye</string>
+    <string name="song_line_album_year">Album · Anêye</string>
+    <string name="song_line_albumartist_album">Artisse del album · Album</string>
+    <string name="song_line_composer_album">Compôzeu · Album</string>
+    <string name="song_line_genre_year">Sôre · Anêye</string>
+    <string name="song_line_artist_album_year">Artisse · Album · Anêye</string>
+    <string name="settings_song_right">Tchansons: costé droet</string>
+    <string name="settings_song_right_none">Rén</string>
+    <string name="song_right_length">Longueur</string>
+    <string name="song_right_tracknum">Nombe do boket</string>
+    <string name="song_right_rating">Notaedje</string>
+    <string name="song_right_playcount">Nombe di djouwaedjes</string>
+    <string name="song_right_year">Anêye</string>
+    <string name="song_right_bitrate">Bitrate</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Triaedje: %1$s</string>
+    <string name="search_sort_found">Come trovés</string>
+    <string name="search_sort_up">Moussant</string>
+    <string name="search_sort_down">Dischindant</string>
+</resources>

@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Šis įrenginys</string>
     <string name="bt_autoplay_device_chosen">Grojama prisijungus %1$s</string>
     <string name="bt_autoplay_connect_first">Pirmiausia prijunkite Bluetooth įrenginį, tada pasirinkite Šis įrenginys</string>
+    <string name="bt_autoplay_choose_again">Paleisti prisijungus Bluetooth išjungta: dar kartą pasirinkite Šis įrenginys, kai įrenginys prijungtas</string>
 </resources>

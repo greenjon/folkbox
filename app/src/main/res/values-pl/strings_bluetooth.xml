@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">To urządzenie</string>
     <string name="bt_autoplay_device_chosen">Odtwarzanie po połączeniu z %1$s</string>
     <string name="bt_autoplay_connect_first">Najpierw połącz urządzenie Bluetooth, potem wybierz To urządzenie</string>
+    <string name="bt_autoplay_choose_again">Odtwarzanie po połączeniu Bluetooth jest wyłączone: wybierz ponownie To urządzenie, gdy urządzenie jest połączone</string>
 </resources>

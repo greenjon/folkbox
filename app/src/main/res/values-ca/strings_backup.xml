@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Aquest fitxer no és una còpia de seguretat de Folkbox</string>
     <string name="backup_restored">Restaurat. Valoracions i reproduccions: %1$d pistes. Llistes afegides: %2$d.</string>
     <string name="backup_restored_no_database">Encara no hi ha cap base de dades, així que no s\'han restaurat valoracions ni reproduccions: explora la carpeta de música i torna a restaurar.</string>
+    <string name="backup_restore_failed">No s\'ha pogut acabar la restauració</string>
 </resources>

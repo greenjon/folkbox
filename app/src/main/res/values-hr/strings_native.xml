@@ -114,6 +114,8 @@
         <item quantity="other">Pjesama: %1$d</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · pjesama: %2$d · %3$s</item>
+        <item quantity="few">%1$s · pjesama: %2$d · %3$s</item>
         <item quantity="other">%1$s · pjesama: %2$d · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d min</string>
@@ -121,6 +123,8 @@
     <string name="native_open_playlists">Otvori katalog popisa pjesama</string>
     <string name="native_nothing_here">Ovdje još nema ničega.</string>
     <plurals name="native_plays">
+        <item quantity="one">Reprodukcija: %1$d</item>
+        <item quantity="few">Reprodukcija: %1$d</item>
         <item quantity="other">Reprodukcija: %1$d</item>
     </plurals>
 
@@ -132,6 +136,8 @@
     <string name="native_change_folder">Promijeni mapu s glazbom</string>
     <string name="native_empty_folder">U ovoj mapi nema glazbe.</string>
     <plurals name="native_items">
+        <item quantity="one">Stavki: %1$d</item>
+        <item quantity="few">Stavki: %1$d</item>
         <item quantity="other">Stavki: %1$d</item>
     </plurals>
 
@@ -203,4 +209,5 @@
     <string name="native_offer">Folkbox ima novi izgled: jednostavno Android sučelje s karticama, mrežom albuma i jednostavnijim postavkama. Želite li ga isprobati? U Postavkama se uvijek možete vratiti.</string>
     <string name="native_offer_yes">Isprobaj novi izgled</string>
     <string name="native_offer_no">Zadrži Classic</string>
+    <string name="native_clear_queue_ask">Isprazniti red čekanja?</string>
 </resources>

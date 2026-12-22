@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Čokoľvek</string>
+    <string name="search_field_artist">Interpret</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Názov</string>
+    <string name="search_field_composer">Skladateľ</string>
+    <string name="search_field_genre">Žáner</string>
+    <string name="search_field_year">Rok</string>
+    <string name="search_field_folder">Priečinok</string>
+    <string name="search_field_file">Súbor</string>
+    <string name="native_insert_shuffled">Vložiť náhodne</string>
+    <string name="native_play_now">Prehrať hneď</string>
+    <string name="native_section_song_rows">Riadky skladieb</string>
+    <string name="settings_song_line">Skladby: druhý riadok</string>
+    <string name="song_line_artist_album">Interpret · Album</string>
+    <string name="song_line_artist">Interpret</string>
+    <string name="song_line_artist_year">Interpret · Rok</string>
+    <string name="song_line_album_year">Album · Rok</string>
+    <string name="song_line_albumartist_album">Interpret albumu · Album</string>
+    <string name="song_line_composer_album">Skladateľ · Album</string>
+    <string name="song_line_genre_year">Žáner · Rok</string>
+    <string name="song_line_artist_album_year">Interpret · Album · Rok</string>
+    <string name="settings_song_right">Skladby: pravá strana</string>
+    <string name="settings_song_right_none">Nič</string>
+    <string name="song_right_length">Dĺžka</string>
+    <string name="song_right_tracknum">Číslo skladby</string>
+    <string name="song_right_rating">Hodnotenie</string>
+    <string name="song_right_playcount">Počet prehraní</string>
+    <string name="song_right_year">Rok</string>
+    <string name="song_right_bitrate">Dátový tok</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Zoradenie: %1$s</string>
+    <string name="search_sort_found">Ako boli nájdené</string>
+    <string name="search_sort_up">Vzostupne</string>
+    <string name="search_sort_down">Zostupne</string>
+</resources>

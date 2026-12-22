@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Aquest dispositiu</string>
     <string name="bt_autoplay_device_chosen">Es reprodueix quan es connecta %1$s</string>
     <string name="bt_autoplay_connect_first">Connecta primer el dispositiu Bluetooth i després tria Aquest dispositiu</string>
+    <string name="bt_autoplay_choose_again">Reproduïx en connectar el Bluetooth està desactivat: torna a triar Aquest dispositiu amb el dispositiu connectat</string>
 </resources>

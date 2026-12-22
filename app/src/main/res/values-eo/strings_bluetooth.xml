@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Ĉi tiu aparato</string>
     <string name="bt_autoplay_device_chosen">Ludas kiam %1$s konektiĝas</string>
     <string name="bt_autoplay_connect_first">Unue konektu la Bluetooth-aparaton, poste elektu Ĉi tiu aparato</string>
+    <string name="bt_autoplay_choose_again">Ludi kiam Bludento konektiĝas estas malŝaltita: elektu denove Ĉi tiu aparato dum la aparato estas konektita</string>
 </resources>

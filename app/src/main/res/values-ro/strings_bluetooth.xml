@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Acest dispozitiv</string>
     <string name="bt_autoplay_device_chosen">Redă când se conectează %1$s</string>
     <string name="bt_autoplay_connect_first">Conectează mai întâi dispozitivul Bluetooth, apoi alege Acest dispozitiv</string>
+    <string name="bt_autoplay_choose_again">Redarea la conectarea Bluetooth este dezactivată: alegeți din nou Acest dispozitiv, cu dispozitivul conectat</string>
 </resources>

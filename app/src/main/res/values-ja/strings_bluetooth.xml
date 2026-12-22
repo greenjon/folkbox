@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">このデバイス</string>
     <string name="bt_autoplay_device_chosen">%1$s が接続したときに再生します</string>
     <string name="bt_autoplay_connect_first">先に Bluetooth デバイスを接続してから、「このデバイス」を選んでください</string>
+    <string name="bt_autoplay_choose_again">Bluetooth接続時に再生がオフです。デバイスを接続した状態で、このデバイスをもう一度選んでください</string>
 </resources>

@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Folkbox</string>
     <string name="backup_restored">Έγινε επαναφορά. Βαθμολογίες και αναπαραγωγές: %1$d κομμάτια. Προστέθηκαν λίστες: %2$d.</string>
     <string name="backup_restored_no_database">Δεν υπάρχει ακόμη βάση δεδομένων, οπότε δεν επαναφέρθηκαν βαθμολογίες και αναπαραγωγές: σαρώστε τον φάκελο μουσικής και κάντε ξανά επαναφορά.</string>
+    <string name="backup_restore_failed">Η επαναφορά δεν ολοκληρώθηκε</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Tämä laite</string>
     <string name="bt_autoplay_device_chosen">Toistaa, kun %1$s yhdistyy</string>
     <string name="bt_autoplay_connect_first">Yhdistä ensin Bluetooth-laite ja valitse sitten Tämä laite</string>
+    <string name="bt_autoplay_choose_again">Toista Bluetooth-yhdistettäessä on pois: valitse Tämä laite uudelleen laitteen ollessa yhdistettynä</string>
 </resources>

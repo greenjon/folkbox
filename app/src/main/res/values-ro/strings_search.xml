@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Oricare</string>
+    <string name="search_field_artist">Artist</string>
+    <string name="search_field_album">Album</string>
+    <string name="search_field_title">Titlu</string>
+    <string name="search_field_composer">Compozitor</string>
+    <string name="search_field_genre">Gen</string>
+    <string name="search_field_year">An</string>
+    <string name="search_field_folder">Folder</string>
+    <string name="search_field_file">Fișier</string>
+    <string name="native_insert_shuffled">Inserează amestecat</string>
+    <string name="native_play_now">Redă acum</string>
+    <string name="native_section_song_rows">Rânduri de melodii</string>
+    <string name="settings_song_line">Melodii: al doilea rând</string>
+    <string name="song_line_artist_album">Artist · Album</string>
+    <string name="song_line_artist">Artist</string>
+    <string name="song_line_artist_year">Artist · An</string>
+    <string name="song_line_album_year">Album · An</string>
+    <string name="song_line_albumartist_album">Artistul albumului · Album</string>
+    <string name="song_line_composer_album">Compozitor · Album</string>
+    <string name="song_line_genre_year">Gen · An</string>
+    <string name="song_line_artist_album_year">Artist · Album · An</string>
+    <string name="settings_song_right">Melodii: partea dreaptă</string>
+    <string name="settings_song_right_none">Nimic</string>
+    <string name="song_right_length">Durată</string>
+    <string name="song_right_tracknum">Numărul piesei</string>
+    <string name="song_right_rating">Evaluare</string>
+    <string name="song_right_playcount">Număr de redări</string>
+    <string name="song_right_year">An</string>
+    <string name="song_right_bitrate">Rată de biți</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Sortare: %1$s</string>
+    <string name="search_sort_found">Ordinea găsirii</string>
+    <string name="search_sort_up">Crescător</string>
+    <string name="search_sort_down">Descrescător</string>
+</resources>

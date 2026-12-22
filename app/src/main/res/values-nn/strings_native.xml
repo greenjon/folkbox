@@ -115,6 +115,7 @@
         <item quantity="other">%1$d songar</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · %2$d spor · %3$s</item>
         <item quantity="other">%1$s · %2$d spor · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d min</string>
@@ -122,6 +123,7 @@
     <string name="native_open_playlists">Opne spelelistekatalogen</string>
     <string name="native_nothing_here">Ingenting her enno.</string>
     <plurals name="native_plays">
+        <item quantity="one">%1$d avspeling</item>
         <item quantity="other">%1$d avspelingar</item>
     </plurals>
 
@@ -133,6 +135,7 @@
     <string name="native_change_folder">Byt musikkmappe</string>
     <string name="native_empty_folder">Denne mappa har ingen musikk.</string>
     <plurals name="native_items">
+        <item quantity="one">%1$d element</item>
         <item quantity="other">%1$d element</item>
     </plurals>
 
@@ -204,4 +207,5 @@
     <string name="native_offer">Folkbox har fått ny utsjånad: eit enkelt Android-grensesnitt med faner, albumrutenett og enklare innstillingar. Vil du prøve det? Du kan byte tilbake når som helst i Innstillingar.</string>
     <string name="native_offer_yes">Prøv den nye utsjånaden</string>
     <string name="native_offer_no">Behald Classic</string>
+    <string name="native_clear_queue_ask">Tømme køen?</string>
 </resources>

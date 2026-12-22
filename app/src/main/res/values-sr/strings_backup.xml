@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Та датотека није резервна копија програма Folkbox</string>
     <string name="backup_restored">Враћено. Оцене и бројеви пуштања: %1$d нумера. Додато листи нумера: %2$d.</string>
     <string name="backup_restored_no_database">База података још не постоји, па оцене и бројеви пуштања нису враћени: скенирајте музичку фасциклу, па поново вратите.</string>
+    <string name="backup_restore_failed">Враћање није могло да се доврши</string>
 </resources>

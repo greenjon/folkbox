@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">모두</string>
+    <string name="search_field_artist">아티스트</string>
+    <string name="search_field_album">앨범</string>
+    <string name="search_field_title">제목</string>
+    <string name="search_field_composer">작곡가</string>
+    <string name="search_field_genre">장르</string>
+    <string name="search_field_year">연도</string>
+    <string name="search_field_folder">폴더</string>
+    <string name="search_field_file">파일</string>
+    <string name="native_insert_shuffled">섞어서 삽입</string>
+    <string name="native_play_now">지금 재생</string>
+    <string name="native_section_song_rows">노래 행</string>
+    <string name="settings_song_line">노래: 두 번째 줄</string>
+    <string name="song_line_artist_album">아티스트 · 앨범</string>
+    <string name="song_line_artist">아티스트</string>
+    <string name="song_line_artist_year">아티스트 · 연도</string>
+    <string name="song_line_album_year">앨범 · 연도</string>
+    <string name="song_line_albumartist_album">앨범 아티스트 · 앨범</string>
+    <string name="song_line_composer_album">작곡가 · 앨범</string>
+    <string name="song_line_genre_year">장르 · 연도</string>
+    <string name="song_line_artist_album_year">아티스트 · 앨범 · 연도</string>
+    <string name="settings_song_right">노래: 오른쪽</string>
+    <string name="settings_song_right_none">없음</string>
+    <string name="song_right_length">길이</string>
+    <string name="song_right_tracknum">트랙 번호</string>
+    <string name="song_right_rating">평점</string>
+    <string name="song_right_playcount">재생 횟수</string>
+    <string name="song_right_year">연도</string>
+    <string name="song_right_bitrate">비트 전송률</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">정렬: %1$s</string>
+    <string name="search_sort_found">찾은 순서</string>
+    <string name="search_sort_up">오름차순</string>
+    <string name="search_sort_down">내림차순</string>
+</resources>

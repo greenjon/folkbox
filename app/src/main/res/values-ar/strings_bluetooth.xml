@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">هذا الجهاز</string>
     <string name="bt_autoplay_device_chosen">يعمل عند اتصال %1$s</string>
     <string name="bt_autoplay_connect_first">صِل جهاز Bluetooth أولًا ثم اختر هذا الجهاز</string>
+    <string name="bt_autoplay_choose_again">تشغيل عند اتصال البلوتوث متوقف: اختر هذا الجهاز مرة أخرى والجهاز متصل</string>
 </resources>

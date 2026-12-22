@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Den fil er ikke en Folkbox-sikkerhedskopi</string>
     <string name="backup_restored">Gendannet. Vurderinger og antal afspilninger: %1$d numre. Afspilningslister tilføjet: %2$d.</string>
     <string name="backup_restored_no_database">Der er endnu ingen database, så vurderinger og antal afspilninger blev ikke gendannet: scan din musikmappe, og gendan igen.</string>
+    <string name="backup_restore_failed">Gendannelsen kunne ikke gøres færdig</string>
 </resources>

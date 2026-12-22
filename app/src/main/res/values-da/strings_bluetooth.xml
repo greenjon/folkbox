@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Denne enhed</string>
     <string name="bt_autoplay_device_chosen">Afspiller, når %1$s forbindes</string>
     <string name="bt_autoplay_connect_first">Forbind først Bluetooth-enheden, og vælg derefter Denne enhed</string>
+    <string name="bt_autoplay_choose_again">Afspil ved Bluetooth-forbindelse er slået fra: vælg Denne enhed igen, mens enheden er tilsluttet</string>
 </resources>

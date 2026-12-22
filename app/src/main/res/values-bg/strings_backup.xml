@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Този файл не е архив на Folkbox</string>
     <string name="backup_restored">Възстановено. Оценки и брой възпроизвеждания: %1$d песни. Добавени плейлисти: %2$d.</string>
     <string name="backup_restored_no_database">Още няма база данни, затова оценките и броят възпроизвеждания не са възстановени: сканирайте музикалната папка и възстановете отново.</string>
+    <string name="backup_restore_failed">Възстановяването не можа да завърши</string>
 </resources>

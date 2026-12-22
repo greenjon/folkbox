@@ -203,4 +203,5 @@
     <string name="native_offer">Folkbox の外観が新しくなりました。タブ、アルバムグリッド、よりシンプルな設定を備えた、標準的な Android インターフェースです。試してみますか？設定からいつでも元に戻せます。</string>
     <string name="native_offer_yes">新しい外観を試す</string>
     <string name="native_offer_no">Classic のまま使う</string>
+    <string name="native_clear_queue_ask">キューをクリアしますか？</string>
 </resources>

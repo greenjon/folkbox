@@ -112,6 +112,8 @@
         <item quantity="other">Песама: %1$d</item>
     </plurals>
     <plurals name="native_album_meta">
+        <item quantity="one">%1$s · нумера: %2$d · %3$s</item>
+        <item quantity="few">%1$s · нумера: %2$d · %3$s</item>
         <item quantity="other">%1$s · нумера: %2$d · %3$s</item>
     </plurals>
     <string name="native_minutes">%1$d мин</string>
@@ -119,6 +121,8 @@
     <string name="native_open_playlists">Отвори каталог листа нумера</string>
     <string name="native_nothing_here">Овде још нема ничега.</string>
     <plurals name="native_plays">
+        <item quantity="one">Пуштања: %1$d</item>
+        <item quantity="few">Пуштања: %1$d</item>
         <item quantity="other">Пуштања: %1$d</item>
     </plurals>
 
@@ -130,6 +134,8 @@
     <string name="native_change_folder">Промени фасциклу са музиком</string>
     <string name="native_empty_folder">У овој фасцикли нема музике.</string>
     <plurals name="native_items">
+        <item quantity="one">Ставки: %1$d</item>
+        <item quantity="few">Ставки: %1$d</item>
         <item quantity="other">Ставки: %1$d</item>
     </plurals>
 
@@ -201,4 +207,5 @@
     <string name="native_offer">Folkbox има нови изглед: једноставан Android интерфејс са картицама, мрежом албума и једноставнијим подешавањима. Желите да пробате? У Подешавањима можете да се вратите у било ком тренутку.</string>
     <string name="native_offer_yes">Пробај нови изглед</string>
     <string name="native_offer_no">Задржи Classic</string>
+    <string name="native_clear_queue_ask">Испразнити ред?</string>
 </resources>

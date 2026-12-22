@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Dieses Gerät</string>
     <string name="bt_autoplay_device_chosen">Spielt, wenn %1$s verbunden wird</string>
     <string name="bt_autoplay_connect_first">Verbinde zuerst das Bluetooth-Gerät und wähle dann Dieses Gerät</string>
+    <string name="bt_autoplay_choose_again">Wiedergabe bei Bluetooth-Verbindung ist aus: Wähle Dieses Gerät erneut, während das Gerät verbunden ist</string>
 </resources>

@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">यह फ़ाइल Folkbox का बैकअप नहीं है</string>
     <string name="backup_restored">रीस्टोर हुआ। रेटिंग और प्ले गिनती: %1$d ट्रैक। जोड़ी गई प्लेलिस्ट: %2$d।</string>
     <string name="backup_restored_no_database">अभी कोई डेटाबेस नहीं है, इसलिए रेटिंग और प्ले गिनती रीस्टोर नहीं हुईं: अपना संगीत फ़ोल्डर स्कैन करें, फिर दोबारा रीस्टोर करें।</string>
+    <string name="backup_restore_failed">पुनर्स्थापना पूरी नहीं हो सकी</string>
 </resources>

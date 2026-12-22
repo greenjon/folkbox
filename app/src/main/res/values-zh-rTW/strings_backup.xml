@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">該檔案不是 Folkbox 備份</string>
     <string name="backup_restored">已還原。評分和播放次數：%1$d 首曲目。已加入播放清單：%2$d 個。</string>
     <string name="backup_restored_no_database">尚無資料庫，因此評分和播放次數未還原：請先掃描音樂資料夾，再重新還原。</string>
+    <string name="backup_restore_failed">無法完成還原</string>
 </resources>

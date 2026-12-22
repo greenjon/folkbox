@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Ta naprava</string>
     <string name="bt_autoplay_device_chosen">Predvaja ob povezavi %1$s</string>
     <string name="bt_autoplay_connect_first">Najprej povežite napravo Bluetooth, nato izberite Ta naprava</string>
+    <string name="bt_autoplay_choose_again">Predvajanje ob povezavi Bluetooth je izklopljeno: znova izberite To napravo, ko je naprava povezana</string>
 </resources>

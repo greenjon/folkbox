@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">ใดก็ได้</string>
+    <string name="search_field_artist">ศิลปิน</string>
+    <string name="search_field_album">อัลบั้ม</string>
+    <string name="search_field_title">ชื่อเพลง</string>
+    <string name="search_field_composer">ผู้แต่งเพลง</string>
+    <string name="search_field_genre">แนวเพลง</string>
+    <string name="search_field_year">ปี</string>
+    <string name="search_field_folder">โฟลเดอร์</string>
+    <string name="search_field_file">ไฟล์</string>
+    <string name="native_insert_shuffled">แทรกแบบสุ่ม</string>
+    <string name="native_play_now">เล่นเดี๋ยวนี้</string>
+    <string name="native_section_song_rows">แถวเพลง</string>
+    <string name="settings_song_line">เพลง: บรรทัดที่สอง</string>
+    <string name="song_line_artist_album">ศิลปิน · อัลบั้ม</string>
+    <string name="song_line_artist">ศิลปิน</string>
+    <string name="song_line_artist_year">ศิลปิน · ปี</string>
+    <string name="song_line_album_year">อัลบั้ม · ปี</string>
+    <string name="song_line_albumartist_album">ศิลปินของอัลบั้ม · อัลบั้ม</string>
+    <string name="song_line_composer_album">ผู้แต่งเพลง · อัลบั้ม</string>
+    <string name="song_line_genre_year">แนวเพลง · ปี</string>
+    <string name="song_line_artist_album_year">ศิลปิน · อัลบั้ม · ปี</string>
+    <string name="settings_song_right">เพลง: ด้านขวา</string>
+    <string name="settings_song_right_none">ไม่มี</string>
+    <string name="song_right_length">ความยาว</string>
+    <string name="song_right_tracknum">หมายเลขแทร็ก</string>
+    <string name="song_right_rating">คะแนน</string>
+    <string name="song_right_playcount">จำนวนครั้งที่เล่น</string>
+    <string name="song_right_year">ปี</string>
+    <string name="song_right_bitrate">บิตเรต</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">เรียง: %1$s</string>
+    <string name="search_sort_found">ตามที่พบ</string>
+    <string name="search_sort_up">น้อยไปมาก</string>
+    <string name="search_sort_down">มากไปน้อย</string>
+</resources>

@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Þetta tæki</string>
     <string name="bt_autoplay_device_chosen">Spilar þegar %1$s tengist</string>
     <string name="bt_autoplay_connect_first">Tengdu Bluetooth-tækið fyrst og veldu svo Þetta tæki</string>
+    <string name="bt_autoplay_choose_again">Spila þegar Bluetooth tengist er slökkt: veldu Þetta tæki aftur meðan tækið er tengt</string>
 </resources>

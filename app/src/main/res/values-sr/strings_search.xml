@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation draft (unreviewed). English source: values/strings_search.xml. -->
+<resources>
+    <string name="search_field_any">Било које</string>
+    <string name="search_field_artist">Извођач</string>
+    <string name="search_field_album">Албум</string>
+    <string name="search_field_title">Наслов</string>
+    <string name="search_field_composer">Композитор</string>
+    <string name="search_field_genre">Жанр</string>
+    <string name="search_field_year">Година</string>
+    <string name="search_field_folder">Фасцикла</string>
+    <string name="search_field_file">Датотека</string>
+    <string name="native_insert_shuffled">Уметни насумично</string>
+    <string name="native_play_now">Пусти одмах</string>
+    <string name="native_section_song_rows">Редови песама</string>
+    <string name="settings_song_line">Песме: други ред</string>
+    <string name="song_line_artist_album">Извођач · Албум</string>
+    <string name="song_line_artist">Извођач</string>
+    <string name="song_line_artist_year">Извођач · Година</string>
+    <string name="song_line_album_year">Албум · Година</string>
+    <string name="song_line_albumartist_album">Извођач албума · Албум</string>
+    <string name="song_line_composer_album">Композитор · Албум</string>
+    <string name="song_line_genre_year">Жанр · Година</string>
+    <string name="song_line_artist_album_year">Извођач · Албум · Година</string>
+    <string name="settings_song_right">Песме: десна страна</string>
+    <string name="settings_song_right_none">Ништа</string>
+    <string name="song_right_length">Трајање</string>
+    <string name="song_right_tracknum">Број нумере</string>
+    <string name="song_right_rating">Оцена</string>
+    <string name="song_right_playcount">Број пуштања</string>
+    <string name="song_right_year">Година</string>
+    <string name="song_right_bitrate">Битрејт</string>
+    <!-- The sort bar: "Sort: Title". -->
+    <string name="search_sort_label">Редослед: %1$s</string>
+    <string name="search_sort_found">Како су пронађене</string>
+    <string name="search_sort_up">Растуће</string>
+    <string name="search_sort_down">Опадајуће</string>
+</resources>

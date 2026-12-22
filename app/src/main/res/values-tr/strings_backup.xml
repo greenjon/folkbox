@@ -9,4 +9,5 @@
     <string name="backup_not_a_backup">Bu dosya bir Folkbox yedeği değil</string>
     <string name="backup_restored">Geri yüklendi. Puanlar ve çalma sayıları: %1$d parça. Eklenen çalma listeleri: %2$d.</string>
     <string name="backup_restored_no_database">Henüz veritabanı yok, bu yüzden puanlar ve çalma sayıları geri yüklenmedi: müzik klasörünüzü tarayın, sonra yeniden geri yükleyin.</string>
+    <string name="backup_restore_failed">Geri yükleme tamamlanamadı</string>
 </resources>

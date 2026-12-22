@@ -6,4 +6,5 @@
     <string name="bt_autoplay_device">Itong Device</string>
     <string name="bt_autoplay_device_chosen">Magpe-play kapag kumonekta ang %1$s</string>
     <string name="bt_autoplay_connect_first">Ikonekta muna ang Bluetooth device, tapos piliin ang Itong Device</string>
+    <string name="bt_autoplay_choose_again">Naka-off ang Play When Bluetooth Connects: piliin muli ang Device na Ito habang nakakonekta ang device</string>
 </resources>
