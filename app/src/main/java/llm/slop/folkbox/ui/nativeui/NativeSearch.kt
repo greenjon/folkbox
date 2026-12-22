@@ -97,25 +97,27 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
                 val kind = if (field == SearchField.Composer) TrackList.Composer else TrackList.Genre
                 items(r.values, key = { "v:" + it.first }) { (v, n) ->
                     IconRow(if (kind == TrackList.Composer) NIcons.Note else NIcons.EqBars, v, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n),
-                        onClick = { nnav.push(NPage.Tracks(kind, v)) })
+                        onClick = { nnav.push(NPage.Tracks(kind, v)) }, onLongClick = { nnav.groupMenu = valueGroup(lib, kind, v) })
                 }
             }
             if (r.artists.isNotEmpty()) {
                 if (any) item { SectionTitle(tr(R.string.native_artists)) }
                 items(if (any) r.artists.take(5) else r.artists, key = { "a:" + it.first }) { (name, n) ->
-                    IconRow(NIcons.Person, name, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) })
+                    IconRow(NIcons.Person, name, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) },
+                        onLongClick = { nnav.groupMenu = artistGroup(lib, name) })
                 }
             }
             if (r.albums.isNotEmpty() && !any) {
                 items(r.albums, key = { "l:" + it.artist + "\u0000" + it.name }) { a ->
-                    SongRow(a.name, a.artist, cover = { Cover(a.first, 48.dp, 8.dp) }, onClick = { nnav.push(NPage.Album(a.artist, a.name)) }, onMore = null)
+                    SongRow(a.name, a.artist, cover = { Cover(a.first, 48.dp, 8.dp) }, onClick = { nnav.push(NPage.Album(a.artist, a.name)) },
+                        onMore = { nnav.groupMenu = GroupRef.album(a) })
                 }
             }
             if (r.albums.isNotEmpty() && any) {
                 item { SectionTitle(tr(R.string.native_albums)) }
                 item {
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        items(r.albums, key = { it.artist + "\u0000" + it.name }) { a -> AlbumTile(a, 130.dp) { nnav.push(NPage.Album(a.artist, a.name)) } }
+                        items(r.albums, key = { it.artist + "\u0000" + it.name }) { a -> AlbumTile(a, 130.dp, { nnav.groupMenu = GroupRef.album(a) }) { nnav.push(NPage.Album(a.artist, a.name)) } }
                     }
                 }
             }
@@ -132,7 +134,7 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
                     IconRow(NIcons.Folder, name, onClick = {
                         val tree = MusicTree.root(ctx) ?: return@IconRow
                         if (browser.openDir(ctx, tree, id)) nnav.tab = Tab.Files
-                    })
+                    }, onLongClick = { nnav.groupMenu = GroupRef.folder(llm.slop.folkbox.ui.Doc(id, name, true)) })
                 }
             }
             if (any) item {

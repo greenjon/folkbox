@@ -63,8 +63,10 @@ class NativeNav {
     /** A Classic screen drawn over Native. Opening one closes the sheets, which would cover it. */
     var classic: ClassicRequest?
         get() = classicState
-        set(v) { if (v != null) { queue = false; trackMenu = null }; classicState = v }
+        set(v) { if (v != null) { queue = false; trackMenu = null; groupMenu = null }; classicState = v }
     var trackMenu by mutableStateOf<TrackRef?>(null)
+    /** The menu for an album, artist, folder, genre, composer or smart playlist. */
+    var groupMenu by mutableStateOf<GroupRef?>(null)
     /** Online Info, over everything but the track menu (it opens from there). */
     var info by mutableStateOf<llm.slop.folkbox.ui.InfoRequest?>(null)
     /** The Library tab's list (Albums, Artists, ...), as an index of its chips. */
@@ -100,6 +102,7 @@ class NativeNav {
         nowPlaying = false
         queue = false
         trackMenu = null
+        groupMenu = null
     }
 
     fun openNowPlaying() { nowPlaying = true }
@@ -110,13 +113,14 @@ class NativeNav {
     }
 
     val canBack: Boolean
-        get() = confirm != null || trackMenu != null || info != null || classic != null || queue || nowPlaying || settings != null ||
+        get() = confirm != null || trackMenu != null || groupMenu != null || info != null || classic != null || queue || nowPlaying || settings != null ||
             stacks.getValue(tab).isNotEmpty() || tab != Tab.Home
 
     fun back(): Boolean {
         when {
             confirm != null -> confirm = null
             trackMenu != null -> trackMenu = null
+            groupMenu != null -> groupMenu = null
             info != null -> info = null
             classic != null -> classic = null
             queue -> queue = false

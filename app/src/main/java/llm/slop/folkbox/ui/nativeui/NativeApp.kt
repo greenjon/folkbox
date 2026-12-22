@@ -91,7 +91,7 @@ fun NativeApp(
     NativeTheme(cover, tracksArt = true) {
         BackHandler(nnav.canBack) { nnav.back() }
         // Inside Files, Back goes up a folder before it leaves the tab.
-        val noLayer = !nnav.nowPlaying && nnav.settings == null && nnav.classic == null && nnav.trackMenu == null && nnav.info == null &&
+        val noLayer = !nnav.nowPlaying && nnav.settings == null && nnav.classic == null && nnav.trackMenu == null && nnav.groupMenu == null && nnav.info == null &&
             nnav.confirm == null && !nnav.queue && nnav.page == null
         BackHandler(noLayer && nnav.tab == Tab.Files && browser.path.size > 1) { browser.path.removeAt(browser.path.lastIndex) }
 
@@ -149,6 +149,7 @@ fun NativeApp(
             nnav.info?.let { NativeInfoScreen(it, nnav) }
             if (nnav.queue) QueueSheet(controller, nnav, ps)
             nnav.trackMenu?.let { TrackMenuSheet(it, controller, nnav, browser) }
+            nnav.groupMenu?.let { GroupMenuSheet(it, controller, nnav, browser) }
             nnav.confirm?.let { (text, yes) ->
                 AlertDialog(
                     onDismissRequest = { nnav.confirm = null },

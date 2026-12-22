@@ -187,7 +187,9 @@ fun SmartList(nnav: NativeNav) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         items(lists, key = { it.name }) { p ->
-            IconRow(NIcons.Sort, p.name, p.summary(), onClick = { nnav.push(NPage.Smart(p.name)) })
+            IconRow(NIcons.Sort, p.name, p.summary(), onClick = { nnav.push(NPage.Smart(p.name)) }, onLongClick = {
+                nnav.groupMenu = GroupRef(p.name, p.summary(), null, NIcons.Sort, { ctx -> SmartPlaylists.tracks(p, TagDb.tracks, TagDb.commits).toItems(ctx) })
+            })
         }
     }
 }

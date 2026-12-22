@@ -217,7 +217,7 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
 @Composable
 private fun AlbumRow(albums: List<Album>, nnav: NativeNav) {
     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        items(albums, key = { it.artist + "\u0000" + it.name }) { a -> AlbumTile(a, 140.dp) { nnav.open(Tab.Library, NPage.Album(a.artist, a.name)) } }
+        items(albums, key = { it.artist + "\u0000" + it.name }) { a -> AlbumTile(a, 140.dp, { nnav.groupMenu = GroupRef.album(a) }) { nnav.open(Tab.Library, NPage.Album(a.artist, a.name)) } }
     }
 }
 

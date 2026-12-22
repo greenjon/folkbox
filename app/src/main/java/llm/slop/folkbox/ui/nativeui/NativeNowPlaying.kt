@@ -311,7 +311,7 @@ private fun FormatLine(item: MediaItem) {
 
 /** Five stars: the database rating (Rockbox's 0-10, two per star). Tap the lit star again to clear. */
 @Composable
-private fun Stars(item: MediaItem) {
+internal fun Stars(item: MediaItem) {
     val ctx = LocalContext.current
     @Suppress("UNUSED_VARIABLE") val rev = TagDb.statsRevision
     val track = TagDb.track(item.mediaId)

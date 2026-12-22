@@ -259,12 +259,18 @@ fun TrackMenuSheet(ref: TrackRef, controller: MediaController?, nnav: NativeNav,
         }
         Spacer(Modifier.height(4.dp))
         Column(Modifier.padding(bottom = 24.dp)) {
+            // The database rating, as on Now Playing.
+            if (track != null) Row(Modifier.padding(horizontal = 17.dp)) { Stars(item) }
             if (ref.queueIndex == null) {
+                SheetRow(NIcons.Play, tr(R.string.native_play_now)) { close(); play(ctx, nnav, controller, listOf(item)) }
                 SheetRow(NIcons.PlayNext, tr(R.string.native_play_next)) {
                     controller?.let { Queue.insertNext(it, listOf(item)) }; Splash.show(ctx, tr(R.string.native_added)); close()
                 }
                 SheetRow(NIcons.AddQueue, tr(R.string.native_add_to_queue)) {
                     controller?.let { Queue.insertLast(it, listOf(item)) }; Splash.show(ctx, tr(R.string.native_added)); close()
+                }
+                SheetRow(NIcons.Shuffle, tr(R.string.native_insert_shuffled)) {
+                    controller?.let { insertShuffled(it, listOf(item)) }; Splash.show(ctx, tr(R.string.native_added)); close()
                 }
             } else if (ref.queueIndex != controller?.currentMediaItemIndex) {
                 SheetRow(NIcons.Close, tr(R.string.native_remove)) {

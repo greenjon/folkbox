@@ -130,7 +130,7 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
                     d.isDir -> SongRow(d.name, "", cover = { FolderCover(d, folderPath + "/" + d.name) }, onClick = {
                         browser.cursor[dir.id] = d.id
                         browser.path += d
-                    }, onMore = null)
+                    }, onMore = { nnav.groupMenu = GroupRef.folder(d) })
                     d.isPlaylist -> IconRow(NIcons.Playlist, FileView.displayName(d, fv), onClick = {
                         scope.launch { play(ctx, nnav, controller, PlaylistFiles.load(ctx, tree, d.id, d.name)) }
                     })

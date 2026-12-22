@@ -12,6 +12,7 @@
 package llm.slop.folkbox.ui.nativeui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -76,6 +77,11 @@ class LibraryIndex(val tracks: List<Track>) {
     }
     val songs: List<Track> by lazy { tracks.sortedBy { it.title.ifEmpty { it.name }.lowercase() } }
 
+    /** An artist's songs (as album artist or artist), by album, disc and track. */
+    fun artistTracks(name: String): List<Track> =
+        tracks.filter { it.albumArtistOrArtist() == name || it.artist == name }
+            .sortedWith(compareBy({ it.album.lowercase() }, { it.discNum }, { it.trackNum }))
+
     fun values(kind: TrackList): List<Pair<String, Int>> = when (kind) {
         TrackList.Genre -> tracks.groupBy { it.genre }.filterKeys { it.isNotEmpty() }.map { (k, v) -> k to v.size }.sortedBy { it.first.lowercase() }
         TrackList.Composer -> tracks.groupBy { it.composer }.filterKeys { it.isNotEmpty() }.map { (k, v) -> k to v.size }.sortedBy { it.first.lowercase() }
@@ -100,6 +106,22 @@ class LibraryIndex(val tracks: List<Track>) {
     fun album(artist: String, name: String): Album? =
         albums.firstOrNull { it.artist.equals(artist, true) && it.name.equals(name, true) }
             ?: albums.firstOrNull { it.name.equals(name, true) }
+}
+
+/** The group menu for an artist's songs. */
+fun artistGroup(lib: LibraryIndex, name: String): GroupRef {
+    val ts = lib.artistTracks(name)
+    return GroupRef.of(ts, name, "", NIcons.Person)
+}
+
+/** The group menu for a genre's, composer's or year's songs. */
+fun valueGroup(lib: LibraryIndex, kind: TrackList, value: String): GroupRef =
+    GroupRef.of(lib.tracks(kind, value), value, "", when (kind) { TrackList.Year -> NIcons.Clock; TrackList.Composer -> NIcons.Note; else -> NIcons.EqBars })
+
+/** A menu button for a page's top bar. */
+@Composable
+fun MoreAction(onClick: () -> Unit) {
+    androidx.compose.material3.IconButton(onClick = onClick) { androidx.compose.material3.Icon(NIcons.More, tr(R.string.native_more_options)) }
 }
 
 @Composable
@@ -138,7 +160,8 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
             Chip.Albums -> AlbumGrid(lib.albums, nnav)
             Chip.Artists -> LazyColumn(Modifier.fillMaxSize()) {
                 items(lib.artists, key = { it.first }) { (name, n) ->
-                    IconRow(NIcons.Person, name, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) })
+                    IconRow(NIcons.Person, name, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) },
+                        onLongClick = { nnav.groupMenu = artistGroup(lib, name) })
                 }
             }
             Chip.Songs -> TrackList(lib.songs, controller, nnav, header = null)
@@ -148,7 +171,8 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
                 LazyColumn(Modifier.fillMaxSize()) {
                     items(values, key = { it.first }) { (v, n) ->
                         IconRow(when (kind) { TrackList.Year -> NIcons.Clock; TrackList.Composer -> NIcons.Note; else -> NIcons.EqBars },
-                            v, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Tracks(kind, v)) })
+                            v, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Tracks(kind, v)) },
+                            onLongClick = { nnav.groupMenu = valueGroup(lib, kind, v) })
                     }
                 }
             }
@@ -178,15 +202,16 @@ private fun AlbumGrid(albums: List<Album>, nnav: NativeNav) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier.fillMaxSize(),
     ) {
-        items(albums, key = { it.artist + "\u0000" + it.name }) { a -> AlbumTile(a, null) { nnav.push(NPage.Album(a.artist, a.name)) } }
+        items(albums, key = { it.artist + "\u0000" + it.name }) { a -> AlbumTile(a, null, { nnav.groupMenu = GroupRef.album(a) }) { nnav.push(NPage.Album(a.artist, a.name)) } }
     }
 }
 
-/** A cover with the album and artist under it. [width] null fills the grid cell. */
+/** A cover with the album and artist under it. [width] null fills the grid cell. A long press opens [onLongClick] (the group menu). */
 @Composable
-fun AlbumTile(a: Album, width: Dp?, onClick: () -> Unit) {
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+fun AlbumTile(a: Album, width: Dp?, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val m = if (width != null) Modifier.width(width) else Modifier.fillMaxWidth()
-    Column(m.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick)) {
+    Column(m.clip(RoundedCornerShape(12.dp)).combinedClickable(onClick = onClick, onLongClick = onLongClick)) {
         androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
             CoverFill(a.first)
         }
@@ -241,6 +266,7 @@ fun LibraryPage(page: NPage, controller: MediaController?, nnav: NativeNav) {
                 val a = remember(lib, page) { lib.album(page.artist, page.album) }
                 NTopBar("", onBack = { nnav.back() }) {
                     if (a != null) OnlineInfoAction { nnav.info = llm.slop.folkbox.ui.InfoRequest(artist = a.artist, album = a.name, albumArtist = a.artist) }
+                    if (a != null) MoreAction { nnav.groupMenu = GroupRef.album(a) }
                 }
                 if (a == null) { EmptyState(NIcons.Disc, tr(R.string.native_nothing_here)); return@Column }
                 TrackList(a.tracks, controller, nnav, numbered = true, header = {
@@ -256,17 +282,17 @@ fun LibraryPage(page: NPage, controller: MediaController?, nnav: NativeNav) {
                 })
             }
             is NPage.Artist -> {
-                val tracks = remember(lib, page) { lib.tracks.filter { it.albumArtistOrArtist() == page.name || it.artist == page.name } }
+                val sorted = remember(lib, page) { lib.artistTracks(page.name) }
                 val albums = remember(lib, page) { lib.albums.filter { it.artist == page.name }.sortedByDescending { it.year } }
                 NTopBar(page.name, onBack = { nnav.back() }) {
                     OnlineInfoAction { nnav.info = llm.slop.folkbox.ui.InfoRequest(artist = page.name) }
+                    MoreAction { nnav.groupMenu = artistGroup(lib, page.name) }
                 }
-                val sorted = remember(tracks) { tracks.sortedWith(compareBy({ it.album.lowercase() }, { it.discNum }, { it.trackNum })) }
                 TrackList(sorted, controller, nnav, header = {
                     if (albums.isNotEmpty()) {
                         SectionTitle(tr(R.string.native_albums))
                         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            items(albums, key = { it.name }) { a -> AlbumTile(a, 140.dp) { nnav.push(NPage.Album(a.artist, a.name)) } }
+                            items(albums, key = { it.name }) { a -> AlbumTile(a, 140.dp, { nnav.groupMenu = GroupRef.album(a) }) { nnav.push(NPage.Album(a.artist, a.name)) } }
                         }
                     }
                     SectionTitle(tr(R.string.native_songs))

@@ -963,6 +963,14 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   has no every-field search. Native's Year matches the start of the year, and Any shows at most
   50 songs, 30 albums, 5 artists and 20 folders (one field: 500). Searching settings is in
   Settings; Search ends with a link to it.
+- **Track and group menus.** Native's menus are bottom sheets of its own, not Rockbox's
+  context menu. The track menu has Play Now (the song alone replaces the queue), the star
+  rating, and Insert Shuffled, which Rockbox offers only for folders and playlists. Albums,
+  artists, folders, genres, composers, years and smart playlists have a group menu (Play,
+  Shuffle, Play Next, Add to Queue, Insert Shuffled, Add to Playlist, Go to Artist, Show in
+  Folder, Pin) where Rockbox's database lists have Playing Next and Add to Playlist. Play Next puts
+  the songs straight after the playing one and Add to Queue at the end (Rockbox's Play Next and
+  Play Last). A folder is always taken with its subfolders (Rockbox asks).
 - **Now Playing.** Repeat steps through Off, All and One; Shuffle and A-B repeat are set in
   Settings. Stars set the database rating (two Rockbox points a star). Lyrics show in place of
   the cover, found as the Lyrics plugin finds them; tapping a synced line seeks to it. Bookmark

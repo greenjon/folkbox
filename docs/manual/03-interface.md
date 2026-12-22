@@ -96,9 +96,20 @@ Playing an album, a folder or a song replaces the queue, as in Rockbox. If
 the queue holds changes you would lose, Folkbox asks first (see *Warn When
 Erasing Dynamic Playlist*).
 
-Hold a track, or tap its ⋮, for the **track menu**: *Play next*, *Add to
-queue*, *Add to playlist…*, *Go to album*, *Go to artist*, *Show in
-folder*, *Pin*, *Track info* and *Delete file*.
+Hold a track, or tap its ⋮, for the **track menu**. Its stars set the
+track's rating, as on Now Playing. Then come *Play now* (only this song),
+*Play next*, *Add to queue*, *Insert shuffled* (at a random place after
+the playing song), *Add to playlist…*, *Go to album*, *Go to artist*,
+*Show in folder*, *Pin*, *Track info* and *Delete file*.
+
+Hold an album, an artist, a folder, a genre, a composer, a year or a smart
+playlist, or tap the ⋮ on an album's or artist's page, for the **group
+menu**: *Play*, *Shuffle*, *Play next*, *Add to queue*, *Insert shuffled*
+(each song at a random place after the playing one) and *Add to
+playlist…*. An album also has *Go to artist*. When all of a group's songs
+are in one folder, there are also *Show in folder* and *Pin* (which pins
+the folder). A folder takes in its subfolders too, in the order Files
+plays them.
 
 ### Now Playing
 

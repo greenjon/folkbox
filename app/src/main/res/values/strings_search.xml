@@ -10,4 +10,6 @@
     <string name="search_field_year">Year</string>
     <string name="search_field_folder">Folder</string>
     <string name="search_field_file">File</string>
+    <string name="native_insert_shuffled">Insert shuffled</string>
+    <string name="native_play_now">Play now</string>
 </resources>
