@@ -113,6 +113,12 @@ played: about a quarter of a second, or longer with crossfade on.
 - **Disable resume on startup if phones unplugged**: with *Start Screen* set
   to *Resume Playback*, playback starts by itself only when headphones are
   connected.
+- **Play When Bluetooth Connects**: start playing when a Bluetooth device
+  connects while Folkbox is paused with something in the playlist, for
+  example when the phone joins the car. *Any Device*, or *This Device*: the
+  Bluetooth device connected when you choose it (a message names it;
+  connect it first). Off by default. It works while Folkbox is running,
+  even in the background, but doesn't start Folkbox when it's closed.
 - **Skip Length**: what next/previous do: skip a track, jump a set time
   inside the track, or skip to the outro.
 - **Prevent Track Skipping**: next/previous only work inside the track.

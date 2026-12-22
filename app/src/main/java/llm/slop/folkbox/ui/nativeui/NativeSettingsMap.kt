@@ -73,7 +73,7 @@ object NativeSettingsMap {
             Section(Res(R.string.native_section_ratings), s(FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED,
                 FolkboxSettings.RATING_MODE) + s(FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT, dep = FolkboxSettings.RATING_MODE)),
             Section(Res(R.string.native_section_headset), s(FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME,
-                FolkboxSettings.HEADSET_MULTI_PRESS)),
+                FolkboxSettings.BT_AUTOPLAY, FolkboxSettings.HEADSET_MULTI_PRESS)),
         )),
         Group("queue", R.string.native_group_queue, R.string.native_group_queue_about, listOf(
             Section(Lang("LANG_CURRENT_PLAYLIST"), s("warn when erasing dynamic playlist", "keep current track when replacing playlist",

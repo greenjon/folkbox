@@ -627,6 +627,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.INTERFACE, FolkboxSettings.COLOURS,
             FolkboxSettings.PURE_BLACK, FolkboxSettings.ONLINE_INFO, FolkboxSettings.SLEEP_FADE, FolkboxSettings.RATING_MODE,
             FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME, FolkboxSettings.SOUND_PER_OUTPUT,
+            FolkboxSettings.BT_AUTOPLAY,
         )
 
         @Volatile private var instance: SettingsStore? = null
@@ -708,6 +709,8 @@ object FolkboxSettings {
      */
     const val UNPLUG_MODE = "pause on headphone unplug"
     const val UNPLUG_AUTORESUME = "disable autoresume if phones not present"
+    /** Play When Bluetooth Connects: off, any device, or the one chosen (BluetoothAutoplay.kt). */
+    const val BT_AUTOPLAY = "folkbox play when bluetooth connects"
     /** The sleep timer's fade-out before it stops playback, in PowerMgmt.FADE_SECONDS. */
     const val SLEEP_FADE = "folkbox sleep timer fade"
     /** A set of sound settings for each kind of output, switched with the output (OutputSets.kt). */
@@ -758,6 +761,9 @@ object FolkboxSettings {
             listOf(R.string.settings_off, R.string.settings_unplug_pause, R.string.settings_unplug_resume),
             listOf("off", "pause", "pause and resume"), Headphones.PAUSE),
         Bool(UNPLUG_AUTORESUME, R.string.settings_unplug_autoresume, false),
+        Choice(BT_AUTOPLAY, R.string.settings_bt_autoplay,
+            listOf(R.string.settings_off, R.string.bt_autoplay_any, R.string.bt_autoplay_device),
+            listOf("off", "any device", "this device"), BluetoothAutoplay.OFF),
         Choice(SLEEP_FADE, R.string.settings_sleep_fade,
             listOf(R.string.settings_off, R.string.settings_seconds_10, R.string.settings_seconds_30, R.string.settings_minute_1),
             listOf("off", "10", "30", "60"), 0),
@@ -783,6 +789,7 @@ object FolkboxSettings {
     private const val GESTURES = 5
     /** The last [PLACED] of [ALL], and the Rockbox setting each one follows in Rockbox's menus. */
     private val PLACED = listOf(UNPLUG_MODE to "cuesheet support", UNPLUG_AUTORESUME to "cuesheet support",
+        BT_AUTOPLAY to "cuesheet support",
         SLEEP_FADE to "keypress restarts sleeptimer", SOUND_PER_OUTPUT to "timestretch enabled")
     /** The [PLAYBACK] before [PLACED] go at the end of Playback Settings. */
     private const val PLAYBACK = 3

@@ -195,6 +195,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         handler.post { if (current === this) audioManager.registerAudioDeviceCallback(phonesCallback, handler) }
         // Sound Settings per Output follows the output while the player lives.
         OutputSets.start(context)
+        BluetoothAutoplay.start(context)
         if (setting("play log") != 0) memory.startLog()
         restorePlaylist()
     }
@@ -577,16 +578,31 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         }
     }
 
-    /** Rockbox hp_unplug_change(true): headphones (wired, USB or Bluetooth) connected. */
+    /** Android first reports the outputs already there when the callback is registered: not a connection. */
+    private var devicesPrimed = false
+
+    private fun canResume() = !playWhenReady && playbackState == Player.STATE_READY && entries.isNotEmpty()
+
+    /** Play When Bluetooth Connects, once the route has moved to the device. */
+    private val bluetoothPlay = Runnable { if (canResume()) { setPlaying(true); invalidateState() } }
+
+    /**
+     * Rockbox hp_unplug_change(true): headphones (wired, USB or Bluetooth) connected. Also Folkbox's
+     * Play When Bluetooth Connects (BluetoothAutoplay.kt).
+     */
     private val phonesCallback = object : android.media.AudioDeviceCallback() {
         override fun onAudioDevicesAdded(added: Array<out android.media.AudioDeviceInfo>) {
-            if (!added.any(Headphones::isPhones)) return
-            val resume = unplugPaused && setting(FolkboxSettings.UNPLUG_MODE) == Headphones.PAUSE_AND_RESUME &&
-                !playWhenReady && playbackState == Player.STATE_READY && entries.isNotEmpty()
+            if (!devicesPrimed) { devicesPrimed = true; return }
+            val bluetooth = BluetoothAutoplay.wants(context, added)
+            if (!added.any(Headphones::isPhones) && !bluetooth) return
+            val resume = unplugPaused && setting(FolkboxSettings.UNPLUG_MODE) == Headphones.PAUSE_AND_RESUME && canResume()
             unplugPaused = false
             if (resume) {
                 setPlaying(true)
                 invalidateState()
+            } else if (bluetooth && canResume()) {
+                handler.removeCallbacks(bluetoothPlay)
+                handler.postDelayed(bluetoothPlay, BLUETOOTH_SETTLE_MS)
             }
         }
     }
@@ -1013,6 +1029,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         PowerMgmt.onStopAfterTrackChange = null
         audioManager.unregisterAudioDeviceCallback(phonesCallback)
         OutputSets.stop()
+        BluetoothAutoplay.stop()
+        handler.removeCallbacks(bluetoothPlay)
         handler.removeCallbacks(poll)
         stopEngine()
         playWhenReady = false
@@ -1751,6 +1769,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         private const val OUTPUT_FAILED = -20
         private const val TAG = "SlopPlayer"
         private const val POLL_MS = 250L
+        /** Play When Bluetooth Connects waits this long for the audio route to move to the device. */
+        private const val BLUETOOTH_SETTLE_MS = 1500L
         /** Rockbox gui/wps.h DEFAULT_SKIP_THRESH. */
         private const val SKIP_THRESH_MS = 3000L
         /** Rockbox abrepeat.c / abrepeat.h constants. */

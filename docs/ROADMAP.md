@@ -47,8 +47,13 @@ inside Folkbox's own database don't affect Rockbox.
 - ~~Headphones: Rockbox's Pause on Headphone Unplug (Off / Pause / Pause and
   Resume) and Disable Resume on Startup If Phones Unplugged, under Rockbox's
   names~~ (built 2026-12-21).
-- An optional "play when this Bluetooth device connects", even when it
-  wasn't an unplug that paused (`folkbox ...` setting).
+- ~~An optional "play when this Bluetooth device connects", even when it
+  wasn't an unplug that paused (`folkbox ...` setting)~~ (built 2026-12-22,
+  Play When Bluetooth Connects).
+- Play When Bluetooth Connects, later: start Folkbox when it's closed (needs
+  the Bluetooth permission and a start from the background, which Android
+  limits); more than one chosen device; keep the chosen device in
+  `config.cfg` so backups carry it.
 - ~~Sleep timer: Sleep Timer Fade-Out (off, 10 s, 30 s, 1 min) and Native's
   "End of this track"~~ (built 2026-12-21).
 - ~~Native queue: swipe a line away with Undo, as Classic's queue does~~

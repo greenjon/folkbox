@@ -198,6 +198,11 @@ Anything new goes here in the same change that introduces it.
   that isn't the phone's speaker counts as headphones: wired, USB and Bluetooth. Pause on
   Headphone Unplug defaults to Pause (Rockbox: Off), since on a phone the speaker would
   take over.
+- **Play When Bluetooth Connects.** A Folkbox addition after the Headphone Unplug settings
+  (Off, Any Device, This Device; English titles only): playback starts about 1.5 s after a
+  Bluetooth output connects, if Folkbox is paused with a playlist. This Device keeps the
+  device's name in Folkbox's preferences, not in `config.cfg`. Only while Folkbox runs; it
+  doesn't start Folkbox.
 - **Sound Settings per Output.** A Folkbox addition (off by default) after Timestretch in
   Sound Settings: Rockbox keeps one set of sound settings. When it's on, Folkbox keeps a set
   for each kind of output (speaker, wired, Bluetooth, USB; HDMI and line out count as wired,
