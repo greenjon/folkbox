@@ -145,9 +145,11 @@ class PlaybackService : MediaSessionService() {
                     controller: MediaSession.ControllerInfo,
                     mediaItems: MutableList<MediaItem>,
                 ): ListenableFuture<MutableList<MediaItem>> = Futures.immediateFuture(
-                    mediaItems.map { item ->
+                    // Only files and content documents: a controller from another app can't make
+                    // Folkbox open a network address or any other kind of URI.
+                    mediaItems.mapNotNull { item ->
                         val uri = item.localConfiguration?.uri ?: item.requestMetadata.mediaUri
-                        if (uri == null) item else item.buildUpon().setUri(uri).build()
+                        if (uri == null || !playableScheme(uri.scheme)) null else item.buildUpon().setUri(uri).build()
                     }.toMutableList()
                 )
             })
@@ -197,3 +199,6 @@ class PlaybackService : MediaSessionService() {
         super.onDestroy()
     }
 }
+
+/** The URI schemes a media controller may add to the queue: files and content documents. */
+fun playableScheme(scheme: String?): Boolean = scheme?.lowercase() in setOf("content", "file")
