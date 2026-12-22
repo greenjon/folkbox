@@ -168,7 +168,16 @@ object TagDb {
         val app = ctx.applicationContext
         scope.launch {
             val f = File(app.filesDir, FILE)
-            if (f.exists()) runCatching { read(f) }.onFailure { Log.w(TAG, "read db failed", it) }
+            val bak = File(app.filesDir, "$FILE.bak")
+            fun tryRead(file: File) = file.exists() && runCatching { read(file) }.onFailure { Log.w(TAG, "read ${file.name} failed", it) }.getOrDefault(false)
+            if (!tryRead(f) && f.exists()) {
+                // Damaged, or from a newer Folkbox: kept aside so the next save can't write over its ratings,
+                // and the previous generation is used if it reads.
+                val kept = File(app.filesDir, "$FILE.damaged")
+                kept.delete()
+                f.renameTo(kept)
+                Log.w(TAG, "tagdb.bin unreadable, kept as ${kept.name}; backup read: ${tryRead(bak)}")
+            }
             loaded = true
             val tree = MusicTree.root(app) ?: return@launch
             val partial = File(app.filesDir, PARTIAL)
@@ -419,9 +428,14 @@ object TagDb {
         val text = changelog(ctx)
         val root = MusicTree.rootId(tree)
         val existing = llm.slop.folkbox.FileOps.children(ctx, tree, root).firstOrNull { it.name == CHANGELOG }
-        val uri = existing?.let { MusicTree.docUri(tree, it.id) } ?: android.provider.DocumentsContract.createDocument(
-            ctx.contentResolver, MusicTree.docUri(tree, root), "text/plain", CHANGELOG)!!
-        ctx.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
+        if (existing != null) {
+            // Through a temp file and a rename: a card error part way leaves the old changelog whole.
+            check(llm.slop.folkbox.FileOps.replaceDocument(ctx, tree, existing.id, text.toByteArray()) != null)
+        } else {
+            val uri = android.provider.DocumentsContract.createDocument(
+                ctx.contentResolver, MusicTree.docUri(tree, root), "text/plain", CHANGELOG)!!
+            ctx.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
+        }
     }.isSuccess
 
     const val CHANGELOG = "database_changelog.txt"
@@ -562,7 +576,8 @@ object TagDb {
     @Synchronized
     private fun write(f: File, list: List<Track> = tracks, commitsValue: Int = commits) {
         val tmp = File(f.path + ".tmp")
-        DataOutputStream(tmp.outputStream().buffered()).use { o ->
+        val fos = java.io.FileOutputStream(tmp)
+        DataOutputStream(fos.buffered()).use { o ->
             o.writeInt(VERSION)
             o.writeInt(commitsValue)
             o.writeLong(serial)
@@ -578,17 +593,24 @@ object TagDb {
                 o.writeInt(st.playcount); o.writeInt(st.rating); o.writeLong(st.playtime)
                 o.writeLong(st.lastplayed); o.writeBoolean(st.dirty)
             }
+            o.flush()
+            fos.fd.sync() // on flash before the rename, so a power cut can't leave an empty file
         }
-        tmp.renameTo(f)
+        // The previous file stays as tagdb.bin.bak, read if the new one turns out damaged.
+        val bak = File(f.path + ".bak")
+        if (f.exists()) { bak.delete(); if (!f.renameTo(bak)) Log.w(TAG, "keeping ${bak.name} failed") }
+        if (!tmp.renameTo(f)) Log.w(TAG, "saving ${f.name} failed")
     }
 
     private class Parsed(val commits: Int, val serial: Long, val tracks: List<Track>, val stats: Map<String, Stats>)
 
-    private fun read(f: File) {
-        val p = parse(f) ?: return
+    /** False if [f] isn't a database this version can read. */
+    private fun read(f: File): Boolean {
+        val p = parse(f) ?: return false
         synchronized(stats) { stats.clear(); stats.putAll(p.stats); serial = p.serial }
         commits = p.commits
         tracks = p.tracks
+        return true
     }
 
     private fun parse(f: File): Parsed? {
