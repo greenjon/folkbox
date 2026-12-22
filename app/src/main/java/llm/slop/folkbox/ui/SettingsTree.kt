@@ -119,6 +119,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
         }.isSuccess
         toast(if (ok) cat.str("LANG_SETTINGS_SAVED") else tr(R.string.settings_cant_save))
     }
+    val backups = rememberBackupActions()
     val loader = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.bufferedReader().readText() }.getOrNull()
@@ -177,6 +178,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
             "set_color_func" -> ThemeColours.index(item.param).let { stack += Page.Colour(item.text, it) }
             "reset_color" -> { ThemeColours.reset(store); toast(item.text) }
             "reset_settings" -> confirm = cat.str("LANG_ARE_YOU_SURE") to { store.resetAll() }
+            BackupActions.BACKUP -> backups.backup()
+            BackupActions.RESTORE -> confirm = BackupActions.confirmText() to { backups.restore() }
             "eq_save_preset" -> { saveMode = SettingsStore.SAVE_EQ; saver.launch("eq.cfg") }
             "write_settings_file" -> {
                 saveMode = when (item.param) {

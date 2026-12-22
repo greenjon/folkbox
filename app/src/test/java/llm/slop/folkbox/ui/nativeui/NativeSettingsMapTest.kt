@@ -67,7 +67,9 @@ class NativeSettingsMapTest {
         walk(json["menu"] as Map<*, *>, cfgs, actions)
         val have = mapped.filterIsInstance<NativeSettingsMap.Action>().map { it.key }
         assertEquals("actions placed twice", emptyList<String>(), have.groupBy { it }.filter { it.value.size > 1 }.keys.toList())
-        val wanted = actions.toSet() - NativeSettingsMap.NOT_AVAILABLE
+        // Folkbox's own items (FolkboxSettings.addMenu) aren't in Rockbox's menu JSON.
+        val folkbox = setOf(llm.slop.folkbox.ui.BackupActions.BACKUP, llm.slop.folkbox.ui.BackupActions.RESTORE)
+        val wanted = actions.toSet() - NativeSettingsMap.NOT_AVAILABLE + folkbox
         assertEquals("actions with no place", emptyList<String>(), (wanted - have.toSet()).toList())
         assertEquals("placed actions not in Rockbox's menu", emptyList<String>(), (have.toSet() - wanted).toList())
     }

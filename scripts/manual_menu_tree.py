@@ -60,6 +60,9 @@ def walk(m, depth):
             walk(it, depth + 1)
             if t == d["lang"]["LANG_PLAYBACK"] and depth == 0:
                 out.extend("  " * (depth + 1) + "- " + title for c, title in items if c in RATING)
+            # FolkboxSettings.addMenu ends Manage Settings with backup and restore (Backup.kt).
+            if t == d["lang"]["LANG_MANAGE_MENU"] and depth == 0:
+                out.extend("  " * (depth + 1) + "- " + res[r] + " →" for r in ("backup_create", "backup_restore"))
 
 # Folkbox's own settings (their titles are string resources in res/values/strings_*.xml):
 # the rating filter and Headset Multi-Press Time end Playback Settings, the rest make the Folkbox menu.

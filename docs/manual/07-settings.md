@@ -351,6 +351,23 @@ format. *Manage Settings* works with `.cfg` files you keep yourself:
 - **Save .cfg File**: every setting.
 - **Save Sound Settings**, **Save Theme Settings**: only those settings.
 - **Reset Settings**: every setting back to its default (asks first).
+- **Back Up Everything**: one `.zip` file with your settings (including
+  theme sizes and Sound Settings per Output), ratings and play counts
+  (`database_changelog.txt`), the playlists in your Playlist Catalogue, the
+  playing queue (`current_playlist.m3u8`), bookmarks, shortcuts, the
+  plugins' settings and the playback log. Everything in it is in Rockbox's
+  own formats, so you can open it and use the files elsewhere. Save it
+  somewhere off the phone, for example in a cloud folder.
+- **Restore From Backup**: loads such a file (asks first).
+  - Settings, bookmarks and shortcuts are replaced by the backup's.
+  - Ratings and play counts are taken as *Import Modifications* takes
+    them: only for tracks in the database whose ratings haven't changed
+    since your last scan. If there's no database yet, scan your music folder
+    first, then restore again.
+  - Playlists are only added: one with the same name as a playlist you
+    already have is left alone, so nothing of yours is overwritten. The
+    playing queue comes back as the playlist `current_playlist.m3u8`.
+  - The playback log is restored only if there's none.
 
 Files saved here can be loaded by a Rockbox player, and Rockbox's `.cfg`
 files load in Folkbox. Settings one side doesn't have are ignored. Android's

@@ -163,6 +163,7 @@ fun NativeSettingsScreen(nnav: NativeNav, pickRoot: () -> Unit) {
         val ok = runCatching { ctx.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(store.toCfg(saveMode).toByteArray()) } }.isSuccess
         Splash.show(ctx, if (ok) cat.str("LANG_SETTINGS_SAVED") else tr(R.string.settings_cant_save))
     }
+    val backups = llm.slop.folkbox.ui.rememberBackupActions()
     val loader = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.bufferedReader().readText() }.getOrNull()
@@ -179,6 +180,8 @@ fun NativeSettingsScreen(nnav: NativeNav, pickRoot: () -> Unit) {
             "eq_reset_defaults" -> { store.resetEq(); Splash.show(ctx, item.text) }
             "reset_color" -> { ThemeColours.reset(store); Splash.show(ctx, item.text) }
             "reset_settings" -> confirm = cat.str("LANG_ARE_YOU_SURE") to { store.resetAll() }
+            llm.slop.folkbox.ui.BackupActions.BACKUP -> backups.backup()
+            llm.slop.folkbox.ui.BackupActions.RESTORE -> confirm = llm.slop.folkbox.ui.BackupActions.confirmText() to { backups.restore() }
             "toggle_sleeptimer" -> PowerMgmt.toggleSleepTimer()
             "reset_wps_items" -> { WpsContext.reset(store); Splash.show(ctx, item.text) }
             "clear_start_directory" -> { cat.byCfg["start directory"]?.let { store.setText(it, "/") }; Splash.show(ctx, cat.str("LANG_RESET_DONE_CLEAR")) }

@@ -27,6 +27,15 @@ Anything new goes here in the same change that introduces it.
   (shown as "7 / 15") rather than in dB. Rockbox's software volume stays at
   0 dB. Volume isn't written to or read from `.cfg` files, and it has no
   Reset Setting (Reset Settings leaves it alone).
+- **Back Up Everything and Restore From Backup.** Folkbox additions at the end of Manage
+  Settings (English titles only); Rockbox has no backup of its own. The `.zip` holds
+  Rockbox-format files only: `config.cfg`, the theme-size and per-output `.cfg` files, the
+  plugins' `.cfg` files, `shortcuts.txt`, bookmarks, the playback log, a freshly exported
+  `database_changelog.txt`, the Playlist Catalogue's playlists and the playing queue as
+  `current_playlist.m3u8`. Folkbox's own files (the database, the resume state) aren't in
+  it. Restore replaces settings (as Reset Settings then loading `config.cfg`), bookmarks
+  and shortcuts, imports the changelog as Import Modifications does, and adds playlists
+  and logs only where none of that name exist.
 - **Maximum Volume Limit.** Dropped: Android's media volume can't be capped,
   since the phone's volume keys go past any limit. It isn't in Sound
   Settings and isn't saved or loaded.

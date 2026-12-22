@@ -110,7 +110,8 @@ object NativeSettingsMap {
         )),
         Group("system", R.string.native_group_system, R.string.native_group_system_about, listOf(
             Section(Lang("LANG_MANAGE_MENU"), a("write_settings_file:?1", "write_settings_file:?3", "write_settings_file:?2",
-                "browse_folder:config", "reset_settings")),
+                "browse_folder:config", "reset_settings", llm.slop.folkbox.ui.BackupActions.BACKUP,
+                llm.slop.folkbox.ui.BackupActions.RESTORE)),
             Section(Res(R.string.native_section_more), listOf(
                 Screen(llm.slop.folkbox.ui.Screen.Plugins, Lang("LANG_PLUGINS")),
                 Screen(llm.slop.folkbox.ui.Screen.Shortcuts, Lang("LANG_SHORTCUTS")),

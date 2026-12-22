@@ -803,6 +803,12 @@ object FolkboxSettings {
                 (PANELS + PANEL_ITEMS until ALL.size - PLACED.size - PLAYBACK).map(::item))
         val playback = lang["LANG_PLAYBACK"] ?: "Playback Settings"
         val playbackItems = (ALL.size - PLACED.size - PLAYBACK until ALL.size - PLACED.size).map(::item)
+        // Manage Settings ends with Folkbox's backup and restore (Backup.kt): Rockbox has neither.
+        val manage = lang["LANG_MANAGE_MENU"] ?: "Manage Settings"
+        val manageItems = listOf(R.string.backup_create to llm.slop.folkbox.ui.BackupActions.BACKUP,
+            R.string.backup_restore to llm.slop.folkbox.ui.BackupActions.RESTORE).map { (title, fn) ->
+            RbMenuItem(RbMenuItem.MT_FUNCTION_CALL, tr(title), -1, fn, null, emptyList())
+        }
         val after = PLACED.groupBy({ it.second }, { (cfg, _) -> item(ALL.indexOfFirst { it.cfg == cfg }) })
         fun place(m: RbMenuItem): RbMenuItem = if (!m.isMenu) m else RbMenuItem(m.type, m.text, m.setting, m.function, m.param,
             m.items.flatMap { i -> listOf(place(i)) + (settings.getOrNull(i.setting)?.cfg?.let { after[it] } ?: emptyList()) }, m.textFn)
@@ -810,6 +816,7 @@ object FolkboxSettings {
             root.items.map { m ->
                 if (m.isMenu && m.text == theme) RbMenuItem(m.type, m.text, m.setting, m.function, m.param, m.items + folkbox, m.textFn)
                 else if (m.isMenu && m.text == playback) RbMenuItem(m.type, m.text, m.setting, m.function, m.param, m.items + playbackItems, m.textFn)
+                else if (m.isMenu && m.text == manage) RbMenuItem(m.type, m.text, m.setting, m.function, m.param, m.items + manageItems, m.textFn)
                 else m
             }, root.textFn))
     }

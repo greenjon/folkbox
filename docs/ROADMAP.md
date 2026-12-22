@@ -36,10 +36,14 @@ inside Folkbox's own database don't affect Rockbox.
   last played, genre, format...) and writes them to `tagnavi_custom.config`,
   so Classic and Rockbox see the same views. Only rules Rockbox's `tagnavi`
   can express; it has no "date added".
-- Backup and restore in one step: a ZIP of `config.cfg`,
+- ~~Backup and restore in one step: a ZIP of `config.cfg`,
   `database_changelog.txt` (ratings, play counts), playlists, bookmarks and
   `shortcuts.txt`. Only the existing Rockbox-format files, no format of our
-  own.
+  own~~ (built 2026-12-22, `docs/backup-plan.md`).
+- Backup, later: an automatic backup now and then (to a folder the user
+  picks); restoring the playing queue as the queue rather than as a
+  playlist; a choice of what to restore; ratings for tracks changed since the
+  last scan (Import Modifications skips them, as Rockbox does).
 - ~~Headphones: Rockbox's Pause on Headphone Unplug (Off / Pause / Pause and
   Resume) and Disable Resume on Startup If Phones Unplugged, under Rockbox's
   names~~ (built 2026-12-21).
