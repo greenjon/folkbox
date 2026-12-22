@@ -37,8 +37,9 @@ inside Folkbox's own database don't affect Rockbox.
   so Classic and Rockbox see the same views. Only rules Rockbox's `tagnavi`
   can express; it has no "date added"~~ (built 2026-12-22,
   `docs/smart-playlists-plan.md`).
-- Smart playlists, later: a random order (Rockbox has none; a Folkbox-only
-  `%format` option or a shuffle on play); date rules ("played in the last 30
+- ~~Smart playlists: a random order~~ (built 2026-12-22, as a Shuffle Songs
+  entry).
+- Smart playlists, later: date rules ("played in the last 30
   days", "added this month"), which need real dates beside `lastplayed`'s
   serial and `entryage`'s scan count; the `comment` and `grouping` tags (the
   scanner doesn't read them yet); editing hand-written entries and mixing all
@@ -153,8 +154,8 @@ changelog 17.
   resumption). Tried in the audit: the card needs a library service that
   answers SystemUI's "recent" query, and neither that nor a media-button
   receiver worked on the emulator, so it was left out.
-- Accept only content and file addresses from other apps' controllers
-  (`PlaybackService.onAddMediaItems`).
+- ~~Accept only content and file addresses from other apps' controllers
+  (`PlaybackService.onAddMediaItems`)~~ (done 2026-12-22).
 - Polish: the mini-player height at large font sizes; Ocean's selector
   contrast; skin art scaling and theme-slot file work off the main thread;
   Interpret Numbers in database sorting; a backup of a damaged `tagdb.bin`;
@@ -172,8 +173,8 @@ changelog 17.
 - F-Droid, shelved: it doesn't take apps under 3 months old. Before
   submitting, bring `docs/fdroid/llm.slop.folkbox.yml` (it stops at 1.7.1) up
   to the current release and run `scripts/fdroid_check.sh`.
-- Polish: Screen Size loads the skin on the main thread to check it; the
-  database menus keep the old folder's `tagnavi_*.config` after the music
-  folder changes, until a restart or `%reload`; a theme in several sizes isn't
-  picked again after Screen Size changes; the panel dots are 32 dp high, under
-  the 48 dp touch target.
+- Polish: Screen Size loads the skin on the main thread to check it; a theme
+  in several sizes isn't picked again after Screen Size changes; the panel
+  dots are 32 dp high, under the 48 dp touch target. ~~The database menus
+  keep the old folder's `tagnavi_*.config` after the music folder changes~~
+  (fixed 2026-12-22).

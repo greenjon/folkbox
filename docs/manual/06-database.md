@@ -116,8 +116,10 @@ least 4 stars and play count less than 3". In Native, open the Library's
   with `.flac`".
 - **Order** sorts the list (artist and title, highest rated, most played,
   least played, recently played, least recently played, highest autoscore,
-  newest or oldest year, recently added), and **Limit** keeps only the first
-  so many tracks.
+  newest or oldest year, recently added, random), and **Limit** keeps only
+  the first so many tracks. With **random**, the limit picks that many tracks
+  at random from everything that matches, drawn again each time you open
+  the playlist.
 
 The editor shows how many songs match as you go. A smart playlist's page has
 **Play** and **Shuffle**, **Edit**, and the save button, which writes the
@@ -133,6 +135,9 @@ because changes made by hand inside those lines are lost at the next save.
 
 Rockbox's database has no dates, so there are no rules such as "played in the
 last month": *recently played* is an order, and *scans since added* counts
-database updates, not days. There is no random order either; use **Shuffle**.
+database updates, not days. A random smart playlist is written as Rockbox's
+*Shuffle Songs* kind of entry, so picking it in Classic's Custom menu plays
+it shuffled at once; there the limit takes the first tracks by artist and
+title before shuffling, as in Rockbox.
 If you use your own `tagnavi_user.config`, it needs
 `%include "/.rockbox/tagnavi_custom.config"` for Classic to show them.

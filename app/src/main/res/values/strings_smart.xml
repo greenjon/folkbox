@@ -61,4 +61,5 @@
     <string name="smart_order_newest">Newest year</string>
     <string name="smart_order_oldest">Oldest year</string>
     <string name="smart_order_added">Recently added</string>
+    <string name="smart_order_random">Random</string>
 </resources>

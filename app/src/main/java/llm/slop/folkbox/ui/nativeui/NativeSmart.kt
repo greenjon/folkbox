@@ -161,6 +161,7 @@ private fun Order.label(): String = tr(when (this) {
     Order.NEWEST -> R.string.smart_order_newest
     Order.OLDEST -> R.string.smart_order_oldest
     Order.ADDED -> R.string.smart_order_added
+    Order.RANDOM -> R.string.smart_order_random
 })
 
 private fun Playlist.summary(): String {
@@ -194,7 +195,8 @@ fun SmartPage(name: String, controller: MediaController?, nnav: NativeNav) {
     LaunchedEffect(Unit) { if (SmartStore.lists.isEmpty()) SmartStore.load(ctx) }
     val p = SmartStore.lists.firstOrNull { it.name == name }
     @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision
-    val tracks = remember(p, TagDb.tracks, statsRev) { p?.let { SmartPlaylists.tracks(it, TagDb.tracks, TagDb.commits) }.orEmpty() }
+    // A random list is drawn once per visit, not again each time a play count changes.
+    val tracks = remember(p, TagDb.tracks, if (p?.order == Order.RANDOM) 0 else statsRev) { p?.let { SmartPlaylists.tracks(it, TagDb.tracks, TagDb.commits) }.orEmpty() }
     NTopBar(name, onBack = { nnav.back() }) {
         if (p != null) {
             IconButton(onClick = {

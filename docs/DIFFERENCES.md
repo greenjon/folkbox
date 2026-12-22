@@ -440,7 +440,10 @@ Anything new goes here in the same change that introduces it.
   list and edit them; lines outside it are kept. The form covers a subset of
   `tagnavi`: all-or-any rules (no mixing), the fields and tests the manual
   lists, and an order made with `%format`'s padded-number-and-`%strip` trick.
-  Rockbox has no random order and no date rules, so neither does the editor.
+  Rockbox has no date rules, so neither does the editor. Its random order is
+  written as a Shuffle Songs entry (`~>`); with a limit, Native picks that
+  many tracks at random from all that match, while Classic (like Rockbox)
+  shuffles the first ones by artist and title.
 - **Export and Import Modifications.** `database_changelog.txt` is written
   to and read from the top of the music folder, not Rockbox's database
   directory. Its file names are storage paths (`/Music/...`), so a changelog

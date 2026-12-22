@@ -48,7 +48,10 @@ object SmartPlaylists {
         MORE(">", false, true), AT_LEAST(">=", false, true), LESS("<", false, true), AT_MOST("<=", false, true),
     }
 
-    /** A sort key in front of the line (zero-padded, then stripped), or none. */
+    /**
+     * A sort key in front of the line (zero-padded, then stripped), or none. RANDOM is written
+     * as Rockbox's Shuffle Songs entry (`~>`), which plays what it matches shuffled.
+     */
     enum class Order(val tag: String?, val width: Int, val inverse: Boolean) {
         ARTIST(null, 0, false),
         RATING("rating", 2, true),
@@ -60,6 +63,7 @@ object SmartPlaylists {
         NEWEST("year", 4, true),
         OLDEST("year", 4, false),
         ADDED("commitid", 6, true),
+        RANDOM(null, 0, false),
     }
 
     data class Rule(val field: Field, val op: Op, val value: String) {
@@ -108,7 +112,8 @@ object SmartPlaylists {
 
     private fun entry(p: Playlist, fmt: String): String {
         val rules = p.rules.filter { it.usable }
-        val sb = StringBuilder("\"${cleanName(p.name)}\" -> title = \"$fmt\"")
+        val arrow = if (p.order == Order.RANDOM) "~>" else "->"
+        val sb = StringBuilder("\"${cleanName(p.name)}\" $arrow title = \"$fmt\"")
         if (rules.isNotEmpty()) {
             sb.append(" ? ")
             sb.append(rules.joinToString(if (p.any) " | " else " & ") { "${it.field.tag} ${it.op.sym} \"${it.written()}\"" })
@@ -164,7 +169,7 @@ object SmartPlaylists {
                 val v = if (f.kind == Kind.STARS) ((c.value.toIntOrNull() ?: 0) / 2).toString() else c.value
                 Rule(f, op, v)
             }
-            val order = fmt?.let { f ->
+            val order = if (e.shuffle) Order.RANDOM else fmt?.let { f ->
                 val key = f.tags.firstOrNull().takeIf { f.strip > 0 }
                 Order.entries.firstOrNull { it.tag == key && (key == null || it.inverse == f.inverse) }
             } ?: Order.ARTIST
@@ -175,7 +180,13 @@ object SmartPlaylists {
     // ---- Running ---------------------------------------------------------
 
     /** The tracks of [p], in its order, as Rockbox's database would list them. */
-    fun tracks(p: Playlist, tracks: List<Track>, commits: Int, stats: (String) -> Stats = { TagDb.statsOf(it) }): List<Track> {
+    fun tracks(p: Playlist, tracks: List<Track>, commits: Int, stats: (String) -> Stats = { TagDb.statsOf(it) },
+               random: kotlin.random.Random = kotlin.random.Random): List<Track> {
+        // Random: [limit] tracks picked at random from everything that matches.
+        if (p.order == Order.RANDOM) {
+            val all = tracks(p.copy(order = Order.ARTIST, limit = 0), tracks, commits, stats).shuffled(random)
+            return if (p.limit > 0) all.take(p.limit) else all
+        }
         val navi = TagNavi.parse(block(listOf(p))) { null }
         val entry = navi.menu(MENU)?.entries?.firstOrNull() as? TagNavi.Entry.Chain ?: return emptyList()
         val q = Query(navi, tracks, commits, null, stats)

@@ -30,7 +30,8 @@ Classic and a real Rockbox player both show.
 `%format` sorts by the formatted line, so the order is a zero-padded number in front of the line, removed with `%strip`:
 the same trick as the stock "Recently played tracks". Orders: artist and title, highest rated, most played, least
 played, recently played, least recently played, highest autoscore, newest year, oldest year, most recently added.
-A limit is `%limit`.
+A limit is `%limit`. Random (added 2026-12-22) is a Shuffle Songs entry (`~>`); Native draws the limit at random from
+all matches.
 
 ## Native
 
@@ -41,7 +42,6 @@ A limit is `%limit`.
 
 ## Later (in the roadmap)
 
-- Random order (Rockbox has none; it would need a Folkbox-only `%format` option, or a shuffle on play).
 - Date rules ("played in the last 30 days", "added this month"): `lastplayed` is a serial number and `entryage` counts
   scans, not days.
 - The `comment` and `grouping` tags: the scanner doesn't read them yet.

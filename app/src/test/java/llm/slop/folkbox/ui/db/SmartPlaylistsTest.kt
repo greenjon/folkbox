@@ -37,7 +37,7 @@ class SmartPlaylistsTest {
         "c" to Stats(playcount = 9, rating = 8),
         "d" to Stats(playcount = 0, rating = 0),
     )
-    private fun run(p: Playlist) = SmartPlaylists.tracks(p, tracks, 1) { stats[it] ?: Stats() }.map { it.id }
+    private fun run(p: Playlist) = SmartPlaylists.tracks(p, tracks, 1, stats = { stats[it] ?: Stats() }).map { it.id }
 
     private val top = Playlist("Top \"folk\"", listOf(Rule(Field.GENRE, Op.CONTAINS, "folk"), Rule(Field.RATING, Op.AT_LEAST, "4")),
         order = Order.RATING, limit = 10)
@@ -58,6 +58,20 @@ class SmartPlaylistsTest {
         assertEquals(listOf("a", "c"), run(Playlist("x", listOf(Rule(Field.GENRE, Op.ONE_OF, "folk|jazz")))))
         // An empty value would ask the user in Rockbox: such a rule is left out.
         assertEquals(4, run(Playlist("x", listOf(Rule(Field.GENRE, Op.IS, "")))).size)
+    }
+
+    @Test fun random() {
+        val p = Playlist("Mix", listOf(Rule(Field.GENRE, Op.CONTAINS, "folk")), order = Order.RANDOM, limit = 2)
+        assertTrue(SmartPlaylists.block(listOf(p)), "\"Mix\" ~> title = \"fmt_folkbox_1\" ? genre ~ \"folk\"" in SmartPlaylists.block(listOf(p)))
+        val seen = HashSet<List<String>>()
+        repeat(40) { i ->
+            val ids = SmartPlaylists.tracks(p, tracks, 1, { stats[it] ?: Stats() }, kotlin.random.Random(i)).map { it.id }
+            assertEquals(2, ids.size)
+            assertTrue(ids.all { it in setOf("a", "c", "d") })
+            seen += ids
+        }
+        assertTrue(seen.size > 3) // not always the same two
+        assertEquals(listOf(p), SmartPlaylists.read(SmartPlaylists.replaceBlock(null, listOf(p))))
     }
 
     @Test fun readsBack() {
