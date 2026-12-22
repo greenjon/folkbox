@@ -448,6 +448,9 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     }
 
     private fun endOfPlaylist() {
+        // The track ended by itself, so the stream is stopped but still open: release it and join its threads.
+        Engine.stop()
+        engineActive = false
         playbackState = Player.STATE_ENDED
         PowerMgmt.stoppedAfterTrack()
         heldPositionMs = entries.getOrNull(index)?.durationMs?.takeIf { it != C.TIME_UNSET } ?: 0L
