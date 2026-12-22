@@ -193,6 +193,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         PowerMgmt.onStopAfterTrackChange = { handler.post { queueFollowing(); invalidateState() } }
         // Declared further down, so registered once the player is built.
         handler.post { if (current === this) audioManager.registerAudioDeviceCallback(phonesCallback, handler) }
+        // Sound Settings per Output follows the output while the player lives.
+        OutputSets.start(context)
         if (setting("play log") != 0) memory.startLog()
         restorePlaylist()
     }
@@ -1010,6 +1012,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         llm.slop.folkbox.ui.db.TagDb.onStatsChanged = null
         PowerMgmt.onStopAfterTrackChange = null
         audioManager.unregisterAudioDeviceCallback(phonesCallback)
+        OutputSets.stop()
         handler.removeCallbacks(poll)
         stopEngine()
         playWhenReady = false

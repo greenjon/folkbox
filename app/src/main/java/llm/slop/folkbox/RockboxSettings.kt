@@ -626,7 +626,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED, FolkboxSettings.HEADSET_MULTI_PRESS,
             FolkboxSettings.INTERFACE, FolkboxSettings.COLOURS,
             FolkboxSettings.PURE_BLACK, FolkboxSettings.ONLINE_INFO, FolkboxSettings.SLEEP_FADE, FolkboxSettings.RATING_MODE,
-            FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME,
+            FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME, FolkboxSettings.SOUND_PER_OUTPUT,
         )
 
         @Volatile private var instance: SettingsStore? = null
@@ -710,6 +710,8 @@ object FolkboxSettings {
     const val UNPLUG_AUTORESUME = "disable autoresume if phones not present"
     /** The sleep timer's fade-out before it stops playback, in PowerMgmt.FADE_SECONDS. */
     const val SLEEP_FADE = "folkbox sleep timer fade"
+    /** A set of sound settings for each kind of output, switched with the output (OutputSets.kt). */
+    const val SOUND_PER_OUTPUT = "folkbox sound per output"
 
     val ALL: List<Extra> = listOf(
         Bool(SWIPE_TRACKS, R.string.settings_swipe_tracks, true),
@@ -759,6 +761,8 @@ object FolkboxSettings {
         Choice(SLEEP_FADE, R.string.settings_sleep_fade,
             listOf(R.string.settings_off, R.string.settings_seconds_10, R.string.settings_seconds_30, R.string.settings_minute_1),
             listOf("off", "10", "30", "60"), 0),
+        // Off by default: Rockbox keeps one set of sound settings (docs/output-sets-plan.md).
+        Bool(SOUND_PER_OUTPUT, R.string.settings_sound_per_output, false),
     )
 
     /**
@@ -779,7 +783,7 @@ object FolkboxSettings {
     private const val GESTURES = 5
     /** The last [PLACED] of [ALL], and the Rockbox setting each one follows in Rockbox's menus. */
     private val PLACED = listOf(UNPLUG_MODE to "cuesheet support", UNPLUG_AUTORESUME to "cuesheet support",
-        SLEEP_FADE to "keypress restarts sleeptimer")
+        SLEEP_FADE to "keypress restarts sleeptimer", SOUND_PER_OUTPUT to "timestretch enabled")
     /** The [PLAYBACK] before [PLACED] go at the end of Playback Settings. */
     private const val PLAYBACK = 3
     /** Where in [ALL] the Panels menu's [PANEL_ITEMS] settings start. */

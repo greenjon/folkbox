@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sound Settings per Output (OutputSets.kt, docs/output-sets-plan.md). -->
+<resources>
+    <string name="settings_sound_per_output">Sound Settings per Output</string>
+    <string name="native_section_outputs">Outputs</string>
+    <!-- Splash when the set changes, e.g. "Bluetooth sound settings". -->
+    <string name="output_set_in_use">%1$s sound settings</string>
+    <string name="output_speaker">Speaker</string>
+    <string name="output_wired">Wired</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_usb">USB</string>
+</resources>

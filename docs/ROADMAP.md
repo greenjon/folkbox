@@ -20,12 +20,18 @@ inside Folkbox's own database don't affect Rockbox.
 - ~~AutoEq headphone presets: check that the Rockbox `.cfg` files AutoEq writes
   load through Browse EQ Presets and describe it in the manual, then read
   AutoEq's `ParametricEQ.txt` files too~~ (built 2026-12-21).
-- Sound settings per output device (speaker, wired, Bluetooth, USB): a saved
+- ~~Sound settings per output device (speaker, wired, Bluetooth, USB): a saved
   set for each device, loaded when the output changes. Off by default, with
   the active set shown on screen; a difference from Rockbox, so it goes in
   `docs/DIFFERENCES.md`. Save each set as an ordinary Rockbox `.cfg` file so
   they stay readable by Rockbox. No volume limit per device: Android's media
-  volume can't be capped.
+  volume can't be capped~~ (built 2026-12-21, `docs/output-sets-plan.md`).
+- Sound settings per output, later: a set for each Bluetooth device (by
+  name) rather than one for all of them, maybe together with "play when this
+  Bluetooth device connects"; a lasting display of the set in use (today
+  only a splash when it changes), for example in Native's Sound sheet.
+- Translations of the strings added in 1.13 (Headphone Unplug, Sleep Timer
+  Fade-Out, Sound Settings per Output and others are English only).
 - Smart playlist editor: a Native form that builds rules (rating, play count,
   last played, genre, format...) and writes them to `tagnavi_custom.config`,
   so Classic and Rockbox see the same views. Only rules Rockbox's `tagnavi`

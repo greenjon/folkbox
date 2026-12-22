@@ -62,6 +62,15 @@ Android, so it applies to headphones, speaker and Bluetooth alike.
   speakers and earbuds.
 - **Auditory Fatigue Reduction**: gently tames harsh high frequencies.
 - **Timestretch**: lets the pitch screen change speed and pitch separately.
+- **Sound Settings per Output** (after Timestretch; in Native, *Sound ›
+  Outputs*): keeps a separate set of sound settings for the speaker, wired
+  headphones, Bluetooth and USB, and switches to the right one when the
+  output changes. A message such as "Bluetooth sound settings" says which
+  set is in use. Any change you make is kept in the set in use; an output
+  you haven't used yet starts with the settings in use when it first
+  appears. A set holds what *Save Sound Settings* saves, plus the EQ, but
+  not the volume (Android keeps a volume for each output itself) or
+  *Channel Configuration*. Off by default.
 - **Compressor**: evens out loud and quiet passages (*Threshold*,
   *Makeup Gain*, *Ratio*, *Knee*, *Attack Time*, *Release Time*).
 

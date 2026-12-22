@@ -189,6 +189,15 @@ Anything new goes here in the same change that introduces it.
   that isn't the phone's speaker counts as headphones: wired, USB and Bluetooth. Pause on
   Headphone Unplug defaults to Pause (Rockbox: Off), since on a phone the speaker would
   take over.
+- **Sound Settings per Output.** A Folkbox addition (off by default) after Timestretch in
+  Sound Settings: Rockbox keeps one set of sound settings. When it's on, Folkbox keeps a set
+  for each kind of output (speaker, wired, Bluetooth, USB; HDMI and line out count as wired,
+  anything else as the speaker), each an ordinary Rockbox `.cfg` (`sound-<output>.cfg`
+  beside `config.cfg`) holding Save Sound Settings' settings and the EQ. Changes go into
+  the set in use, and a change of output loads its set (a new output starts from the
+  settings in use) with a splash naming it. Volume and Channel Configuration aren't in the
+  sets. All Bluetooth devices share one set. The output is noticed only while the player
+  runs. English titles only.
 - **Headset Multi-Press Time.** A Folkbox addition at the end of Playback
   Settings. The headset button (KEYCODE_HEADSETHOOK or MEDIA_PLAY_PAUSE)
   plays/pauses with one press, skips to the next track with two and the
