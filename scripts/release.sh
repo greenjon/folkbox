@@ -24,6 +24,8 @@ export JAVA_HOME="${JAVA_HOME:-$(ls -d ~/.gradle/jdks/eclipse_adoptium-17-amd64-
 grep -q "^For Folkbox ${ver%.*}\." docs/manual/README.md ||
   { echo "docs/manual/README.md doesn't say \"For Folkbox ${ver%.*}.\": update it" >&2; exit 1; }
 
+scripts/strings_parity.py --strict || { echo "translations are missing or wrong: see above" >&2; exit 1; }
+
 notes=$(awk -v ver="$ver" '/^## /{on = ($2 == ver); next} on && (NF || text) {text = 1; print}' CHANGELOG.md)
 [ -n "${notes//[[:space:]]/}" ] || { echo "CHANGELOG.md has no notes under \"## $ver\": add them" >&2; exit 1; }
 notes_file="/tmp/folkbox-v$ver-notes.md" # kept, for finishing by hand if the upload fails

@@ -3,4 +3,5 @@
 # Needs Rockbox's codecs (android-native/build_rockbox.sh). Extra arguments go to Gradle.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+scripts/strings_parity.py
 ./gradlew testDebugUnitTest assembleDebug lintVitalRelease --console=plain "$@"
