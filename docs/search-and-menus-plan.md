@@ -1,6 +1,6 @@
 # Search, song rows, menus and smart playlists: plan for 1.13
 
-Status: **agreed 2026-12-22**. Phases 1, 3 and 4 built the same day and checked on the emulator; Phase 2 next. These are ideas from Cantata (a desktop client for MPD, the Music Player
+Status: **agreed 2026-12-22**. All four phases built the same day and checked on the emulator. These are ideas from Cantata (a desktop client for MPD, the Music Player
 Daemon), fitted to a phone. Everything here is **Native only**. Classic keeps Rockbox's look and menus. The one exception
 is smart playlists: they are still written as tagnavi entries, so Classic and Rockbox see the same playlists.
 
@@ -39,6 +39,10 @@ A grid of columns doesn't fit a phone in portrait. The useful part of Cantata's 
   first), Title, Artist, Album, Year, Length, Rating and Play Count, each ascending or descending. This stands in for
   Cantata's clickable column headers.
 - Later, not in 1.13: a real table with columns in landscape on wide screens.
+- As built: the second line is one choice from eight combinations (Songs: Second Line), not a free pick of fields,
+  because Native's settings have no multi-select kind; the right side is Songs: Right Side. Both are Native-only
+  settings in Appearance › Song rows. The queue keeps its own lines (they are playing items, not database tracks),
+  and Relevance became *As found* (the search's own order).
 
 ## Phase 3: menus on albums, artists and folders
 

@@ -92,6 +92,7 @@ object NativeSettingsMap {
         Group("look", R.string.native_group_look, R.string.native_group_look_about, listOf(
             Section(Res(R.string.native_section_interface), s(FolkboxSettings.INTERFACE)),
             Section(Res(R.string.native_section_colours), s(FolkboxSettings.COLOURS, FolkboxSettings.PURE_BLACK)),
+            Section(Res(R.string.native_section_song_rows), s(FolkboxSettings.SONG_LINE, FolkboxSettings.SONG_RIGHT)),
             Section(Res(R.string.native_section_now_playing), s("album art", FolkboxSettings.SWIPE_TRACKS, FolkboxSettings.SWIPE_PLAYLIST,
                 FolkboxSettings.DOUBLE_TAP, FolkboxSettings.LONG_PRESS)),
             Section(Res(R.string.native_section_feel), s(FolkboxSettings.HAPTICS)),

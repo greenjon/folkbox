@@ -88,7 +88,11 @@ fun NativeApp(
     val albumColours = rememberSettingsRevision(themeStore).let { themeStore.int(llm.slop.folkbox.FolkboxSettings.COLOURS) == NativeColours.ALBUM }
     // Colours: Album follows the playing cover everywhere, so read it here (Now Playing shares the read).
     val cover = rememberTags(if (albumColours) ps.item else null).art
+    val songRows = rememberSettingsRevision(themeStore).let {
+        SongRows(themeStore.int(llm.slop.folkbox.FolkboxSettings.SONG_LINE), themeStore.int(llm.slop.folkbox.FolkboxSettings.SONG_RIGHT))
+    }
     NativeTheme(cover, tracksArt = true) {
+      androidx.compose.runtime.CompositionLocalProvider(LocalSongRows provides songRows) {
         BackHandler(nnav.canBack) { nnav.back() }
         // Inside Files, Back goes up a folder before it leaves the tab.
         val noLayer = !nnav.nowPlaying && nnav.settings == null && nnav.classic == null && nnav.trackMenu == null && nnav.groupMenu == null && nnav.info == null &&
@@ -159,6 +163,7 @@ fun NativeApp(
                 )
             }
         }
+      }
     }
 }
 

@@ -61,4 +61,25 @@ class SearchFilterTest {
     @Test fun blankFindsNothing() {
         assertTrue(searchLibrary(lib, "  ", SearchField.Any).empty)
     }
+
+    @Test fun songRowFields() {
+        val t = lib.tracks.first { it.id == "4" }   // Someone, Dub Album, album artist Various, no year
+        assertEquals("Someone · Dub Album", songLine(t, 0))
+        assertEquals("Various · Dub Album", songLine(t, 4))
+        assertEquals("Someone", songLine(t, 2))   // no year: left out
+        val s = { id: String -> if (id == "4") llm.slop.folkbox.ui.db.Stats(playcount = 3, rating = 7) else llm.slop.folkbox.ui.db.Stats() }
+        assertEquals("★★★★", songRight(t, 3, s))
+        assertEquals("3", songRight(t, 4, s))
+        assertEquals("320 kbps", songRight(t, 6, s))
+        assertEquals("", songRight(t, 5, s))
+        assertEquals("", songRight(t, 0, s))
+    }
+
+    @Test fun sortsSongs() {
+        val songs = searchLibrary(lib, ".flac", SearchField.File).songs
+        val none = { _: String -> llm.slop.folkbox.ui.db.Stats() }
+        assertEquals(listOf("2", "3", "1", "4"), sortSongs(songs, SearchSort.Year, true, none).map { it.id })
+        assertEquals(listOf("3", "2", "1", "4"), sortSongs(songs, SearchSort.Title, false, none).map { it.id })
+        assertEquals(songs.reversed(), sortSongs(songs, SearchSort.Found, true, none))
+    }
 }

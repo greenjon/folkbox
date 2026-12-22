@@ -75,6 +75,9 @@ class NativeNav {
     var searchQuery by mutableStateOf("")
     /** The field the Search tab searches (its chips), kept for the session. */
     var searchField by mutableStateOf(SearchField.Any)
+    /** How a one-field search's songs are sorted, kept for the session. */
+    var searchSort by mutableStateOf(SearchSort.Found)
+    var searchDescending by mutableStateOf(false)
     /** A yes/no question over everything: its text and what Yes does. */
     var confirm by mutableStateOf<Pair<String, () -> Unit>?>(null)
 

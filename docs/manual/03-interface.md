@@ -88,7 +88,9 @@ The other chips search one field and show one list:
 - **File** matches anywhere in a song's path from the music folder, such
   as `live/` or `.opus`.
 
-The chip you choose stays until you close Folkbox.
+A one-field search that lists songs has **Sort** above them: *As found*,
+title, artist, album, year, length, rating or play count, and a button for
+ascending or descending. The chip and the sort stay until you close Folkbox.
 
 ### Playing tracks
 
@@ -208,6 +210,14 @@ Native has a few settings of its own, in *Appearance*:
   - **Light** and **Dark**: Folkbox green, always light or always dark.
     These don't change with the wallpaper or the music.
 - **Pure black**: a black background in dark mode, for OLED screens.
+- **Songs: second line**: what shows under a song's title in Search, the
+  Songs list, smart playlists and the other song lists: *Artist · Album*
+  (the default), *Artist*, *Artist · Year*, *Album · Year*, *Album artist ·
+  Album*, *Composer · Album*, *Genre · Year* or *Artist · Album · Year*.
+- **Songs: right side**: one more detail on the right of each song:
+  *Nothing* (the default), *Length*, *Track number*, *Rating* (as stars),
+  *Play count*, *Year* or *Bitrate*. An album's page keeps its own track
+  numbers and lengths.
 
 Classic's look settings, such as Rockbox themes, the click wheel and
 panels, are under *Classic interface*. They have no effect in Native.

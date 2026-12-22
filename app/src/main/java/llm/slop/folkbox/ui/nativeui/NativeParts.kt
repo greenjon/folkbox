@@ -108,12 +108,50 @@ fun SongRow(
     }
 }
 
-/** A database track as a [SongRow]. */
+/** Song Rows (Native settings): the second line's choice and the right side's (FolkboxSettings.SONG_LINE, SONG_RIGHT). */
+data class SongRows(val line: Int = 0, val right: Int = 0)
+
+val LocalSongRows = androidx.compose.runtime.compositionLocalOf { SongRows() }
+
+/** A song's second line for Songs: Second Line's choice [line] (its order in FolkboxSettings.SONG_LINE). */
+fun songLine(t: Track, line: Int): String {
+    val year = if (t.year > 0) t.year.toString() else ""
+    val parts = when (line) {
+        1 -> listOf(t.artist)
+        2 -> listOf(t.artist, year)
+        3 -> listOf(t.album, year)
+        4 -> listOf(t.albumArtist.ifEmpty { t.artist }, t.album)
+        5 -> listOf(t.composer, t.album)
+        6 -> listOf(t.genre, year)
+        7 -> listOf(t.artist, t.album, year)
+        else -> listOf(t.artist, t.album)
+    }
+    return parts.filter { it.isNotEmpty() }.joinToString(" · ")
+}
+
+/** What Songs: Right Side ([right], its order in FolkboxSettings.SONG_RIGHT) shows for [t]; "" for nothing. */
+fun songRight(t: Track, right: Int, stats: (String) -> llm.slop.folkbox.ui.db.Stats = { TagDb.statsOf(it) }): String = when (right) {
+    1 -> if (t.lengthMs > 0) formatTime(t.lengthMs) else ""
+    2 -> if (t.trackNum > 0) t.trackNum.toString() else ""
+    3 -> stats(t.id).rating.let { if (it > 0) "★".repeat((it + 1) / 2) else "" }
+    4 -> stats(t.id).playcount.let { if (it > 0) it.toString() else "" }
+    5 -> if (t.year > 0) t.year.toString() else ""
+    6 -> if (t.bitrate > 0) "${t.bitrate} kbps" else ""
+    else -> ""
+}
+
+/**
+ * A database track as a [SongRow]. A [number]ed row (an album's page) shows the track number and
+ * length; any other follows Song Rows. A [trailing] text given here wins over the right side's.
+ */
 @Composable
 fun TrackRow(track: Track, onClick: () -> Unit, onMore: (() -> Unit)?, showCover: Boolean = true, number: Boolean = false, trailing: String = "") {
+    val rows = LocalSongRows.current
+    // Rating and play count change while the list is shown: read the revision so the row follows.
+    if (!number && rows.right in 3..4) TagDb.statsRevision
     SongRow(
         title = track.title.ifEmpty { track.name.substringBeforeLast('.') },
-        subtitle = listOf(track.artist, if (number) "" else track.album).filter { it.isNotEmpty() }.joinToString(" · "),
+        subtitle = if (number) track.artist else songLine(track, rows.line),
         cover = {
             if (showCover) Cover(track, 48.dp, 8.dp)
             else Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
@@ -123,7 +161,9 @@ fun TrackRow(track: Track, onClick: () -> Unit, onMore: (() -> Unit)?, showCover
         },
         onClick = onClick,
         onMore = onMore,
-        trailing = trailing.ifEmpty { if (number && track.lengthMs > 0) formatTime(track.lengthMs) else "" },
+        trailing = trailing.ifEmpty {
+            if (number) { if (track.lengthMs > 0) formatTime(track.lengthMs) else "" } else songRight(track, rows.right)
+        },
     )
 }
 

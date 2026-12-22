@@ -627,7 +627,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.INTERFACE, FolkboxSettings.COLOURS,
             FolkboxSettings.PURE_BLACK, FolkboxSettings.ONLINE_INFO, FolkboxSettings.SLEEP_FADE, FolkboxSettings.RATING_MODE,
             FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME, FolkboxSettings.SOUND_PER_OUTPUT,
-            FolkboxSettings.BT_AUTOPLAY,
+            FolkboxSettings.BT_AUTOPLAY, FolkboxSettings.SONG_LINE, FolkboxSettings.SONG_RIGHT,
         )
 
         @Volatile private var instance: SettingsStore? = null
@@ -713,6 +713,9 @@ object FolkboxSettings {
     const val BT_AUTOPLAY = "folkbox play when bluetooth connects"
     /** The sleep timer's fade-out before it stops playback, in PowerMgmt.FADE_SECONDS. */
     const val SLEEP_FADE = "folkbox sleep timer fade"
+    /** Native's song rows: what the second line shows, and what goes on the right (ui/nativeui/NativeParts.kt). */
+    const val SONG_LINE = "folkbox native song line"
+    const val SONG_RIGHT = "folkbox native song right"
     /** A set of sound settings for each kind of output, switched with the output (OutputSets.kt). */
     const val SOUND_PER_OUTPUT = "folkbox sound per output"
 
@@ -781,6 +784,14 @@ object FolkboxSettings {
             listOf("system", "album", "light", "dark"), 0),
         Bool(PURE_BLACK, R.string.settings_pure_black, false),
         Bool(RATING_MODE, R.string.settings_rating_mode, false),
+        Choice(SONG_LINE, R.string.settings_song_line,
+            listOf(R.string.song_line_artist_album, R.string.song_line_artist, R.string.song_line_artist_year, R.string.song_line_album_year,
+                R.string.song_line_albumartist_album, R.string.song_line_composer_album, R.string.song_line_genre_year, R.string.song_line_artist_album_year),
+            listOf("artist album", "artist", "artist year", "album year", "album artist album", "composer album", "genre year", "artist album year"), 0),
+        Choice(SONG_RIGHT, R.string.settings_song_right,
+            listOf(R.string.settings_song_right_none, R.string.song_right_length, R.string.song_right_tracknum, R.string.song_right_rating,
+                R.string.song_right_playcount, R.string.song_right_year, R.string.song_right_bitrate),
+            listOf("none", "length", "track number", "rating", "play count", "year", "bitrate"), 0),
     )
 
     /** Text Size as a scale for type and line heights. */

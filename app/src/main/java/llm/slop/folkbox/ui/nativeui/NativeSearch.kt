@@ -90,6 +90,11 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
             EmptyState(NIcons.Search, tr(R.string.native_search_music), tr(R.string.native_search_hint))
             return@Column
         }
+        // Rating and play count sorts follow changes made while the list is shown.
+        val statsRev = llm.slop.folkbox.ui.db.TagDb.statsRevision
+        val sorted = remember(r, field, nnav.searchSort, nnav.searchDescending, statsRev) {
+            if (field == SearchField.Any) r.songs else sortSongs(r.songs, nnav.searchSort, nnav.searchDescending)
+        }
         LazyColumn(Modifier.fillMaxSize()) {
             if (r.empty) item { Text(tr(R.string.native_no_results), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(24.dp)) }
             val any = field == SearchField.Any
@@ -123,7 +128,9 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
             }
             if (r.songs.isNotEmpty()) {
                 if (any) item { SectionTitle(tr(R.string.native_songs)) }
-                items(r.songs, key = { "s:" + it.id }) { t ->
+                else item { SortBar(nnav) }
+                val songs = sorted
+                items(songs, key = { "s:" + it.id }) { t ->
                     TrackRow(t, onClick = { t.toItem(ctx)?.let { play(ctx, nnav, controller, listOf(it)) } },
                         onMore = { t.toItem(ctx)?.let { nnav.trackMenu = TrackRef(it) } })
                 }
@@ -140,6 +147,29 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
             if (any) item {
                 IconRow(NIcons.Gear, tr(R.string.native_search_settings_for, query.trim()), onClick = { nnav.openSettings("", query.trim()) })
             }
+        }
+    }
+}
+
+/** A one-field search's sort: the field, and which way. */
+@Composable
+private fun SortBar(nnav: NativeNav) {
+    var open by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        androidx.compose.foundation.layout.Box {
+            androidx.compose.material3.TextButton(onClick = { open = true }) {
+                Icon(NIcons.Sort, null)
+                androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 8.dp))
+                Text(tr(R.string.search_sort) + ": " + tr(nnav.searchSort.label))
+            }
+            androidx.compose.material3.DropdownMenu(open, { open = false }) {
+                for (o in SearchSort.entries) androidx.compose.material3.DropdownMenuItem(text = { Text(tr(o.label)) },
+                    onClick = { open = false; nnav.searchSort = o })
+            }
+        }
+        androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+        androidx.compose.material3.TextButton(onClick = { nnav.searchDescending = !nnav.searchDescending }) {
+            Text(tr(if (nnav.searchDescending) R.string.search_sort_down else R.string.search_sort_up))
         }
     }
 }

@@ -971,6 +971,10 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   has no every-field search. Native's Year matches the start of the year, and Any shows at most
   50 songs, 30 albums, 5 artists and 20 folders (one field: 500). Searching settings is in
   Settings; Search ends with a link to it.
+- **Song rows.** Native's own settings Songs: Second Line and Songs: Right Side choose what a
+  song row shows besides its title (Rockbox lists have no such setting; their database lines
+  come from `%format`). A one-field search's songs can be sorted by title, artist, album, year,
+  length, rating or play count, either way.
 - **Track and group menus.** Native's menus are bottom sheets of its own, not Rockbox's
   context menu. The track menu has Play Now (the song alone replaces the queue), the star
   rating, and Insert Shuffled, which Rockbox offers only for folders and playlists. Albums,

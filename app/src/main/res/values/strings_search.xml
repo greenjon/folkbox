@@ -12,4 +12,26 @@
     <string name="search_field_file">File</string>
     <string name="native_insert_shuffled">Insert shuffled</string>
     <string name="native_play_now">Play now</string>
+    <string name="native_section_song_rows">Song rows</string>
+    <string name="settings_song_line">Songs: second line</string>
+    <string name="song_line_artist_album">Artist · Album</string>
+    <string name="song_line_artist">Artist</string>
+    <string name="song_line_artist_year">Artist · Year</string>
+    <string name="song_line_album_year">Album · Year</string>
+    <string name="song_line_albumartist_album">Album artist · Album</string>
+    <string name="song_line_composer_album">Composer · Album</string>
+    <string name="song_line_genre_year">Genre · Year</string>
+    <string name="song_line_artist_album_year">Artist · Album · Year</string>
+    <string name="settings_song_right">Songs: right side</string>
+    <string name="settings_song_right_none">Nothing</string>
+    <string name="song_right_length">Length</string>
+    <string name="song_right_tracknum">Track number</string>
+    <string name="song_right_rating">Rating</string>
+    <string name="song_right_playcount">Play count</string>
+    <string name="song_right_year">Year</string>
+    <string name="song_right_bitrate">Bitrate</string>
+    <string name="search_sort">Sort</string>
+    <string name="search_sort_found">As found</string>
+    <string name="search_sort_up">Ascending</string>
+    <string name="search_sort_down">Descending</string>
 </resources>

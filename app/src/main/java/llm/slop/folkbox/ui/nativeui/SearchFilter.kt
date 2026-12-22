@@ -72,3 +72,27 @@ fun searchLibrary(lib: LibraryIndex, query: String, field: SearchField): SearchR
         SearchField.File -> SearchResults(songs = lib.tracks.filter { has(it.path) }.sortedBy { it.path.lowercase() }.take(max))
     }
 }
+
+/** How a one-field search's songs are sorted. Found keeps the search's own order. */
+enum class SearchSort(val label: Int) {
+    Found(R.string.search_sort_found), Title(R.string.search_field_title), Artist(R.string.search_field_artist),
+    Album(R.string.search_field_album), Year(R.string.search_field_year), Length(R.string.song_right_length),
+    Rating(R.string.song_right_rating), PlayCount(R.string.song_right_playcount),
+}
+
+/** [songs] sorted by [sort] ([descending] reverses it); ties keep the search's order. */
+fun sortSongs(songs: List<Track>, sort: SearchSort, descending: Boolean,
+              stats: (String) -> llm.slop.folkbox.ui.db.Stats = { llm.slop.folkbox.ui.db.TagDb.statsOf(it) }): List<Track> {
+    val text = String.CASE_INSENSITIVE_ORDER
+    val c: Comparator<Track> = when (sort) {
+        SearchSort.Found -> return if (descending) songs.reversed() else songs
+        SearchSort.Title -> compareBy(text) { it.title.ifEmpty { it.name } }
+        SearchSort.Artist -> compareBy(text) { it.artist }
+        SearchSort.Album -> compareBy<Track, String>(text) { it.album }.thenBy { it.discNum }.thenBy { it.trackNum }
+        SearchSort.Year -> compareBy { it.year }
+        SearchSort.Length -> compareBy { it.lengthMs }
+        SearchSort.Rating -> compareBy { stats(it.id).rating }
+        SearchSort.PlayCount -> compareBy { stats(it.id).playcount }
+    }
+    return songs.sortedWith(if (descending) c.reversed() else c)
+}
