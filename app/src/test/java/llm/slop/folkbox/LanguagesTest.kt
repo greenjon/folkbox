@@ -45,6 +45,7 @@ class LanguagesTest {
     @Test fun oldLanguageCodes() {
         assertEquals("hebrew", Languages.match(all, Locale("iw", "IL")))
         assertEquals("norsk", match("no-NO"))
+        assertEquals("tagalog", match("fil-PH"))
     }
 
     @Test fun noRockboxLanguage() = assertNull(match("sw-KE"))

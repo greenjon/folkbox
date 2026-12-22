@@ -487,7 +487,7 @@ fun SortPlaylistScreen(onBack: () -> Unit, onDone: () -> Unit) {
     DisposableEffect(Unit) { onDispose { alive[0] = false } }
     val p = pick
     if (p != null && !sorting) {
-        YesNo("Sort by ${p.label}", listOf(str(ctx, "LANG_ARE_YOU_SURE"))) { yes ->
+        YesNo(tr(R.string.playback_sort_by, p.label), listOf(str(ctx, "LANG_ARE_YOU_SURE"))) { yes ->
             val player = SlopPlayer.current
             if (!yes || player == null) { pick = null; return@YesNo }
             sorting = true

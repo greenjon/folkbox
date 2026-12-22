@@ -49,6 +49,9 @@ object Talk {
         val t = tts ?: TextToSpeech(app) { status ->
             ready = status == TextToSpeech.SUCCESS
             if (ready) { setUp(app); waiting.toList().forEach { speak(app, it, true) } }
+            // An engine that failed to start (none installed yet, or updating) is dropped,
+            // so the next say() tries again.
+            else shutdown()
             waiting.clear()
         }.also {
             tts = it

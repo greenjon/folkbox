@@ -62,6 +62,15 @@
     <string name="settings_other_theme_file">Other theme file…</string>
     <string name="settings_install_theme">Install Theme Package…</string>
     <string name="settings_installing_theme">Installing…</string>
+    <!-- Theme install report lines. %1$s is a file in the package (themes/x.cfg, wps/x.wps). -->
+    <string name="settings_theme_too_many_files">Package has too many files</string>
+    <string name="settings_theme_too_big">Package is over %1$d MB</string>
+    <string name="settings_theme_cant_open">Couldn\'t open the file</string>
+    <string name="settings_theme_unsafe_path">Unsafe path in package: %1$s</string>
+    <string name="settings_theme_no_rockbox">No .rockbox folder in this package.</string>
+    <string name="settings_theme_skipped">Skipped %1$s: Folkbox\'s own copy is kept.</string>
+    <string name="settings_theme_file_ok">%1$s: OK</string>
+    <string name="settings_theme_not_listed">%1$s: not listed, its skin %2$s doesn\'t load.</string>
     <!-- After installing a Rockbox theme .zip: its name. -->
     <string name="settings_theme_installed">Installed %1$s</string>
     <string name="settings_theme_install_failed">%1$s wasn\'t installed</string>

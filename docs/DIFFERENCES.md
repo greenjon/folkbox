@@ -95,8 +95,9 @@ Anything new goes here in the same change that introduces it.
   (`app/src/main/res/values/strings*.xml`), looked up in the language
   Rockbox's strings are in rather than the phone's. Its translations
   (`values-<language>/`) are unreviewed machine-translation drafts that use
-  each language's Rockbox terms; the licence notice in About Folkbox stays
-  in English. Right-to-left languages
+  each language's Rockbox terms; the licence notice in About Folkbox and the
+  skin checker's per-line notes for theme authors ("line N: %x isn't
+  supported here") stay in English. Right-to-left languages
   show their text right to left, but lists aren't mirrored as Rockbox
   mirrors them.
   Browse .cfg Files and Browse EQ Presets open Android's file picker. There is

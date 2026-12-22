@@ -12,6 +12,8 @@
 package llm.slop.folkbox.skin
 
 import llm.slop.folkbox.FileOps
+import llm.slop.folkbox.R
+import llm.slop.folkbox.tr
 import android.content.Context
 import android.net.Uri
 import java.io.File
@@ -241,12 +243,12 @@ object ThemeFiles {
                         if (rel.isEmpty() || rel.startsWith(".")) continue
                         val out = File(root, rel).canonicalFile
                         // Nothing may land outside the folder (a "../" in the zip).
-                        if (!out.path.startsWith(canon.path + File.separator)) throw SecurityException("Unsafe path in package: $path")
-                        if (written.size >= MAX_FILES) throw IllegalStateException("Package has too many files")
+                        if (!out.path.startsWith(canon.path + File.separator)) throw SecurityException(tr(R.string.settings_theme_unsafe_path, path))
+                        if (written.size >= MAX_FILES) throw IllegalStateException(tr(R.string.settings_theme_too_many_files))
                         // Into the folders and over the files already there, whatever their case, as on FAT.
                         val relCanon = files(ctx).find(canon, out.path.removePrefix(canon.path + File.separator))
                             .relativeTo(canon).path
-                        if (relCanon in bundled) { lines += "Skipped $relCanon: Folkbox's own copy is kept."; continue }
+                        if (relCanon in bundled) { lines += tr(R.string.settings_theme_skipped, relCanon); continue }
                         val staged = File(stage, relCanon)
                         staged.parentFile?.mkdirs()
                         staged.outputStream().use { o ->
@@ -255,14 +257,14 @@ object ThemeFiles {
                                 val n = zip.read(buf)
                                 if (n < 0) break
                                 total += n
-                                if (total > MAX_BYTES) throw IllegalStateException("Package is over ${MAX_BYTES shr 20} MB")
+                                if (total > MAX_BYTES) throw IllegalStateException(tr(R.string.settings_theme_too_big, MAX_BYTES shr 20))
                                 o.write(buf, 0, n)
                             }
                         }
                         written += relCanon
                     }
                 }
-            } ?: throw IllegalStateException("Couldn't open the file")
+            } ?: throw IllegalStateException(tr(R.string.settings_theme_cant_open))
             // Looked up again as each lands: names within the package can differ only by case too.
             written.replaceAll { rel ->
                 val out = files(ctx).find(root, rel)
@@ -275,7 +277,7 @@ object ThemeFiles {
         } finally {
             stage.deleteRecursively()
         }
-        if (written.isEmpty()) return Report(name, listOf("No .rockbox folder in this package."), emptyList(), true)
+        if (written.isEmpty()) return Report(name, listOf(tr(R.string.settings_theme_no_rockbox)), emptyList(), true)
 
         File(root, PACKAGES).mkdirs()
         val listing = File(File(root, PACKAGES), name)
@@ -294,7 +296,7 @@ object ThemeFiles {
         val bad = HashSet<String>()
         for (rel in written.filter { it.endsWith(".wps", ignoreCase = true) || it.endsWith(".sbs", ignoreCase = true) }) {
             val problems = check(File(root, rel), lcdOf[rel])
-            if (problems == null) { lines += "$rel: OK"; continue }
+            if (problems == null) { lines += tr(R.string.settings_theme_file_ok, rel); continue }
             lines += problems.map { "$rel: $it" }
             if (problems.any { it.startsWith("Error") }) bad += rel
         }
@@ -305,7 +307,7 @@ object ThemeFiles {
             val wpsRel = skinRel(wps, "wps")
             if (wpsRel != null && (wpsRel in bad || !File(root, wpsRel).isFile)) {
                 broken += rel
-                lines += "${rel.removePrefix("themes/")}: not listed, its skin ${wps} doesn't load."
+                lines += tr(R.string.settings_theme_not_listed, rel.removePrefix("themes/"), wps.orEmpty())
             } else themes += rel.removePrefix("themes/").substringBeforeLast('.')
         }
         FileOps.writeFileAtomic(listing, (written + broken.map { "broken $it" }).joinToString("\n"))

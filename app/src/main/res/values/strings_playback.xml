@@ -31,6 +31,8 @@
     <string name="playback_skin">While Playing Screen skin</string>
 
     <!-- Sort Playlist orders -->
+    <!-- Sort Playlist's confirmation: %1$s is the order picked (Artist, Album...). -->
+    <string name="playback_sort_by">Sort by %1$s</string>
     <string name="playback_sort_artist">Artist</string>
     <string name="playback_sort_album_artist">Album Artist</string>
     <string name="playback_sort_album">Album</string>

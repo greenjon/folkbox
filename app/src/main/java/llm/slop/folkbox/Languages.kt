@@ -63,7 +63,7 @@ object Languages {
 
     internal fun match(all: List<Lang>, locale: Locale): String? {
         val lang = when (val l = locale.language) {
-            "iw" -> "he"; "in" -> "id"; "no" -> "nb"
+            "iw" -> "he"; "in" -> "id"; "no" -> "nb"; "fil" -> "tl"
             else -> l
         }
         val region = when {
