@@ -32,10 +32,17 @@ inside Folkbox's own database don't affect Rockbox.
   only a splash when it changes), for example in Native's Sound sheet.
 - Translations of the strings added in 1.13 (Headphone Unplug, Sleep Timer
   Fade-Out, Sound Settings per Output and others are English only).
-- Smart playlist editor: a Native form that builds rules (rating, play count,
+- ~~Smart playlist editor: a Native form that builds rules (rating, play count,
   last played, genre, format...) and writes them to `tagnavi_custom.config`,
   so Classic and Rockbox see the same views. Only rules Rockbox's `tagnavi`
-  can express; it has no "date added".
+  can express; it has no "date added"~~ (built 2026-12-22,
+  `docs/smart-playlists-plan.md`).
+- Smart playlists, later: a random order (Rockbox has none; a Folkbox-only
+  `%format` option or a shuffle on play); date rules ("played in the last 30
+  days", "added this month"), which need real dates beside `lastplayed`'s
+  serial and `entryage`'s scan count; the `comment` and `grouping` tags (the
+  scanner doesn't read them yet); editing hand-written entries and mixing all
+  and any in one playlist; a Classic way to make them.
 - ~~Backup and restore in one step: a ZIP of `config.cfg`,
   `database_changelog.txt` (ratings, play counts), playlists, bookmarks and
   `shortcuts.txt`. Only the existing Rockbox-format files, no format of our

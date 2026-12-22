@@ -30,6 +30,10 @@ sealed interface NPage {
     data class Artist(val name: String) : NPage
     /** Tracks with one value of a tag (a genre, a composer, a year), or one of the fixed lists. */
     data class Tracks(val kind: TrackList, val value: String = "") : NPage
+    /** A smart playlist's tracks (SmartPlaylists), by name. */
+    data class Smart(val name: String) : NPage
+    /** The smart playlist editor; [name] null makes a new one. */
+    data class SmartEdit(val name: String?) : NPage
 }
 
 enum class TrackList { Genre, Composer, Year, TopRated, Unrated, MostPlayed, RecentlyPlayed, RecentlyAdded }

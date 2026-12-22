@@ -97,3 +97,42 @@ Folkbox looks for them at the top of your music folder:
 Folkbox reads them the first time you open the Database after it starts.
 To see an edit without restarting Folkbox, add a menu entry such as
 `"Reload menus" -> %reload` and pick it, as in Rockbox.
+
+## Smart playlists
+
+A smart playlist is a list of tracks picked by rules, such as "rating at
+least 4 stars and play count less than 3". In Native, open the Library's
+**Smart** chip and tap **New smart playlist**:
+
+- Give it a **name**, and choose whether a track must pass **all rules**
+  or **any rule**.
+- Each rule is a field, a test and a value. Text fields (title, artist,
+  album artist, album, genre, composer, file path) can be tested with *is*,
+  *is not*, *contains*, *does not contain*, *starts with*, *ends with* and
+  *is one of* (values separated by `|`, such as `Folk|Jazz`). Number fields
+  (rating in stars, play count, autoscore, year, length in minutes, bitrate,
+  scans since added) can be tested with *is*, *is not*, *more than*, *at
+  least*, *less than* and *at most*. For one file type, use "file path ends
+  with `.flac`".
+- **Order** sorts the list (artist and title, highest rated, most played,
+  least played, recently played, least recently played, highest autoscore,
+  newest or oldest year, recently added), and **Limit** keeps only the first
+  so many tracks.
+
+The editor shows how many songs match as you go. A smart playlist's page has
+**Play** and **Shuffle**, **Edit**, and the save button, which writes the
+tracks as they are now to an ordinary playlist.
+
+Smart playlists are saved as ordinary database menu entries in
+`tagnavi_custom.config` at the top of your music folder, so Classic's
+**Database › Custom menu** lists them too, and so does a Rockbox player that
+has the same file in `/.rockbox/`. Folkbox only changes the lines between
+`# >>> Folkbox smart playlists` and `# <<< Folkbox smart playlists`; menus you
+wrote yourself in the same file are kept. Edit smart playlists in Folkbox,
+because changes made by hand inside those lines are lost at the next save.
+
+Rockbox's database has no dates, so there are no rules such as "played in the
+last month": *recently played* is an order, and *scans since added* counts
+database updates, not days. There is no random order either; use **Shuffle**.
+If you use your own `tagnavi_user.config`, it needs
+`%include "/.rockbox/tagnavi_custom.config"` for Classic to show them.

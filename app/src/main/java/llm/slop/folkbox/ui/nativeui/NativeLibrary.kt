@@ -112,7 +112,7 @@ private enum class Chip(val label: Int) {
     Albums(R.string.native_albums), Artists(R.string.native_artists), Songs(R.string.native_songs),
     Genres(R.string.native_genres), Composers(R.string.native_composers), Years(R.string.native_years),
     Playlists(R.string.native_playlists), TopRated(R.string.native_top_rated), Unrated(R.string.native_unrated),
-    MostPlayed(R.string.native_most_played),
+    MostPlayed(R.string.native_most_played), Smart(R.string.native_smart),
 }
 
 /** The Library tab: chips choose the list (Albums, Artists, Songs, ...). Built from the database. */
@@ -162,6 +162,7 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
             }
             Chip.MostPlayed -> TrackList(remember(lib, statsRev) { lib.tracks(TrackList.MostPlayed, "") }, controller, nnav, header = null,
                 trailing = { tr(R.string.native_plays, TagDb.statsOf(it.id).playcount) })
+            Chip.Smart -> SmartList(nnav)
             Chip.Playlists -> {}
         }
     }
@@ -209,7 +210,7 @@ fun CoverFill(track: Track) {
 
 /** A list of tracks with Play and Shuffle above it; tapping one plays the list from there. */
 @Composable
-private fun TrackList(
+internal fun TrackList(
     tracks: List<Track>,
     controller: MediaController?,
     nnav: NativeNav,
@@ -285,6 +286,8 @@ fun LibraryPage(page: NPage, controller: MediaController?, nnav: NativeNav) {
                 NTopBar(title, onBack = { nnav.back() })
                 TrackList(tracks, controller, nnav, header = null)
             }
+            is NPage.Smart -> SmartPage(page.name, controller, nnav)
+            is NPage.SmartEdit -> SmartEditor(page.name, nnav)
         }
     }
 }

@@ -87,8 +87,13 @@ class DatabaseState {
      * tagnavi_custom.config, are looked for at the top of the music folder.
      * [reload] re-reads them (an entry of `%reload`) and goes back to the top.
      */
+    private var loadedRevision = -1
+
     suspend fun load(ctx: Context, reload: Boolean = false) {
-        if (navi != null && !reload) return
+        // Folkbox wrote tagnavi_custom.config (a smart playlist): read the menus again.
+        val rev = llm.slop.folkbox.ui.db.SmartPlaylists.revision
+        if (navi != null && !reload && rev == loadedRevision) return
+        loadedRevision = rev
         val n = withContext(Dispatchers.IO) {
             val tree = MusicTree.root(ctx)
             fun user(name: String) = tree?.let { FileOps.readTopText(ctx, it, name) }

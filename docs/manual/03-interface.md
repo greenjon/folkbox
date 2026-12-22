@@ -51,11 +51,12 @@ Library asks you to build the database (see [Getting started](02-getting-started
 The Library is built from the [database](06-database.md). The chips along
 the top choose what it lists: **Albums** (a grid of covers), **Artists**,
 **Songs**, **Genres**, **Composers**, **Years**, **Playlists**, **Top
-rated**, **Unrated** and **Most played**. Tap an album for its tracks, with **Play** and
+rated**, **Unrated**, **Most played** and **Smart**. Tap an album for its tracks, with **Play** and
 **Shuffle** buttons; tap an artist for their albums and songs. **Unrated**
 lists every track without a rating, album by album, with the count at the
 top: play it to work through what's left to rate (see [Rating a lot of
-tracks](#rating-a-lot-of-tracks)).
+tracks](#rating-a-lot-of-tracks)). **Smart** lists your [smart
+playlists](06-database.md#smart-playlists).
 
 ### Files
 

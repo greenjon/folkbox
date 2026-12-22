@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Smart playlists (NativeSmart.kt, SmartPlaylists.kt). -->
+<resources>
+    <string name="native_smart">Smart</string>
+    <string name="smart_new">New smart playlist</string>
+    <string name="smart_empty_body">They are saved in tagnavi_custom.config in your music folder, so Classic\'s Database › Custom menu lists them too.</string>
+    <string name="smart_edit">Edit</string>
+    <string name="smart_edit_title">Smart playlist</string>
+    <string name="smart_save_playlist">Save as Playlist</string>
+    <string name="smart_name">Name</string>
+    <string name="smart_match_all">All rules</string>
+    <string name="smart_match_any">Any rule</string>
+    <string name="smart_add_rule">Add rule</string>
+    <string name="smart_remove_rule">Remove rule</string>
+    <string name="smart_value">Value</string>
+    <string name="smart_one_of_hint">Separate values with |</string>
+    <string name="smart_order">Order</string>
+    <string name="smart_limit">Limit (0 for none)</string>
+    <string name="smart_save">Save</string>
+    <string name="smart_delete">Delete</string>
+    <string name="smart_delete_confirm">Delete %1$s?</string>
+    <string name="smart_name_taken">There is already a smart playlist with that name</string>
+    <string name="smart_name_needed">Give it a name</string>
+    <string name="smart_cant_write">Couldn\'t write tagnavi_custom.config</string>
+    <string name="smart_choose_folder">Choose your music folder first</string>
+
+    <string name="smart_field_title">Title</string>
+    <string name="smart_field_artist">Artist</string>
+    <string name="smart_field_albumartist">Album artist</string>
+    <string name="smart_field_album">Album</string>
+    <string name="smart_field_genre">Genre</string>
+    <string name="smart_field_composer">Composer</string>
+    <string name="smart_field_path">File path</string>
+    <string name="smart_field_rating">Rating (stars)</string>
+    <string name="smart_field_playcount">Play count</string>
+    <string name="smart_field_autoscore">Autoscore</string>
+    <string name="smart_field_year">Year</string>
+    <string name="smart_field_length">Length (minutes)</string>
+    <string name="smart_field_bitrate">Bitrate (kbps)</string>
+    <string name="smart_field_age">Scans since added</string>
+
+    <string name="smart_op_is">is</string>
+    <string name="smart_op_is_not">is not</string>
+    <string name="smart_op_contains">contains</string>
+    <string name="smart_op_not_contains">does not contain</string>
+    <string name="smart_op_starts">starts with</string>
+    <string name="smart_op_ends">ends with</string>
+    <string name="smart_op_one_of">is one of</string>
+    <string name="smart_op_more">more than</string>
+    <string name="smart_op_at_least">at least</string>
+    <string name="smart_op_less">less than</string>
+    <string name="smart_op_at_most">at most</string>
+
+    <string name="smart_order_artist">Artist and title</string>
+    <string name="smart_order_rating">Highest rated</string>
+    <string name="smart_order_most_played">Most played</string>
+    <string name="smart_order_least_played">Least played</string>
+    <string name="smart_order_recent">Recently played</string>
+    <string name="smart_order_least_recent">Least recently played</string>
+    <string name="smart_order_score">Highest autoscore</string>
+    <string name="smart_order_newest">Newest year</string>
+    <string name="smart_order_oldest">Oldest year</string>
+    <string name="smart_order_added">Recently added</string>
+</resources>

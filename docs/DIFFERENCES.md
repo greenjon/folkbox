@@ -431,7 +431,16 @@ Anything new goes here in the same change that introduces it.
   (and any other file a `%include` names) are looked for at the top of the
   music folder, by file name only, not in `/.rockbox/`. They are read the
   first time the Database is opened after Folkbox starts (Rockbox: at boot),
-  and again by a `%reload` entry.
+  and again by a `%reload` entry, or after Native's smart playlist editor
+  saves.
+- **Smart playlist editor.** Rockbox has no editor for its database menus.
+  Native's Smart chip writes each smart playlist as an ordinary entry in
+  the `custom` menu of `tagnavi_custom.config`, inside a block marked with
+  `# >>> Folkbox smart playlists` comments, and reads that block back to
+  list and edit them; lines outside it are kept. The form covers a subset of
+  `tagnavi`: all-or-any rules (no mixing), the fields and tests the manual
+  lists, and an order made with `%format`'s padded-number-and-`%strip` trick.
+  Rockbox has no random order and no date rules, so neither does the editor.
 - **Export and Import Modifications.** `database_changelog.txt` is written
   to and read from the top of the music folder, not Rockbox's database
   directory. Its file names are storage paths (`/Music/...`), so a changelog
