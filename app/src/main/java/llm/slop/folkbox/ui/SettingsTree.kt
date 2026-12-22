@@ -732,15 +732,18 @@ private fun screenSizePage(ctx: android.content.Context, t: llm.slop.folkbox.ski
         { files.drawnFor(ctx, t)?.let { (w, h) -> w * 10000 + h } ?: 0 },
         { v ->
             val size = if (v == 0) null else v / 10000 to v % 10000
-            // A size the theme's skins don't fit (a viewport off the screen) would leave it unloadable.
-            val error = size?.let { lcd ->
-                listOfNotNull(files.wpsOf(ctx, t), t.value("sbs")?.let { files.skinFile(files.files(ctx), it, "sbs") }?.takeIf { it.isFile })
-                    .firstNotNullOfOrNull { f -> Skins.check(ctx, f, lcd)?.firstOrNull { it.startsWith("Error") } }
-            }
-            if (error != null) toast(error)
-            else {
-                files.setDrawnFor(ctx, t, size)
-                changed()
+            llm.slop.folkbox.AppScope.launch {
+                // A size the theme's skins don't fit (a viewport off the screen) would leave it unloadable.
+                // Loading the skins to check takes a moment: off the main thread.
+                val error = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    val e = size?.let { lcd ->
+                        listOfNotNull(files.wpsOf(ctx, t), t.value("sbs")?.let { files.skinFile(files.files(ctx), it, "sbs") }?.takeIf { it.isFile })
+                            .firstNotNullOfOrNull { f -> Skins.check(ctx, f, lcd)?.firstOrNull { it.startsWith("Error") } }
+                    }
+                    if (e == null) files.setDrawnFor(ctx, t, size)
+                    e
+                }
+                if (error != null) toast(error) else changed()
             }
         },
         note = tr(R.string.settings_theme_screen_size_about))

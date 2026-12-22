@@ -15,6 +15,7 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -106,18 +107,22 @@ internal fun resizeValues(
  * outgoing orientation's and loads the incoming one's. Until landscape has one of its own, it
  * starts as a copy. Returns whether settings were loaded.
  */
-internal fun swapThemeSlot(ctx: Context, store: SettingsStore, landscape: Boolean): Boolean {
+internal suspend fun swapThemeSlot(ctx: Context, store: SettingsStore, landscape: Boolean): Boolean {
     val last = File(ctx.filesDir, SLOT_FILE)
     val now = if (landscape) LANDSCAPE else PORTRAIT
-    if (store.int(llm.slop.folkbox.FolkboxSettings.LANDSCAPE_THEME) == 0) { last.delete(); return false }
-    val was = last.takeIf { it.isFile }?.readText()?.trim()
-    if (was == null) FileOps.writeFileAtomic(last, now)
+    // The settings are read and loaded on the main thread, the files on IO.
+    if (store.int(llm.slop.folkbox.FolkboxSettings.LANDSCAPE_THEME) == 0) { withContext(Dispatchers.IO) { last.delete() }; return false }
+    val was = withContext(Dispatchers.IO) { last.takeIf { it.isFile }?.readText()?.trim() }
+    if (was == null) withContext(Dispatchers.IO) { FileOps.writeFileAtomic(last, now) }
     if (was == null || was == now) return false
-    // The outgoing slot's settings first, then the marker: a kill in between redoes the swap.
-    FileOps.writeFileAtomic(File(ctx.filesDir, "theme-$was.cfg"), store.toCfg(SettingsStore.SAVE_THEME))
-    FileOps.writeFileAtomic(last, now)
-    val mine = File(ctx.filesDir, "theme-$now.cfg").takeIf { it.isFile } ?: return false
-    store.loadCfg(mine.readText())
+    val outgoing = store.toCfg(SettingsStore.SAVE_THEME)
+    val mine = withContext(Dispatchers.IO) {
+        // The outgoing slot's settings first, then the marker: a kill in between redoes the swap.
+        FileOps.writeFileAtomic(File(ctx.filesDir, "theme-$was.cfg"), outgoing)
+        FileOps.writeFileAtomic(last, now)
+        File(ctx.filesDir, "theme-$now.cfg").takeIf { it.isFile }?.readText()
+    } ?: return false
+    store.loadCfg(mine)
     return true
 }
 
@@ -145,7 +150,9 @@ internal fun FollowThemeSize() {
     val panel = ThemeArea.panel
     val fill = fillScaling
     val chosen = ThemeSizeChoice.revision
-    LaunchedEffect(area, landscape, panel, fill, watched, chosen) {
+    // A new Screen Size for a skin changes which of the theme's sizes suits best.
+    val drawnFor by ThemeFiles.drawnForChanges.collectAsState()
+    LaunchedEffect(area, landscape, panel, fill, watched, chosen, drawnFor) {
         if (area.width <= 0 || area.height <= 0) return@LaunchedEffect
         // A loaded slot changes the settings, which runs this again for the size.
         if (swapThemeSlot(ctx, store, landscape)) return@LaunchedEffect

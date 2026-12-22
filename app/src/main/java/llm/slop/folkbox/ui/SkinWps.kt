@@ -221,8 +221,10 @@ internal fun SkinView(
     // The gesture block below outlives a recreated controller, so it calls the current callback.
     val touchNow by rememberUpdatedState(onTouch)
 
-    // The art, scaled to fit %Cl's box as Rockbox does when it loads it.
-    val scaledArt = remember(art, skin) {
+    // The art, scaled to fit %Cl's box as Rockbox does when it loads it. Off the main thread (a
+    // large embedded cover is a big copy); the old art stays until the new one is ready.
+    var scaledArt by remember(skin) { mutableStateOf<RbBmp?>(null) }
+    LaunchedEffect(art, skin) { scaledArt = withContext(kotlinx.coroutines.Dispatchers.Default) {
         val aa = skin.albumArt
         if (art == null || aa == null || aa.width <= 0 || aa.height <= 0) null
         else {
@@ -236,7 +238,7 @@ internal fun SkinView(
             for (i in px.indices) px[i] = px[i] and 0xFFFFFF
             RbBmp(w, h, px)
         }
-    }
+    } }
     val artNow by rememberUpdatedState(scaledArt)
     var battery by remember { mutableStateOf(Triple(-1, false, false)) }
     // Both loops run only while the app is on screen: a theme's skin is composed for the whole app,
