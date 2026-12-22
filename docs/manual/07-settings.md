@@ -46,6 +46,15 @@ Android, so it applies to headphones, speaker and Bluetooth alike.
     parameter.
   - *Save EQ Preset* and *Browse EQ Presets* save and load `.cfg` files with
     only the EQ in them.
+  - **Headphone presets from AutoEq.** [AutoEq](https://autoeq.app) has
+    corrections for thousands of headphones. Choose your headphones there
+    and pick Rockbox as the equalizer app; load the `.cfg` it gives you with
+    *Browse EQ Presets*. *Browse EQ Presets* also takes AutoEq's
+    `ParametricEQ.txt` (the Equalizer APO format) as it is: its Preamp
+    becomes Precut and its first ten shelf and peak filters become the
+    bands. Filters past the tenth, switched off, or of other kinds (high and
+    low pass) are left out, and values beyond the EQ's limits (±24 dB gain,
+    Q up to 6.4) are held at the limit. Loading either one turns the EQ on.
 - **Dithering**: adds a little noise when reducing the bit depth, for
   smoother quiet passages.
 - **Haas Surround**: a delay-based stereo widening effect.

@@ -91,7 +91,12 @@ Anything new goes here in the same change that introduces it.
   show their text right to left, but lists aren't mirrored as Rockbox
   mirrors them.
   Browse .cfg Files and Browse EQ Presets open Android's file picker. There is
-  no bundled EQ preset folder. Browse Theme Files lists Folkbox's own themes
+  no bundled EQ preset folder. Both also take AutoEq's `ParametricEQ.txt`
+  (Equalizer APO's format), which Rockbox doesn't read: Preamp becomes Precut
+  (a positive Preamp gives 0), the first ten switched-on shelf and peak
+  filters become the ten bands, other filters (pass, notch) are left out,
+  values are held to Rockbox's ranges, unused bands are flat, and the EQ is
+  turned on. Browse Theme Files lists Folkbox's own themes
   (Cabbie, Ocean, OLED Black, Light, High Contrast; colours, Line Selector
   Type and Line Separator only) rather than Rockbox's, marks the one in use,
   and stays open so several can be tried; "Other theme file…" opens

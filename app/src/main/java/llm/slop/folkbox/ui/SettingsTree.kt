@@ -123,7 +123,8 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
         if (uri == null) return@rememberLauncherForActivityResult
         val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.bufferedReader().readText() }.getOrNull()
         if (text == null) toast(tr(R.string.settings_cant_read))
-        else { store.loadCfg(text); toast(cat.str("LANG_SETTINGS_LOADED")) }
+        // AutoEq's ParametricEQ.txt loads as the preset it describes (ParametricEq.kt).
+        else { store.loadCfg(llm.slop.folkbox.ParametricEq.toCfg(text) ?: text); toast(cat.str("LANG_SETTINGS_LOADED")) }
     }
 
     // Install Theme Package…: a Rockbox theme .zip, unpacked into Folkbox's /.rockbox.

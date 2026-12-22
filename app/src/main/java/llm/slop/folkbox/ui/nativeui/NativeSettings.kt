@@ -167,7 +167,8 @@ fun NativeSettingsScreen(nnav: NativeNav, pickRoot: () -> Unit) {
         if (uri == null) return@rememberLauncherForActivityResult
         val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.bufferedReader().readText() }.getOrNull()
         if (text == null) Splash.show(ctx, tr(R.string.settings_cant_read))
-        else { store.loadCfg(text); Splash.show(ctx, cat.str("LANG_SETTINGS_LOADED")) }
+        // AutoEq's ParametricEQ.txt loads as the preset it describes (ParametricEq.kt).
+        else { store.loadCfg(llm.slop.folkbox.ParametricEq.toCfg(text) ?: text); Splash.show(ctx, cat.str("LANG_SETTINGS_LOADED")) }
     }
 
     fun classic(item: RbMenuItem) { nnav.classic = ClassicRequest(Screen.Settings) { SettingsView.run = item } }

@@ -17,9 +17,9 @@ inside Folkbox's own database don't affect Rockbox.
   Dark. Built 2026-12-21.
 - ~~The big first letter while the click wheel is turned fast, as when
   dragging the scroll bar~~ (built 2026-12-21).
-- AutoEq headphone presets: check that the Rockbox `.cfg` files AutoEq writes
+- ~~AutoEq headphone presets: check that the Rockbox `.cfg` files AutoEq writes
   load through Browse EQ Presets and describe it in the manual, then read
-  AutoEq's `ParametricEQ.txt` files too.
+  AutoEq's `ParametricEQ.txt` files too~~ (built 2026-12-21).
 - Sound settings per output device (speaker, wired, Bluetooth, USB): a saved
   set for each device, loaded when the output changes. Off by default, with
   the active set shown on screen; a difference from Rockbox, so it goes in
