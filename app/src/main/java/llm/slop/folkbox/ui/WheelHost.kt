@@ -97,6 +97,8 @@ class WheelHost {
                 // gui_synclist_do_button(): no wraparound on repeats.
                 val wrap = (act == Act.STD_PREV || act == Act.STD_NEXT) &&
                     SettingsStore.get(ctx).int("list wraparound") != 0
+                // Turned fast (accelerated past one line a step): the list shows its big letter a moment.
+                if (kotlin.math.abs(n) > 1) list.fastUntil = android.os.SystemClock.uptimeMillis() + FAST_LETTER_MS
                 scope.launch {
                     val before = list.current
                     list.move(n, wrap)
@@ -122,6 +124,8 @@ class WheelHost {
         val LEAVES = setOf(Act.STD_OK, Act.STD_CANCEL, Act.STD_CONTEXT, Act.STD_MENU, Act.STD_QUICKSCREEN,
             Act.TREE_WPS, Act.WPS_BROWSE, Act.WPS_CONTEXT, Act.WPS_MENU, Act.WPS_QUICKSCREEN,
             Act.BMS_DELETE, Act.YESNO_ACCEPT, Act.PS_EXIT, Act.PLA_UP)
+        /** How long the big letter stays after the last fast step. */
+        const val FAST_LETTER_MS = 700L
     }
 }
 

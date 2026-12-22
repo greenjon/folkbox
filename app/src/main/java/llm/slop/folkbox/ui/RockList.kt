@@ -81,6 +81,7 @@ fun RockList(
     val labelFor by rememberUpdatedState(label)
     val scope = rememberCoroutineScope()
     var dragging by remember { mutableStateOf(false) }
+    val cursor = remember(state, cursorKey) { ListCursor(state, cursorKey) }
     // Rockbox's width is in pixels of a small screen; here it's dp, drawn at least 4 dp. In a theme
     // it's the theme's pixels, as there, and the lines are narrowed to make room (list_draw()).
     val lists = LocalThemeLists.current
@@ -124,7 +125,7 @@ fun RockList(
         }),
     ) {
         // The click wheel's cursor for this list; it takes the wheel from the screen's.
-        ProvideListCursor(state, cursorKey) {
+        ProvideListCursor(cursor) {
             val room = if (lists == null || side == 0) Modifier
                 else Modifier.padding(start = if (left) barW else 0.dp, end = if (left) 0.dp else barW)
             LazyColumn(Modifier.fillMaxSize().then(room), state = state) { IndexingScope(this).content() }
@@ -162,6 +163,19 @@ fun RockList(
                 androidx.compose.runtime.LaunchedEffect(text) { if (lettered) haptics.tick() }
                 Bubble(text, state, left, grabW)
             }
+        }
+        // The click wheel turned fast: the cursor line's letter, for as long as it keeps up (the
+        // wheel ticks for itself). Shown with the scroll bar off too, on its right.
+        val until = cursor.fastUntil
+        var fast by remember { mutableStateOf(false) }
+        androidx.compose.runtime.LaunchedEffect(until) {
+            val wait = until - android.os.SystemClock.uptimeMillis()
+            fast = wait > 0
+            if (wait > 0) { kotlinx.coroutines.delay(wait); fast = false }
+        }
+        if (fast && !dragging) {
+            val at = cursor.current?.item?.takeIf { it >= 0 } ?: state.firstVisibleItemIndex
+            Bubble(labelFor?.invoke(at) ?: "${at + 1}", state, left, if (side == 0) 0.dp else grabW)
         }
     }
 }

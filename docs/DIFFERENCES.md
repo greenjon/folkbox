@@ -850,7 +850,9 @@ Anything new goes here in the same change that introduces it.
   so taps elsewhere along the edge still reach the list. While dragging, a
   bubble shows the first letter of the top line in Files, the Database's
   value lists and the Playlist Catalogue (digits as #), and the line
-  number elsewhere. Rockbox's scroll bar only shows position.
+  number elsewhere. The same bubble shows the selected line's letter while
+  the click wheel is turned fast (accelerating), even with the scroll bar
+  off. Rockbox's scroll bar only shows position, and it has no such bubble.
 - **Main menu.** It has Rockbox's order and Settings > Main Menu
   customisation (a port of the main_menu_config plugin), but only the items
   Folkbox has: no Recording or FM Radio. Folkbox doesn't use the Rockbox name

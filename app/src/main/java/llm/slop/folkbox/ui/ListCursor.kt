@@ -62,6 +62,12 @@ class ListCursor(
     private val rows = mutableListOf<Row>()
     var current by mutableStateOf<Row?>(null)
 
+    /**
+     * Until when (uptime ms) the wheel counts as turned fast: an accelerated move sets it, and
+     * [RockList] shows its big letter meanwhile, as when its scroll bar is dragged.
+     */
+    var fastUntil by androidx.compose.runtime.mutableLongStateOf(0L)
+
     /** Bumped when lines come and go, so a cursor can be placed once they're laid out. */
     internal var version by mutableIntStateOf(0)
         private set
@@ -187,8 +193,14 @@ class ListCursor(
  */
 @Composable
 fun ProvideListCursor(lazy: LazyListState? = null, key: Any? = null, content: @Composable () -> Unit) {
-    val parent = LocalListCursor.current
     val cursor = androidx.compose.runtime.remember(lazy, key) { ListCursor(lazy, key) }
+    ProvideListCursor(cursor, content)
+}
+
+/** [ProvideListCursor] with a cursor the caller keeps (a [RockList] watches its [ListCursor.fastUntil]). */
+@Composable
+fun ProvideListCursor(cursor: ListCursor, content: @Composable () -> Unit) {
+    val parent = LocalListCursor.current
     androidx.compose.runtime.DisposableEffect(parent, cursor) {
         parent?.attach(cursor)
         onDispose { parent?.detach(cursor) }

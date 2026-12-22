@@ -201,7 +201,8 @@ Every menu and browser is a list.
 - **Scroll bar.** On a long list a thin bar on the right shows where you
   are. Drag its thumb to move quickly through the list. While you drag, a
   bubble shows the first letter of the top line in Files, the Database and
-  the Playlist Catalogue, and the line number elsewhere. *Settings › Theme
+  the Playlist Catalogue, and the line number elsewhere. Turning the click
+  wheel fast shows the same bubble for the selected line. *Settings › Theme
   Settings › Status-/Scrollbar › Scroll Bar* puts it on the left, on the
   right or turns it off; *Scroll Bar Width* sets how thick it is.
 - **Icons.** *Theme Settings › Show Icons* turns the icons in front of each

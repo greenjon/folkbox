@@ -15,8 +15,8 @@ inside Folkbox's own database don't affect Rockbox.
   green, fixed). Replaces 1.12's Colours, Dark Mode and Album Art Colours on
   Now Playing; an old `folkbox dark mode` of light or dark becomes Light or
   Dark. Built 2026-12-21.
-- The big first letter while the click wheel is turned fast, as when dragging
-  the scroll bar.
+- ~~The big first letter while the click wheel is turned fast, as when
+  dragging the scroll bar~~ (built 2026-12-21).
 - AutoEq headphone presets: check that the Rockbox `.cfg` files AutoEq writes
   load through Browse EQ Presets and describe it in the manual, then read
   AutoEq's `ParametricEQ.txt` files too.
