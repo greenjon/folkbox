@@ -111,8 +111,9 @@ Turn the phone sideways and the cover sits beside the controls.
 ### The queue
 
 The queue is the current playlist. The playing track is highlighted. Hold
-the handle on the right of a track and drag to move it; use the track menu
-to remove one. **Save as playlist** saves the queue to the Playlist
+the handle on the left of a track and drag to move it. To remove a track,
+swipe it to the left (**Undo** brings it back for a few seconds) or use its
+menu. The playing track can't be removed. **Save as playlist** saves the queue to the Playlist
 Catalogue, and **Clear queue** empties it (after asking).
 
 ### Settings

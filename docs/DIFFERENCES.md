@@ -900,7 +900,8 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   Settings. Stars set the database rating (two Rockbox points a star). Lyrics show in place of
   the cover, found as the Lyrics plugin finds them; tapping a synced line seeks to it. Bookmark
   makes a bookmark as Classic's context menu does.
-- **Queue.** Lines are moved by holding and dragging their handle and removed from their menu.
+- **Queue.** Lines are moved by holding and dragging their handle, and removed by swiping them
+  left (with Undo for a few seconds) or from their menu. The playing track can't be removed.
   Saving opens Classic's Current Playlist menu.
 - **Pinned.** Home's pins are Rockbox's shortcuts (`shortcuts.txt`). A setting shortcut opens
   Settings searching for that setting.

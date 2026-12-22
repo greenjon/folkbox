@@ -14,6 +14,16 @@ package llm.slop.folkbox.ui.nativeui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -75,7 +85,10 @@ import kotlin.math.roundToInt
 
 private val ROW = 64.dp
 
-/** The queue (Rockbox's current playlist), as a sheet over Now Playing: tap to play, drag to move. */
+/**
+ * The queue (Rockbox's current playlist), as a sheet over Now Playing: tap to play, drag the
+ * handle to move, swipe a line left to remove it (with Undo for a few seconds), as Classic's does.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
@@ -95,6 +108,10 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
     var dragFrom by remember { mutableStateOf<Int?>(null) }
     var dragBy by remember { mutableFloatStateOf(0f) }
     val rowPx = with(LocalDensity.current) { ROW.toPx() }
+    var undo by remember { mutableStateOf<Pair<Int, MediaItem>?>(null) }
+    LaunchedEffect(undo) { if (undo != null) { kotlinx.coroutines.delay(5000); undo = null } }
+    fun remove(i: Int, item: MediaItem) { undo = i to item; c.removeMediaItem(i) }
+    val removeLabel = tr(R.string.native_remove)
 
     ModalBottomSheet(onDismissRequest = { nnav.queue = false }, sheetState = state) {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -107,14 +124,33 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
                 nnav.confirm = tr(R.string.native_clear_queue) + "?" to { c.clearMediaItems(); nnav.queue = false; nnav.nowPlaying = false }
             }) { Icon(NIcons.Trash, tr(R.string.native_clear_queue)) }
         }
-        LazyColumn(state = list, modifier = Modifier.fillMaxWidth().fillMaxHeight(0.85f)) {
+        Box(Modifier.fillMaxWidth().fillMaxHeight(0.85f)) {
+        LazyColumn(state = list, modifier = Modifier.fillMaxSize()) {
             items(items.size, key = { "${items[it].mediaId}#$it" }) { i ->
                 val item = items[i]
                 val moving = dragFrom == i
+                // The playing track stays (as in the track menu): removing it would skip.
+                val removable = i != ps.index
+                var dx by remember { mutableFloatStateOf(0f) }
                 Row(
                     Modifier.fillMaxWidth().height(ROW)
                         .zIndex(if (moving) 1f else 0f)
-                        .offset { IntOffset(0, if (moving) dragBy.roundToInt() else 0) }
+                        .offset { IntOffset(dx.roundToInt(), if (moving) dragBy.roundToInt() else 0) }
+                        .graphicsLayer { alpha = if (dx < 0) (1f + dx / size.width).coerceIn(0.3f, 1f) else 1f }
+                        .pointerInput(i, items.size, removable) {
+                            // The playing track only gives a little, then springs back; the drag is still
+                            // taken, so it doesn't end as a tap that restarts the track.
+                            detectHorizontalDragGestures(
+                                onDragEnd = { if (removable && dx < -size.width * 0.35f) remove(i, item); dx = 0f },
+                                onDragCancel = { dx = 0f },
+                            ) { ch, d ->
+                                ch.consume()
+                                dx = (dx + d).coerceIn(if (removable) -size.width.toFloat() else -size.width * 0.12f, 0f)
+                            }
+                        }
+                        .semantics {
+                            if (removable) customActions = listOf(CustomAccessibilityAction(removeLabel) { remove(i, item); true })
+                        }
                         .background(if (moving) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerLow)
                         .padding(start = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -138,6 +174,22 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
                     IconButton(onClick = { nnav.trackMenu = TrackRef(item, i) }) { Icon(NIcons.More, tr(R.string.native_more_options)) }
                 }
             }
+        }
+        undo?.let { (at, item) ->
+            Snackbar(
+                Modifier.align(Alignment.BottomCenter).padding(12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                action = {
+                    TextButton(onClick = { c.addMediaItem(at.coerceAtMost(c.mediaItemCount), item); undo = null },
+                        colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.inversePrimary)) {
+                        Text(tr(R.string.native_undo))
+                    }
+                },
+            ) {
+                val t = TagDb.track(item.mediaId)?.title?.ifEmpty { null } ?: item.mediaMetadata.title?.toString()
+                    ?: item.mediaId.substringAfterLast('/')
+                Text(tr(R.string.native_removed, t), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
         }
     }
 }
