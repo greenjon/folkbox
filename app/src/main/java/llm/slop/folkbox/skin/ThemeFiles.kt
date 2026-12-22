@@ -281,6 +281,12 @@ object ThemeFiles {
 
         File(root, PACKAGES).mkdirs()
         val listing = File(File(root, PACKAGES), name)
+        // The files just written are this package's now: other listings lose their "broken" marks for them,
+        // and a listing all of whose files came again (the same package under another name) goes.
+        for ((other, update) in supersede(packages(ctx).filter { it.first != name }, written.toSet())) {
+            val f = File(File(root, PACKAGES), other)
+            if (update == null) f.delete() else FileOps.writeFileAtomic(f, update.joinToString("\n"))
+        }
         FileOps.writeFileAtomic(listing, written.distinct().joinToString("\n"))
         // Check each skin, and each theme's skin.
         val cfgs = written.filter { it.startsWith("themes/") && it.endsWith(".cfg", ignoreCase = true) }
@@ -313,6 +319,18 @@ object ThemeFiles {
         FileOps.writeFileAtomic(listing, (written + broken.map { "broken $it" }).joinToString("\n"))
         return Report(name, lines, themes, themes.isEmpty() && broken.isNotEmpty())
     }
+
+    /**
+     * How the other packages' listings change when a package writes [written]: listed by name, with the new
+     * lines, or null to delete a listing whose every file was written again. Listings that don't change are left out.
+     */
+    internal fun supersede(listings: List<Pair<String, List<String>>>, written: Set<String>): List<Pair<String, List<String>?>> =
+        listings.mapNotNull { (name, lines) ->
+            val files = lines.filterNot { it.startsWith("broken ") }
+            if (files.isNotEmpty() && files.all { it in written }) return@mapNotNull name to null
+            val kept = lines.filterNot { it.startsWith("broken ") && it.removePrefix("broken ") in written }
+            if (kept.size == lines.size) null else name to kept
+        }
 
     /** The package [theme] came in and the themes it lists, as delete() would take them; null if none. */
     fun packageOf(ctx: Context, theme: Theme): Pair<String, List<String>>? {
