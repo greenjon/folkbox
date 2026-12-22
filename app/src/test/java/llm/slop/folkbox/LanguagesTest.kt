@@ -23,6 +23,7 @@ class LanguagesTest {
         Languages.Lang("chinese-trad", "zh_TW", "正體中文"),
         Languages.Lang("hebrew", "he", "עברית"),
         Languages.Lang("norsk", "nb", "Norsk"),
+        Languages.Lang("tagalog", "tl", "Tagalog"),
     )
 
     private fun match(tag: String) = Languages.match(all, Locale.forLanguageTag(tag))
