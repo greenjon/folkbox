@@ -38,9 +38,18 @@ class ScrobblerTest {
 
     @Test fun noResumeDuplicates() {
         // The 4000 play is the next entry after 1000 (back to back): a resume, keep the longer.
+        // Rockbox's b2b is sticky, so the 900000 play hours later goes too.
         val p = Scrobbler.parse(listOf(log), Scrobbler.Config(removeDup = 1))
-        assertEquals(listOf(1000L, 900000L), p.keep.map { it.timestamp })
+        assertEquals(listOf(1000L), p.keep.map { it.timestamp })
         assertEquals("@4000:60000:180000:/Music/a.mp3", p.lines[3])
+        assertEquals("@900000:180000:180000:/Music/a.mp3", p.lines[4])
+    }
+
+    @Test fun noResumeDuplicatesApartKeepsBoth() {
+        // Not back to back and far apart in time: two plays.
+        val apart = "1000:180000:180000:/Music/a.mp3\n2000:180000:180000:/Music/b.mp3\n900000:180000:180000:/Music/a.mp3"
+        val p = Scrobbler.parse(listOf(apart), Scrobbler.Config(removeDup = 1))
+        assertEquals(listOf(1000L, 2000L, 900000L), p.keep.map { it.timestamp })
     }
 
     @Test fun noDuplicates() {

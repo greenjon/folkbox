@@ -85,7 +85,7 @@ object RandomFolderAdvance {
         val ignored = custom.orEmpty().filter { it.startsWith("-/") }.map { it.substring(1).trimEnd('/') }.toSet()
         fun traverse(dirId: String, path: String) {
             for (c in FileOps.children(ctx, tree, dirId)) {
-                if (!c.isDir || c.name.startsWith(".")) continue
+                if (!c.isDir || c.name.equals(".rockbox", ignoreCase = true)) continue
                 val p = "$path/${c.name}"
                 if (p in ignored) continue
                 out += p
