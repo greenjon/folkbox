@@ -71,7 +71,8 @@ object NativeSettingsMap {
             Section(Res(R.string.native_section_folders), s("folder navigation", "constrain next folder", "cuesheet support")),
             Section(Res(R.string.native_section_ratings), s(FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED,
                 FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT)),
-            Section(Res(R.string.native_section_headset), s(FolkboxSettings.HEADSET_MULTI_PRESS)),
+            Section(Res(R.string.native_section_headset), s(FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME,
+                FolkboxSettings.HEADSET_MULTI_PRESS)),
         )),
         Group("queue", R.string.native_group_queue, R.string.native_group_queue_about, listOf(
             Section(Lang("LANG_CURRENT_PLAYLIST"), s("warn when erasing dynamic playlist", "keep current track when replacing playlist",
@@ -89,15 +90,14 @@ object NativeSettingsMap {
         )),
         Group("look", R.string.native_group_look, R.string.native_group_look_about, listOf(
             Section(Res(R.string.native_section_interface), s(FolkboxSettings.INTERFACE)),
-            Section(Res(R.string.native_section_colours), s(FolkboxSettings.NATIVE_COLOURS, FolkboxSettings.DARK_MODE,
-                FolkboxSettings.PURE_BLACK, FolkboxSettings.NATIVE_ART)),
+            Section(Res(R.string.native_section_colours), s(FolkboxSettings.COLOURS, FolkboxSettings.PURE_BLACK)),
             Section(Res(R.string.native_section_now_playing), s("album art", FolkboxSettings.SWIPE_TRACKS, FolkboxSettings.SWIPE_PLAYLIST,
                 FolkboxSettings.DOUBLE_TAP, FolkboxSettings.LONG_PRESS)),
             Section(Res(R.string.native_section_feel), s(FolkboxSettings.HAPTICS)),
         )),
         Group("sleep", R.string.native_group_sleep, R.string.native_group_sleep_about, listOf(
             Section(Lang("LANG_SLEEP_TIMER"), a("toggle_sleeptimer") + s("sleeptimer duration", "sleeptimer on startup",
-                "keypress restarts sleeptimer")),
+                "keypress restarts sleeptimer", FolkboxSettings.SLEEP_FADE)),
             Section(Lang("LANG_AUTORESUME"), s("autoresume enable", "autoresume next track")),
             Section(Lang("LANG_BOOKMARK_SETTINGS"), s("autocreate bookmarks", "autoupdate bookmarks", "autoload bookmarks",
                 "use most-recent-bookmarks")),

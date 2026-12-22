@@ -83,8 +83,8 @@ import java.io.File
 
 /**
  * Native's Now Playing: the cover (or the lyrics in its place), title, rating, seek bar and
- * transport, then Queue, Sound, Sleep, Lyrics and Bookmark. Colours come from the cover when
- * "Colours from album art" is on. Side by side in landscape.
+ * transport, then Queue, Sound, Sleep, Lyrics and Bookmark. Its colours are the app's (the cover's
+ * with Colours: Album, NativeTheme). Side by side in landscape.
  */
 @Composable
 fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserState, ps: PlayState) {
@@ -96,7 +96,7 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
     val onlineStore = remember { SettingsStore.get(ctx) }
     val onlineRev = rememberSettingsRevision(onlineStore)
     val online = remember(onlineRev) { llm.slop.folkbox.online.Online.enabled(ctx) }
-    ArtTheme(tags.art) {
+    run {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             if (item == null) {
                 Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -229,7 +229,8 @@ private fun Controls(
     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
         Extra(NIcons.Queue, tr(R.string.native_queue)) { nnav.queue = true }
         Extra(NIcons.Sound, tr(R.string.native_sound)) { nnav.openSettings("sound") }
-        Extra(NIcons.Moon, if (sleepLeft > 0) formatTime(sleepLeft * 1000L) else tr(R.string.native_sleep), sleepLeft > 0, onSleep)
+        Extra(NIcons.Moon, if (sleepLeft > 0) formatTime(sleepLeft * 1000L) else tr(R.string.native_sleep),
+            sleepLeft > 0 || PowerMgmt.stopAfterTrack, onSleep)
         Extra(NIcons.Lyrics, tr(R.string.native_lyrics), lyrics, onLyrics)
         Extra(NIcons.Bookmark, tr(R.string.native_bookmark)) {
             controller?.sendCustomCommand(SessionCommand(PlaybackService.CMD_BOOKMARK_CREATE, Bundle.EMPTY), Bundle.EMPTY)
@@ -351,7 +352,7 @@ private fun LyricsPane(item: MediaItem, ps: PlayState, controller: MediaControll
     }
 }
 
-/** The sleep timer: off, or a number of minutes. */
+/** The sleep timer: off, a number of minutes, or the end of this track (Folkbox's Stop After This Track). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SleepSheet(onDismiss: () -> Unit) {
@@ -362,7 +363,11 @@ private fun SleepSheet(onDismiss: () -> Unit) {
             if (left > 0) Text(tr(R.string.native_sleep_left, formatTime(left * 1000L)), color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
             Spacer(Modifier.height(8.dp))
-            if (left > 0) SheetRow(NIcons.Close, tr(R.string.native_sleep_off)) { PowerMgmt.setSleepTimer(0); onDismiss() }
+            val endOfTrack = PowerMgmt.stopAfterTrack
+            if (left > 0 || endOfTrack) SheetRow(NIcons.Close, tr(R.string.native_sleep_off)) { PowerMgmt.setSleepTimer(0); onDismiss() }
+            SheetRow(if (endOfTrack) NIcons.Check else NIcons.Moon, tr(R.string.native_sleep_end_of_track)) {
+                PowerMgmt.setStopAfterTrack(true); onDismiss()
+            }
             for (m in listOf(5, 10, 15, 30, 45, 60, 90, 120)) {
                 SheetRow(NIcons.Moon, tr(R.string.native_sleep_minutes, m)) { PowerMgmt.setSleepTimer(m); onDismiss() }
             }

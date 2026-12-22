@@ -178,6 +178,8 @@ static atomic_uint fade_target = 1u << 31;
 #define VOL_FRACBITS 31
 #define VOL_FACTOR_UNITY (1u << VOL_FRACBITS)
 static atomic_uint duck_factor = VOL_FACTOR_UNITY;
+/* Folkbox's sleep timer fade-out, as a 1.31 fixed-point factor (Rockbox has none). */
+static atomic_uint sleep_factor = VOL_FACTOR_UNITY;
 
 static void apply_pending_settings(void)
 {
@@ -283,6 +285,9 @@ static void output_gains(int16_t *pcm, int frames)
         last_r = cr;
     }
     uint32_t duck = atomic_load(&duck_factor);
+    uint32_t sleep = atomic_load(&sleep_factor);
+    if (sleep != VOL_FACTOR_UNITY)
+        duck = (uint32_t)(((uint64_t)duck * sleep) >> VOL_FRACBITS);
     uint32_t gl = (uint32_t)(((uint64_t)fl * duck) >> VOL_FRACBITS);
     uint32_t gr = (uint32_t)(((uint64_t)fr * duck) >> VOL_FRACBITS);
     uint32_t level = atomic_load(&fade_level);
@@ -864,6 +869,11 @@ void sb_set_pitch(double rate)
 void sb_set_duck_db(int db)
 {
     atomic_store(&duck_factor, cb_to_factor(db * 10));
+}
+
+void sb_set_sleep_fade_cb(int cb)
+{
+    atomic_store(&sleep_factor, cb_to_factor(cb));
 }
 
 void sb_fade(bool in, bool ramp)

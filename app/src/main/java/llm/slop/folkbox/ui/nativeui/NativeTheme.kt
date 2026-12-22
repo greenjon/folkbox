@@ -59,13 +59,21 @@ fun SchemeRoles.toColorScheme(dark: Boolean): ColorScheme {
     )
 }
 
-/** Whether Native is drawn dark: the Dark mode setting, or the system's. */
+/** The Colours setting's choices (FolkboxSettings.COLOURS). */
+object NativeColours {
+    const val SYSTEM = 0
+    const val ALBUM = 1
+    const val LIGHT = 2
+    const val DARK = 3
+}
+
+/** Whether Native is drawn dark: Light and Dark choose; System and Album follow the system. */
 @Composable
 fun nativeDark(store: SettingsStore): Boolean {
     val system = isSystemInDarkTheme()
-    return when (store.int(FolkboxSettings.DARK_MODE)) {
-        1 -> false
-        2 -> true
+    return when (store.int(FolkboxSettings.COLOURS)) {
+        NativeColours.LIGHT -> false
+        NativeColours.DARK -> true
         else -> system
     }
 }
@@ -82,20 +90,38 @@ fun rememberSettingsRevision(store: SettingsStore): Int {
     return rev
 }
 
-/** The Native interface's colours: wallpaper (Android 12+) or Folkbox green, light or dark. */
+/** The playing cover's colour, for Colours: Album. Shared, so dialogs drawn outside [NativeApp] match it. */
+private val coverSeed = mutableStateOf<Int?>(null)
+
+/**
+ * The Native interface's colours, by the Colours setting: System (wallpaper colours on Android 12+,
+ * else Folkbox green; light or dark as the system is), Album (from the playing cover, [art], when
+ * it has a colour, else as System), Light or Dark (Folkbox green, fixed).
+ * Only [NativeApp] passes [tracksArt], with the playing track's cover in [art].
+ */
 @Composable
-fun NativeTheme(content: @Composable () -> Unit) {
+fun NativeTheme(art: ImageBitmap? = null, tracksArt: Boolean = false, content: @Composable () -> Unit) {
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
     @Suppress("UNUSED_VARIABLE") val rev = rememberSettingsRevision(store)
+    val mode = store.int(FolkboxSettings.COLOURS)
     val dark = nativeDark(store)
     val black = dark && store.int(FolkboxSettings.PURE_BLACK) != 0
-    val wallpaper = store.int(FolkboxSettings.NATIVE_COLOURS) == 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val scheme = remember(dark, black, wallpaper, rev) {
-        if (wallpaper && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val d = if (dark) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)
-            if (black) d.copy(background = Color.Black, surface = Color.Black, surfaceContainerLowest = Color.Black) else d
-        } else SchemeRoles.from(FOLKBOX_SEED, dark, black).toColorScheme(dark)
+    if (tracksArt) LaunchedEffect(art, mode) {
+        coverSeed.value = if (mode == NativeColours.ALBUM && art != null)
+            withContext(Dispatchers.Default) { runCatching { ArtAccent.of(art)?.toArgb() }.getOrNull() } else null
+    }
+    val cover = coverSeed.value.takeIf { mode == NativeColours.ALBUM }
+    val wallpaper = (mode == NativeColours.SYSTEM || mode == NativeColours.ALBUM) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val scheme = remember(dark, black, wallpaper, cover, rev) {
+        when {
+            cover != null -> SchemeRoles.from(cover, dark, black).toColorScheme(dark)
+            wallpaper && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+                val d = if (dark) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)
+                if (black) d.copy(background = Color.Black, surface = Color.Black, surfaceContainerLowest = Color.Black) else d
+            }
+            else -> SchemeRoles.from(FOLKBOX_SEED, dark, black).toColorScheme(dark)
+        }
     }
     SystemBarIcons(light = !dark)
     MaterialTheme(colorScheme = scheme, content = content)
@@ -119,26 +145,4 @@ fun SystemBarIcons(light: Boolean) {
             }
         }
     }
-}
-
-/**
- * Now Playing's colours, from the album art when the setting is on (and the art has a colour);
- * otherwise the app's own.
- */
-@Composable
-fun ArtTheme(art: ImageBitmap?, content: @Composable () -> Unit) {
-    val ctx = LocalContext.current
-    val store = remember { SettingsStore.get(ctx) }
-    @Suppress("UNUSED_VARIABLE") val rev = rememberSettingsRevision(store)
-    val on = store.int(FolkboxSettings.NATIVE_ART) != 0
-    val dark = nativeDark(store)
-    val black = dark && store.int(FolkboxSettings.PURE_BLACK) != 0
-    var seed by remember { mutableStateOf<Int?>(null) }
-    LaunchedEffect(art, on) {
-        seed = if (on && art != null) withContext(Dispatchers.Default) { runCatching { ArtAccent.of(art)?.toArgb() }.getOrNull() } else null
-    }
-    val s = seed
-    if (s == null) { content(); return }
-    val scheme = remember(s, dark, black) { SchemeRoles.from(s, dark, black).toColorScheme(dark) }
-    MaterialTheme(colorScheme = scheme, typography = MaterialTheme.typography, shapes = MaterialTheme.shapes, content = content)
 }

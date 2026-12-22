@@ -117,13 +117,18 @@
     <string name="settings_interface_native">Native</string>
     <string name="settings_interface_classic">Classic</string>
     <string name="settings_native_colours">Colours</string>
-    <string name="settings_native_colours_wallpaper">From wallpaper</string>
-    <string name="settings_native_colours_folkbox">Folkbox green</string>
-    <string name="settings_dark_mode">Dark mode</string>
-    <string name="settings_dark_mode_system">Follow system</string>
-    <string name="settings_dark_mode_light">Light</string>
-    <string name="settings_dark_mode_dark">Dark</string>
+    <string name="settings_colours_system">System</string>
+    <string name="settings_colours_album">Album</string>
+    <string name="settings_colours_light">Light</string>
+    <string name="settings_colours_dark">Dark</string>
+    <string name="settings_unplug_mode">Pause on Headphone Unplug</string>
+    <string name="settings_unplug_pause">Pause</string>
+    <string name="settings_unplug_resume">Pause and Resume</string>
+    <string name="settings_unplug_autoresume">Disable resume on startup if phones unplugged</string>
+    <string name="settings_sleep_fade">Sleep Timer Fade-Out</string>
+    <string name="settings_seconds_10">10 seconds</string>
+    <string name="settings_seconds_30">30 seconds</string>
+    <string name="settings_minute_1">1 minute</string>
     <string name="settings_pure_black">Pure black in dark mode</string>
-    <string name="settings_native_art">Album art colours on Now Playing</string>
     <string name="settings_online_info">Online Info</string>
 </resources>

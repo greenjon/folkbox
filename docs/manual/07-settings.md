@@ -88,6 +88,13 @@ played: about a quarter of a second, or longer with crossfade on.
   list).
 - **Cuesheet Support**: read cuesheets (embedded or `.cue` files) and treat
   their sub-tracks as tracks.
+- **Pause on Headphone Unplug**: what happens when wired, USB or Bluetooth
+  headphones disconnect: *Off* (keep playing, out of the phone's speaker),
+  *Pause* (the default) or *Pause and Resume* (pause, and play again when
+  headphones connect).
+- **Disable resume on startup if phones unplugged**: with *Start Screen* set
+  to *Resume Playback*, playback starts by itself only when headphones are
+  connected.
 - **Skip Length**: what next/previous do: skip a track, jump a set time
   inside the track, or skip to the outro.
 - **Prevent Track Skipping**: next/previous only work inside the track.
@@ -149,6 +156,9 @@ played: about a quarter of a second, or longer with crossfade on.
     after *Default Sleep Timer Duration*. *Start Sleep Timer on Boot* and
     *Restart Sleep Timer on Keypress* work as in Rockbox; a touch on
     Folkbox or any player control counts as a key press.
+  - *Sleep Timer Fade-Out* (Folkbox's own, off by default): over the sleep
+    timer's last 10 seconds, 30 seconds or minute, the music fades out
+    before it stops.
   - *Show Shutdown Message*.
 - **Bookmarking**: see [Bookmarks](05-playlists-and-bookmarks.md#bookmarks).
 - **Automatic Resume**: see

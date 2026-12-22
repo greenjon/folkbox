@@ -88,8 +88,9 @@ Now Playing shows the cover, the title and artist, the format (for example
 "MP3 · 44.1 kHz · 320 kbps"), the star rating, a seek bar and the controls:
 shuffle, previous, play/pause, next and repeat. The repeat button steps
 through Off, All and One. Repeat-and-shuffle and A-B repeat are in
-*Settings › Playback*. The screen takes its colours from the album art;
-*Settings › Appearance › Album art colours on Now Playing* turns this off.
+*Settings › Playback*. With *Settings › Appearance › Colours* set to
+**Album**, this screen and the rest of the app take their colours from the
+album art.
 
 - **Stars**: tap a star to rate the track (a track needs to be in the
   database to be rated). Tap the same star again to clear it.
@@ -101,6 +102,8 @@ through Off, All and One. Repeat-and-shuffle and A-B repeat are in
   - **Queue** opens the queue.
   - **Sound** opens the sound settings.
   - **Sleep** sets the sleep timer, and shows the time left while it runs.
+    **End of this track** pauses when the playing track ends instead. Only
+    one of them runs at a time: choosing either replaces the other.
   - **Lyrics** shows the track's lyrics in place of the cover, from an
     `.lrc` or `.txt` file beside it or from its tags (or, with Online Info
     on, from LRCLIB). Timed lyrics follow the music, and tapping a line
@@ -135,11 +138,15 @@ the playlist catalogue, open in Classic's look.
 
 Native has a few settings of its own, in *Appearance*:
 
-- **Colours**: **From wallpaper** (Android 12 and later; on older phones
-  Folkbox green is used) or **Folkbox green**.
-- **Dark mode**: follow the system, always light or always dark.
+- **Colours**:
+  - **System** (the default): your wallpaper's colours (Android 12 and
+    later; older phones get Folkbox green), light or dark as the system is.
+  - **Album**: the colours of the playing track's album art, all through
+    the app, changing with each album. Light or dark as the system is.
+    Without a cover it looks like System.
+  - **Light** and **Dark**: Folkbox green, always light or always dark.
+    These don't change with the wallpaper or the music.
 - **Pure black**: a black background in dark mode, for OLED screens.
-- **Album art colours on Now Playing**: on by default.
 
 Classic's look settings, such as Rockbox themes, the click wheel and
 panels, are under *Classic interface*. They have no effect in Native.

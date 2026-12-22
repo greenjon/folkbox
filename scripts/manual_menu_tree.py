@@ -54,6 +54,8 @@ def walk(m, depth):
         else:
             line += f"{t} →"
         out.append(line)
+        if s and s.get("cfg") in PLACED:
+            out.extend("  " * depth + "- " + t for t in PLACED[s["cfg"]])
         if it["type"] == 0:
             walk(it, depth + 1)
             if t == d["lang"]["LANG_PLAYBACK"] and depth == 0:
@@ -67,12 +69,20 @@ res = dict(re.findall(r'<string name="(\w+)">([^<]*)</string>',
 own_src = src[src.index("val ALL: List<Extra> = listOf("):src.index("val NATIVE_ONLY")]
 items = [(c, res[r].replace("\\'", "'")) for c, r in re.findall(r'(?:Bool|Choice|Millis)\((\w+), R\.string\.(\w+)', own_src)]
 RATING = {"MIN_STARS", "PLAY_UNRATED", "HEADSET_MULTI_PRESS"}
+# FolkboxSettings.PLACED: own settings that follow a Rockbox setting (Rockbox cfg -> title).
+placed_src = src[src.index("val PLACED = listOf("):]
+placed_src = placed_src[:placed_src.index("/**")]
+titles = dict(items)
+PLACED = {}
+for c, anchor in re.findall(r'(\w+) to "([^"]+)"', placed_src):
+    PLACED.setdefault(anchor, []).append(titles[c])
 walk(d["menu"], 0)
 # Folkbox's own menu, added under Theme Settings in the app.
 out += ["", "Folkbox adds a **Folkbox** menu at the end of Theme Settings:", "",
         "- **Folkbox**", "  - **Now Playing Gestures**"]
 # The five gestures are a submenu, and so are the four settings from WHEEL on (FolkboxSettings.addMenu).
-own = [c_t for c_t in items if c_t[0] not in RATING]
+placed_consts = set(re.findall(r'(\w+) to "', placed_src))
+own = [c_t for c_t in items if c_t[0] not in RATING and c_t[0] not in placed_consts]
 panels = next(n for n, (c, _) in enumerate(own) if c == "WHEEL")
 for n, (c, t) in enumerate(own):
     if n == panels: out.append("  - **" + res["settings_panels"] + "**")

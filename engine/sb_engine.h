@@ -114,6 +114,9 @@ bool sb_fade_silent(void);
 /* Temporary attenuation while another app talks over us (0 or negative dB). */
 void sb_set_duck_db(int db);
 
+/* Folkbox's sleep timer fade-out: attenuation in centibels (0 = none, -1000 or less = silence). */
+void sb_set_sleep_fade_cb(int cb);
+
 #ifdef __cplusplus
 }
 #endif

@@ -241,7 +241,8 @@ class MainActivity : ComponentActivity() {
             }
             2 -> nav.toFiles()
             3 -> nav.push(Screen.Database)
-            4 -> if (c.mediaItemCount > 0) nav.toNowPlaying()   // Resume Playback (the player starts it)
+            // Resume Playback (the player starts it); not without headphones if Rockbox's unplug setting says so.
+            4 -> if (c.mediaItemCount > 0 && Headphones.resumeAllowed(this)) nav.toNowPlaying()
             5 -> nav.push(Screen.Settings)
             else -> {}   // Main Menu; Recent Bookmarks and Open Plugin aren't in Folkbox
         }

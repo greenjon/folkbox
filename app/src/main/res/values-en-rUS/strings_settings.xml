@@ -2,4 +2,5 @@
 <!-- Machine translation draft (unreviewed). English source: values/strings_settings.xml. -->
 <resources>
     <string name="settings_art_accent">Album Art Colors on While Playing Screen</string>
+    <string name="settings_native_colours">Colors</string>
 </resources>

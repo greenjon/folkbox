@@ -530,6 +530,12 @@ Java_llm_slop_folkbox_Engine_nativeSetDuckDb(JNIEnv *env, jobject thiz, jint db)
     sb_set_duck_db(db);
 }
 
+JNIEXPORT void JNICALL
+Java_llm_slop_folkbox_Engine_nativeSetSleepFadeCb(JNIEnv *env, jobject thiz, jint cb)
+{
+    sb_set_sleep_fade_cb(cb);
+}
+
 /* Queue the file to follow the one being decoded (gapless or crossfade).
  * Replaces an earlier queued file. Takes ownership of fd. Returns its serial,
  * or -1 if nothing is decoding to follow. */

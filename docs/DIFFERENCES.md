@@ -177,6 +177,13 @@ Anything new goes here in the same change that introduces it.
   under "3 of 12", and its *Next:* line skips filtered tracks. The Rater
   layout's Skip Rated Tracks takes precedence while it's on (previous then
   isn't filtered, so you can go back and rate a track again).
+- **Headphone Unplug.** Rockbox has these two settings only on players that detect headphones,
+  so its settings list for Folkbox's build lacks them. Folkbox adds them under Rockbox's names
+  (`pause on headphone unplug`, `disable autoresume if phones not present`), after Cuesheet
+  Support rather than in a Headphone Unplug submenu, with English titles only. Any output
+  that isn't the phone's speaker counts as headphones: wired, USB and Bluetooth. Pause on
+  Headphone Unplug defaults to Pause (Rockbox: Off), since on a phone the speaker would
+  take over.
 - **Headset Multi-Press Time.** A Folkbox addition at the end of Playback
   Settings. The headset button (KEYCODE_HEADSETHOOK or MEDIA_PLAY_PAUSE)
   plays/pauses with one press, skips to the next track with two and the
@@ -195,6 +202,13 @@ Anything new goes here in the same change that introduces it.
   Folkbox does what the clean shutdown does to playback: stop (with the stop
   fade), save the resume point and end the playback service, which removes
   the notification. The app's screen, if open, stays.
+- **Sleep Timer Fade-Out.** Folkbox's own setting, after Restart Sleep Timer on Keypress (off by
+  default). Over the timer's last 10 s, 30 s or minute the output falls evenly to −60 dB, then
+  the timer stops playback as Rockbox's does. Rockbox's timer stops without a fade (apart from
+  Fade on Stop/Pause).
+- **End of this track.** Native's Sleep sheet can pause playback when the playing track ends,
+  as Single Mode: Track would, once. Rockbox has no such choice, and Classic doesn't offer it.
+  It replaces a running sleep timer, and starting the timer turns it off.
 - **Boot.** What Rockbox does at boot (the "Started" line in the playback
   log, Start Sleep Timer on Boot) happens once each time the app's process
   starts.
@@ -885,8 +899,9 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   keep Rockbox's names. Settings Folkbox doesn't use (those that are greyed out in Classic) are
   left out instead of shown dimmed. A setting that depends on another is shown under it. Some
   settings change at once with a switch or slider where Rockbox opens a list.
-- **Native-only settings.** Colours (wallpaper colours on Android 12 and later, or Folkbox's
-  green), Dark Mode, Pure Black and Colours From Album Art are Native's own; Classic ignores them.
+- **Native-only settings.** Colours (System: wallpaper colours on Android 12 and later; Album:
+  the playing cover's; Light or Dark: Folkbox green) and Pure Black are Native's own; Classic
+  ignores them.
 - **Editors are Classic's.** The equalizer, colour picker, font and language lists, plugins,
   shortcuts, playlist catalogue, Track Info and Add to Playlist open their Classic screens.
 - **Library is built from the database.** Albums, Artists, Songs, Genres, Composers, Years, Top

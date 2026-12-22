@@ -190,6 +190,9 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         store.addListener(settingsListener)
         // A track rated in or out of the filter: pick the following one again.
         llm.slop.folkbox.ui.db.TagDb.onStatsChanged = { handler.post { queueFollowing() } }
+        PowerMgmt.onStopAfterTrackChange = { handler.post { queueFollowing(); invalidateState() } }
+        // Declared further down, so registered once the player is built.
+        handler.post { if (current === this) audioManager.registerAudioDeviceCallback(phonesCallback, handler) }
         if (setting("play log") != 0) memory.startLog()
         restorePlaylist()
     }
@@ -219,7 +222,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         rewindEntry = entries[index]
         playbackState = Player.STATE_READY
         playWhenReady = false
-        if (setting("start in screen") == START_SCREEN_RESUME_PLAYBACK) {
+        if (setting("start in screen") == START_SCREEN_RESUME_PLAYBACK && Headphones.resumeAllowed(context)) {
             handler.post { setPlaying(true); invalidateState() }
         }
     }
@@ -327,6 +330,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
     /** Rockbox single_mode_do_pause(): stop at the start of [next]? */
     private fun singleModePause(prev: Entry?, next: Entry, newPlaylist: Boolean): Boolean {
+        // Folkbox's Stop After This Track pauses where Single Mode: Track would.
+        if (PowerMgmt.stopAfterTrack) return true
         val mode = setting("single mode")
         if (mode == 0 || setting("party mode") != 0) return false
         if (mode == SINGLE_TRACK) return true
@@ -425,7 +430,10 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             index = if (direction < 0 && !autoSkip) entries.size - 1 else 0
             heldPositionMs = 0
             playbackState = Player.STATE_READY
-            if (autoSkip && singleModePause(null, entries[index], newPlaylist = true)) playWhenReady = false
+            if (autoSkip && singleModePause(null, entries[index], newPlaylist = true)) {
+                playWhenReady = false
+                PowerMgmt.stoppedAfterTrack()
+            }
             if (!autoSkip) beep(noMore = false)
             Log.i(TAG, "folder change to ${folder.name}")
             startCurrent(0, autoSkip)
@@ -438,6 +446,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
     private fun endOfPlaylist() {
         playbackState = Player.STATE_ENDED
+        PowerMgmt.stoppedAfterTrack()
         heldPositionMs = entries.getOrNull(index)?.durationMs?.takeIf { it != C.TIME_UNSET } ?: 0L
         updateHolds()
         invalidateState()
@@ -553,10 +562,28 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     // ---- Headphones unplugged ----------------------------------------------
 
     private var noisyRegistered = false
+    /** Rockbox headphone_caused_pause: Pause and Resume plays again when headphones come back. */
+    private var unplugPaused = false
     private val noisyReceiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, intent: Intent) {
-            if (intent.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) {
+            // Rockbox hp_unplug_change(false): pause, unless Pause on Headphone Unplug is Off.
+            if (intent.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY && setting(FolkboxSettings.UNPLUG_MODE) != Headphones.OFF) {
                 setPlaying(false)
+                unplugPaused = true
+                invalidateState()
+            }
+        }
+    }
+
+    /** Rockbox hp_unplug_change(true): headphones (wired, USB or Bluetooth) connected. */
+    private val phonesCallback = object : android.media.AudioDeviceCallback() {
+        override fun onAudioDevicesAdded(added: Array<out android.media.AudioDeviceInfo>) {
+            if (!added.any(Headphones::isPhones)) return
+            val resume = unplugPaused && setting(FolkboxSettings.UNPLUG_MODE) == Headphones.PAUSE_AND_RESUME &&
+                !playWhenReady && playbackState == Player.STATE_READY && entries.isNotEmpty()
+            unplugPaused = false
+            if (resume) {
+                setPlaying(true)
                 invalidateState()
             }
         }
@@ -566,6 +593,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
     /** Brings play/pause, focus, the unplug receiver and the wake lock in line. */
     private fun setPlaying(play: Boolean) {
+        if (play) unplugPaused = false
         if (play && !requestFocus()) {
             playWhenReady = false
             return
@@ -734,7 +762,10 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             index = 0
             startCurrent(0, autoSkip = true)
         } else if (n != null) {
-            if (current != null && singleModePause(current, entries[n], newPlaylist = false)) playWhenReady = false
+            if (current != null && singleModePause(current, entries[n], newPlaylist = false)) {
+                playWhenReady = false
+                PowerMgmt.stoppedAfterTrack()
+            }
             val next = entries[n]
             index = n
             dropIfQueued(current)
@@ -977,6 +1008,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         folderJob?.cancel()
         store.removeListener(settingsListener)
         llm.slop.folkbox.ui.db.TagDb.onStatsChanged = null
+        PowerMgmt.onStopAfterTrackChange = null
+        audioManager.unregisterAudioDeviceCallback(phonesCallback)
         handler.removeCallbacks(poll)
         stopEngine()
         playWhenReady = false

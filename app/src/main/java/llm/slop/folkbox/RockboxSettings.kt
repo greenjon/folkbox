@@ -193,7 +193,7 @@ class RbCatalog(
             val settings = rockbox + extra
             val limit = rockbox.firstOrNull { it.cfg == "volume limit" }?.index ?: -1
             val menu = FolkboxSettings.addMenu(
-                withoutSetting(tr.parseMenu(json.getJSONObject("menu"), settings), limit), lang, rockbox.size)
+                withoutSetting(tr.parseMenu(json.getJSONObject("menu"), settings), limit), lang, rockbox.size, settings)
             val voice = HashMap<String, String>()
             val english = runCatching { JSONObject(context.assets.open("langs/english.json").bufferedReader().readText()) }.getOrNull()
             for (o in listOfNotNull(english?.optJSONObject("voice"), over?.optJSONObject("voice")))
@@ -466,6 +466,14 @@ class SettingsStore private constructor(private val context: Context, initial: R
                 LEGACY_PREFIXES.firstOrNull { n.startsWith(it) }?.let { "folkbox " + n.substring(it.length) } ?: n
             }
             val value = line.substring(colon + 1).trim()
+            // 1.12 had Dark Mode (system/light/dark) beside its colour settings: a forced mode becomes Light or Dark.
+            if (name == FolkboxSettings.OLD_DARK_MODE && !text.contains(FolkboxSettings.COLOURS + ":")) {
+                when (value) {
+                    "light" -> ints[FolkboxSettings.COLOURS] = 2
+                    "dark" -> ints[FolkboxSettings.COLOURS] = 3
+                }
+                continue
+            }
             val s = catalog.byCfg[name] ?: continue
             if (name in MEDIA_VOLUME) continue
             if (s.isText) {
@@ -616,8 +624,9 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.WHEEL, FolkboxSettings.PANEL_PLAYLIST, FolkboxSettings.WHEEL_SIDE, FolkboxSettings.WHEEL_SENSITIVITY, "list wraparound",
             FolkboxSettings.RATER_SKIP_RATED, FolkboxSettings.RATER_NEXT,
             FolkboxSettings.MIN_STARS, FolkboxSettings.PLAY_UNRATED, FolkboxSettings.HEADSET_MULTI_PRESS,
-            FolkboxSettings.INTERFACE, FolkboxSettings.NATIVE_COLOURS, FolkboxSettings.DARK_MODE,
-            FolkboxSettings.PURE_BLACK, FolkboxSettings.NATIVE_ART, FolkboxSettings.ONLINE_INFO,
+            FolkboxSettings.INTERFACE, FolkboxSettings.COLOURS,
+            FolkboxSettings.PURE_BLACK, FolkboxSettings.ONLINE_INFO, FolkboxSettings.SLEEP_FADE,
+            FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME,
         )
 
         @Volatile private var instance: SettingsStore? = null
@@ -684,12 +693,21 @@ object FolkboxSettings {
     const val HEADSET_MULTI_PRESS = "folkbox headset multi-press time"
     /** Which interface draws the app: Native (Material) or Classic (Rockbox's look). See docs/native-ui-plan.md. */
     const val INTERFACE = "folkbox interface"
-    const val NATIVE_COLOURS = "folkbox native colours"
-    const val DARK_MODE = "folkbox dark mode"
+    /** Native's colours: System (wallpaper, system dark mode), Album (the playing cover), Light or Dark (Folkbox green). */
+    const val COLOURS = "folkbox colours"
     const val PURE_BLACK = "folkbox pure black"
-    const val NATIVE_ART = "folkbox native art colours"
+    /** 1.12's Native colour settings, read once from old .cfg files into [COLOURS] (SettingsStore.loadCfg). */
+    const val OLD_DARK_MODE = "folkbox dark mode"
     /** Lyrics and artist, album and song info from open online services; off = nothing goes online (online/Online.kt). */
     const val ONLINE_INFO = "folkbox online info"
+    /**
+     * Rockbox's Headphone Unplug settings (HAVE_HEADPHONE_DETECTION targets; Rockbox's settings
+     * JSON comes from a target without them), under Rockbox's names. See Headphones.kt.
+     */
+    const val UNPLUG_MODE = "pause on headphone unplug"
+    const val UNPLUG_AUTORESUME = "disable autoresume if phones not present"
+    /** The sleep timer's fade-out before it stops playback, in PowerMgmt.FADE_SECONDS. */
+    const val SLEEP_FADE = "folkbox sleep timer fade"
 
     val ALL: List<Extra> = listOf(
         Bool(SWIPE_TRACKS, R.string.settings_swipe_tracks, true),
@@ -730,6 +748,15 @@ object FolkboxSettings {
             listOf("off", "1", "2", "3", "4", "5"), 0),
         Bool(PLAY_UNRATED, R.string.settings_play_unrated, true),
         Millis(HEADSET_MULTI_PRESS, R.string.settings_headset_multi_press, HeadsetButton.WINDOWS_MS, HeadsetButton.DEFAULT_INDEX),
+        // [PLACED]: each goes after a Rockbox setting of its own kind, not in the Folkbox menu.
+        // Rockbox's default is Off; a phone's speaker would take over, so Folkbox's is Pause.
+        Choice(UNPLUG_MODE, R.string.settings_unplug_mode,
+            listOf(R.string.settings_off, R.string.settings_unplug_pause, R.string.settings_unplug_resume),
+            listOf("off", "pause", "pause and resume"), Headphones.PAUSE),
+        Bool(UNPLUG_AUTORESUME, R.string.settings_unplug_autoresume, false),
+        Choice(SLEEP_FADE, R.string.settings_sleep_fade,
+            listOf(R.string.settings_off, R.string.settings_seconds_10, R.string.settings_seconds_30, R.string.settings_minute_1),
+            listOf("off", "10", "30", "60"), 0),
     )
 
     /**
@@ -737,27 +764,27 @@ object FolkboxSettings {
      * Settings screen (ui/nativeui/NativeSettingsMap.kt) shows them.
      */
     val NATIVE_ONLY: List<Extra> = listOf(
-        Choice(NATIVE_COLOURS, R.string.settings_native_colours,
-            listOf(R.string.settings_native_colours_wallpaper, R.string.settings_native_colours_folkbox), listOf("wallpaper", "folkbox"), 0),
-        Choice(DARK_MODE, R.string.settings_dark_mode,
-            listOf(R.string.settings_dark_mode_system, R.string.settings_dark_mode_light, R.string.settings_dark_mode_dark),
-            listOf("system", "light", "dark"), 0),
+        Choice(COLOURS, R.string.settings_native_colours,
+            listOf(R.string.settings_colours_system, R.string.settings_colours_album, R.string.settings_colours_light, R.string.settings_colours_dark),
+            listOf("system", "album", "light", "dark"), 0),
         Bool(PURE_BLACK, R.string.settings_pure_black, false),
-        Bool(NATIVE_ART, R.string.settings_native_art, true),
     )
 
     /** Text Size as a scale for type and line heights. */
     val TEXT_SCALES = listOf(0.85f, 1f, 1.2f, 1.45f)
     /** How many of [ALL] are Now Playing gestures (the rest sit directly in the Folkbox menu). */
     private const val GESTURES = 5
-    /** The last [PLAYBACK] of [ALL] go at the end of Playback Settings. */
+    /** The last [PLACED] of [ALL], and the Rockbox setting each one follows in Rockbox's menus. */
+    private val PLACED = listOf(UNPLUG_MODE to "cuesheet support", UNPLUG_AUTORESUME to "cuesheet support",
+        SLEEP_FADE to "keypress restarts sleeptimer")
+    /** The [PLAYBACK] before [PLACED] go at the end of Playback Settings. */
     private const val PLAYBACK = 3
     /** Where in [ALL] the Panels menu's [PANEL_ITEMS] settings start. */
     private val PANELS = ALL.indexOfFirst { it.cfg == WHEEL }
     private const val PANEL_ITEMS = 4
 
     /** Theme Settings gets a Folkbox menu holding a Now Playing Gestures menu; Playback Settings gets the rating filter and Headset Multi-Press Time. */
-    fun addMenu(root: RbMenuItem, lang: Map<String, String>, first: Int): RbMenuItem {
+    fun addMenu(root: RbMenuItem, lang: Map<String, String>, first: Int, settings: List<RbSetting>): RbMenuItem {
         val theme = lang["LANG_THEME_MENU"] ?: "Theme Settings"
         fun item(i: Int) = RbMenuItem(RbMenuItem.MT_SETTING, tr(ALL[i].title), first + i, null, null, emptyList())
         val gestures = RbMenuItem(RbMenuItem.MT_MENU, tr(R.string.settings_now_playing_gestures), -1, null, null,
@@ -766,14 +793,17 @@ object FolkboxSettings {
             (PANELS until PANELS + PANEL_ITEMS).map(::item))
         val folkbox = RbMenuItem(RbMenuItem.MT_MENU, "Folkbox", -1, null, null,
             listOf(gestures) + (GESTURES until PANELS).map(::item) + panels +
-                (PANELS + PANEL_ITEMS until ALL.size - PLAYBACK).map(::item))
+                (PANELS + PANEL_ITEMS until ALL.size - PLACED.size - PLAYBACK).map(::item))
         val playback = lang["LANG_PLAYBACK"] ?: "Playback Settings"
-        val playbackItems = (ALL.size - PLAYBACK until ALL.size).map(::item)
-        return RbMenuItem(root.type, root.text, root.setting, root.function, root.param,
+        val playbackItems = (ALL.size - PLACED.size - PLAYBACK until ALL.size - PLACED.size).map(::item)
+        val after = PLACED.groupBy({ it.second }, { (cfg, _) -> item(ALL.indexOfFirst { it.cfg == cfg }) })
+        fun place(m: RbMenuItem): RbMenuItem = if (!m.isMenu) m else RbMenuItem(m.type, m.text, m.setting, m.function, m.param,
+            m.items.flatMap { i -> listOf(place(i)) + (settings.getOrNull(i.setting)?.cfg?.let { after[it] } ?: emptyList()) }, m.textFn)
+        return place(RbMenuItem(root.type, root.text, root.setting, root.function, root.param,
             root.items.map { m ->
                 if (m.isMenu && m.text == theme) RbMenuItem(m.type, m.text, m.setting, m.function, m.param, m.items + folkbox, m.textFn)
                 else if (m.isMenu && m.text == playback) RbMenuItem(m.type, m.text, m.setting, m.function, m.param, m.items + playbackItems, m.textFn)
                 else m
-            }, root.textFn)
+            }, root.textFn))
     }
 }

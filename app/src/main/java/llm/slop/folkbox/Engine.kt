@@ -112,6 +112,8 @@ object Engine {
     /** Lower the volume while another app briefly talks over us (navigation etc.). */
     fun setDuck(duck: Boolean) = nativeSetDuckDb(if (duck) DUCK_DB else 0)
     private const val DUCK_DB = -12
+    /** The sleep timer's fade-out (PowerMgmt): attenuation in centibels, 0 = none. */
+    fun setSleepFade(cb: Int) = nativeSetSleepFadeCb(cb)
 
     private external fun nativeInit()
     private external fun nativeSetRockboxDir(dir: String)
@@ -165,6 +167,7 @@ object Engine {
     private external fun nativeSetEqBand(band: Int, type: Int, hz: Int, q: Int, gain: Int)
     private external fun nativeSetShuffle(on: Boolean)
     private external fun nativeSetDuckDb(db: Int)
+    private external fun nativeSetSleepFadeCb(cb: Int)
     private external fun nativeSetTempo(tempo: Double)
     private external fun nativeSetPitch(rate: Double)
 }

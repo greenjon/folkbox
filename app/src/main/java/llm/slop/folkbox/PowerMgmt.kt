@@ -74,15 +74,58 @@ object PowerMgmt {
         }
     }
 
-    /** Rockbox set_sleeptimer_duration(): 0 cancels. */
+    /** Rockbox set_sleeptimer_duration(): 0 cancels. Either way Stop After This Track is off. */
     fun setSleepTimer(minutes: Int) {
         if (minutes > 0) lastSleepMinutes = minutes
         sleepEndMs = if (minutes > 0) SystemClock.elapsedRealtime() + minutes * 60_000L else 0L
+        setFade(0)
+        setStopAfterTrack(false)
     }
 
     /** Debug builds: a timer in seconds, for tests. */
     fun setSleepTimerSecondsForTest(seconds: Int) {
         sleepEndMs = SystemClock.elapsedRealtime() + seconds * 1000L
+        setFade(0)
+    }
+
+    // ---- Folkbox: Stop After This Track and the sleep timer's fade-out (Rockbox has neither) ----
+
+    /** Pause when the track playing now ends (SlopPlayer does it, as Single Mode would). */
+    @Volatile var stopAfterTrack = false
+        private set
+    /** SlopPlayer: Stop After This Track changed, so the following track is queued again (or not). */
+    var onStopAfterTrackChange: (() -> Unit)? = null
+
+    /** Turning it on cancels the sleep timer: one way of stopping at a time. */
+    fun setStopAfterTrack(on: Boolean) {
+        if (on) { sleepEndMs = 0L; setFade(0) }
+        if (stopAfterTrack == on) return
+        stopAfterTrack = on
+        onStopAfterTrackChange?.invoke()
+    }
+
+    /** The playlist paused where Stop After This Track asked (or ended): it's done. */
+    fun stoppedAfterTrack() {
+        stopAfterTrack = false
+    }
+
+    private var fadeCb = 0
+    private fun setFade(cb: Int) {
+        if (cb == fadeCb) return
+        fadeCb = cb
+        Engine.setSleepFade(cb)
+    }
+
+    /**
+     * Folkbox Sleep Timer Fade-Out: over the timer's last [FADE_SECONDS] seconds the volume falls
+     * evenly in dB, from 0 to [FADE_FLOOR_CB], before the timer stops playback as Rockbox's does.
+     */
+    private fun fadeTick(now: Long) {
+        val secs = FADE_SECONDS.getOrElse(setting(FolkboxSettings.SLEEP_FADE)) { 0 }
+        if (sleepEndMs == 0L || secs == 0) { setFade(0); return }
+        val left = sleepEndMs - now
+        val span = secs * 1000L
+        setFade(if (left >= span) 0 else (FADE_FLOOR_CB * (span - left.coerceAtLeast(0)) / span).toInt())
     }
 
     /** Seconds left, 0 when no timer runs (Rockbox get_sleep_timer()). */
@@ -124,15 +167,26 @@ object PowerMgmt {
                 handler.postDelayed(this, TICK_MS)
                 return
             }
+            fadeTick(now)
             if (sleepEndMs != 0L && now >= sleepEndMs) {
                 sleepEndMs = 0L
                 if (charging) t.sleepPause() else t.powerOff()
+                // The fade stays down through the stop's own fade, then lifts for whatever plays next.
+                handler.postDelayed({ if (sleepEndMs == 0L) setFade(0) }, FADE_LIFT_MS)
             }
-            handler.postDelayed(this, TICK_MS)
+            // A fade in progress gets small steps, so it doesn't sound like a staircase.
+            val fading = fadeCb != 0 && sleepEndMs != 0L
+            handler.postDelayed(this, if (fading) FADE_TICK_MS else TICK_MS)
         }
     }
 
     private const val TICK_MS = 1000L
+    private const val FADE_TICK_MS = 100L
+    private const val FADE_LIFT_MS = 1500L
+    /** Sleep Timer Fade-Out's choices, in seconds (FolkboxSettings.SLEEP_FADE). */
+    val FADE_SECONDS = listOf(0, 10, 30, 60)
+    /** Where the fade ends, in centibels: quiet enough that the stop after it isn't heard. */
+    private const val FADE_FLOOR_CB = -600
 
     // ---- Running Time (Rockbox misc.c SYS_CHARGER_DISCONNECTED -> reset_runtime(); topruntime as in settings.c) ----
 

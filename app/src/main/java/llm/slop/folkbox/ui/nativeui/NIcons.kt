@@ -65,6 +65,7 @@ object NIcons {
     val Disc by lazy { line("disc", "M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z M12 10a2 2 0 1 1 0 4a2 2 0 1 1 0-4z") }
     val Clock by lazy { line("clock", "M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z M12 7v5l3 2") }
     val Close by lazy { line("close", "M6 6l12 12 M18 6L6 18") }
+    val Check by lazy { line("check", "M5 12.5l4.5 4.5L19 7.5") }
     val Sort by lazy { line("sort", "M4 7h10 M4 12h7 M4 17h4 M18 5v14 M15 16l3 3l3-3") }
     val Trash by lazy { line("trash", "M5 7h14 M10 7V4.5h4V7 M7 7l1 13h8l1-13") }
     val Save by lazy { line("save", "M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6") }
