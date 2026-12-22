@@ -4,8 +4,9 @@ Status: **not started, parked 2026-12-12.** The open question is whether Folkbox
 
 ## The main decision: network access
 
-Folkbox has no `INTERNET` permission today. The only network use an update check would bring is the check itself,
-and "never touches the network" is a selling point for an offline, Rockbox-style player. Adding the permission is
+Folkbox has had the `INTERNET` permission since 1.13, for Online Info only, which is off by default. Before that
+the only network use an update check would bring was the check itself, and "never touches the network" was a
+selling point for an offline, Rockbox-style player. Adding the permission is
 visible to users: it appears in the F-Droid listing and in Android's app info. Opening a link in the browser, as the
 About screen's Website and Donate lines do, needs no permission.
 

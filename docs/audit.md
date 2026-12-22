@@ -254,11 +254,12 @@ since the baseline.
 
 - The merged release manifest
   (`app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml`) asks for no
-  permission beyond the three in `app/src/main/AndroidManifest.xml` (`FOREGROUND_SERVICE`,
-  `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK`) and the two that dependencies add and are expected:
+  permission beyond the four in `app/src/main/AndroidManifest.xml` (`FOREGROUND_SERVICE`,
+  `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK`, `INTERNET`) and the two that dependencies add and are expected:
   `ACCESS_NETWORK_STATE` (media3) and `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (AndroidX, a signature
-  permission). Anything else is a **bug**. In particular there is no `INTERNET`: Folkbox makes no network
-  connections, and a dependency that adds one is a **bug**.
+  permission). Anything else is a **bug**; `scripts/repo_checks.py` pins the same list. `INTERNET` is for Online
+  Info only: every `Http`/`URL` use must go through `Online.lrclib`/`Online.musicInfo` (or the like), which give
+  null while the setting is off. Any other network use, by Folkbox or a dependency, is a **bug**.
 - Each permission is used.
 - Exported components: `PlaybackService` is exported for media controllers. Check what a foreign controller can do
   (browse, play, nothing that writes files).

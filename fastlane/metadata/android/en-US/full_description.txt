@@ -27,4 +27,4 @@ Folkbox is a derivative work (a fork) of Rockbox. It is not made, endorsed or su
 
 Playback runs as an Android media service: it keeps playing with the screen off, shows a notification and lock-screen controls, and answers headset and Bluetooth buttons (two presses for next, three for previous).
 
-Folkbox has no network access, no ads and no tracking. Much of it was written with AI help, hence the "slop" in its app ID. It is GPL-2.0-or-later, like Rockbox; Rockbox's full credits list is in the app (System › Credits).
+Folkbox has no ads and no tracking, and it goes online only if you turn on Online Info (lyrics and artist and album information, off by default). Much of it was written with AI help, hence the "slop" in its app ID. It is GPL-2.0-or-later, like Rockbox; Rockbox's full credits list is in the app (System › Credits).

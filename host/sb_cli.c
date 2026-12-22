@@ -27,8 +27,6 @@
  *
  *   sb_cli -T FILE...                   print tags (sb_read_tags) and exit
  *
- * SPDX-License-Identifier: GPL-2.0-or-later
- *
  * Copyright (C) 2026 greenjon and the Folkbox contributors
  *
  * This program is free software; you can redistribute it and/or

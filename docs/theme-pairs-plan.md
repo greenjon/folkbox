@@ -184,7 +184,7 @@ target is renamed. Nothing else in a skin is touched. Other findings for the scr
 
 ### P2. Hosting and finding them
 
-No network in the app (no INTERNET permission today; this keeps it that way). Host the pair zips as assets of a
+No network in the app (written when there was no INTERNET permission; since 1.13 it is there for Online Info only, and theme pairs still don't use it). Host the pair zips as assets of a
 GitHub release in this repo, with a `docs/` page (and a manual section) listing each pair: preview, author,
 licence, link. The user downloads one file in the phone's browser and picks it with "Install Theme Package…".
 
