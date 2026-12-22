@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekund</string>
     <string name="settings_minute_1">1 minuta</string>
     <string name="settings_pure_black">Čistě černá v tmavém režimu</string>
+    <string name="settings_shuffle_by">Míchat podle</string>
+    <string name="settings_shuffle_spread">Skladby, interpreti rozprostřeni</string>
 </resources>

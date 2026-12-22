@@ -141,4 +141,7 @@
     <string name="settings_pure_black">Pure black in dark mode</string>
     <string name="settings_rating_mode">Rating Mode</string>
     <string name="settings_online_info">Online Info</string>
+    <!-- What Shuffle mixes: Songs, Albums, Artists (native_songs, native_albums, native_artists) or this last one. -->
+    <string name="settings_shuffle_by">Shuffle By</string>
+    <string name="settings_shuffle_spread">Songs, Artists Spread Out</string>
 </resources>

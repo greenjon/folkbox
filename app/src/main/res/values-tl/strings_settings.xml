@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 segundo</string>
     <string name="settings_minute_1">1 minuto</string>
     <string name="settings_pure_black">Purong itim sa dark mode</string>
+    <string name="settings_shuffle_by">I-shuffle ayon sa</string>
+    <string name="settings_shuffle_spread">Mga kanta, magkakahiwalay ang mga artist</string>
 </resources>

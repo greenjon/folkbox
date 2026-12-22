@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 秒</string>
     <string name="settings_minute_1">1 分</string>
     <string name="settings_pure_black">ダークモードで純黒</string>
+    <string name="settings_shuffle_by">シャッフルの単位</string>
+    <string name="settings_shuffle_spread">曲（アーティストを分散）</string>
 </resources>

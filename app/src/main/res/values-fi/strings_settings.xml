@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekuntia</string>
     <string name="settings_minute_1">1 minuutti</string>
     <string name="settings_pure_black">Täysmusta tummassa tilassa</string>
+    <string name="settings_shuffle_by">Sekoitusperuste</string>
+    <string name="settings_shuffle_spread">Kappaleet, esittäjät hajautettuna</string>
 </resources>

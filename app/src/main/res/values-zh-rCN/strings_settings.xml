@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 秒</string>
     <string name="settings_minute_1">1 分钟</string>
     <string name="settings_pure_black">深色模式使用纯黑</string>
+    <string name="settings_shuffle_by">随机播放方式</string>
+    <string name="settings_shuffle_spread">歌曲（分散艺人）</string>
 </resources>

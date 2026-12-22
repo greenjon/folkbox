@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekúndur</string>
     <string name="settings_minute_1">1 mínúta</string>
     <string name="settings_pure_black">Alveg svart í dökkum ham</string>
+    <string name="settings_shuffle_by">Stokka eftir</string>
+    <string name="settings_shuffle_spread">Lög, flytjendum dreift</string>
 </resources>

@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 ثانية</string>
     <string name="settings_minute_1">دقيقة واحدة</string>
     <string name="settings_pure_black">أسود نقي في الوضع الداكن</string>
+    <string name="settings_shuffle_by">الخلط حسب</string>
+    <string name="settings_shuffle_spread">أغانٍ مع تباعد الفنانين</string>
 </resources>

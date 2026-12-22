@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekund</string>
     <string name="settings_minute_1">1 minutt</string>
     <string name="settings_pure_black">Reint svart i mørk modus</string>
+    <string name="settings_shuffle_by">Bland etter</string>
+    <string name="settings_shuffle_spread">Songar, artistar spreidde</string>
 </resources>

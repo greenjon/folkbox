@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 सेकंड</string>
     <string name="settings_minute_1">1 मिनट</string>
     <string name="settings_pure_black">डार्क मोड में शुद्ध काला</string>
+    <string name="settings_shuffle_by">शफ़ल का आधार</string>
+    <string name="settings_shuffle_spread">गाने, कलाकार अलग-अलग फैले हुए</string>
 </resources>

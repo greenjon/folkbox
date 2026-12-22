@@ -13,6 +13,11 @@ package llm.slop.folkbox.ui.nativeui
 
 import android.os.Bundle
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.TextButton
@@ -234,7 +239,12 @@ private fun Controls(
     // Transport.
     val repeat = remember(rev) { store.int("repeat") }
     Row(Modifier.fillMaxWidth().padding(vertical = if (compact) 0.dp else 4.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        Toggle(NIcons.Shuffle, tr(if (ps.shuffle) R.string.native_shuffle_on else R.string.native_shuffle_off), ps.shuffle) {
+        Toggle(NIcons.Shuffle, tr(if (ps.shuffle) R.string.native_shuffle_on else R.string.native_shuffle_off), ps.shuffle,
+            // Holding picks what Shuffle mixes, and turns it on. By the setting, not the controller: a
+            // command sent while the reshuffled queue is on its way here left the old order showing.
+            store, FolkboxSettings.SHUFFLE_BY, picked = {
+                if (store.int("shuffle") == 0) store.catalog.byCfg["shuffle"]?.let { store.set(it, 1) }
+            }) {
             controller?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled }
         }
         IconButton(onClick = { controller?.let { NativeSkip.go(ctx, it, forward = false) } }, modifier = Modifier.size(56.dp)) {
@@ -254,8 +264,8 @@ private fun Controls(
             1 -> R.string.native_repeat_all; 2 -> R.string.native_repeat_one; 3 -> R.string.native_repeat_shuffle
             4 -> R.string.native_repeat_ab; else -> R.string.native_repeat_off
         })
-        Toggle(if (repeat == 2) NIcons.RepeatOne else NIcons.Repeat, repeatLabel, repeat != 0) {
-            // Off, all, one; the shuffle and A-B modes are in Settings and go back to off.
+        Toggle(if (repeat == 2) NIcons.RepeatOne else NIcons.Repeat, repeatLabel, repeat != 0, store, "repeat") {
+            // Off, all, one; holding offers the shuffle and A-B modes too, and those go back to off.
             store.catalog.byCfg["repeat"]?.let { r -> store.set(r, if (repeat in 0..1) repeat + 1 else 0) }
         }
     }
@@ -292,10 +302,31 @@ private fun produceSleep(): androidx.compose.runtime.State<Int> {
     return s
 }
 
+/** Shuffle or Repeat: a tap steps it; holding it offers every value of the setting [cfg], then calls [picked]. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Toggle(icon: ImageVector, label: String, on: Boolean, onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
+private fun Toggle(icon: ImageVector, label: String, on: Boolean, store: SettingsStore, cfg: String, picked: () -> Unit = {}, onClick: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    val setting = store.catalog.byCfg[cfg]
+    Box(
+        Modifier.size(48.dp).clip(CircleShape)
+            .combinedClickable(role = Role.Button, onLongClickLabel = setting?.title, onLongClick = buzzing { menu = true }, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
         Icon(icon, label, tint = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    if (menu && setting != null) MenuSheet({ menu = false }) {
+        Text(setting.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 8.dp))
+        val current = store.int(setting)
+        for ((value, name) in setting.labels) Row(
+            Modifier.fillMaxWidth().selectable(value == current, role = Role.RadioButton) { menu = false; store.set(setting, value); picked() }
+                .padding(horizontal = 24.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            RadioButton(value == current, null)
+            Spacer(Modifier.size(16.dp))
+            Text(name.trim(), style = MaterialTheme.typography.bodyLarge)
+        }
     }
 }
 

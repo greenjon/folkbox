@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekunder</string>
     <string name="settings_minute_1">1 minut</string>
     <string name="settings_pure_black">Helt sort i mørk tilstand</string>
+    <string name="settings_shuffle_by">Bland efter</string>
+    <string name="settings_shuffle_spread">Sange, kunstnere spredt</string>
 </resources>

@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 de secunde</string>
     <string name="settings_minute_1">1 minut</string>
     <string name="settings_pure_black">Negru pur în modul închis</string>
+    <string name="settings_shuffle_by">Amestecă după</string>
+    <string name="settings_shuffle_spread">Melodii, artiști distanțați</string>
 </resources>

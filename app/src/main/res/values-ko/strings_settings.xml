@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30초</string>
     <string name="settings_minute_1">1분</string>
     <string name="settings_pure_black">다크 모드에서 순수 검정</string>
+    <string name="settings_shuffle_by">셔플 기준</string>
+    <string name="settings_shuffle_spread">곡 (아티스트 분산)</string>
 </resources>

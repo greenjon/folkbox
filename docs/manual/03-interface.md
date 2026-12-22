@@ -118,8 +118,9 @@ plays them.
 Now Playing shows the cover, the title and artist, the format (for example
 "MP3 · 44.1 kHz · 320 kbps"), the star rating, a seek bar and the controls:
 shuffle, previous, play/pause, next and repeat. The repeat button steps
-through Off, All and One. Repeat-and-shuffle and A-B repeat are in
-*Settings › Playback*. With *Settings › Appearance › Colours* set to
+through Off, All and One; hold it for repeat-and-shuffle and A-B repeat.
+Hold the shuffle button to choose what is mixed: songs, whole albums or
+whole artists (see [Shuffle By](07-settings.md#playback-settings)). With *Settings › Appearance › Colours* set to
 **Album**, this screen and the rest of the app take their colours from the
 album art.
 

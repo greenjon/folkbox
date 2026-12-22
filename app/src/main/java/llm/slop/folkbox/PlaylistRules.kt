@@ -149,12 +149,12 @@ object PlaylistRules {
     /**
      * Rockbox randomise_playlist_unlocked(): a random order of [entries], with
      * [current] first if [keepCurrentFirst]. The caller resets lastInsertPos
-     * (Rockbox playlist.c:1585).
+     * (Rockbox playlist.c:1585). Folkbox: [by] mixes whole albums or artists instead
+     * ([ShuffleBy]), and [current] is then somewhere in the first one.
      */
-    fun <E : Any> shuffledOrder(entries: List<E>, current: E?, keepCurrentFirst: Boolean, rnd: Random): List<E> {
-        val rest = entries.filter { it !== current || !keepCurrentFirst }.shuffled(rnd)
-        return if (keepCurrentFirst && current != null) listOf(current) + rest else rest
-    }
+    fun <E : Any> shuffledOrder(entries: List<E>, current: E?, keepCurrentFirst: Boolean, rnd: Random,
+        by: Int = ShuffleBy.SONGS, key: (E) -> ShuffleBy.Key = { ShuffleBy.Key("", "") }): List<E> =
+        ShuffleBy.order(by, entries, current.takeIf { keepCurrentFirst }, rnd, key)
 
     /**
      * The playlist a bookmark loads: [natural] order, the bookmark's track at
@@ -162,9 +162,10 @@ object PlaylistRules {
      * shuffled list). Returns the order to play and the index of the track.
      * The bookmarked track is decided here, before any setting is written.
      */
-    fun <E : Any> bookmarkLayout(natural: List<E>, at: Int, shuffle: Boolean, rnd: Random): Pair<List<E>, Int> {
+    fun <E : Any> bookmarkLayout(natural: List<E>, at: Int, shuffle: Boolean, rnd: Random,
+        by: Int = ShuffleBy.SONGS, key: (E) -> ShuffleBy.Key = { ShuffleBy.Key("", "") }): Pair<List<E>, Int> {
         val cur = natural[at.coerceIn(0, natural.size - 1)]
-        return if (shuffle && natural.size > 1) shuffledOrder(natural, cur, true, rnd) to 0
-        else natural to natural.indexOf(cur)
+        val order = if (shuffle && natural.size > 1) shuffledOrder(natural, cur, true, rnd, by, key) else natural
+        return order to order.indexOfFirst { it === cur }
     }
 }

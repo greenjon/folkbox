@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 שניות</string>
     <string name="settings_minute_1">דקה</string>
     <string name="settings_pure_black">שחור טהור במצב כהה</string>
+    <string name="settings_shuffle_by">ערבוב לפי</string>
+    <string name="settings_shuffle_spread">שירים, אמנים מפוזרים</string>
 </resources>

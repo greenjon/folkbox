@@ -637,7 +637,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.INTERFACE, FolkboxSettings.COLOURS,
             FolkboxSettings.PURE_BLACK, FolkboxSettings.ONLINE_INFO, FolkboxSettings.SLEEP_FADE, FolkboxSettings.RATING_MODE,
             FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME, FolkboxSettings.SOUND_PER_OUTPUT,
-            FolkboxSettings.BT_AUTOPLAY, FolkboxSettings.SONG_LINE, FolkboxSettings.SONG_RIGHT,
+            FolkboxSettings.BT_AUTOPLAY, FolkboxSettings.SHUFFLE_BY, FolkboxSettings.SONG_LINE, FolkboxSettings.SONG_RIGHT,
         )
 
         @Volatile private var instance: SettingsStore? = null
@@ -726,6 +726,8 @@ object FolkboxSettings {
     /** Native's song rows: what the second line shows, and what goes on the right (ui/nativeui/NativeParts.kt). */
     const val SONG_LINE = "folkbox native song line"
     const val SONG_RIGHT = "folkbox native song right"
+    /** What Shuffle mixes: songs, albums, artists, or songs with each artist spread out (ShuffleBy.kt). */
+    const val SHUFFLE_BY = "folkbox shuffle by"
     /** A set of sound settings for each kind of output, switched with the output (OutputSets.kt). */
     const val SOUND_PER_OUTPUT = "folkbox sound per output"
 
@@ -782,6 +784,9 @@ object FolkboxSettings {
             listOf("off", "10", "30", "60"), 0),
         // Off by default: Rockbox keeps one set of sound settings (docs/output-sets-plan.md).
         Bool(SOUND_PER_OUTPUT, R.string.settings_sound_per_output, false),
+        Choice(SHUFFLE_BY, R.string.settings_shuffle_by,
+            listOf(R.string.native_songs, R.string.native_albums, R.string.native_artists, R.string.settings_shuffle_spread),
+            listOf("songs", "albums", "artists", "songs spread out"), ShuffleBy.SONGS),
     )
 
     /**
@@ -811,7 +816,7 @@ object FolkboxSettings {
     /** The last [PLACED] of [ALL], and the Rockbox setting each one follows in Rockbox's menus. */
     private val PLACED = listOf(UNPLUG_MODE to "cuesheet support", UNPLUG_AUTORESUME to "cuesheet support",
         BT_AUTOPLAY to "cuesheet support",
-        SLEEP_FADE to "keypress restarts sleeptimer", SOUND_PER_OUTPUT to "timestretch enabled")
+        SLEEP_FADE to "keypress restarts sleeptimer", SOUND_PER_OUTPUT to "timestretch enabled", SHUFFLE_BY to "shuffle")
     /** The [PLAYBACK] before [PLACED] go at the end of Playback Settings. */
     private const val PLAYBACK = 3
     /** Where in [ALL] the Panels menu's [PANEL_ITEMS] settings start. */

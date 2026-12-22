@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 วินาที</string>
     <string name="settings_minute_1">1 นาที</string>
     <string name="settings_pure_black">สีดำสนิทในโหมดมืด</string>
+    <string name="settings_shuffle_by">สุ่มตาม</string>
+    <string name="settings_shuffle_spread">เพลง กระจายศิลปิน</string>
 </resources>

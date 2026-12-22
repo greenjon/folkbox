@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekundžių</string>
     <string name="settings_minute_1">1 minutė</string>
     <string name="settings_pure_black">Grynai juoda tamsiame režime</string>
+    <string name="settings_shuffle_by">Maišyti pagal</string>
+    <string name="settings_shuffle_spread">Dainos, atlikėjai išskirstyti</string>
 </resources>

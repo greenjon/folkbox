@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekundit</string>
     <string name="settings_minute_1">1 minut</string>
     <string name="settings_pure_black">Puhas must tumedas režiimis</string>
+    <string name="settings_shuffle_by">Segamise alus</string>
+    <string name="settings_shuffle_spread">Laulud, esitajad hajutatud</string>
 </resources>

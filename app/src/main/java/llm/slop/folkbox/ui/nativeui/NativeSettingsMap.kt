@@ -62,7 +62,7 @@ object NativeSettingsMap {
             Section(Res(R.string.native_section_outputs), s(FolkboxSettings.SOUND_PER_OUTPUT)),
         )),
         Group("playback", R.string.native_group_playback, R.string.native_group_playback_about, listOf(
-            Section(Res(R.string.native_section_order), s("shuffle", "repeat", "play selected", "single mode", "party mode")),
+            Section(Res(R.string.native_section_order), s("shuffle", FolkboxSettings.SHUFFLE_BY, "repeat", "play selected", "single mode", "party mode")),
             Section(Res(R.string.native_section_between_tracks), s("crossfade") +
                 s("crossfade fade in delay", "crossfade fade in duration", "crossfade fade out delay", "crossfade fade out duration",
                     "crossfade fade out mode", dep = "crossfade") + s("volume fade", "beep")),

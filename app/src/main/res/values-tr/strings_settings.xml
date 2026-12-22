@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 saniye</string>
     <string name="settings_minute_1">1 dakika</string>
     <string name="settings_pure_black">Koyu modda saf siyah</string>
+    <string name="settings_shuffle_by">Karıştırma ölçütü</string>
+    <string name="settings_shuffle_spread">Şarkılar, sanatçılar dağıtılmış</string>
 </resources>

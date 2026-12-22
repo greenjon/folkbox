@@ -187,6 +187,14 @@ Anything new goes here in the same change that introduces it.
 - **Start Screen.** If music is already playing when the app opens, it shows
   the playing screen whatever the setting says. Recent Bookmarks and Open
   Plugin open the Main Menu.
+- **Shuffle By.** Rockbox's Shuffle mixes songs. Folkbox's setting after it (`folkbox shuffle
+  by`, in both interfaces; Songs by default) can mix whole albums (each in disc and track
+  order), whole artists (each one's albums by year), or songs with the same artist kept apart
+  where that's possible. It applies wherever the playlist is shuffled: Shuffle, Reshuffle,
+  Repeat: Shuffle and bookmarks. Turned on while a track plays, Albums and Artists start with
+  that track's album or artist, with the track in its usual place in it. Songs are grouped by
+  their database tags, or by folder when they have none. Insert Shuffled and the database's
+  Shuffle Songs still mix songs.
 - **Minimum Stars and Play Unrated Tracks.** Folkbox additions at the end
   of Playback Settings (and Minimum Stars in the WPS context menu). Next,
   previous and automatic track changes pass over playlist entries rated
@@ -990,8 +998,8 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   Folder, Pin) where Rockbox's database lists have Playing Next and Add to Playlist. Play Next puts
   the songs straight after the playing one and Add to Queue at the end (Rockbox's Play Next and
   Play Last). A folder is always taken with its subfolders (Rockbox asks).
-- **Now Playing.** Repeat steps through Off, All and One; Shuffle and A-B repeat are set in
-  Settings. Stars set the database rating (two Rockbox points a star). Lyrics show in place of
+- **Now Playing.** Repeat steps through Off, All and One; holding it offers all five modes.
+  Holding Shuffle offers Shuffle By's kinds and turns Shuffle on. Stars set the database rating (two Rockbox points a star). Lyrics show in place of
   the cover, found as the Lyrics plugin finds them; tapping a synced line seeks to it. Bookmark
   makes a bookmark as Classic's context menu does. With the controls beside the cover
   (landscape), they scroll when they don't fit. The bottom buttons drop their labels when those
@@ -1017,7 +1025,8 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   looked up in the Rockbox language, with unreviewed machine-translation drafts. Settings'
   names are Rockbox's strings, as in Classic.
 - **Shuffle buttons.** Native's Shuffle buttons (album, folder, artist) turn Rockbox's Shuffle
-  setting on and start at a random track; Rockbox has no such button. A plain play leaves Shuffle
+  setting on and start at a random track (or, by Shuffle By, at the start of a random album or
+  artist); Rockbox has no such button. A plain play leaves Shuffle
   as it is, as Rockbox's browser does.
 - **Files tab.** Show Files, Show Filename Extensions, the sort settings and Max Entries apply as
   in Classic, but the tab lists only folders, tracks and playlists, since it has no viewers for

@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 Sekunden</string>
     <string name="settings_minute_1">1 Minute</string>
     <string name="settings_pure_black">Reines Schwarz im Dunkelmodus</string>
+    <string name="settings_shuffle_by">Zufall nach</string>
+    <string name="settings_shuffle_spread">Titel, Künstler verteilt</string>
 </resources>

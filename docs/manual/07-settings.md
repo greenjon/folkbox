@@ -81,6 +81,16 @@ played: about a quarter of a second, or longer with crossfade on.
 
 - **Shuffle**: plays the playlist in random order. Turning it off returns
   to the original order.
+- **Shuffle By**: what Shuffle mixes.
+  - *Songs* (the default): every song on its own.
+  - *Albums*: albums in random order, each played through in track order.
+  - *Artists*: artists in random order, each one's albums by year.
+  - *Songs, Artists Spread Out*: random songs, but the same artist doesn't
+    come up twice in a row if that can be avoided.
+
+  If a track is already playing, *Albums* and *Artists* carry on with its
+  album or artist first. Songs with no tags in the database go by their
+  folder. In Native, you can also hold the shuffle button on Now Playing.
 - **Repeat**: Off, All, One, Shuffle (reshuffle and play again at the end),
   A-B (see [A-B repeat](04-while-playing-screen.md#a-b-repeat)).
 - **Play Selected First**: with Shuffle on, the track you tapped plays

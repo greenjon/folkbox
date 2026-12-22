@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekunder</string>
     <string name="settings_minute_1">1 minut</string>
     <string name="settings_pure_black">Helsvart i mörkt läge</string>
+    <string name="settings_shuffle_by">Blanda efter</string>
+    <string name="settings_shuffle_spread">Låtar, artister utspridda</string>
 </resources>

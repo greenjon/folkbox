@@ -176,9 +176,15 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     /** playBookmark() is writing Repeat and Shuffle itself, in the order it has already decided. */
     private var loadingBookmark = false
 
+    /** Shuffle By as last seen, to notice a change. */
+    private var shuffledBy = store.int(FolkboxSettings.SHUFFLE_BY)
+
     private val settingsListener: () -> Unit = {
         val want = setting("shuffle") != 0
-        if (!loadingBookmark && want != shuffled) applyShuffle(want, keepCurrentFirst = true)
+        val by = setting(FolkboxSettings.SHUFFLE_BY)
+        // Another kind of shuffle: mix again by it, if the queue is shuffled.
+        if (!loadingBookmark && (want != shuffled || (want && by != shuffledBy))) applyShuffle(want, keepCurrentFirst = true)
+        shuffledBy = by
         Engine.setShuffle(shuffled)
         queueFollowing()
         invalidateState()
@@ -464,7 +470,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         val current = entries.getOrNull(index)
         lastInsertPos = -1   // Rockbox randomise_playlist_unlocked()
         if (on) {
-            val order = PlaylistRules.shuffledOrder(entries.toList(), current, keepCurrentFirst, kotlin.random.Random.Default)
+            val order = PlaylistRules.shuffledOrder(entries.toList(), current, keepCurrentFirst, kotlin.random.Random.Default,
+                setting(FolkboxSettings.SHUFFLE_BY)) { ShuffleBy.keyOf(it.item) }
             entries.clear()
             entries += order
             index = if (current != null) entries.indexOf(current) else 0
@@ -1412,7 +1419,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             // Decide the final order and track before any setting is written: the
             // settings listener would otherwise reshuffle around a stale index.
             val at = names.indexOf(bm.file).takeIf { it >= 0 } ?: bm.index.coerceIn(0, entries.size - 1)
-            val (order, start) = PlaylistRules.bookmarkLayout(entries.toList(), at, bm.shuffle, kotlin.random.Random.Default)
+            val (order, start) = PlaylistRules.bookmarkLayout(entries.toList(), at, bm.shuffle, kotlin.random.Random.Default,
+                setting(FolkboxSettings.SHUFFLE_BY)) { ShuffleBy.keyOf(it.item) }
             original.clear(); original += entries
             entries.clear(); entries += order
             index = start

@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 seconden</string>
     <string name="settings_minute_1">1 minuut</string>
     <string name="settings_pure_black">Zuiver zwart in donkere modus</string>
+    <string name="settings_shuffle_by">Willekeurig op</string>
+    <string name="settings_shuffle_spread">Nummers, artiesten gespreid</string>
 </resources>

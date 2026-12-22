@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 segons</string>
     <string name="settings_minute_1">1 minut</string>
     <string name="settings_pure_black">Negre pur en mode fosc</string>
+    <string name="settings_shuffle_by">Barreja per</string>
+    <string name="settings_shuffle_spread">Cançons, artistes separats</string>
 </resources>

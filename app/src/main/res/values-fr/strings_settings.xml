@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 secondes</string>
     <string name="settings_minute_1">1 minute</string>
     <string name="settings_pure_black">Noir pur en mode sombre</string>
+    <string name="settings_shuffle_by">Mélanger par</string>
+    <string name="settings_shuffle_spread">Titres, artistes espacés</string>
 </resources>

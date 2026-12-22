@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 секунди</string>
     <string name="settings_minute_1">1 минута</string>
     <string name="settings_pure_black">Чисто черно в тъмен режим</string>
+    <string name="settings_shuffle_by">Разбъркване по</string>
+    <string name="settings_shuffle_spread">Песни, с раздалечени изпълнители</string>
 </resources>

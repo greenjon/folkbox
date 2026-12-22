@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekundes</string>
     <string name="settings_minute_1">1 minūte</string>
     <string name="settings_pure_black">Pilnīgi melns tumšajā režīmā</string>
+    <string name="settings_shuffle_by">Jaukt pēc</string>
+    <string name="settings_shuffle_spread">Dziesmas, izpildītāji izkliedēti</string>
 </resources>

@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 segondes</string>
     <string name="settings_minute_1">1 minute</string>
     <string name="settings_pure_black">Nwer pur e môde soû</string>
+    <string name="settings_shuffle_by">Maxhî pa</string>
+    <string name="settings_shuffle_spread">Tchansons, årtisses sipårdous</string>
 </resources>

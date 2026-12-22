@@ -117,4 +117,6 @@
     <string name="settings_seconds_30">30 sekundoj</string>
     <string name="settings_minute_1">1 minuto</string>
     <string name="settings_pure_black">Pura nigro en malhela reĝimo</string>
+    <string name="settings_shuffle_by">Miksi laŭ</string>
+    <string name="settings_shuffle_spread">Kantoj, artistoj disigitaj</string>
 </resources>

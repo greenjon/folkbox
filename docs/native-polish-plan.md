@@ -1,6 +1,6 @@
 # Native polish: fixes, gestures, Customize
 
-Status: written 2026-12-22 against 1.13.0. Step 1 built the same day; steps 2 and 3 not started. The order was agreed the same day: fixes, then gestures,
+Status: written 2026-12-22 against 1.13.0. Step 1 built the same day, and step 2's kinds of shuffle. The order was agreed the same day: fixes, then gestures,
 then Customize. Each step can ship by itself. Follows `docs/native-ui-plan.md`.
 
 Names without a folder are in `app/src/main/java/llm/slop/folkbox/ui/nativeui/`. Sizes: S, M, L.
@@ -86,7 +86,7 @@ How:
 
 ### Kinds of shuffle (M)
 
-The user's idea, 2026-12-22. A setting, `folkbox shuffle by`, says what Shuffle mixes. Holding Shuffle picks one and
+Built 2026-12-22 (`ShuffleBy.kt`), with both menus of row 6. The user's idea. A setting, `folkbox shuffle by`, says what Shuffle mixes. Holding Shuffle picks one and
 turns Shuffle on; a tap still turns it on and off.
 
 | Kind | What it does |
@@ -94,11 +94,12 @@ turns Shuffle on; a tap still turns it on and off.
 | Songs (default) | As now: Rockbox's shuffle |
 | Albums | Albums in a random order, each played in disc and track order |
 | Artists | Artists in a random order, each one's albums in year order and played through |
-| Songs, Spread Out | Random songs, but the same artist doesn't come up twice in a row when that can be avoided |
+| Songs, Artists Spread Out | Random songs, but the same artist doesn't come up twice in a row when that can be avoided |
 
 - It belongs in the player (`PlaylistRules.shuffledOrder`), so Repeat: Shuffle, Reshuffle and Classic follow it too.
   Rockbox has only the first kind, so it goes in `docs/DIFFERENCES.md`, and Rockbox ignores the setting.
-- Turning Shuffle on mid-album with Albums or Artists plays the rest of that album (or artist) first, then mixes.
+- Turning Shuffle on mid-album with Albums or Artists keeps that album (or artist) first, with the song in its
+  usual place in it, then mixes.
 - Songs are grouped by album artist and album from the database. A song that isn't in it counts by its folder.
 - Shuffle buttons then start with a random album or artist, not a random song.
 - Rating filters still pass over songs inside an album.

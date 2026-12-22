@@ -51,6 +51,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.R
+import llm.slop.folkbox.ShuffleBy
 import llm.slop.folkbox.tr
 import llm.slop.folkbox.ui.Doc
 import llm.slop.folkbox.ui.MusicTree
@@ -151,7 +152,14 @@ fun play(ctx: Context, nnav: NativeNav, controller: MediaController?, items: Lis
     if (items.isEmpty()) return
     val go = {
         if (shuffle) c.shuffleModeEnabled = true
-        Queue.play(c, items, if (shuffle) items.indices.random() else start)
+        // The Shuffle buttons start at a random song, or with Shuffle By at the start of a random album or artist.
+        val by = llm.slop.folkbox.SettingsStore.get(ctx).int(llm.slop.folkbox.FolkboxSettings.SHUFFLE_BY)
+        Queue.play(c, items, when {
+            !shuffle -> start
+            by == ShuffleBy.ALBUMS || by == ShuffleBy.ARTISTS ->
+                ShuffleBy.order(by, items, null, kotlin.random.Random.Default, ShuffleBy::keyOf).first().let { f -> items.indexOfFirst { it === f } }
+            else -> items.indices.random()
+        })
         if (open) nnav.openNowPlaying()
     }
     if (Queue.warnOnErase(ctx)) nnav.confirm = ctx.let { llm.slop.folkbox.SettingsStore.get(it).catalog.str("LANG_WARN_ERASEDYNPLAYLIST_PROMPT") } to go
