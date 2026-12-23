@@ -3,6 +3,26 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
+## 1.14.0
+
+- **Better sound from files that aren't 44.1 kHz.** Folkbox used to convert every file to 44.1 kHz, which added faint false tones to high notes. Now each file plays at its own sample rate, up to 192 kHz. Android may still convert it to suit the phone's speaker or headphones. Between two tracks of different rates there is a short pause, with no gapless join or crossfade; tracks of the same rate join as before. To choose one fixed rate instead, use Rockbox's **Frequency** setting: *Settings › Playback Settings* in Classic, *Settings › Sound › Outputs* in Native.
+- **Newer Rockbox decoders** (Rockbox source of 2026-12-23):
+  - FLAC files at 176.4 and 192 kHz that refused to play now do, as do 32-bit FLAC files, and 7.1-channel ones are mixed down to stereo.
+  - Fixes for some MP3 files that played silently, and for low-sample-rate MP3s.
+  - Better noise shaping when Dithering is on.
+  - SID tunes (Commodore 64) play. They have no length of their own, so each plays until you skip it.
+- **Shuffle By**: shuffle songs, whole albums, whole artists, or songs with the same artist spread out. In *Playback Settings*; in Native you can also hold the shuffle button.
+- **Gestures** in Native:
+  - Now Playing and its cover follow your finger. Swipe down to close it, or tap the title or artist to open the album or artist.
+  - Swipe the mini-player up to open Now Playing, or sideways to change track.
+  - Hold Previous or Next to rewind or fast-forward. Hold Repeat to choose its mode.
+  - Swipe a song right for Play Next, left to add it to the queue, with Undo.
+  - Drag the right edge of a long list to jump by letter. Pinch the album grid to change the cover size.
+- **Customize** in Native (*Settings › Appearance*): hide and reorder Now Playing's buttons, Home's sections and Library's lists. There are also settings for the start tab, compact rows, what Now Playing shows, and opening it when a song starts. The layout stays as it was until you change it.
+- **Fixes** in Native: Next and swipes now follow Minimum Stars, Skip Length and Prevent Track Skipping. Lists return to where you were, long menus scroll, landscape and large text fit, Haptic Feedback works, and queue rows can be dragged past the edge of the screen. TalkBack has more actions.
+- Installing a theme again under another name no longer leaves two entries for it.
+- New strings are machine translations.
+
 ## 1.13.0 (2026-12-22)
 
 - **Online Info** (off unless you turn it on): lyrics from LRCLIB, and information about the artist, album and song from MusicBrainz and Wikipedia. This is the first time Folkbox goes online, so it now has Android's Internet permission. Nothing is sent while the setting is off.
