@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Pjesme, izvođači raspoređeni</string>
     <string name="settings_swipe_songs">Povuci pjesme u red čekanja</string>
     <string name="settings_grid_size">Veličina omota albuma</string>
+    <string name="settings_np_buttons">Trenutno svira: Gumbi</string>
+    <string name="settings_home_sections">Početna: Odjeljci</string>
+    <string name="settings_library_lists">Biblioteka: Popisi</string>
+    <string name="settings_np_stars">Trenutno svira: Zvjezdice</string>
+    <string name="settings_np_format">Trenutno svira: Redak formata</string>
+    <string name="settings_np_from">Trenutno svira: Svira iz</string>
+    <string name="settings_start_tab">Početna kartica</string>
+    <string name="settings_list_rows">Retci popisa</string>
+    <string name="settings_rows_compact">Zbijeni</string>
+    <string name="settings_open_now_playing">Otvori „Trenutno svira“ kad pjesma počne</string>
 </resources>

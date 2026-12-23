@@ -54,6 +54,8 @@
     <string name="native_ok">Bone</string>
     <string name="native_cancel">Nuligi</string>
     <string name="native_done">Farite</string>
+    <string name="native_customize">Agordi laŭplaĉe</string>
+    <string name="native_customize_buttons_about">Kaŝitaj butonoj estas en la menuo ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Hejmo</string>

@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Dziesmas, izpildītāji izkliedēti</string>
     <string name="settings_swipe_songs">Vilkt dziesmas uz rindu</string>
     <string name="settings_grid_size">Albumu vāku izmērs</string>
+    <string name="settings_np_buttons">Tagad skan: Pogas</string>
+    <string name="settings_home_sections">Sākums: Sadaļas</string>
+    <string name="settings_library_lists">Bibliotēka: Saraksti</string>
+    <string name="settings_np_stars">Tagad skan: Zvaigznes</string>
+    <string name="settings_np_format">Tagad skan: Formāta rinda</string>
+    <string name="settings_np_from">Tagad skan: Skan no</string>
+    <string name="settings_start_tab">Sākuma cilne</string>
+    <string name="settings_list_rows">Saraksta rindas</string>
+    <string name="settings_rows_compact">Kompaktas</string>
+    <string name="settings_open_now_playing">Atvērt “Tagad skan”, kad sākas dziesma</string>
 </resources>

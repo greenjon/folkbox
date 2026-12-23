@@ -97,10 +97,9 @@ inside Folkbox's own database don't affect Rockbox.
 
 ## 1.14
 
-- Native polish (`docs/native-polish-plan.md`, written 2026-12-22): fixes
-  first (skip rules, sheets that don't scroll, landscape, large text,
-  haptics), then gestures, then a Customize page for Now Playing, Home and
-  Library.
+- Native polish (`docs/native-polish-plan.md`), built 2026-12-22: fixes
+  (skip rules, sheets that don't scroll, landscape, large text, haptics),
+  gestures, and a Customize page for Now Playing, Home and Library.
 
 ## 2.0 (maybe)
 

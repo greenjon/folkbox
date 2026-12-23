@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Τραγούδια, με διασπορά καλλιτεχνών</string>
     <string name="settings_swipe_songs">Σάρωση τραγουδιών προς την ουρά</string>
     <string name="settings_grid_size">Μέγεθος εξωφύλλων άλμπουμ</string>
+    <string name="settings_np_buttons">Αναπαράγεται τώρα: Κουμπιά</string>
+    <string name="settings_home_sections">Αρχική: Ενότητες</string>
+    <string name="settings_library_lists">Βιβλιοθήκη: Λίστες</string>
+    <string name="settings_np_stars">Αναπαράγεται τώρα: Αστέρια</string>
+    <string name="settings_np_format">Αναπαράγεται τώρα: Γραμμή μορφής</string>
+    <string name="settings_np_from">Αναπαράγεται τώρα: Αναπαραγωγή από</string>
+    <string name="settings_start_tab">Αρχική καρτέλα</string>
+    <string name="settings_list_rows">Γραμμές λίστας</string>
+    <string name="settings_rows_compact">Συμπαγείς</string>
+    <string name="settings_open_now_playing">Άνοιγμα «Αναπαράγεται τώρα» όταν ξεκινά τραγούδι</string>
 </resources>

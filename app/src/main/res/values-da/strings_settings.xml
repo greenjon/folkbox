@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Sange, kunstnere spredt</string>
     <string name="settings_swipe_songs">Stryg sange til køen</string>
     <string name="settings_grid_size">Størrelse på albumomslag</string>
+    <string name="settings_np_buttons">Afspiller nu: Knapper</string>
+    <string name="settings_home_sections">Hjem: Afsnit</string>
+    <string name="settings_library_lists">Bibliotek: Lister</string>
+    <string name="settings_np_stars">Afspiller nu: Stjerner</string>
+    <string name="settings_np_format">Afspiller nu: Formatlinje</string>
+    <string name="settings_np_from">Afspiller nu: Afspiller fra</string>
+    <string name="settings_start_tab">Startfane</string>
+    <string name="settings_list_rows">Listerækker</string>
+    <string name="settings_rows_compact">Kompakt</string>
+    <string name="settings_open_now_playing">Åbn “Afspiller nu”, når en sang starter</string>
 </resources>

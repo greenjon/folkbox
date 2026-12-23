@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Titel, Künstler verteilt</string>
     <string name="settings_swipe_songs">Titel in die Warteschlange wischen</string>
     <string name="settings_grid_size">Größe der Albumcover</string>
+    <string name="settings_np_buttons">Wiedergabe: Tasten</string>
+    <string name="settings_home_sections">Start: Bereiche</string>
+    <string name="settings_library_lists">Mediathek: Listen</string>
+    <string name="settings_np_stars">Wiedergabe: Sterne</string>
+    <string name="settings_np_format">Wiedergabe: Formatzeile</string>
+    <string name="settings_np_from">Wiedergabe: Wiedergabe aus</string>
+    <string name="settings_start_tab">Start-Tab</string>
+    <string name="settings_list_rows">Listenzeilen</string>
+    <string name="settings_rows_compact">Kompakt</string>
+    <string name="settings_open_now_playing">„Wiedergabe“ öffnen, wenn ein Titel startet</string>
 </resources>

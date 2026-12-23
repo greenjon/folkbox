@@ -52,6 +52,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Hủy</string>
     <string name="native_done">Xong</string>
+    <string name="native_customize">Tùy chỉnh</string>
+    <string name="native_customize_buttons_about">Các nút đã ẩn nằm trong menu ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Trang chủ</string>

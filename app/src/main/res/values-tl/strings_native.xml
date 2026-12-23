@@ -52,6 +52,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Kanselahin</string>
     <string name="native_done">Tapos na</string>
+    <string name="native_customize">I-customize</string>
+    <string name="native_customize_buttons_about">Nasa menu na ⋮ ang mga itinagong button.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Home</string>

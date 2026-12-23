@@ -54,6 +54,8 @@
     <string name="native_ok">확인</string>
     <string name="native_cancel">취소</string>
     <string name="native_done">완료</string>
+    <string name="native_customize">맞춤설정</string>
+    <string name="native_customize_buttons_about">숨긴 버튼은 ⋮ 메뉴에 있습니다.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">홈</string>

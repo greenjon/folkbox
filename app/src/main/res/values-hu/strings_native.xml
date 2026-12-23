@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Mégse</string>
     <string name="native_done">Kész</string>
+    <string name="native_customize">Testreszabás</string>
+    <string name="native_customize_buttons_about">Az elrejtett gombok a ⋮ menüben vannak.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Kezdőlap</string>

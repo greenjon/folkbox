@@ -52,6 +52,8 @@
     <string name="native_ok">У реду</string>
     <string name="native_cancel">Откажи</string>
     <string name="native_done">Готово</string>
+    <string name="native_customize">Прилагоди</string>
+    <string name="native_customize_buttons_about">Скривена дугмад су у менију ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Почетна</string>

@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Kantoj, artistoj disigitaj</string>
     <string name="settings_swipe_songs">Ŝovi kantojn al la vico</string>
     <string name="settings_grid_size">Grando de albumkovriloj</string>
+    <string name="settings_np_buttons">Nun ludata: Butonoj</string>
+    <string name="settings_home_sections">Hejmo: Sekcioj</string>
+    <string name="settings_library_lists">Biblioteko: Listoj</string>
+    <string name="settings_np_stars">Nun ludata: Steloj</string>
+    <string name="settings_np_format">Nun ludata: Linio pri formato</string>
+    <string name="settings_np_from">Nun ludata: Ludas el</string>
+    <string name="settings_start_tab">Komenca langeto</string>
+    <string name="settings_list_rows">Listaj vicoj</string>
+    <string name="settings_rows_compact">Kompaktaj</string>
+    <string name="settings_open_now_playing">Malfermi «Nun ludata» kiam kanto komenciĝas</string>
 </resources>

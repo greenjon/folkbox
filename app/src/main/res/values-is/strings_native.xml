@@ -54,6 +54,8 @@
     <string name="native_ok">Í lagi</string>
     <string name="native_cancel">Hætta við</string>
     <string name="native_done">Lokið</string>
+    <string name="native_customize">Sérsníða</string>
+    <string name="native_customize_buttons_about">Faldir hnappar eru í valmyndinni ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Heim</string>

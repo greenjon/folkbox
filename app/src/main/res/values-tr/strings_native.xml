@@ -52,6 +52,8 @@
     <string name="native_ok">Tamam</string>
     <string name="native_cancel">İptal</string>
     <string name="native_done">Bitti</string>
+    <string name="native_customize">Özelleştir</string>
+    <string name="native_customize_buttons_about">Gizlenen düğmeler ⋮ menüsündedir.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Ana sayfa</string>

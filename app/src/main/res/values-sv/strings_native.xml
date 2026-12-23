@@ -52,6 +52,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Avbryt</string>
     <string name="native_done">Klar</string>
+    <string name="native_customize">Anpassa</string>
+    <string name="native_customize_buttons_about">Dolda knappar finns i menyn ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Hem</string>

@@ -121,11 +121,12 @@ import java.io.File
 fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserState, ps: PlayState, slide: NowPlayingSlide) {
     val item = ps.item
     val tags = rememberTags(item)
-    var lyrics by remember { mutableStateOf(false) }
-    var sleep by remember { mutableStateOf(false) }
+    val lyrics = nnav.lyrics
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { nnav.lyrics = false; nnav.sleepSheet = false } }
     val ctx = LocalContext.current
     val onlineStore = remember { SettingsStore.get(ctx) }
     val onlineRev = rememberSettingsRevision(onlineStore)
+    val from = remember(onlineRev) { onlineStore.int(FolkboxSettings.NP_FROM) != 0 }
     val online = remember(onlineRev) { llm.slop.folkbox.online.Online.enabled(ctx) }
     run {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
@@ -152,6 +153,7 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
                     Row(Modifier.fillMaxWidth().then(closing).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { nnav.nowPlaying = false }) { Icon(NIcons.Down, tr(R.string.native_close)) }
                         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            if (!from) return@Column
                             Text(tr(R.string.native_playing_from), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(dirName.ifEmpty { tr(R.string.native_track_of, ps.index + 1, ps.count) }, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 style = MaterialTheme.typography.labelLarge)
@@ -159,12 +161,11 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
                         if (online) IconButton(onClick = { nnav.info = llm.slop.folkbox.ui.InfoRequest.of(item) }) {
                             Icon(NIcons.Globe, tr(R.string.settings_online_info))
                         }
-                        IconButton(onClick = { nnav.trackMenu = TrackRef(item, ps.index) }) { Icon(NIcons.More, tr(R.string.native_more_options)) }
+                        IconButton(onClick = { nnav.trackMenu = TrackRef(item, ps.index, fromNowPlaying = true) }) { Icon(NIcons.More, tr(R.string.native_more_options)) }
                     }
                 }
                 val controls: @Composable () -> Unit = {
-                    Controls(controller, nnav, item, tags.title, titleOf(item, tags), artistOf(item, tags), ps,
-                        lyrics = lyrics, onLyrics = { lyrics = !lyrics }, onSleep = { sleep = true }, compact = landscape)
+                    Controls(controller, nnav, item, tags.title, titleOf(item, tags), artistOf(item, tags), ps, compact = landscape)
                 }
                 if (landscape) {
                     Column(Modifier.fillMaxSize()) {
@@ -189,7 +190,7 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
                 }
             }
         }
-        if (sleep) SleepSheet { sleep = false }
+        if (nnav.sleepSheet) SleepSheet { nnav.sleepSheet = false }
     }
 }
 
@@ -202,9 +203,6 @@ private fun Controls(
     title: String,
     artist: String,
     ps: PlayState,
-    lyrics: Boolean,
-    onLyrics: () -> Unit,
-    onSleep: () -> Unit,
     compact: Boolean = false,
 ) {
     val ctx = LocalContext.current
@@ -221,13 +219,16 @@ private fun Controls(
         maxLines = 1, overflow = TextOverflow.Ellipsis,
         modifier = Modifier.opens(tr(R.string.native_go_to_artist), by.ifEmpty { null }?.let { NPage.Artist(it) }))
     val rating = remember(rev) { Rater.ratingMode(store) }
+    val stars = remember(rev) { store.int(FolkboxSettings.NP_STARS) != 0 }
+    val format = remember(rev) { store.int(FolkboxSettings.NP_FORMAT) != 0 }
     // Landscape has little height: the format goes beside the stars, and the controls sit closer.
     if (compact && !rating) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f)) { FormatLine(item) }
-        Stars(item)
+        Box(Modifier.weight(1f)) { if (format) FormatLine(item, ps.playing) }
+        if (stars) Stars(item)
     } else {
-        FormatLine(item)
-        if (rating) RatingKeys(controller, item, compact) else Stars(item)
+        if (format) FormatLine(item, ps.playing)
+        // Rating Mode is for rating: its keys show with the stars off too.
+        if (rating) RatingKeys(controller, item, compact) else if (stars) Stars(item)
     }
 
     // Seek bar: dragging moves the thumb; letting go seeks.
@@ -295,27 +296,16 @@ private fun Controls(
     }
 
     // The row of extras.
-    val sleepLeft by produceSleep()
-    val extras = listOf(
-        Extra(NIcons.Queue, tr(R.string.native_queue)) { nnav.queue = true },
-        Extra(NIcons.Sound, tr(R.string.native_sound)) { nnav.openSettings("sound") },
-        Extra(NIcons.Moon, if (sleepLeft > 0) formatTime(sleepLeft * 1000L) else tr(R.string.native_sleep),
-            sleepLeft > 0 || PowerMgmt.stopAfterTrack, onSleep),
-        Extra(NIcons.Lyrics, tr(R.string.native_lyrics), lyrics, onLyrics),
-        Extra(NIcons.Star, tr(R.string.native_rate_mode), rating) {
-            store.catalog.byCfg[FolkboxSettings.RATING_MODE]?.let { store.set(it, if (rating) 0 else 1) }
-        },
-        Extra(NIcons.Bookmark, tr(R.string.native_bookmark)) {
-            controller?.sendCustomCommand(SessionCommand(PlaybackService.CMD_BOOKMARK_CREATE, Bundle.EMPTY), Bundle.EMPTY)
-        },
-    )
+    val all = nowPlayingExtras(controller, nnav)
+    val extras = remember(rev) { Customize.NowPlaying.shown(store) }.mapNotNull { n -> all.firstOrNull { it.name == n } }
+    if (extras.isNotEmpty())
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (compact) 0.dp else 4.dp)) {
         // With large text or long words the labels don't fit side by side: icons alone then, all of them.
         val measurer = rememberTextMeasurer()
         val style = MaterialTheme.typography.labelSmall
         val room = with(LocalDensity.current) { (maxWidth - EXTRA_PAD * 2 * extras.size).toPx() }
         val labels = extras.sumOf { measurer.measure(it.label, style, maxLines = 1).size.width } <= room
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { for (e in extras) ExtraButton(e, labels) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { for (e in extras) ExtraButton(e, labels) { nnav.customize = Customize.NowPlaying } }
     }
 }
 
@@ -376,17 +366,40 @@ private fun Toggle(icon: ImageVector, label: String, on: Boolean, store: Setting
     }
 }
 
-/** One of Now Playing's bottom buttons; [on] is null for one that isn't a switch. */
-private class Extra(val icon: ImageVector, val label: String, val on: Boolean? = null, val onClick: () -> Unit)
+/** One of Now Playing's bottom buttons, by its [name] in Now Playing Buttons (Customize); [on] is null for one that isn't a switch. */
+class Extra(val name: String, val icon: ImageVector, val label: String, val on: Boolean? = null, val onClick: () -> Unit)
+
+/** All of Now Playing's bottom buttons, shown or not: the ones hidden are in its ⋮ menu (TrackMenuSheet). */
+@Composable
+fun nowPlayingExtras(controller: MediaController?, nnav: NativeNav): List<Extra> {
+    val ctx = LocalContext.current
+    val store = remember { SettingsStore.get(ctx) }
+    val rating = rememberSettingsRevision(store).let { Rater.ratingMode(store) }
+    val sleepLeft by produceSleep()
+    return listOf(
+        Extra("queue", NIcons.Queue, tr(R.string.native_queue)) { nnav.queue = true },
+        Extra("sound", NIcons.Sound, tr(R.string.native_sound)) { nnav.openSettings("sound") },
+        Extra("sleep", NIcons.Moon, if (sleepLeft > 0) formatTime(sleepLeft * 1000L) else tr(R.string.native_sleep),
+            sleepLeft > 0 || PowerMgmt.stopAfterTrack) { nnav.sleepSheet = true },
+        Extra("lyrics", NIcons.Lyrics, tr(R.string.native_lyrics), nnav.lyrics) { nnav.lyrics = !nnav.lyrics },
+        Extra("rate", NIcons.Star, tr(R.string.native_rate_mode), rating) {
+            store.catalog.byCfg[FolkboxSettings.RATING_MODE]?.let { store.set(it, if (rating) 0 else 1) }
+        },
+        Extra("bookmark", NIcons.Bookmark, tr(R.string.native_bookmark)) {
+            controller?.sendCustomCommand(SessionCommand(PlaybackService.CMD_BOOKMARK_CREATE, Bundle.EMPTY), Bundle.EMPTY)
+        },
+    )
+}
 
 private val EXTRA_PAD = 6.dp
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun ExtraButton(e: Extra, showLabel: Boolean) {
+private fun ExtraButton(e: Extra, showLabel: Boolean, onHold: () -> Unit) {
     val say = rememberSay()
     val state = e.on?.let { if (it) say.on else say.off }
     Column(
-        Modifier.clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = e.onClick)
+        Modifier.clip(RoundedCornerShape(12.dp)).combinedClickable(role = Role.Button, onLongClickLabel = tr(R.string.native_customize), onLongClick = buzzing(onHold), onClick = e.onClick)
             .semantics { if (state != null) stateDescription = state }
             .padding(horizontal = EXTRA_PAD, vertical = if (showLabel) 6.dp else 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -399,9 +412,10 @@ private fun ExtraButton(e: Extra, showLabel: Boolean) {
 
 /** "FLAC · 44.1 kHz · 912 kbps", from the engine for the playing track. */
 @Composable
-private fun FormatLine(item: MediaItem) {
+private fun FormatLine(item: MediaItem, playing: Boolean) {
     var text by remember(item.mediaId) { mutableStateOf("") }
-    LaunchedEffect(item.mediaId) {
+    // Paused since the app started, the engine has no track to ask about until play is pressed.
+    LaunchedEffect(item.mediaId, playing) {
         repeat(5) {
             val info = runCatching { llm.slop.folkbox.Engine.trackInfo() }.getOrNull()
             if (info != null && info.codec.isNotEmpty()) {

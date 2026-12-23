@@ -52,6 +52,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Rinoncî</string>
     <string name="native_done">Fwait</string>
+    <string name="native_customize">A vosse môde</string>
+    <string name="native_customize_buttons_about">Les botons catchîs sont el menu ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Acuyança</string>

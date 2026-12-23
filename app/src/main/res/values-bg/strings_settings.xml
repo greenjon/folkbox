@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Песни, с раздалечени изпълнители</string>
     <string name="settings_swipe_songs">Плъзгане на песни към опашката</string>
     <string name="settings_grid_size">Размер на обложките</string>
+    <string name="settings_np_buttons">Сега свири: Бутони</string>
+    <string name="settings_home_sections">Начало: Раздели</string>
+    <string name="settings_library_lists">Библиотека: Списъци</string>
+    <string name="settings_np_stars">Сега свири: Звезди</string>
+    <string name="settings_np_format">Сега свири: Ред с формата</string>
+    <string name="settings_np_from">Сега свири: Свири от</string>
+    <string name="settings_start_tab">Начален раздел</string>
+    <string name="settings_list_rows">Редове в списъците</string>
+    <string name="settings_rows_compact">Сбити</string>
+    <string name="settings_open_now_playing">Отваряне на „Сега свири“ при пускане на песен</string>
 </resources>

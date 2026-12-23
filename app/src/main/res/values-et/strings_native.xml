@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Tühista</string>
     <string name="native_done">Valmis</string>
+    <string name="native_customize">Kohanda</string>
+    <string name="native_customize_buttons_about">Peidetud nupud on menüüs ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Avaleht</string>

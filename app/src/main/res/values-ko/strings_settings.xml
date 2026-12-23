@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">곡 (아티스트 분산)</string>
     <string name="settings_swipe_songs">곡을 밀어 대기열에 추가</string>
     <string name="settings_grid_size">앨범 표지 크기</string>
+    <string name="settings_np_buttons">지금 재생 중: 버튼</string>
+    <string name="settings_home_sections">홈: 섹션</string>
+    <string name="settings_library_lists">라이브러리: 목록</string>
+    <string name="settings_np_stars">지금 재생 중: 별점</string>
+    <string name="settings_np_format">지금 재생 중: 형식 줄</string>
+    <string name="settings_np_from">지금 재생 중: 재생 위치</string>
+    <string name="settings_start_tab">시작 탭</string>
+    <string name="settings_list_rows">목록 행</string>
+    <string name="settings_rows_compact">좁게</string>
+    <string name="settings_open_now_playing">곡이 시작되면 “지금 재생 중” 열기</string>
 </resources>

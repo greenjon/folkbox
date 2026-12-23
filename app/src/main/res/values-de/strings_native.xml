@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Abbrechen</string>
     <string name="native_done">Fertig</string>
+    <string name="native_customize">Anpassen</string>
+    <string name="native_customize_buttons_about">Ausgeblendete Tasten sind im Menü ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Start</string>

@@ -25,7 +25,8 @@ import androidx.compose.ui.unit.dp
  * tints them.
  */
 object NIcons {
-    private fun line(name: String, d: String, width: Float = 1.8f) = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f)
+    /** [mirror]: an arrow along the line of reading, turned round in right-to-left languages. */
+    private fun line(name: String, d: String, width: Float = 1.8f, mirror: Boolean = false) = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = mirror)
         .addPath(PathParser().parsePathString(d).toNodes(), stroke = SolidColor(Color.Black), strokeLineWidth = width,
             strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round)
         .build()
@@ -51,8 +52,8 @@ object NIcons {
     val Star by lazy { line("star", "M12 3.5l2.6 5.3l5.9.9l-4.25 4.1l1 5.8L12 16.9l-5.25 2.7l1-5.8L3.5 9.7l5.9-.9z", 1.6f) }
     val StarFilled by lazy { solid("starf", "M12 3.5l2.6 5.3l5.9.9l-4.25 4.1l1 5.8L12 16.9l-5.25 2.7l1-5.8L3.5 9.7l5.9-.9z") }
     val Down by lazy { line("down", "M6 9l6 6l6-6") }
-    val Back by lazy { line("back", "M19 12H5 M11 6l-6 6l6 6") }
-    val Chevron by lazy { line("chev", "M9 6l6 6l-6 6") }
+    val Back by lazy { line("back", "M19 12H5 M11 6l-6 6l6 6", mirror = true) }
+    val Chevron by lazy { line("chev", "M9 6l6 6l-6 6", mirror = true) }
     val Gear by lazy { line("gear", "M18.83 10.47 L21.20 10.61 L21.20 13.39 L18.83 13.53 L17.91 15.75 L19.48 17.52 L17.52 19.48 L15.75 17.91 L13.53 18.83 L13.39 21.20 L10.61 21.20 L10.47 18.83 L8.25 17.91 L6.48 19.48 L4.52 17.52 L6.09 15.75 L5.17 13.53 L2.80 13.39 L2.80 10.61 L5.17 10.47 L6.09 8.25 L4.52 6.48 L6.48 4.52 L8.25 6.09 L10.47 5.17 L10.61 2.80 L13.39 2.80 L13.53 5.17 L15.75 6.09 L17.52 4.52 L19.48 6.48 L17.91 8.25Z M12 9a3 3 0 1 1 0 6a3 3 0 1 1 0-6z") }
     val Pin by lazy { line("pin", "M9 4h6l-1 6l3 3H7l3-3z M12 13v7") }
     val Bookmark by lazy { line("bookmark", "M7 4h10v16l-5-4l-5 4z") }

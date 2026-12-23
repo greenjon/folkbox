@@ -54,6 +54,8 @@
     <string name="native_ok">Labi</string>
     <string name="native_cancel">Atcelt</string>
     <string name="native_done">Gatavs</string>
+    <string name="native_customize">Pielāgot</string>
+    <string name="native_customize_buttons_about">Paslēptās pogas ir izvēlnē ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Sākums</string>

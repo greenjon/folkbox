@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">歌曲（分散藝人）</string>
     <string name="settings_swipe_songs">滑動歌曲加入佇列</string>
     <string name="settings_grid_size">專輯封面大小</string>
+    <string name="settings_np_buttons">正在播放：按鈕</string>
+    <string name="settings_home_sections">首頁：區段</string>
+    <string name="settings_library_lists">媒體庫：清單</string>
+    <string name="settings_np_stars">正在播放：星級</string>
+    <string name="settings_np_format">正在播放：格式列</string>
+    <string name="settings_np_from">正在播放：播放來源</string>
+    <string name="settings_start_tab">起始分頁</string>
+    <string name="settings_list_rows">清單列高</string>
+    <string name="settings_rows_compact">緊湊</string>
+    <string name="settings_open_now_playing">歌曲開始時開啟「正在播放」</string>
 </resources>

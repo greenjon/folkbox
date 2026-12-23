@@ -138,26 +138,32 @@ fun rememberLibrary(): LibraryIndex {
     return remember(tracks) { LibraryIndex(tracks) }
 }
 
-private enum class Chip(val label: Int) {
-    Albums(R.string.native_albums), Artists(R.string.native_artists), Songs(R.string.native_songs),
-    Genres(R.string.native_genres), Composers(R.string.native_composers), Years(R.string.native_years),
-    Playlists(R.string.native_playlists), TopRated(R.string.native_top_rated), Unrated(R.string.native_unrated),
-    MostPlayed(R.string.native_most_played), Smart(R.string.native_smart),
+/** The Library's lists; [cfg] names one in Library Lists (Customize). */
+internal enum class Chip(val cfg: String, val label: Int) {
+    Albums("albums", R.string.native_albums), Artists("artists", R.string.native_artists), Songs("songs", R.string.native_songs),
+    Genres("genres", R.string.native_genres), Composers("composers", R.string.native_composers), Years("years", R.string.native_years),
+    Playlists("playlists", R.string.native_playlists), TopRated("top rated", R.string.native_top_rated), Unrated("unrated", R.string.native_unrated),
+    MostPlayed("most played", R.string.native_most_played), Smart("smart", R.string.native_smart),
 }
 
 /** The Library tab: chips choose the list (Albums, Artists, Songs, ...). Built from the database. */
 @Composable
 fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () -> Unit) {
     val lib = rememberLibrary()
-    val chip = Chip.entries.getOrElse(nnav.libraryChip) { Chip.Albums }
+    val store = llm.slop.folkbox.SettingsStore.get(LocalContext.current)
+    val rev = rememberSettingsRevision(store)
+    val chips = remember(rev) { Customize.Library.shown(store).mapNotNull { n -> Chip.entries.firstOrNull { it.cfg == n } } }
+    // The open list may have been hidden; Playlists isn't a list here but opens a Classic screen.
+    val chip = chips.firstOrNull { it.cfg == nnav.libraryChip } ?: chips.firstOrNull { it != Chip.Playlists } ?: Chip.Albums
     Column(Modifier.fillMaxSize()) {
-        NTopBar(tr(R.string.native_tab_library))
+        NTopBar(tr(R.string.native_tab_library)) { SettingsAction(nnav) }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (c in Chip.entries) FilterChip(
+            for (c in chips) FilterChip(
+                modifier = Modifier.onHold { nnav.customize = Customize.Library },
                 selected = c == chip,
                 onClick = {
                     if (c == Chip.Playlists) nnav.classic = ClassicRequest(Screen.Playlists)
-                    else nnav.libraryChip = c.ordinal
+                    else nnav.libraryChip = c.cfg
                 },
                 label = { Text(tr(c.label)) },
             )

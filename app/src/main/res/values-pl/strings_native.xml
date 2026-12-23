@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Anuluj</string>
     <string name="native_done">Gotowe</string>
+    <string name="native_customize">Dostosuj</string>
+    <string name="native_customize_buttons_about">Ukryte przyciski są w menu ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Główna</string>

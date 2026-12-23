@@ -62,7 +62,7 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
     val tree = browser.tree
     if (tree == null || browser.path.isEmpty()) {
         Column(Modifier.fillMaxSize()) {
-            NTopBar(tr(R.string.native_tab_files))
+            NTopBar(tr(R.string.native_tab_files)) { SettingsAction(nnav) }
             EmptyState(NIcons.Folder, tr(R.string.native_welcome), tr(R.string.native_welcome_body), tr(R.string.native_choose_folder), pickRoot)
         }
         return
@@ -112,6 +112,7 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
                 Splash.show(ctx, tr(R.string.native_pinned_done))
             }) { Icon(NIcons.Pin, tr(R.string.native_pin)) }
             IconButton(onClick = pickRoot) { Icon(NIcons.Folder, tr(R.string.native_change_folder)) }
+            if (browser.path.size == 1) SettingsAction(nnav)
         }
         if (browser.path.size > 1) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically) {
@@ -142,7 +143,7 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
                         SongRow(
                             title = FileView.displayName(d, fv),
                             subtitle = "",
-                            cover = { ItemCover(item, 44.dp, 8.dp) },
+                            cover = { ItemCover(item, LocalSongRows.current.cover - 4.dp, 8.dp) },
                             onClick = {
                                 browser.cursor[dir.id] = d.id
                                 val tracks = tracksHere()
@@ -169,8 +170,8 @@ private fun FolderCover(d: Doc, path: String) {
         if (track != null && key != null && value == null) value = Thumbs.load(ctx, key) { track.toItem(ctx) }
     }
     val a = art
-    if (a != null) Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { CoverImage(a, 44.dp, 8.dp) }
-    else Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+    if (a != null) Box(Modifier.size(LocalSongRows.current.cover), contentAlignment = Alignment.Center) { CoverImage(a, LocalSongRows.current.cover - 4.dp, 8.dp) }
+    else Box(Modifier.size(LocalSongRows.current.cover), contentAlignment = Alignment.Center) {
         Icon(NIcons.Folder, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

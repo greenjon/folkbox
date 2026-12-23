@@ -54,6 +54,8 @@
     <string name="native_ok">Gerai</string>
     <string name="native_cancel">Atšaukti</string>
     <string name="native_done">Atlikta</string>
+    <string name="native_customize">Tinkinti</string>
+    <string name="native_customize_buttons_about">Paslėpti mygtukai yra meniu ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Pagrindinis</string>

@@ -11,6 +11,7 @@
  */
 package llm.slop.folkbox.ui.nativeui
 
+import androidx.compose.foundation.layout.Box
 import android.os.Bundle
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -130,11 +131,14 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
         }
     }
 
+    val settings = remember { SettingsStore.get(ctx) }
+    val settingsRev = rememberSettingsRevision(settings)
+    val sections = remember(settingsRev) { Customize.Home.shown(settings) }
+    val customize = { nnav.customize = Customize.Home }
+
     Column(Modifier.fillMaxSize()) {
         NTopBar("Folkbox") {
-            // Wide screens have the gear on the rail.
-            if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 600)
-                IconButton(onClick = { nnav.openSettings() }) { Icon(NIcons.Gear, tr(R.string.native_settings)) }
+            SettingsAction(nnav)
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
             if (card) item {
@@ -143,8 +147,14 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
             if (browser.tree == null) item {
                 InfoCard(tr(R.string.native_welcome_body), tr(R.string.native_choose_folder), title = tr(R.string.native_welcome), onClick = pickRoot)
             }
-            if (bookmarks.isNotEmpty()) {
-                item { SectionTitle(tr(R.string.native_continue)) }
+            if (sections.isEmpty()) item {
+                Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
+                    androidx.compose.material3.FilledTonalButton(onClick = customize) { Text(tr(R.string.native_customize)) }
+                }
+            }
+            for (section in sections) when (section) {
+            "continue" -> if (bookmarks.isNotEmpty()) {
+                item { SectionTitle(tr(R.string.native_continue), onHold = customize) }
                 item {
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         // Recent bookmarks can repeat a line (two saves at one spot): key by position too.
@@ -153,7 +163,7 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
                                 onClick = {
                                     controller?.sendCustomCommand(SessionCommand(PlaybackService.CMD_BOOKMARK_PLAY, Bundle.EMPTY),
                                         Bundle().apply { putString(PlaybackService.ARG_LINE, b.line) })
-                                    nnav.openNowPlaying()
+                                    songStarted(ctx, nnav)
                                 },
                                 modifier = Modifier.width(220.dp),
                                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
@@ -172,15 +182,16 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
                     }
                 }
             }
-            if (recentPlayed.isNotEmpty()) {
-                item { SectionTitle(tr(R.string.native_recently_played), tr(R.string.native_all)) { nnav.open(Tab.Home, NPage.Tracks(TrackList.RecentlyPlayed)) } }
+            "recently played" -> if (recentPlayed.isNotEmpty()) {
+                item { SectionTitle(tr(R.string.native_recently_played), tr(R.string.native_all), onHold = customize) { nnav.open(Tab.Home, NPage.Tracks(TrackList.RecentlyPlayed)) } }
                 item { AlbumRow(recentPlayed, nnav) }
             }
-            if (recentAdded.isNotEmpty()) {
-                item { SectionTitle(tr(R.string.native_recently_added), tr(R.string.native_all)) { nnav.open(Tab.Home, NPage.Tracks(TrackList.RecentlyAdded)) } }
+            "recently added" -> if (recentAdded.isNotEmpty()) {
+                item { SectionTitle(tr(R.string.native_recently_added), tr(R.string.native_all), onHold = customize) { nnav.open(Tab.Home, NPage.Tracks(TrackList.RecentlyAdded)) } }
                 item { AlbumRow(recentAdded, nnav) }
             }
-            item { SectionTitle(tr(R.string.native_pinned), if (pins.isNotEmpty()) tr(R.string.native_edit) else null) { nnav.classic = ClassicRequest(Screen.Shortcuts) } }
+            "pinned" -> {
+            item { SectionTitle(tr(R.string.native_pinned), if (pins.isNotEmpty()) tr(R.string.native_edit) else null, onHold = customize) { nnav.classic = ClassicRequest(Screen.Shortcuts) } }
             if (pins.isEmpty()) item {
                 Text(tr(R.string.native_nothing_pinned), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp))
@@ -196,7 +207,9 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
                     }
                 }
             }
-            item { SectionTitle(tr(R.string.native_plugins_row)) }
+            }
+            "plugins" -> {
+            item { SectionTitle(tr(R.string.native_plugins_row), onHold = customize) }
             item {
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(16.dp))
@@ -212,6 +225,8 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
                     }
                     Icon(NIcons.Chevron, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+            }
+            }
             }
         }
     }

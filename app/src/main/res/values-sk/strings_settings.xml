@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Skladby, interpreti rozložení</string>
     <string name="settings_swipe_songs">Potiahnutím pridať skladby do frontu</string>
     <string name="settings_grid_size">Veľkosť obalov albumov</string>
+    <string name="settings_np_buttons">Práve hrá: Tlačidlá</string>
+    <string name="settings_home_sections">Domov: Sekcie</string>
+    <string name="settings_library_lists">Knižnica: Zoznamy</string>
+    <string name="settings_np_stars">Práve hrá: Hviezdičky</string>
+    <string name="settings_np_format">Práve hrá: Riadok s formátom</string>
+    <string name="settings_np_from">Práve hrá: Prehráva sa z</string>
+    <string name="settings_start_tab">Úvodná karta</string>
+    <string name="settings_list_rows">Riadky zoznamov</string>
+    <string name="settings_rows_compact">Kompaktné</string>
+    <string name="settings_open_now_playing">Otvoriť „Práve hrá“ pri spustení skladby</string>
 </resources>

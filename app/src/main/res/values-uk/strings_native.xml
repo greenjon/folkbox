@@ -52,6 +52,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Скасувати</string>
     <string name="native_done">Готово</string>
+    <string name="native_customize">Налаштувати вигляд</string>
+    <string name="native_customize_buttons_about">Приховані кнопки є в меню ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Головна</string>

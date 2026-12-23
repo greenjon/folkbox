@@ -54,6 +54,8 @@
     <string name="native_ok">ठीक है</string>
     <string name="native_cancel">रद्द करें</string>
     <string name="native_done">हो गया</string>
+    <string name="native_customize">अनुकूलित करें</string>
+    <string name="native_customize_buttons_about">छिपाए गए बटन ⋮ मेनू में हैं।</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">होम</string>

@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Annuleren</string>
     <string name="native_done">Klaar</string>
+    <string name="native_customize">Aanpassen</string>
+    <string name="native_customize_buttons_about">Verborgen knoppen staan in het menu ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Start</string>

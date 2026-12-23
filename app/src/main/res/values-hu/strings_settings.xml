@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Dalok, előadók elosztva</string>
     <string name="settings_swipe_songs">Dalok húzása a várólistára</string>
     <string name="settings_grid_size">Albumborítók mérete</string>
+    <string name="settings_np_buttons">Most szól: Gombok</string>
+    <string name="settings_home_sections">Kezdőlap: Szakaszok</string>
+    <string name="settings_library_lists">Könyvtár: Listák</string>
+    <string name="settings_np_stars">Most szól: Csillagok</string>
+    <string name="settings_np_format">Most szól: Formátumsor</string>
+    <string name="settings_np_from">Most szól: Forrás</string>
+    <string name="settings_start_tab">Kezdőlap füle</string>
+    <string name="settings_list_rows">Listasorok</string>
+    <string name="settings_rows_compact">Tömör</string>
+    <string name="settings_open_now_playing">„Most szól” megnyitása, ha elindul egy dal</string>
 </resources>

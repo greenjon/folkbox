@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">キャンセル</string>
     <string name="native_done">完了</string>
+    <string name="native_customize">カスタマイズ</string>
+    <string name="native_customize_buttons_about">非表示のボタンは ⋮ メニューにあります。</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">ホーム</string>

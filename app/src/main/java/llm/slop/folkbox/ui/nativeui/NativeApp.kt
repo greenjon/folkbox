@@ -98,13 +98,16 @@ fun NativeApp(
         SongSwipes(swipesOn) { item, next -> controller?.let { queueSong(it, nnav, item, next) } }
     }
     val songRows = rememberSettingsRevision(themeStore).let {
-        SongRows(themeStore.int(llm.slop.folkbox.FolkboxSettings.SONG_LINE), themeStore.int(llm.slop.folkbox.FolkboxSettings.SONG_RIGHT))
+        SongRows(themeStore.int(llm.slop.folkbox.FolkboxSettings.SONG_LINE), themeStore.int(llm.slop.folkbox.FolkboxSettings.SONG_RIGHT),
+            compact = themeStore.int(llm.slop.folkbox.FolkboxSettings.LIST_ROWS) != 0)
     }
+    // Back ends up at the start tab, also once it's changed; MainActivity opens the app there.
+    nnav.startTab = startTab(themeStore)
     NativeTheme(cover, tracksArt = true) {
       androidx.compose.runtime.CompositionLocalProvider(LocalSongRows provides songRows, LocalSongSwipes provides songSwipes) {
         BackHandler(nnav.canBack) { nnav.back() }
         // Inside Files, Back goes up a folder before it leaves the tab.
-        val noLayer = !nnav.nowPlaying && nnav.settings == null && nnav.classic == null && nnav.trackMenu == null && nnav.groupMenu == null && nnav.info == null &&
+        val noLayer = !nnav.nowPlaying && nnav.settings == null && nnav.customize == null && nnav.classic == null && nnav.trackMenu == null && nnav.groupMenu == null && nnav.info == null &&
             nnav.confirm == null && !nnav.queue && nnav.page == null
         BackHandler(noLayer && nnav.tab == Tab.Files && browser.path.size > 1) { browser.path.removeAt(browser.path.lastIndex) }
 
@@ -165,6 +168,7 @@ fun NativeApp(
                 shadowElevation = if (slide.position < 1f) 12.dp.toPx() else 0f
             }) { NowPlayingScreen(controller, nnav, browser, ps, slide) }
             if (nnav.settings != null) NativeSettingsScreen(nnav, pickRoot)
+            nnav.customize?.let { CustomizeScreen(nnav, it) }
             nnav.classic?.let { ClassicHost(it, controller, nnav, browser, database, pickRoot) }
             nnav.info?.let { NativeInfoScreen(it, nnav) }
             if (nnav.queue) QueueSheet(controller, nnav, ps)
@@ -261,6 +265,16 @@ private fun MiniPlayer(controller: MediaController?, nnav: NativeNav, ps: PlaySt
             )
         }
     }
+}
+
+/** Start Tab, as a tab. */
+fun startTab(store: llm.slop.folkbox.SettingsStore): Tab = Tab.entries.getOrElse(store.int(llm.slop.folkbox.FolkboxSettings.START_TAB)) { Tab.Home }
+
+/** The way to Settings on each tab's own bar; wide screens have it on the rail. */
+@Composable
+fun SettingsAction(nnav: NativeNav) {
+    if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 600)
+        IconButton(onClick = { nnav.openSettings() }) { Icon(NIcons.Gear, tr(R.string.native_settings)) }
 }
 
 /** A thin rule under a header. */

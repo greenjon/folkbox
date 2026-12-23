@@ -976,6 +976,14 @@ player, settings and files are the same in both. Native differs from Rockbox in 
 - **Native-only settings.** Colours (System: wallpaper colours on Android 12 and later; Album:
   the playing cover's; Light or Dark: Folkbox green), Pure Black, Rating Mode, Swipe Songs to
   Queue and Album Cover Size are Native's own; Classic ignores them.
+- **Customize.** Now Playing's lower buttons, Home's sections and the Library's lists can be hidden
+  and reordered (Settings › Appearance › Customize, or by holding one). Rockbox has this only for the
+  main menu (`root menu order`, which Native doesn't use). Each list is one text setting in
+  `config.cfg`, a hidden item marked with a minus sign: `queue, sound, -lyrics`. Hidden buttons
+  move to Now Playing's ⋮ menu, and the Library keeps at least one list. Now Playing's stars, format line and
+  Playing From can be turned off. Start Tab chooses the tab Native opens on, where Rockbox's Start
+  Screen has its own choices; List Rows makes song rows compact; and with Open Now Playing When a Song Starts off,
+  playing a song leaves you in the list (Rockbox always goes to the While Playing Screen).
 - **Editors are Classic's.** The equalizer, colour picker, font and language lists, plugins,
   shortcuts, playlist catalogue, Track Info and Add to Playlist open their Classic screens.
 - **Library is built from the database.** Albums, Artists, Songs, Genres, Composers, Years, Top

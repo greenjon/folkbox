@@ -27,10 +27,12 @@ The bar at the bottom has four tabs: **Home**, **Library**, **Files** and
 left side instead. While something is loaded, a **mini-player** sits above
 the tabs: tap it or swipe it up to open Now Playing, swipe it sideways for
 the next or previous track, or use its play and next buttons.
-Android's Back gesture goes back one step, then to Home.
+Android's Back gesture goes back one step, then to the tab Folkbox starts
+on, which is Home unless you choose another in *Settings › Appearance ›
+Start Tab*.
 
-The gear at the top of Home (at the top of the side bar on a wide screen)
-opens Settings.
+The gear at the top (at the top of the side bar on a wide screen) opens
+Settings.
 
 ### Home
 
@@ -192,6 +194,21 @@ tracks that will be passed over and shows each track's stars. Rating Mode
 stays on until you turn it off. It applies only in Native; Classic goes by
 whether Rater is its While Playing Screen.
 
+### Customize
+
+You can choose what Now Playing, Home and the Library show, and in what
+order. Open *Settings › Appearance › Customize*, or hold a button under Now
+Playing's controls, a heading on Home, or a chip in the Library. Drag a
+handle to move something, and use its switch to hide or show it. **Reset to
+default** puts the open tab back as it was. With TalkBack, moving up and
+down are in each row's actions.
+
+- **Now Playing**: the buttons below the controls. The ones you hide are in
+  the ⋮ menu instead.
+- **Home**: its sections.
+- **Library**: its lists. One always stays (Playlists doesn't count, as it opens
+  a screen of its own).
+
 ### The queue
 
 The queue is the current playlist. The playing track is highlighted. Drag
@@ -237,6 +254,13 @@ Native has a few settings of its own, in *Appearance*:
   *Nothing* (the default), *Length*, *Track number*, *Rating* (as stars),
   *Play count*, *Year* or *Bitrate*. An album's page keeps its own track
   numbers and lengths.
+- **List Rows**: *Compact* makes song rows lower, so more of them fit.
+- **Start Tab**: the tab Folkbox opens on.
+- **Now Playing: Stars**, **Format Line** and **Playing From**: turn off
+  what you don't want on Now Playing. Rating Mode's keys show even with
+  the stars off, and the track menu always has the stars.
+- **Open Now Playing When a Song Starts**: turn it off to stay in the list
+  when you play something. The mini-player shows what's playing.
 
 Classic's look settings, such as Rockbox themes, the click wheel and
 panels, are under *Classic interface*. They have no effect in Native.

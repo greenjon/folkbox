@@ -69,6 +69,7 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
     LaunchedEffect(Unit) { if (query.isEmpty()) runCatching { focus.requestFocus() } }
 
     Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
         TextField(
             value = query,
             onValueChange = { nnav.searchQuery = it },
@@ -78,8 +79,10 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
             singleLine = true,
             shape = RoundedCornerShape(28.dp),
             colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent),
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp).focusRequester(focus),
+            modifier = Modifier.weight(1f).padding(start = 16.dp, end = 12.dp, top = 16.dp, bottom = 8.dp).focusRequester(focus),
         )
+        SettingsAction(nnav)
+        }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (f in SearchField.entries) FilterChip(selected = f == field, onClick = { nnav.searchField = f }, label = { Text(tr(f.label)) })
@@ -114,7 +117,7 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
             }
             if (r.albums.isNotEmpty() && !any) {
                 items(r.albums, key = { "l:" + it.artist + "\u0000" + it.name }) { a ->
-                    SongRow(a.name, a.artist, cover = { Cover(a.first, 48.dp, 8.dp) }, onClick = { nnav.push(NPage.Album(a.artist, a.name)) },
+                    SongRow(a.name, a.artist, cover = { Cover(a.first, LocalSongRows.current.cover, 8.dp) }, onClick = { nnav.push(NPage.Album(a.artist, a.name)) },
                         onMore = { nnav.groupMenu = GroupRef.album(a) })
                 }
             }

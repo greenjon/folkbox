@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Melodii, artiști distanțați</string>
     <string name="settings_swipe_songs">Glisați melodiile în coadă</string>
     <string name="settings_grid_size">Dimensiunea coperților de album</string>
+    <string name="settings_np_buttons">În redare: Butoane</string>
+    <string name="settings_home_sections">Acasă: Secțiuni</string>
+    <string name="settings_library_lists">Bibliotecă: Liste</string>
+    <string name="settings_np_stars">În redare: Stele</string>
+    <string name="settings_np_format">În redare: Linia formatului</string>
+    <string name="settings_np_from">În redare: Se redă din</string>
+    <string name="settings_start_tab">Fila de pornire</string>
+    <string name="settings_list_rows">Rândurile listelor</string>
+    <string name="settings_rows_compact">Compacte</string>
+    <string name="settings_open_now_playing">Deschide „În redare” când începe o melodie</string>
 </resources>

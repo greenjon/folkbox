@@ -240,7 +240,7 @@ fun NativeSettingsScreen(nnav: NativeNav, pickRoot: () -> Unit) {
                     if (!rowShown(r, cat, store, index)) return@mapNotNull null
                     val key = (r as? NativeSettingsMap.Setting)?.cfg ?: (r as? Action)?.key ?: ""
                     val path = index.paths[key].orEmpty()
-                    val value = (r as? NativeSettingsMap.Setting)?.let { cat.byCfg[it.cfg] }?.let { it.label(store.int(it)) }.orEmpty()
+                    val value = (r as? NativeSettingsMap.Setting)?.let { cat.byCfg[it.cfg] }?.takeIf { !it.isText }?.let { it.label(store.int(it)) }.orEmpty()
                     if ((title + " " + path + " " + value + " " + index.header(sec.header)).lowercase().contains(q))
                         Hit(g, r, title, tr(g.title) + " › " + index.header(sec.header), if (path.isEmpty()) "" else tr(R.string.native_rockbox_path, path))
                     else null
@@ -447,7 +447,14 @@ private fun GroupPage(
             when (r) {
                 is NativeSettingsMap.Setting -> {
                     val s = cat.byCfg[r.cfg] ?: return@itemsIndexed
-                    SettingRow(s, title, store, enabled, indent, rev, openSetting, setValue, ctx)
+                    val list = Customize.of(s.cfg)
+                    if (list != null) ListItem(
+                        headlineContent = { Text(title) },
+                        supportingContent = { Text(list.shown(store).joinToString(", ") { list.label(it) }, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                        trailingContent = { Icon(NIcons.Chevron, null, Modifier.size(20.dp)) },
+                        modifier = Modifier.combinedClickable { nnav.customize = list },
+                        colors = rowColors(true),
+                    ) else SettingRow(s, title, store, enabled, indent, rev, openSetting, setValue, ctx)
                 }
                 is Action -> {
                     val item = index.items[r.key] ?: return@itemsIndexed

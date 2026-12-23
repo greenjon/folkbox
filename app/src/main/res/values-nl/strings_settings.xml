@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Nummers, artiesten gespreid</string>
     <string name="settings_swipe_songs">Nummers naar de wachtrij vegen</string>
     <string name="settings_grid_size">Grootte van albumhoezen</string>
+    <string name="settings_np_buttons">Nu aan het spelen: Knoppen</string>
+    <string name="settings_home_sections">Start: Secties</string>
+    <string name="settings_library_lists">Bibliotheek: Lijsten</string>
+    <string name="settings_np_stars">Nu aan het spelen: Sterren</string>
+    <string name="settings_np_format">Nu aan het spelen: Formaatregel</string>
+    <string name="settings_np_from">Nu aan het spelen: Wordt afgespeeld vanuit</string>
+    <string name="settings_start_tab">Starttabblad</string>
+    <string name="settings_list_rows">Lijstrijen</string>
+    <string name="settings_rows_compact">Compact</string>
+    <string name="settings_open_now_playing">‘Nu aan het spelen’ openen als een nummer begint</string>
 </resources>

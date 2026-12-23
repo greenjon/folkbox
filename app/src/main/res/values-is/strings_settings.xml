@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Lög, flytjendum dreift</string>
     <string name="settings_swipe_songs">Strjúka lög í biðröð</string>
     <string name="settings_grid_size">Stærð plötuumslaga</string>
+    <string name="settings_np_buttons">Í spilun: Hnappar</string>
+    <string name="settings_home_sections">Heim: Hlutar</string>
+    <string name="settings_library_lists">Safn: Listar</string>
+    <string name="settings_np_stars">Í spilun: Stjörnur</string>
+    <string name="settings_np_format">Í spilun: Sniðlína</string>
+    <string name="settings_np_from">Í spilun: Spilar úr</string>
+    <string name="settings_start_tab">Upphafsflipi</string>
+    <string name="settings_list_rows">Listaraðir</string>
+    <string name="settings_rows_compact">Þéttar</string>
+    <string name="settings_open_now_playing">Opna „Í spilun“ þegar lag byrjar</string>
 </resources>

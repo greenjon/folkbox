@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Zrušiť</string>
     <string name="native_done">Hotovo</string>
+    <string name="native_customize">Prispôsobiť</string>
+    <string name="native_customize_buttons_about">Skryté tlačidlá sú v ponuke ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Domov</string>

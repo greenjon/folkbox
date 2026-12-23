@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Songar, artistar spreidde</string>
     <string name="settings_swipe_songs">Sveip songar til køen</string>
     <string name="settings_grid_size">Storleik på albumomslag</string>
+    <string name="settings_np_buttons">Speler no: Knappar</string>
+    <string name="settings_home_sections">Heim: Delar</string>
+    <string name="settings_library_lists">Bibliotek: Lister</string>
+    <string name="settings_np_stars">Speler no: Stjerner</string>
+    <string name="settings_np_format">Speler no: Formatlinje</string>
+    <string name="settings_np_from">Speler no: Speler frå</string>
+    <string name="settings_start_tab">Startfane</string>
+    <string name="settings_list_rows">Listerader</string>
+    <string name="settings_rows_compact">Kompakte</string>
+    <string name="settings_open_now_playing">Opne «Speler no» når ein song startar</string>
 </resources>

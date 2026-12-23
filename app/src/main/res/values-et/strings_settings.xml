@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Laulud, esitajad hajutatud</string>
     <string name="settings_swipe_songs">Lugude viipamine järjekorda</string>
     <string name="settings_grid_size">Albumikaante suurus</string>
+    <string name="settings_np_buttons">Praegu mängib: Nupud</string>
+    <string name="settings_home_sections">Avaleht: Jaotised</string>
+    <string name="settings_library_lists">Meediakogu: Loendid</string>
+    <string name="settings_np_stars">Praegu mängib: Tärnid</string>
+    <string name="settings_np_format">Praegu mängib: Vormingu rida</string>
+    <string name="settings_np_from">Praegu mängib: Esitatakse allikast</string>
+    <string name="settings_start_tab">Avakaart</string>
+    <string name="settings_list_rows">Loendi read</string>
+    <string name="settings_rows_compact">Tihedad</string>
+    <string name="settings_open_now_playing">Ava „Praegu mängib“, kui lugu algab</string>
 </resources>

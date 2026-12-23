@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Skladbe, izvajalci razporejeni</string>
     <string name="settings_swipe_songs">Podrsaj skladbe v čakalno vrsto</string>
     <string name="settings_grid_size">Velikost ovitkov albumov</string>
+    <string name="settings_np_buttons">Zdaj predvaja: Gumbi</string>
+    <string name="settings_home_sections">Domov: Razdelki</string>
+    <string name="settings_library_lists">Knjižnica: Seznami</string>
+    <string name="settings_np_stars">Zdaj predvaja: Zvezdice</string>
+    <string name="settings_np_format">Zdaj predvaja: Vrstica z obliko</string>
+    <string name="settings_np_from">Zdaj predvaja: Predvaja iz</string>
+    <string name="settings_start_tab">Začetni zavihek</string>
+    <string name="settings_list_rows">Vrstice seznamov</string>
+    <string name="settings_rows_compact">Strnjene</string>
+    <string name="settings_open_now_playing">Odpri »Zdaj predvaja«, ko se skladba začne</string>
 </resources>

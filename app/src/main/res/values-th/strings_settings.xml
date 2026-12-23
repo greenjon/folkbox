@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">เพลง กระจายศิลปิน</string>
     <string name="settings_swipe_songs">ปัดเพลงเพื่อเพิ่มลงคิว</string>
     <string name="settings_grid_size">ขนาดปกอัลบั้ม</string>
+    <string name="settings_np_buttons">กำลังเล่น: ปุ่ม</string>
+    <string name="settings_home_sections">หน้าหลัก: ส่วน</string>
+    <string name="settings_library_lists">คลังเพลง: รายการ</string>
+    <string name="settings_np_stars">กำลังเล่น: ดาว</string>
+    <string name="settings_np_format">กำลังเล่น: บรรทัดรูปแบบไฟล์</string>
+    <string name="settings_np_from">กำลังเล่น: กำลังเล่นจาก</string>
+    <string name="settings_start_tab">แท็บเริ่มต้น</string>
+    <string name="settings_list_rows">แถวในรายการ</string>
+    <string name="settings_rows_compact">กระชับ</string>
+    <string name="settings_open_now_playing">เปิด “กำลังเล่น” เมื่อเพลงเริ่ม</string>
 </resources>

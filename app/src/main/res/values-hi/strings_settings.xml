@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">गाने, कलाकार अलग-अलग फैले हुए</string>
     <string name="settings_swipe_songs">गाने कतार में जोड़ने के लिए स्वाइप करें</string>
     <string name="settings_grid_size">एल्बम कवर का आकार</string>
+    <string name="settings_np_buttons">अभी चल रहा है: बटन</string>
+    <string name="settings_home_sections">होम: अनुभाग</string>
+    <string name="settings_library_lists">लाइब्रेरी: सूचियाँ</string>
+    <string name="settings_np_stars">अभी चल रहा है: सितारे</string>
+    <string name="settings_np_format">अभी चल रहा है: फ़ॉर्मेट पंक्ति</string>
+    <string name="settings_np_from">अभी चल रहा है: यहाँ से चल रहा है</string>
+    <string name="settings_start_tab">शुरुआती टैब</string>
+    <string name="settings_list_rows">सूची की पंक्तियाँ</string>
+    <string name="settings_rows_compact">सघन</string>
+    <string name="settings_open_now_playing">गाना शुरू होने पर “अभी चल रहा है” खोलें</string>
 </resources>

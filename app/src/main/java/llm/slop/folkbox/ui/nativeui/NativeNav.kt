@@ -38,8 +38,8 @@ sealed interface NPage {
 
 enum class TrackList { Genre, Composer, Year, TopRated, Unrated, MostPlayed, RecentlyPlayed, RecentlyAdded }
 
-/** A track the track menu is about: a queue line ([queueIndex]) or a track in a list. */
-data class TrackRef(val item: MediaItem, val queueIndex: Int? = null)
+/** A track the track menu is about: a queue line ([queueIndex]) or a track in a list. [fromNowPlaying]: with the buttons hidden there. */
+data class TrackRef(val item: MediaItem, val queueIndex: Int? = null, val fromNowPlaying: Boolean = false)
 
 /** A Classic screen shown inside Native (an editor or a plugin Native has no screen of its own for). */
 data class ClassicRequest(val screen: Screen, val setup: () -> Unit = {})
@@ -47,11 +47,13 @@ data class ClassicRequest(val screen: Screen, val setup: () -> Unit = {})
 /**
  * Where the Native interface is: the tab, a page stack per tab, and the layers drawn over
  * them (Now Playing, its queue, Settings, a Classic screen, the track menu). Back closes the
- * top layer, then pops the tab's stack, then goes to Home; it returns false when there's
+ * top layer, then pops the tab's stack, then goes to the start tab; it returns false when there's
  * nothing left, so the app goes to the background.
  */
 class NativeNav {
     var tab by mutableStateOf(Tab.Home)
+    /** Where the app starts, and where Back ends up before leaving it (the setting Start Tab). */
+    var startTab = Tab.Home
     private val stacks: Map<Tab, SnapshotStateList<NPage>> = Tab.entries.associateWith { mutableStateListOf() }
     var nowPlaying by mutableStateOf(false)
     var queue by mutableStateOf(false)
@@ -69,8 +71,13 @@ class NativeNav {
     var groupMenu by mutableStateOf<GroupRef?>(null)
     /** Online Info, over everything but the track menu (it opens from there). */
     var info by mutableStateOf<llm.slop.folkbox.ui.InfoRequest?>(null)
-    /** The Library tab's list (Albums, Artists, ...), as an index of its chips. */
-    var libraryChip by mutableStateOf(0)
+    /** The Customize page, open at one of its lists. */
+    var customize by mutableStateOf<Customize?>(null)
+    /** Now Playing shows lyrics in the cover's place; its sleep sheet is open. Both end with the screen. */
+    var lyrics by mutableStateOf(false)
+    var sleepSheet by mutableStateOf(false)
+    /** The Library tab's list (Albums, Artists, ...), by its chip's name; "" for the first one shown. */
+    var libraryChip by mutableStateOf("")
     /** What the Search tab is searching for, kept while you look at a result. */
     var searchQuery by mutableStateOf("")
     /** The field the Search tab searches (its chips), kept for the session. */
@@ -122,8 +129,8 @@ class NativeNav {
     }
 
     val canBack: Boolean
-        get() = confirm != null || trackMenu != null || groupMenu != null || info != null || classic != null || queue || nowPlaying || settings != null ||
-            stacks.getValue(tab).isNotEmpty() || tab != Tab.Home
+        get() = confirm != null || trackMenu != null || groupMenu != null || info != null || classic != null || customize != null || queue || nowPlaying || settings != null ||
+            stacks.getValue(tab).isNotEmpty() || tab != startTab
 
     fun back(): Boolean {
         when {
@@ -132,12 +139,13 @@ class NativeNav {
             groupMenu != null -> groupMenu = null
             info != null -> info = null
             classic != null -> classic = null
+            customize != null -> customize = null
             queue -> queue = false
             // Settings opens over Now Playing (its Sound button), so it closes first.
             settings != null -> settings = null
             nowPlaying -> nowPlaying = false
             stacks.getValue(tab).isNotEmpty() -> stacks.getValue(tab).removeAt(stacks.getValue(tab).lastIndex)
-            tab != Tab.Home -> tab = Tab.Home
+            tab != startTab -> tab = startTab
             else -> return false
         }
         return true

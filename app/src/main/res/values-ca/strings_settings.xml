@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Cançons, artistes separats</string>
     <string name="settings_swipe_songs">Llisca les cançons cap a la cua</string>
     <string name="settings_grid_size">Mida de les caràtules</string>
+    <string name="settings_np_buttons">Es reprodueix ara: Botons</string>
+    <string name="settings_home_sections">Inici: Seccions</string>
+    <string name="settings_library_lists">Biblioteca: Llistes</string>
+    <string name="settings_np_stars">Es reprodueix ara: Estrelles</string>
+    <string name="settings_np_format">Es reprodueix ara: Línia del format</string>
+    <string name="settings_np_from">Es reprodueix ara: Es reprodueix des de</string>
+    <string name="settings_start_tab">Pestanya inicial</string>
+    <string name="settings_list_rows">Files de les llistes</string>
+    <string name="settings_rows_compact">Compactes</string>
+    <string name="settings_open_now_playing">Obre «Es reprodueix ara» en començar una cançó</string>
 </resources>

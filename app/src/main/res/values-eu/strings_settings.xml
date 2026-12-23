@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Abestiak, artistak sakabanatuta</string>
     <string name="settings_swipe_songs">Irristatu abestiak ilarara</string>
     <string name="settings_grid_size">Album-azalen tamaina</string>
+    <string name="settings_np_buttons">Orain erreproduzitzen: Botoiak</string>
+    <string name="settings_home_sections">Hasiera: Atalak</string>
+    <string name="settings_library_lists">Liburutegia: Zerrendak</string>
+    <string name="settings_np_stars">Orain erreproduzitzen: Izarrak</string>
+    <string name="settings_np_format">Orain erreproduzitzen: Formatuaren lerroa</string>
+    <string name="settings_np_from">Orain erreproduzitzen: Hemendik erreproduzitzen</string>
+    <string name="settings_start_tab">Hasierako fitxa</string>
+    <string name="settings_list_rows">Zerrendetako errenkadak</string>
+    <string name="settings_rows_compact">Trinkoak</string>
+    <string name="settings_open_now_playing">Ireki «Orain erreproduzitzen» abesti bat hastean</string>
 </resources>

@@ -639,6 +639,9 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME, FolkboxSettings.SOUND_PER_OUTPUT,
             FolkboxSettings.BT_AUTOPLAY, FolkboxSettings.SHUFFLE_BY, FolkboxSettings.SONG_LINE, FolkboxSettings.SONG_RIGHT,
             FolkboxSettings.SWIPE_SONGS, FolkboxSettings.GRID_SIZE,
+            FolkboxSettings.NP_BUTTONS, FolkboxSettings.HOME_SECTIONS, FolkboxSettings.LIBRARY_LISTS,
+            FolkboxSettings.NP_STARS, FolkboxSettings.NP_FORMAT, FolkboxSettings.NP_FROM,
+            FolkboxSettings.START_TAB, FolkboxSettings.LIST_ROWS, FolkboxSettings.OPEN_NOW_PLAYING,
         )
 
         @Volatile private var instance: SettingsStore? = null
@@ -674,6 +677,11 @@ object FolkboxSettings {
     class Choice(cfg: String, title: Int, val labels: List<Int>, val cfgVals: List<String>, val default: Int) : Extra(cfg, title) {
         override fun setting(index: Int, lang: Map<String, String>) = RbSetting(index, cfg, 1L, tr(title), "choice", default,
             null, labels.mapIndexed { i, l -> i to tr(l) }, cfgVals, null)
+    }
+    /** What to show and in which order, out of [names] (OrderList); kept as text, like Rockbox's "root menu order". */
+    class Order(cfg: String, title: Int, val names: List<String>) : Extra(cfg, title) {
+        override fun setting(index: Int, lang: Map<String, String>) = RbSetting(index, cfg, 0L, tr(title), "custom", 0,
+            names.joinToString(", "), emptyList(), null, null)
     }
     /** A time in milliseconds from [millis]; 0 is Off. */
     class Millis(cfg: String, title: Int, val millis: List<Int>, val default: Int) : Extra(cfg, title) {
@@ -730,6 +738,17 @@ object FolkboxSettings {
     /** Native: swiping a song row adds it to the queue, and how large the album grid's covers are. */
     const val SWIPE_SONGS = "folkbox native swipe songs"
     const val GRID_SIZE = "folkbox native grid size"
+    /** Native's Customize page (ui/nativeui/NativeCustomize.kt): three lists of what to show, in order. */
+    const val NP_BUTTONS = "folkbox native now playing buttons"
+    const val HOME_SECTIONS = "folkbox native home sections"
+    const val LIBRARY_LISTS = "folkbox native library lists"
+    /** Native: what Now Playing shows, the tab it starts on, how tall list rows are, and whether playing opens Now Playing. */
+    const val NP_STARS = "folkbox native now playing stars"
+    const val NP_FORMAT = "folkbox native now playing format"
+    const val NP_FROM = "folkbox native now playing from"
+    const val START_TAB = "folkbox native start tab"
+    const val LIST_ROWS = "folkbox native list rows"
+    const val OPEN_NOW_PLAYING = "folkbox native open now playing"
     /** What Shuffle mixes: songs, albums, artists, or songs with each artist spread out (ShuffleBy.kt). */
     const val SHUFFLE_BY = "folkbox shuffle by"
     /** A set of sound settings for each kind of output, switched with the output (OutputSets.kt). */
@@ -814,6 +833,19 @@ object FolkboxSettings {
         Bool(SWIPE_SONGS, R.string.settings_swipe_songs, true),
         Choice(GRID_SIZE, R.string.settings_grid_size,
             listOf(R.string.settings_size_small, R.string.settings_size_normal, R.string.settings_size_large), listOf("small", "normal", "large"), 1),
+        Order(NP_BUTTONS, R.string.settings_np_buttons, listOf("queue", "sound", "sleep", "lyrics", "rate", "bookmark")),
+        Order(HOME_SECTIONS, R.string.settings_home_sections, listOf("continue", "recently played", "recently added", "pinned", "plugins")),
+        Order(LIBRARY_LISTS, R.string.settings_library_lists, listOf("albums", "artists", "songs", "genres", "composers", "years",
+            "playlists", "top rated", "unrated", "most played", "smart")),
+        Bool(NP_STARS, R.string.settings_np_stars, true),
+        Bool(NP_FORMAT, R.string.settings_np_format, true),
+        Bool(NP_FROM, R.string.settings_np_from, true),
+        Choice(START_TAB, R.string.settings_start_tab,
+            listOf(R.string.native_tab_home, R.string.native_tab_library, R.string.native_tab_files, R.string.native_tab_search),
+            listOf("home", "library", "files", "search"), 0),
+        Choice(LIST_ROWS, R.string.settings_list_rows, listOf(R.string.settings_size_normal, R.string.settings_rows_compact),
+            listOf("normal", "compact"), 0),
+        Bool(OPEN_NOW_PLAYING, R.string.settings_open_now_playing, true),
     )
 
     /** Text Size as a scale for type and line heights. */

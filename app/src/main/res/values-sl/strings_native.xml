@@ -52,6 +52,8 @@
     <string name="native_ok">V redu</string>
     <string name="native_cancel">Prekliči</string>
     <string name="native_done">Končano</string>
+    <string name="native_customize">Prilagodi</string>
+    <string name="native_customize_buttons_about">Skriti gumbi so v meniju ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Domov</string>

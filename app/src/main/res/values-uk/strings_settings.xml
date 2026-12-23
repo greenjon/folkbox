@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Пісні, виконавці врозкид</string>
     <string name="settings_swipe_songs">Змахувати пісні до черги</string>
     <string name="settings_grid_size">Розмір обкладинок альбомів</string>
+    <string name="settings_np_buttons">Зараз грає: Кнопки</string>
+    <string name="settings_home_sections">Головна: Розділи</string>
+    <string name="settings_library_lists">Бібліотека: Списки</string>
+    <string name="settings_np_stars">Зараз грає: Зірки</string>
+    <string name="settings_np_format">Зараз грає: Рядок формату</string>
+    <string name="settings_np_from">Зараз грає: Грає з</string>
+    <string name="settings_start_tab">Початкова вкладка</string>
+    <string name="settings_list_rows">Рядки списків</string>
+    <string name="settings_rows_compact">Компактні</string>
+    <string name="settings_open_now_playing">Відкривати «Зараз грає», коли починається пісня</string>
 </resources>

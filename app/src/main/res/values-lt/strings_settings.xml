@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Dainos, atlikėjai išskirstyti</string>
     <string name="settings_swipe_songs">Braukti dainas į eilę</string>
     <string name="settings_grid_size">Albumų viršelių dydis</string>
+    <string name="settings_np_buttons">Dabar groja: Mygtukai</string>
+    <string name="settings_home_sections">Pagrindinis: Skyriai</string>
+    <string name="settings_library_lists">Biblioteka: Sąrašai</string>
+    <string name="settings_np_stars">Dabar groja: Žvaigždutės</string>
+    <string name="settings_np_format">Dabar groja: Formato eilutė</string>
+    <string name="settings_np_from">Dabar groja: Groja iš</string>
+    <string name="settings_start_tab">Pradinis skirtukas</string>
+    <string name="settings_list_rows">Sąrašo eilutės</string>
+    <string name="settings_rows_compact">Glaustos</string>
+    <string name="settings_open_now_playing">Atverti „Dabar groja“ prasidėjus dainai</string>
 </resources>

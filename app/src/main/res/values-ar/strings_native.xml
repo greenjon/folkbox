@@ -54,6 +54,8 @@
     <string name="native_ok">حسنًا</string>
     <string name="native_cancel">إلغاء</string>
     <string name="native_done">تم</string>
+    <string name="native_customize">تخصيص</string>
+    <string name="native_customize_buttons_about">تجد الأزرار المخفية في قائمة ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">الرئيسية</string>

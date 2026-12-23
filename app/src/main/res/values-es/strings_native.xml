@@ -54,6 +54,8 @@
     <string name="native_ok">Aceptar</string>
     <string name="native_cancel">Cancelar</string>
     <string name="native_done">Hecho</string>
+    <string name="native_customize">Personalizar</string>
+    <string name="native_customize_buttons_about">Los botones ocultos están en el menú ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Inicio</string>

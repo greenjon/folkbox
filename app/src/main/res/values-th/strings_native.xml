@@ -52,6 +52,8 @@
     <string name="native_ok">ตกลง</string>
     <string name="native_cancel">ยกเลิก</string>
     <string name="native_done">เสร็จสิ้น</string>
+    <string name="native_customize">ปรับแต่ง</string>
+    <string name="native_customize_buttons_about">ปุ่มที่ซ่อนอยู่ในเมนู ⋮</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">หน้าหลัก</string>

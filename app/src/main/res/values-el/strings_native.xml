@@ -54,6 +54,8 @@
     <string name="native_ok">ΟΚ</string>
     <string name="native_cancel">Ακύρωση</string>
     <string name="native_done">Τέλος</string>
+    <string name="native_customize">Προσαρμογή</string>
+    <string name="native_customize_buttons_about">Τα κρυμμένα κουμπιά είναι στο μενού ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Αρχική</string>

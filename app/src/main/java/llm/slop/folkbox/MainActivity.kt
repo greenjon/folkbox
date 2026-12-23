@@ -92,6 +92,7 @@ class MainActivity : ComponentActivity() {
         store.applyLanguage() // the phone's language may have changed
         llm.slop.folkbox.ui.nativeui.NativeUi.migrate(this, hadConfig)
         native = llm.slop.folkbox.ui.nativeui.NativeUi.isNative(store)
+        nativeNav.tab = llm.slop.folkbox.ui.nativeui.startTab(store)
         browser.open(this, MusicTree.root(this))
         TagDb.load(this)
         // Rockbox theme files Folkbox bundles (cabbiev2's sizes), unpacked once per install.
@@ -227,7 +228,7 @@ class MainActivity : ComponentActivity() {
      */
     private fun openStartScreen(c: MediaController) {
         if (native) {
-            // Native starts on Home, or on Now Playing when something plays.
+            // Native starts on its Start Tab, or on Now Playing when something plays.
             if (c.isPlaying) nativeNav.openNowPlaying()
             return
         }

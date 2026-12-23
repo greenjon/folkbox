@@ -54,6 +54,8 @@
     <string name="native_ok">D’acord</string>
     <string name="native_cancel">Cancel·la</string>
     <string name="native_done">Fet</string>
+    <string name="native_customize">Personalitza</string>
+    <string name="native_customize_buttons_about">Els botons amagats són al menú ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Inici</string>

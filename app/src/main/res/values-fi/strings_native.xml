@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Peruuta</string>
     <string name="native_done">Valmis</string>
+    <string name="native_customize">Mukauta</string>
+    <string name="native_customize_buttons_about">Piilotetut painikkeet ovat ⋮-valikossa.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Koti</string>

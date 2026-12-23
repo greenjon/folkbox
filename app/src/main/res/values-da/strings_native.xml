@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Annuller</string>
     <string name="native_done">Færdig</string>
+    <string name="native_customize">Tilpas</string>
+    <string name="native_customize_buttons_about">Skjulte knapper er i menuen ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Hjem</string>

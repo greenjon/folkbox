@@ -54,6 +54,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Anulează</string>
     <string name="native_done">Gata</string>
+    <string name="native_customize">Personalizează</string>
+    <string name="native_customize_buttons_about">Butoanele ascunse sunt în meniul ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Acasă</string>

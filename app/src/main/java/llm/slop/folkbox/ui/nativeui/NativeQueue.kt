@@ -95,6 +95,7 @@ import llm.slop.folkbox.ui.db.TagDb
 import kotlin.math.roundToInt
 
 private val ROW = 64.dp
+private val COMPACT_ROW = 52.dp
 /** The strip at a line's start that takes hold of it. */
 private val HANDLE = 48.dp
 
@@ -211,13 +212,14 @@ private fun QueueLine(item: MediaItem, current: Boolean, passed: Boolean, modifi
     val artist = track?.artist ?: item.mediaMetadata.artist?.toString().orEmpty()
     val stars = if (track != null) Rater.stars(TagDb.statsOf(track.id).rating) else 0
     val say = rememberSay()
+    val rows = LocalSongRows.current
     val skippedLabel = tr(R.string.native_skipped)
     // At least ROW tall; taller with large text.
-    Row(modifier.heightIn(min = ROW).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 6.dp)
+    Row(modifier.heightIn(min = if (rows.compact) COMPACT_ROW else ROW).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = rows.pad)
         .graphicsLayer { alpha = if (passed) 0.38f else 1f }
         .semantics(mergeDescendants = true) { if (passed) stateDescription = skippedLabel },
         verticalAlignment = Alignment.CenterVertically) {
-        ItemCover(item, 44.dp, 8.dp)
+        ItemCover(item, rows.cover - 4.dp, 8.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge,
@@ -259,6 +261,13 @@ fun TrackMenuSheet(ref: TrackRef, controller: MediaController?, nnav: NativeNav,
         Column {
             // The database rating, as on Now Playing.
             if (track != null) Row(Modifier.padding(horizontal = 17.dp)) { Stars(item) }
+            // Now Playing's buttons that Customize hides are still here.
+            if (ref.fromNowPlaying) {
+                val store = remember { SettingsStore.get(ctx) }
+                val shown = Customize.NowPlaying.shown(store)
+                for (e in nowPlayingExtras(controller, nnav)) if (e.name !in shown)
+                    SheetRow(if (e.on == true) NIcons.Check else e.icon, e.label) { close(); e.onClick() }
+            }
             if (ref.queueIndex == null) {
                 SheetRow(NIcons.Play, tr(R.string.native_play_now)) { close(); play(ctx, nnav, controller, listOf(item)) }
                 SheetRow(NIcons.PlayNext, tr(R.string.native_play_next)) {

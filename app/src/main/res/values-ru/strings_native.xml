@@ -54,6 +54,8 @@
     <string name="native_ok">ОК</string>
     <string name="native_cancel">Отмена</string>
     <string name="native_done">Готово</string>
+    <string name="native_customize">Настроить вид</string>
+    <string name="native_customize_buttons_about">Скрытые кнопки находятся в меню ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Главная</string>

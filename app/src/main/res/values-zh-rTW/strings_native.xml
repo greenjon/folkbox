@@ -52,6 +52,8 @@
     <string name="native_ok">確定</string>
     <string name="native_cancel">取消</string>
     <string name="native_done">完成</string>
+    <string name="native_customize">自訂</string>
+    <string name="native_customize_buttons_about">隱藏的按鈕在 ⋮ 選單中。</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">首頁</string>

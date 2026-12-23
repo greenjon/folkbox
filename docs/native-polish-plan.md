@@ -1,6 +1,6 @@
 # Native polish: fixes, gestures, Customize
 
-Status: written 2026-12-22 against 1.13.0. Steps 1 and 2 built the same day; step 3 is open. The order was agreed the same day: fixes, then gestures,
+Status: written 2026-12-22 against 1.13.0. All three steps built the same day. The order was agreed the same day: fixes, then gestures,
 then Customize. Each step can ship by itself. Follows `docs/native-ui-plan.md`.
 
 Names without a folder are in `app/src/main/java/llm/slop/folkbox/ui/nativeui/`. Sizes: S, M, L.

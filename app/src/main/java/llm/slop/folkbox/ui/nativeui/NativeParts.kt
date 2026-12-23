@@ -92,10 +92,10 @@ fun buzzing(onLongClick: (() -> Unit)?): (() -> Unit)? {
     return onLongClick?.let { { haptics.press(); it() } }
 }
 
-/** A list section's heading, with an optional action at its end ("Edit", "All"). */
+/** A list section's heading, with an optional action at its end ("Edit", "All"), and something for holding it. */
 @Composable
-fun SectionTitle(text: String, action: String? = null, onAction: () -> Unit = {}) {
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+fun SectionTitle(text: String, action: String? = null, onHold: (() -> Unit)? = null, onAction: () -> Unit = {}) {
+    Row(Modifier.fillMaxWidth().then(if (onHold != null) Modifier.onHold(onHold) else Modifier).padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         if (action != null) TextButton(onClick = onAction) { Text(action) }
     }
@@ -141,7 +141,7 @@ private fun SongRowLine(title: String, subtitle: String, cover: @Composable () -
         Modifier.fillMaxWidth()
             .then(if (actions.isEmpty()) Modifier else Modifier.semantics { customActions = actions })
             .combinedClickable(onClick = onClick, onLongClick = buzzing(onMore))
-            .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+            .padding(start = 16.dp, end = 4.dp, top = LocalSongRows.current.pad, bottom = LocalSongRows.current.pad),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         cover()
@@ -159,8 +159,12 @@ private fun SongRowLine(title: String, subtitle: String, cover: @Composable () -
     }
 }
 
-/** Song Rows (Native settings): the second line's choice and the right side's (FolkboxSettings.SONG_LINE, SONG_RIGHT). */
-data class SongRows(val line: Int = 0, val right: Int = 0)
+/** Song Rows (Native settings): the second line's choice, the right side's, and [compact] rows (FolkboxSettings.SONG_LINE, SONG_RIGHT, LIST_ROWS). */
+data class SongRows(val line: Int = 0, val right: Int = 0, val compact: Boolean = false) {
+    /** A row's cover or icon box, and the space above and below (List Rows). */
+    val cover get() = if (compact) 40.dp else 48.dp
+    val pad get() = if (compact) 2.dp else 6.dp
+}
 
 val LocalSongRows = androidx.compose.runtime.compositionLocalOf { SongRows() }
 
@@ -205,7 +209,7 @@ fun TrackRow(track: Track, onClick: () -> Unit, onMore: (() -> Unit)?, showCover
         title = track.title.ifEmpty { track.name.substringBeforeLast('.') },
         subtitle = if (number) track.artist else songLine(track, rows.line),
         cover = {
-            if (showCover) Cover(track, 48.dp, 8.dp)
+            if (showCover) Cover(track, rows.cover, 8.dp)
             else Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
                 Text(if (track.trackNum > 0) track.trackNum.toString() else "–", style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -224,7 +228,7 @@ fun TrackRow(track: Track, onClick: () -> Unit, onMore: (() -> Unit)?, showCover
 @Composable
 fun IconRow(icon: ImageVector, title: String, subtitle: String = "", onClick: () -> Unit, onLongClick: (() -> Unit)? = null) {
     SongRow(title, subtitle, cover = {
-        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(LocalSongRows.current.cover), contentAlignment = Alignment.Center) {
             Icon(icon, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }, onClick = onClick, onMore = onLongClick)

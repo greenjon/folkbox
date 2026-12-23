@@ -54,6 +54,8 @@
     <string name="native_ok">Ados</string>
     <string name="native_cancel">Utzi</string>
     <string name="native_done">Eginda</string>
+    <string name="native_customize">Pertsonalizatu</string>
+    <string name="native_customize_buttons_about">Ezkutatutako botoiak ⋮ menuan daude.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Hasiera</string>

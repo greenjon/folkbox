@@ -160,10 +160,15 @@ fun play(ctx: Context, nnav: NativeNav, controller: MediaController?, items: Lis
                 ShuffleBy.order(by, items, null, kotlin.random.Random.Default, ShuffleBy::keyOf).first().let { f -> items.indexOfFirst { it === f } }
             else -> items.indices.random()
         })
-        if (open) nnav.openNowPlaying()
+        if (open) songStarted(ctx, nnav)
     }
     if (Queue.warnOnErase(ctx)) nnav.confirm = ctx.let { llm.slop.folkbox.SettingsStore.get(it).catalog.str("LANG_WARN_ERASEDYNPLAYLIST_PROMPT") } to go
     else go()
+}
+
+/** A song you chose has started: Now Playing opens, unless Open Now Playing When a Song Starts is off. */
+fun songStarted(ctx: Context, nnav: NativeNav) {
+    if (llm.slop.folkbox.SettingsStore.get(ctx).int(llm.slop.folkbox.FolkboxSettings.OPEN_NOW_PLAYING) != 0) nnav.openNowPlaying()
 }
 
 /**

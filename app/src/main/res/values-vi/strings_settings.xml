@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Bài hát, giãn cách nghệ sĩ</string>
     <string name="settings_swipe_songs">Vuốt bài hát vào hàng đợi</string>
     <string name="settings_grid_size">Kích thước bìa album</string>
+    <string name="settings_np_buttons">Đang phát: Nút</string>
+    <string name="settings_home_sections">Trang chủ: Mục</string>
+    <string name="settings_library_lists">Thư viện: Danh sách</string>
+    <string name="settings_np_stars">Đang phát: Sao</string>
+    <string name="settings_np_format">Đang phát: Dòng định dạng</string>
+    <string name="settings_np_from">Đang phát: Đang phát từ</string>
+    <string name="settings_start_tab">Thẻ bắt đầu</string>
+    <string name="settings_list_rows">Hàng trong danh sách</string>
+    <string name="settings_rows_compact">Gọn</string>
+    <string name="settings_open_now_playing">Mở “Đang phát” khi bài hát bắt đầu</string>
 </resources>

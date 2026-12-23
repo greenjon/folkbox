@@ -53,6 +53,8 @@
     <string name="native_ok">OK</string>
     <string name="native_cancel">Cancel</string>
     <string name="native_done">Done</string>
+    <string name="native_customize">Customize</string>
+    <string name="native_customize_buttons_about">Buttons you hide are in Now Playing’s ⋮ menu.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Home</string>

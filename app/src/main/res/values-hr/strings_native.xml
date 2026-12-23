@@ -54,6 +54,8 @@
     <string name="native_ok">U redu</string>
     <string name="native_cancel">Odustani</string>
     <string name="native_done">Gotovo</string>
+    <string name="native_customize">Prilagodi</string>
+    <string name="native_customize_buttons_about">Skriveni gumbi su u izborniku ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">Početna</string>

@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">أغانٍ مع تباعد الفنانين</string>
     <string name="settings_swipe_songs">اسحب الأغاني لإضافتها إلى القائمة</string>
     <string name="settings_grid_size">حجم أغلفة الألبومات</string>
+    <string name="settings_np_buttons">قيد التشغيل: الأزرار</string>
+    <string name="settings_home_sections">الرئيسية: الأقسام</string>
+    <string name="settings_library_lists">المكتبة: القوائم</string>
+    <string name="settings_np_stars">قيد التشغيل: النجوم</string>
+    <string name="settings_np_format">قيد التشغيل: سطر الصيغة</string>
+    <string name="settings_np_from">قيد التشغيل: التشغيل من</string>
+    <string name="settings_start_tab">تبويب البدء</string>
+    <string name="settings_list_rows">صفوف القوائم</string>
+    <string name="settings_rows_compact">مضغوطة</string>
+    <string name="settings_open_now_playing">فتح «قيد التشغيل» عند بدء أغنية</string>
 </resources>

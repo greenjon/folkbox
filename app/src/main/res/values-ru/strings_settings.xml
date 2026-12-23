@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Песни, исполнители вразброс</string>
     <string name="settings_swipe_songs">Смахивать песни в очередь</string>
     <string name="settings_grid_size">Размер обложек альбомов</string>
+    <string name="settings_np_buttons">Сейчас играет: Кнопки</string>
+    <string name="settings_home_sections">Главная: Разделы</string>
+    <string name="settings_library_lists">Медиатека: Списки</string>
+    <string name="settings_np_stars">Сейчас играет: Звёзды</string>
+    <string name="settings_np_format">Сейчас играет: Строка формата</string>
+    <string name="settings_np_from">Сейчас играет: Воспроизводится из</string>
+    <string name="settings_start_tab">Начальная вкладка</string>
+    <string name="settings_list_rows">Строки списков</string>
+    <string name="settings_rows_compact">Компактные</string>
+    <string name="settings_open_now_playing">Открывать «Сейчас играет» при запуске песни</string>
 </resources>

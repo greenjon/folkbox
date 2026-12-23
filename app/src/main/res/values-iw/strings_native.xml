@@ -54,6 +54,8 @@
     <string name="native_ok">אישור</string>
     <string name="native_cancel">ביטול</string>
     <string name="native_done">סיום</string>
+    <string name="native_customize">התאמה אישית</string>
+    <string name="native_customize_buttons_about">הלחצנים המוסתרים נמצאים בתפריט ⋮.</string>
 
     <!-- Tabs and shell -->
     <string name="native_tab_home">בית</string>

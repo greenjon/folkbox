@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Canciones, artistas separados</string>
     <string name="settings_swipe_songs">Deslizar canciones a la cola</string>
     <string name="settings_grid_size">Tamaño de las carátulas</string>
+    <string name="settings_np_buttons">Reproduciendo: Botones</string>
+    <string name="settings_home_sections">Inicio: Secciones</string>
+    <string name="settings_library_lists">Biblioteca: Listas</string>
+    <string name="settings_np_stars">Reproduciendo: Estrellas</string>
+    <string name="settings_np_format">Reproduciendo: Línea de formato</string>
+    <string name="settings_np_from">Reproduciendo: Reproduciendo desde</string>
+    <string name="settings_start_tab">Pestaña inicial</string>
+    <string name="settings_list_rows">Filas de las listas</string>
+    <string name="settings_rows_compact">Compactas</string>
+    <string name="settings_open_now_playing">Abrir «Reproduciendo» al empezar una canción</string>
 </resources>

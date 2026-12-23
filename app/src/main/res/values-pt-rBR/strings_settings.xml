@@ -121,4 +121,14 @@
     <string name="settings_shuffle_spread">Músicas, artistas espaçados</string>
     <string name="settings_swipe_songs">Deslizar Músicas para a Fila</string>
     <string name="settings_grid_size">Tamanho das Capas dos Álbuns</string>
+    <string name="settings_np_buttons">Tocando agora: Botões</string>
+    <string name="settings_home_sections">Início: Seções</string>
+    <string name="settings_library_lists">Biblioteca: Listas</string>
+    <string name="settings_np_stars">Tocando agora: Estrelas</string>
+    <string name="settings_np_format">Tocando agora: Linha do Formato</string>
+    <string name="settings_np_from">Tocando agora: Tocando de</string>
+    <string name="settings_start_tab">Aba Inicial</string>
+    <string name="settings_list_rows">Linhas das Listas</string>
+    <string name="settings_rows_compact">Compactas</string>
+    <string name="settings_open_now_playing">Abrir “Tocando agora” Quando uma Música Começa</string>
 </resources>
