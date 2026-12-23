@@ -150,6 +150,7 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
                             },
                             onMore = { nnav.trackMenu = TrackRef(item) },
                             highlight = browser.cursor[dir.id] == d.id,
+                            song = { item },
                         )
                     }
                 }

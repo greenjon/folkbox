@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Helsvart i mörkt läge</string>
     <string name="settings_shuffle_by">Blanda efter</string>
     <string name="settings_shuffle_spread">Låtar, artister utspridda</string>
+    <string name="settings_swipe_songs">Svep låtar till kön</string>
+    <string name="settings_grid_size">Storlek på albumomslag</string>
 </resources>

@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Täysmusta tummassa tilassa</string>
     <string name="settings_shuffle_by">Sekoitusperuste</string>
     <string name="settings_shuffle_spread">Kappaleet, esittäjät hajautettuna</string>
+    <string name="settings_swipe_songs">Pyyhkäise kappaleet jonoon</string>
+    <string name="settings_grid_size">Albuminkansien koko</string>
 </resources>

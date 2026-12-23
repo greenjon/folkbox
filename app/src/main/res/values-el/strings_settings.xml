@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Καθαρό μαύρο στη σκοτεινή λειτουργία</string>
     <string name="settings_shuffle_by">Τυχαία σειρά ανά</string>
     <string name="settings_shuffle_spread">Τραγούδια, με διασπορά καλλιτεχνών</string>
+    <string name="settings_swipe_songs">Σάρωση τραγουδιών προς την ουρά</string>
+    <string name="settings_grid_size">Μέγεθος εξωφύλλων άλμπουμ</string>
 </resources>

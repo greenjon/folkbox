@@ -965,15 +965,17 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   Files, Search), a mini-player and its own Now Playing screen. Rockbox themes, the panels and
   edge-swipe volume apply only to Classic. The cover on Native's Now Playing takes the While
   Playing Screen's other gestures (swipe for tracks, swipe up for the queue, double-tap, hold),
-  switched by the same settings.
+  switched by the same settings. Native adds its own: swiping the cover or the top line down
+  closes Now Playing, and on the mini-player a swipe up opens it and a swipe sideways changes
+  track (with Swipe Art to Change Track).
 - **Settings are regrouped.** Rockbox's menus become nine groups, at most two levels deep, with
   a search box that finds a setting by its title, its Rockbox menu path or its value. Settings
   keep Rockbox's names. Settings Folkbox doesn't use (those that are greyed out in Classic) are
   left out instead of shown dimmed. A setting that depends on another is shown under it. Some
   settings change at once with a switch or slider where Rockbox opens a list.
 - **Native-only settings.** Colours (System: wallpaper colours on Android 12 and later; Album:
-  the playing cover's; Light or Dark: Folkbox green), Pure Black and Rating Mode are Native's
-  own; Classic ignores them.
+  the playing cover's; Light or Dark: Folkbox green), Pure Black, Rating Mode, Swipe Songs to
+  Queue and Album Cover Size are Native's own; Classic ignores them.
 - **Editors are Classic's.** The equalizer, colour picker, font and language lists, plugins,
   shortcuts, playlist catalogue, Track Info and Add to Playlist open their Classic screens.
 - **Library is built from the database.** Albums, Artists, Songs, Genres, Composers, Years, Top
@@ -989,7 +991,11 @@ player, settings and files are the same in both. Native differs from Rockbox in 
 - **Song rows.** Native's own settings Songs: Second Line and Songs: Right Side choose what a
   song row shows besides its title (Rockbox lists have no such setting; their database lines
   come from `%format`). A one-field search's songs can be sorted by title, artist, album, year,
-  length, rating or play count, either way.
+  length, rating or play count, either way. Swiping a song right plays it next and swiping it
+  left adds it to the end of the queue (Swipe Songs to Queue, on by default), with Undo for a
+  few seconds unless the queue was empty. TalkBack has both as actions, whatever the setting.
+- **Long lists.** Albums, Artists, Songs, Genres and Composers have a handle to drag, which shows
+  the letter it has reached. Pinching the album grid changes Album Cover Size.
 - **Track and group menus.** Native's menus are bottom sheets of its own, not Rockbox's
   context menu. The track menu has Play Now (the song alone replaces the queue), the star
   rating, and Insert Shuffled, which Rockbox offers only for folders and playlists. Albums,
@@ -1005,7 +1011,9 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   (landscape), they scroll when they don't fit. The bottom buttons drop their labels when those
   don't fit side by side. ⏮, ⏭ and the cover's swipes follow the player's skip rules (Skip
   Length, Prevent Track Skipping, the rating filter) as Classic's do; in Rating Mode a swipe
-  always changes track, as on the Rater layout.
+  always changes track, as on the Rater layout. Holding ⏮ or ⏭ seeks as in Classic, by FF/RW
+  Min Step and Seek Acceleration. Tapping the title opens the album, and the artist's name
+  their page.
 - **Rating Mode.** Now Playing's Rate button (also *Settings › Playback › Ratings*, off by
   default) swaps the stars for the Rater layout's keys, 1 to 5 stars and Undo; tapping the lit
   key doesn't clear the rating. It is Native's version of the Classic Rater layout: Skip Rated

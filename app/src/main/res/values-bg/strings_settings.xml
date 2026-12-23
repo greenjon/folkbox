@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Чисто черно в тъмен режим</string>
     <string name="settings_shuffle_by">Разбъркване по</string>
     <string name="settings_shuffle_spread">Песни, с раздалечени изпълнители</string>
+    <string name="settings_swipe_songs">Плъзгане на песни към опашката</string>
+    <string name="settings_grid_size">Размер на обложките</string>
 </resources>

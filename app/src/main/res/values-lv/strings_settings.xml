@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Pilnīgi melns tumšajā režīmā</string>
     <string name="settings_shuffle_by">Jaukt pēc</string>
     <string name="settings_shuffle_spread">Dziesmas, izpildītāji izkliedēti</string>
+    <string name="settings_swipe_songs">Vilkt dziesmas uz rindu</string>
+    <string name="settings_grid_size">Albumu vāku izmērs</string>
 </resources>

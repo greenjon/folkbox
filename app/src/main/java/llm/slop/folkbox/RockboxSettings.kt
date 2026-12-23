@@ -638,6 +638,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.PURE_BLACK, FolkboxSettings.ONLINE_INFO, FolkboxSettings.SLEEP_FADE, FolkboxSettings.RATING_MODE,
             FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME, FolkboxSettings.SOUND_PER_OUTPUT,
             FolkboxSettings.BT_AUTOPLAY, FolkboxSettings.SHUFFLE_BY, FolkboxSettings.SONG_LINE, FolkboxSettings.SONG_RIGHT,
+            FolkboxSettings.SWIPE_SONGS, FolkboxSettings.GRID_SIZE,
         )
 
         @Volatile private var instance: SettingsStore? = null
@@ -726,6 +727,9 @@ object FolkboxSettings {
     /** Native's song rows: what the second line shows, and what goes on the right (ui/nativeui/NativeParts.kt). */
     const val SONG_LINE = "folkbox native song line"
     const val SONG_RIGHT = "folkbox native song right"
+    /** Native: swiping a song row adds it to the queue, and how large the album grid's covers are. */
+    const val SWIPE_SONGS = "folkbox native swipe songs"
+    const val GRID_SIZE = "folkbox native grid size"
     /** What Shuffle mixes: songs, albums, artists, or songs with each artist spread out (ShuffleBy.kt). */
     const val SHUFFLE_BY = "folkbox shuffle by"
     /** A set of sound settings for each kind of output, switched with the output (OutputSets.kt). */
@@ -807,6 +811,9 @@ object FolkboxSettings {
             listOf(R.string.settings_song_right_none, R.string.song_right_length, R.string.song_right_tracknum, R.string.song_right_rating,
                 R.string.song_right_playcount, R.string.song_right_year, R.string.song_right_bitrate),
             listOf("none", "length", "track number", "rating", "play count", "year", "bitrate"), 0),
+        Bool(SWIPE_SONGS, R.string.settings_swipe_songs, true),
+        Choice(GRID_SIZE, R.string.settings_grid_size,
+            listOf(R.string.settings_size_small, R.string.settings_size_normal, R.string.settings_size_large), listOf("small", "normal", "large"), 1),
     )
 
     /** Text Size as a scale for type and line heights. */

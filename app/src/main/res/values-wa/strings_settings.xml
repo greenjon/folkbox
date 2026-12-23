@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Nwer pur e môde soû</string>
     <string name="settings_shuffle_by">Maxhî pa</string>
     <string name="settings_shuffle_spread">Tchansons, årtisses sipårdous</string>
+    <string name="settings_swipe_songs">Glissî les tchansons el cawêye</string>
+    <string name="settings_grid_size">Grandeu des potchetes</string>
 </resources>

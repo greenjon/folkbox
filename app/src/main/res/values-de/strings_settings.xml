@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Reines Schwarz im Dunkelmodus</string>
     <string name="settings_shuffle_by">Zufall nach</string>
     <string name="settings_shuffle_spread">Titel, Künstler verteilt</string>
+    <string name="settings_swipe_songs">Titel in die Warteschlange wischen</string>
+    <string name="settings_grid_size">Größe der Albumcover</string>
 </resources>

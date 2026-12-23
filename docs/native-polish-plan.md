@@ -1,6 +1,6 @@
 # Native polish: fixes, gestures, Customize
 
-Status: written 2026-12-22 against 1.13.0. Step 1 built the same day, and step 2's kinds of shuffle. The order was agreed the same day: fixes, then gestures,
+Status: written 2026-12-22 against 1.13.0. Steps 1 and 2 built the same day; step 3 is open. The order was agreed the same day: fixes, then gestures,
 then Customize. Each step can ship by itself. Follows `docs/native-ui-plan.md`.
 
 Names without a folder are in `app/src/main/java/llm/slop/folkbox/ui/nativeui/`. Sizes: S, M, L.
@@ -62,6 +62,11 @@ swipe, every sheet's last row reachable in landscape, and an album grid returnin
 | 8 | Song rows | Swipe right, swipe left | Play Next, Add to Queue, with Undo | Swipe Songs (new, on) |
 | 9 | Long lists | Drag the right edge | Fast scroller with a big letter | none |
 | 10 | Album grid | Pinch | Small, medium or large covers | Album Covers (new) |
+
+Built 2026-12-22 (`NativeGestures.kt`, `NativeFastScroller.kt`, `ui/HoldSeek.kt`). Different from the plan: a
+swipe's speed is its average over the last tenth of a second, because Compose's estimate pointed the wrong way on the
+first swipe after a cold start; the letter shows "#" for digits and signs, which sort first; Large covers are read at a
+higher resolution. "Swipe Songs" is called Swipe Songs to Queue, and "Album Covers" Album Cover Size.
 
 How:
 

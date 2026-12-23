@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Tiszta fekete sötét módban</string>
     <string name="settings_shuffle_by">Keverés alapja</string>
     <string name="settings_shuffle_spread">Dalok, előadók elosztva</string>
+    <string name="settings_swipe_songs">Dalok húzása a várólistára</string>
+    <string name="settings_grid_size">Albumborítók mérete</string>
 </resources>

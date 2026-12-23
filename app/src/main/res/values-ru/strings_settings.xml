@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Чисто чёрный в тёмном режиме</string>
     <string name="settings_shuffle_by">Перемешивать по</string>
     <string name="settings_shuffle_spread">Песни, исполнители вразброс</string>
+    <string name="settings_swipe_songs">Смахивать песни в очередь</string>
+    <string name="settings_grid_size">Размер обложек альбомов</string>
 </resources>

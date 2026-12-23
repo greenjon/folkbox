@@ -25,7 +25,8 @@ The first part of this chapter describes Native. The rest, from
 The bar at the bottom has four tabs: **Home**, **Library**, **Files** and
 **Search**. On a tablet, or a phone turned sideways, the tabs are down the
 left side instead. While something is loaded, a **mini-player** sits above
-the tabs: tap it to open Now Playing, or use its play and next buttons.
+the tabs: tap it or swipe it up to open Now Playing, swipe it sideways for
+the next or previous track, or use its play and next buttons.
 Android's Back gesture goes back one step, then to Home.
 
 The gear at the top of Home (at the top of the side bar on a wide screen)
@@ -57,6 +58,11 @@ lists every track without a rating, album by album, with the count at the
 top: play it to work through what's left to rate (see [Rating a lot of
 tracks](#rating-a-lot-of-tracks)). **Smart** lists your [smart
 playlists](06-database.md#smart-playlists).
+
+Pinch the album grid for smaller or larger covers (also *Settings ›
+Appearance › Album Cover Size*). In a long list of albums, artists, songs,
+genres or composers, a handle shows at the right edge while you scroll:
+drag it to move fast, by letter.
 
 ### Files
 
@@ -104,6 +110,11 @@ track's rating, as on Now Playing. Then come *Play now* (only this song),
 the playing song), *Add to playlist…*, *Go to album*, *Go to artist*,
 *Show in folder*, *Pin*, *Track info* and *Delete file*.
 
+You can also swipe a song in a list: to the **right** to play it next, to
+the **left** to add it to the end of the queue. **Undo** takes it out again
+for a few seconds. *Settings › Appearance › Swipe Songs to Queue* turns
+this off. With TalkBack, both are in the song's actions.
+
 Hold an album, an artist, a folder, a genre, a composer, a year or a smart
 playlist, or tap the ⋮ on an album's or artist's page, for the **group
 menu**: *Play*, *Shuffle*, *Play next*, *Add to queue*, *Insert shuffled*
@@ -124,12 +135,18 @@ whole artists (see [Shuffle By](07-settings.md#playback-settings)). With *Settin
 **Album**, this screen and the rest of the app take their colours from the
 album art.
 
+- Hold ⏮ or ⏭ to rewind or fast-forward, faster the longer you hold; the
+  seek bar shows where you'll land.
+- Tap the title to open the album, or the artist's name to open their page.
 - **Stars**: tap a star to rate the track (a track needs to be in the
   database to be rated). Tap the same star again to clear it.
 - **Gestures on the cover**: swipe sideways for the next or previous
   track, swipe up for the queue, double-tap to play or pause, hold for the
   track menu. Each one can be turned off in *Settings › Appearance › Now
-  Playing*, the same settings Classic uses.
+  Playing*, the same settings Classic uses. Swiping sideways on the
+  mini-player goes by the same setting as on the cover.
+- **To close it**, swipe the cover or the line at the top down, or use Back.
+  While lyrics show, swipe the line at the top.
 - The buttons below the controls:
   - **Queue** opens the queue.
   - **Sound** opens the sound settings.

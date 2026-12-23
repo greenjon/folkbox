@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Noir pur en mode sombre</string>
     <string name="settings_shuffle_by">Mélanger par</string>
     <string name="settings_shuffle_spread">Titres, artistes espacés</string>
+    <string name="settings_swipe_songs">Glisser les titres vers la file d\'attente</string>
+    <string name="settings_grid_size">Taille des pochettes d\'album</string>
 </resources>

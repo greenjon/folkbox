@@ -121,9 +121,14 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
     val reorder = rememberReorder(list, items)
     val haptics = rememberHaptics()
     val say = rememberSay()
-    var undo by remember { mutableStateOf<Pair<Int, MediaItem>?>(null) }
-    LaunchedEffect(undo) { if (undo != null) { kotlinx.coroutines.delay(5000); undo = null } }
-    fun remove(i: Int, item: MediaItem) { undo = i to item; c.removeMediaItem(i) }
+    // A sheet is a window of its own, over NativeApp's Undo bar, so it has one too.
+    var undo by remember { mutableStateOf<UndoLine?>(null) }
+    fun remove(i: Int, item: MediaItem) {
+        val t = TagDb.track(item.mediaId)?.title?.ifEmpty { null } ?: item.mediaMetadata.title?.toString()
+            ?: item.mediaId.substringAfterLast('/')
+        undo = UndoLine(tr(R.string.native_removed, t)) { c.addMediaItem(i.coerceAtMost(c.mediaItemCount), item) }
+        c.removeMediaItem(i)
+    }
     val removeLabel = tr(R.string.native_remove)
     // Which entries Next and the automatic track change will pass over (Minimum Stars, or Skip
     // Rated in Rating Mode): dimmed, not hidden, since tapping one still plays it.
@@ -150,7 +155,6 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
                 val item = items[i]
                 // The playing track stays (as in the track menu): removing it would skip.
                 val removable = i != ps.index
-                var dx by remember { mutableFloatStateOf(0f) }
                 // Rows move aside for a held one; once it's let go they are in place, so no sliding back.
                 val shift by animateIntAsState(reorder.shift(i), if (reorder.from != null) spring() else snap(), label = "reorder")
                 val actions = buildList {
@@ -158,22 +162,17 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
                     if (i < items.size - 1) add(CustomAccessibilityAction(say.moveDown) { c.moveMediaItem(i, i + 1); true })
                     if (removable) add(CustomAccessibilityAction(removeLabel) { remove(i, item); true })
                 }
-                QueueRow(item, i == ps.index, filtering && i != ps.index && !RatingFilter.passes(store, item.mediaId),
-                    Modifier.offset { IntOffset(dx.roundToInt(), shift) }
-                        .graphicsLayer { alpha = when { reorder.from == i -> 0f; dx < 0 -> (1f + dx / size.width).coerceIn(0.3f, 1f); else -> 1f } }
-                        .pointerInput(i, items.size, removable) {
-                            // The playing track only gives a little, then springs back; the drag is still
-                            // taken, so it doesn't end as a tap that restarts the track.
-                            detectHorizontalDragGestures(
-                                onDragEnd = { if (removable && dx < -size.width * 0.35f) { haptics.press(); remove(i, item) }; dx = 0f },
-                                onDragCancel = { dx = 0f },
-                            ) { ch, d ->
-                                ch.consume()
-                                dx = (dx + d).coerceIn(if (removable) -size.width.toFloat() else -size.width * 0.12f, 0f)
-                            }
-                        },
-                    lineSemantics = Modifier.semantics { customActions = actions },
-                    onMore = { nnav.trackMenu = TrackRef(item, i) }) { c.seekTo(i, 0); if (!c.isPlaying) c.play() }
+                val colors = MaterialTheme.colorScheme
+                SwipeRow(
+                    right = null,
+                    left = if (removable) SwipeAction(NIcons.Trash, colors.errorContainer, colors.onErrorContainer, leaves = true) { remove(i, item) } else null,
+                    ground = colors.surfaceContainerLow,
+                    modifier = Modifier.offset { IntOffset(0, shift) }.graphicsLayer { alpha = if (reorder.from == i) 0f else 1f },
+                ) {
+                    QueueRow(item, i == ps.index, filtering && i != ps.index && !RatingFilter.passes(store, item.mediaId), Modifier,
+                        lineSemantics = Modifier.semantics { customActions = actions },
+                        onMore = { nnav.trackMenu = TrackRef(item, i) }) { c.seekTo(i, 0); if (!c.isPlaying) c.play() }
+                }
             }
         }
         // The held row, over the list and under the finger.
@@ -181,21 +180,7 @@ fun QueueSheet(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
             QueueRow(held, reorder.from == ps.index, false,
                 Modifier.offset { IntOffset(0, reorder.top.roundToInt()) }.shadow(6.dp).clearAndSetSemantics {}, held = true, onMore = {}) {}
         }
-        undo?.let { (at, item) ->
-            Snackbar(
-                Modifier.align(Alignment.BottomCenter).padding(12.dp).semantics { liveRegion = LiveRegionMode.Polite },
-                action = {
-                    TextButton(onClick = { c.addMediaItem(at.coerceAtMost(c.mediaItemCount), item); undo = null },
-                        colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.inversePrimary)) {
-                        Text(tr(R.string.native_undo))
-                    }
-                },
-            ) {
-                val t = TagDb.track(item.mediaId)?.title?.ifEmpty { null } ?: item.mediaMetadata.title?.toString()
-                    ?: item.mediaId.substringAfterLast('/')
-                Text(tr(R.string.native_removed, t), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-        }
+        undo?.let { UndoBar(it, Modifier.align(Alignment.BottomCenter)) { undo = null } }
         }
     }
 }
@@ -232,6 +217,8 @@ private fun QueueLine(item: MediaItem, current: Boolean, passed: Boolean, modifi
         .graphicsLayer { alpha = if (passed) 0.38f else 1f }
         .semantics(mergeDescendants = true) { if (passed) stateDescription = skippedLabel },
         verticalAlignment = Alignment.CenterVertically) {
+        ItemCover(item, 44.dp, 8.dp)
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge,
                 color = if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)

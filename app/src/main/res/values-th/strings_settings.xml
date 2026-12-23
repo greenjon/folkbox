@@ -119,4 +119,6 @@
     <string name="settings_pure_black">สีดำสนิทในโหมดมืด</string>
     <string name="settings_shuffle_by">สุ่มตาม</string>
     <string name="settings_shuffle_spread">เพลง กระจายศิลปิน</string>
+    <string name="settings_swipe_songs">ปัดเพลงเพื่อเพิ่มลงคิว</string>
+    <string name="settings_grid_size">ขนาดปกอัลบั้ม</string>
 </resources>

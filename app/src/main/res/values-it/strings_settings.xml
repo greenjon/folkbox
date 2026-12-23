@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Nero puro in modalità scura</string>
     <string name="settings_shuffle_by">Mescola per</string>
     <string name="settings_shuffle_spread">Brani, artisti distanziati</string>
+    <string name="settings_swipe_songs">Scorri i brani verso la coda</string>
+    <string name="settings_grid_size">Dimensione copertine album</string>
 </resources>

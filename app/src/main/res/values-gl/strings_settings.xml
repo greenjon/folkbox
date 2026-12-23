@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Negro puro no modo escuro</string>
     <string name="settings_shuffle_by">Mesturar por</string>
     <string name="settings_shuffle_spread">Cancións, artistas separados</string>
+    <string name="settings_swipe_songs">Esvarar cancións á cola</string>
+    <string name="settings_grid_size">Tamaño das portadas</string>
 </resources>

@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Čisto čierna v tmavom režime</string>
     <string name="settings_shuffle_by">Miešať podľa</string>
     <string name="settings_shuffle_spread">Skladby, interpreti rozložení</string>
+    <string name="settings_swipe_songs">Potiahnutím pridať skladby do frontu</string>
+    <string name="settings_grid_size">Veľkosť obalov albumov</string>
 </resources>

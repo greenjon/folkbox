@@ -78,6 +78,8 @@ class NativeNav {
     /** How a one-field search's songs are sorted, kept for the session. */
     var searchSort by mutableStateOf(SearchSort.Found)
     var searchDescending by mutableStateOf(false)
+    /** Something just done that can be taken back, shown over the open tab for a few seconds. */
+    var undo by mutableStateOf<UndoLine?>(null)
     /** A yes/no question over everything: its text and what Yes does. */
     var confirm by mutableStateOf<Pair<String, () -> Unit>?>(null)
 
@@ -104,7 +106,8 @@ class NativeNav {
     fun open(t: Tab, p: NPage) {
         info = null
         tab = t
-        stacks.getValue(t).add(p)
+        // Already there: closing the layers over it is enough.
+        if (stack(t).lastOrNull() != p) stacks.getValue(t).add(p)
         nowPlaying = false
         queue = false
         trackMenu = null

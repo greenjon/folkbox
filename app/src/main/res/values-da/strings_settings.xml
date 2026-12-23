@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Helt sort i mørk tilstand</string>
     <string name="settings_shuffle_by">Bland efter</string>
     <string name="settings_shuffle_spread">Sange, kunstnere spredt</string>
+    <string name="settings_swipe_songs">Stryg sange til køen</string>
+    <string name="settings_grid_size">Størrelse på albumomslag</string>
 </resources>

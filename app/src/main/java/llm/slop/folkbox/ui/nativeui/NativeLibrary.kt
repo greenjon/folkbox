@@ -11,6 +11,9 @@
  */
 package llm.slop.folkbox.ui.nativeui
 
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
@@ -64,19 +67,23 @@ class Album(val artist: String, val name: String, val tracks: List<Track>) {
 private fun Track.albumArtistOrArtist() = albumArtist.ifEmpty { artist }
 private val trackOrder = compareBy<Track>({ it.discNum }, { it.trackNum }, { it.name.lowercase() })
 
+/** What albums and artists, and songs, are sorted by; the fast scroller's letters come from it too. */
+internal fun nameKey(name: String) = name.lowercase().removePrefix("the ")
+internal fun songKey(t: Track) = t.title.ifEmpty { t.name }.lowercase()
+
 /** The library's lists, worked out once per database load. */
 class LibraryIndex(val tracks: List<Track>) {
     val albums: List<Album> by lazy {
         tracks.filter { it.album.isNotEmpty() }
             .groupBy { it.albumArtistOrArtist().lowercase() to it.album.lowercase() }
             .map { (_, ts) -> Album(ts.first().albumArtistOrArtist(), ts.first().album, ts.sortedWith(trackOrder)) }
-            .sortedBy { it.name.lowercase().removePrefix("the ") }
+            .sortedBy { nameKey(it.name) }
     }
     val artists: List<Pair<String, Int>> by lazy {
         tracks.groupBy { it.albumArtistOrArtist() }.filterKeys { it.isNotEmpty() }
-            .map { (k, v) -> k to v.size }.sortedBy { it.first.lowercase().removePrefix("the ") }
+            .map { (k, v) -> k to v.size }.sortedBy { nameKey(it.first) }
     }
-    val songs: List<Track> by lazy { tracks.sortedBy { it.title.ifEmpty { it.name }.lowercase() } }
+    val songs: List<Track> by lazy { tracks.sortedBy { songKey(it) } }
 
     /** An artist's songs (as album artist or artist), by album, disc and track. */
     fun artistTracks(name: String): List<Track> =
@@ -160,17 +167,17 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
         // Each list keeps its own place while another is shown.
         rememberSaveableStateHolder().SaveableStateProvider(chip.name) { when (chip) {
             Chip.Albums -> AlbumGrid(lib.albums, nnav)
-            Chip.Artists -> LazyColumn(Modifier.fillMaxSize()) {
+            Chip.Artists -> LetterList({ i -> lib.artists.getOrNull(i)?.let { nameKey(it.first) } }) {
                 items(lib.artists, key = { it.first }) { (name, n) ->
                     IconRow(NIcons.Person, name, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Artist(name)) },
                         onLongClick = { nnav.groupMenu = artistGroup(lib, name) })
                 }
             }
-            Chip.Songs -> TrackList(lib.songs, controller, nnav, header = null)
+            Chip.Songs -> TrackList(lib.songs, controller, nnav, header = null, letters = true)
             Chip.Genres, Chip.Composers, Chip.Years -> {
                 val kind = when (chip) { Chip.Genres -> TrackList.Genre; Chip.Composers -> TrackList.Composer; else -> TrackList.Year }
                 val values = remember(lib, kind) { lib.values(kind) }
-                LazyColumn(Modifier.fillMaxSize()) {
+                LetterList({ i -> values.getOrNull(i)?.first?.lowercase()?.takeIf { kind != TrackList.Year } }) {
                     items(values, key = { it.first }) { (v, n) ->
                         IconRow(when (kind) { TrackList.Year -> NIcons.Clock; TrackList.Composer -> NIcons.Note; else -> NIcons.EqBars },
                             v, llm.slop.folkbox.SlopText.plural(R.plurals.native_song_count, n), onClick = { nnav.push(NPage.Tracks(kind, v)) },
@@ -194,28 +201,55 @@ fun LibraryScreen(controller: MediaController?, nnav: NativeNav, pickRoot: () ->
     }
 }
 
+/** A list with a fast scroller; [key] is what the item at an index is sorted by, or null for a list not by name. */
+@Composable
+private fun LetterList(key: (Int) -> String?, content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
+    val state = rememberLazyListState()
+    Box(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = state, content = content)
+        if (key(0) != null) FastScroller(state) { scrollLetter(key(it).orEmpty()) }
+    }
+}
+
+/** Album Cover Size's choices, as the narrowest a cover may be: about three, two and one across on a phone. */
+private val GRID_CELLS = listOf(104.dp, 150.dp, 240.dp)
+
 @Composable
 private fun AlbumGrid(albums: List<Album>, nnav: NativeNav) {
     if (albums.isEmpty()) { EmptyState(NIcons.Disc, tr(R.string.native_nothing_here)); return }
+    val store = llm.slop.folkbox.SettingsStore.get(LocalContext.current)
+    val rev = rememberSettingsRevision(store)
+    val size = remember(rev) { store.int(llm.slop.folkbox.FolkboxSettings.GRID_SIZE).coerceIn(GRID_CELLS.indices) }
+    val haptics = llm.slop.folkbox.ui.rememberHaptics()
+    val state = rememberLazyGridState()
+    Box(Modifier.fillMaxSize()) {
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(150.dp),
+        state = state,
+        columns = GridCells.Adaptive(GRID_CELLS[size]),
         contentPadding = PaddingValues(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().pinchSize(size, GRID_CELLS.size) { to ->
+            haptics.tick()
+            store.catalog.byCfg[llm.slop.folkbox.FolkboxSettings.GRID_SIZE]?.let { store.set(it, to) }
+        },
     ) {
-        items(albums, key = { it.artist + "\u0000" + it.name }) { a -> AlbumTile(a, null, { nnav.groupMenu = GroupRef.album(a) }) { nnav.push(NPage.Album(a.artist, a.name)) } }
+        items(albums, key = { it.artist + "\u0000" + it.name }) { a ->
+            AlbumTile(a, null, { nnav.groupMenu = GroupRef.album(a) }, large = size == GRID_CELLS.lastIndex) { nnav.push(NPage.Album(a.artist, a.name)) }
+        }
+    }
+    FastScroller(state) { i -> scrollLetter(albums.getOrNull(i)?.let { nameKey(it.name) }.orEmpty()) }
     }
 }
 
 /** A cover with the album and artist under it. [width] null fills the grid cell. A long press opens [onLongClick] (the group menu). */
 @Composable
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-fun AlbumTile(a: Album, width: Dp?, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+fun AlbumTile(a: Album, width: Dp?, onLongClick: (() -> Unit)? = null, large: Boolean = false, onClick: () -> Unit) {
     val m = if (width != null) Modifier.width(width) else Modifier.fillMaxWidth()
     Column(m.clip(RoundedCornerShape(12.dp)).combinedClickable(onClick = onClick, onLongClick = buzzing(onLongClick))) {
-        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
-            CoverFill(a.first)
+        Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
+            CoverFill(a.first, large)
         }
         Spacer(Modifier.height(6.dp))
         Text(a.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -224,18 +258,18 @@ fun AlbumTile(a: Album, width: Dp?, onLongClick: (() -> Unit)? = null, onClick: 
     }
 }
 
-/** A database track's cover filling its box. */
+/** A database track's cover filling its box; [large] reads it sharp enough for a phone's whole width. */
 @Composable
-fun CoverFill(track: Track) {
+fun CoverFill(track: Track, large: Boolean = false) {
     val ctx = LocalContext.current
-    val key = track.coverKey()
+    val key = track.coverKey().let { if (large) Thumbs.largeKey(it) else it }
     val art = androidx.compose.runtime.produceState(Thumbs.cached(key), key) {
-        if (value == null) value = Thumbs.load(ctx, key) { track.toItem(ctx) }
+        value = Thumbs.load(ctx, key, large) { track.toItem(ctx) }
     }
     FillCover(art.value, 12.dp)
 }
 
-/** A list of tracks with Play and Shuffle above it; tapping one plays the list from there. */
+/** A list of tracks with Play and Shuffle above it; tapping one plays the list from there. [letters]: sorted by title, with a fast scroller. */
 @Composable
 internal fun TrackList(
     tracks: List<Track>,
@@ -244,10 +278,13 @@ internal fun TrackList(
     header: (@Composable () -> Unit)?,
     numbered: Boolean = false,
     trailing: ((Track) -> String)? = null,
+    letters: Boolean = false,
 ) {
     val ctx = LocalContext.current
     if (tracks.isEmpty() && header == null) { EmptyState(NIcons.Note, tr(R.string.native_nothing_here)); return }
-    LazyColumn(Modifier.fillMaxSize()) {
+    val state = rememberLazyListState()
+    Box(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = state) {
         if (header != null) item { header() }
         item { PlayShuffle(onPlay = { play(ctx, nnav, controller, tracks.toItems(ctx)) }, onShuffle = { play(ctx, nnav, controller, tracks.toItems(ctx), shuffle = true) }) }
         itemsIndexed(tracks, key = { _, t -> t.id }) { i, t ->
@@ -255,6 +292,9 @@ internal fun TrackList(
                 onMore = { t.toItem(ctx)?.let { nnav.trackMenu = TrackRef(it) } },
                 showCover = !numbered, number = numbered, trailing = trailing?.invoke(t).orEmpty())
         }
+    }
+    // By title: the buttons above the songs are one item more.
+    if (letters) FastScroller(state) { i -> scrollLetter(tracks.getOrNull((i - 1).coerceAtLeast(0))?.let { songKey(it) }.orEmpty()) }
     }
 }
 
@@ -273,7 +313,7 @@ fun LibraryPage(page: NPage, controller: MediaController?, nnav: NativeNav) {
                 if (a == null) { EmptyState(NIcons.Disc, tr(R.string.native_nothing_here)); return@Column }
                 TrackList(a.tracks, controller, nnav, numbered = true, header = {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
-                        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(0.62f).aspectRatio(1f)) { CoverFill(a.first) }
+                        Box(Modifier.fillMaxWidth(0.62f).aspectRatio(1f)) { CoverFill(a.first) }
                         Spacer(Modifier.height(16.dp))
                         Text(a.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(a.artist, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,

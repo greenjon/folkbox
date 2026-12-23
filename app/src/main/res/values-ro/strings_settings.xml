@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Negru pur în modul închis</string>
     <string name="settings_shuffle_by">Amestecă după</string>
     <string name="settings_shuffle_spread">Melodii, artiști distanțați</string>
+    <string name="settings_swipe_songs">Glisați melodiile în coadă</string>
+    <string name="settings_grid_size">Dimensiunea coperților de album</string>
 </resources>

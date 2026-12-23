@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Pura nigro en malhela reĝimo</string>
     <string name="settings_shuffle_by">Miksi laŭ</string>
     <string name="settings_shuffle_spread">Kantoj, artistoj disigitaj</string>
+    <string name="settings_swipe_songs">Ŝovi kantojn al la vico</string>
+    <string name="settings_grid_size">Grando de albumkovriloj</string>
 </resources>

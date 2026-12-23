@@ -11,6 +11,11 @@
  */
 package llm.slop.folkbox.ui.nativeui
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -96,8 +101,7 @@ fun SectionTitle(text: String, action: String? = null, onAction: () -> Unit = {}
     }
 }
 
-/** A line for a song: small cover, title, artist (and a note), and a menu button. */
-@OptIn(ExperimentalFoundationApi::class)
+/** A line for a song: small cover, title, artist (and a note), and a menu button. With [song] it can be swiped into the queue. */
 @Composable
 fun SongRow(
     title: String,
@@ -107,9 +111,35 @@ fun SongRow(
     onMore: (() -> Unit)?,
     trailing: String = "",
     highlight: Boolean = false,
+    song: (() -> MediaItem?)? = null,
 ) {
+    if (song != null) {
+        // With the setting off a swipe only gives a little: it mustn't end as a tap, which plays the song.
+        val on = LocalSongSwipes.current.swipe
+        val add by rememberUpdatedState(LocalSongSwipes.current.add)
+        val item by rememberUpdatedState(song)
+        val c = MaterialTheme.colorScheme
+        SwipeRow(
+            right = if (!on) null else SwipeAction(NIcons.PlayNext, c.primaryContainer, c.onPrimaryContainer) { item()?.let { add(it, true) } },
+            left = if (!on) null else SwipeAction(NIcons.AddQueue, c.tertiaryContainer, c.onTertiaryContainer) { item()?.let { add(it, false) } },
+            ground = c.surface,
+        ) { SongRowLine(title, subtitle, cover, onClick, onMore, trailing, highlight, song) }
+    } else SongRowLine(title, subtitle, cover, onClick, onMore, trailing, highlight, song)
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SongRowLine(title: String, subtitle: String, cover: @Composable () -> Unit, onClick: () -> Unit, onMore: (() -> Unit)?,
+    trailing: String, highlight: Boolean, song: (() -> MediaItem?)?) {
+    // What the swipes do, for TalkBack.
+    val swipes = LocalSongSwipes.current
+    val actions = if (song == null) emptyList() else listOf(
+        CustomAccessibilityAction(tr(R.string.native_play_next)) { song()?.let { swipes.add(it, true) }; true },
+        CustomAccessibilityAction(tr(R.string.native_add_to_queue)) { song()?.let { swipes.add(it, false) }; true },
+    )
     Row(
         Modifier.fillMaxWidth()
+            .then(if (actions.isEmpty()) Modifier else Modifier.semantics { customActions = actions })
             .combinedClickable(onClick = onClick, onLongClick = buzzing(onMore))
             .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -168,6 +198,7 @@ fun songRight(t: Track, right: Int, stats: (String) -> llm.slop.folkbox.ui.db.St
 @Composable
 fun TrackRow(track: Track, onClick: () -> Unit, onMore: (() -> Unit)?, showCover: Boolean = true, number: Boolean = false, trailing: String = "") {
     val rows = LocalSongRows.current
+    val ctx = LocalContext.current
     // Rating and play count change while the list is shown: read the revision so the row follows.
     if (!number && rows.right in 3..4) TagDb.statsRevision
     SongRow(
@@ -185,6 +216,7 @@ fun TrackRow(track: Track, onClick: () -> Unit, onMore: (() -> Unit)?, showCover
         trailing = trailing.ifEmpty {
             if (number) { if (track.lengthMs > 0) formatTime(track.lengthMs) else "" } else songRight(track, rows.right)
         },
+        song = { track.toItem(ctx) },
     )
 }
 

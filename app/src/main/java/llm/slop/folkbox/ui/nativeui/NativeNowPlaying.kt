@@ -11,6 +11,15 @@
  */
 package llm.slop.folkbox.ui.nativeui
 
+import llm.slop.folkbox.ui.HoldSeek
+import llm.slop.folkbox.ui.Tags
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
 import android.os.Bundle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -38,7 +47,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -110,7 +118,7 @@ import java.io.File
  * with Colours: Album, NativeTheme). Side by side in landscape.
  */
 @Composable
-fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserState, ps: PlayState) {
+fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserState, ps: PlayState, slide: NowPlayingSlide) {
     val item = ps.item
     val tags = rememberTags(item)
     var lyrics by remember { mutableStateOf(false) }
@@ -128,17 +136,20 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
                 }
                 return@Surface
             }
+            val done = rememberDragDone()
+            val closing = Modifier.drags(setOf(DragWay.DOWN), onMove = { _, d -> slide.drag(d.y) },
+                onEnd = { _, d, v -> slide.release(done(d.y, v.y), v.y) }, onCancel = { slide.release(false) })
             val dirName = item.requestMetadata.extras?.getString(MusicTree.EXTRA_DIR_NAME).orEmpty()
             BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                 val landscape = maxWidth > maxHeight && maxWidth >= 560.dp
                 val art: @Composable (Modifier) -> Unit = { m ->
                     Box(m.aspectRatio(1f, matchHeightConstraintsFirst = landscape)) {
                         if (lyrics) LyricsPane(item, ps, controller)
-                        else Box(Modifier.fillMaxSize().artGestures(controller, nnav, item, ps)) { FillCover(tags.art, 16.dp) }
+                        else Box(Modifier.fillMaxSize().artGestures(controller, nnav, item, ps, slide, tags)) { FillCover(tags.art, 16.dp) }
                     }
                 }
                 val header: @Composable () -> Unit = {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().then(closing).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { nnav.nowPlaying = false }) { Icon(NIcons.Down, tr(R.string.native_close)) }
                         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(tr(R.string.native_playing_from), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -199,9 +210,16 @@ private fun Controls(
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
     val rev = rememberSettingsRevision(store)
-    Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    // Tapping the title opens the album, and the artist their page, as the track menu's rows do.
+    val track = TagDb.track(item.mediaId)
+    val by = track?.let { it.albumArtist.ifEmpty { it.artist } }.orEmpty()
+    fun Modifier.opens(label: String, page: NPage?) =
+        if (page == null) this else clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = label, role = Role.Button) { nnav.open(Tab.Library, page) }
+    Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.opens(tr(R.string.native_go_to_album), track?.album?.ifEmpty { null }?.let { NPage.Album(by, it) }))
     if (artist.isNotEmpty()) Text(artist, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-        maxLines = 1, overflow = TextOverflow.Ellipsis)
+        maxLines = 1, overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.opens(tr(R.string.native_go_to_artist), by.ifEmpty { null }?.let { NPage.Artist(it) }))
     val rating = remember(rev) { Rater.ratingMode(store) }
     // Landscape has little height: the format goes beside the stars, and the controls sit closer.
     if (compact && !rating) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -216,8 +234,15 @@ private fun Controls(
     var dragging by remember { mutableStateOf<Float?>(null) }
     val say = rememberSay()
     val progressLabel = say.progress
+    val haptics = rememberHaptics()
+    // Holding Previous or Next seeks: the bar shows where to, and letting go goes there.
+    val seek = remember { HoldSeek(store) }
+    LaunchedEffect(item.mediaId) { seek.target = null }
+    fun hold(dir: Int) { haptics.tick(); seek.hold(dir, ps.positionMs, ps.durationMs) }
+    fun letGo() { seek.release()?.let { controller?.seekTo(it) } }
+    val shownMs = dragging?.let { (it * ps.durationMs).toLong() } ?: seek.target ?: ps.positionMs
     Slider(
-        value = dragging ?: ps.fraction,
+        value = dragging ?: if (ps.durationMs > 0) (shownMs.toFloat() / ps.durationMs).coerceIn(0f, 1f) else 0f,
         onValueChange = { dragging = it },
         onValueChangeFinished = {
             dragging?.let { f -> controller?.seekTo((f * ps.durationMs).toLong()) }
@@ -226,14 +251,13 @@ private fun Controls(
         enabled = ps.durationMs > 0,
         modifier = Modifier.semantics {
             contentDescription = progressLabel
-            stateDescription = say.of(formatTime(dragging?.let { (it * ps.durationMs).toLong() } ?: ps.positionMs), formatTime(ps.durationMs))
+            stateDescription = say.of(formatTime(shownMs), formatTime(ps.durationMs))
         },
     )
     Row(Modifier.fillMaxWidth()) {
-        val shown = dragging?.let { (it * ps.durationMs).toLong() } ?: ps.positionMs
-        Text(formatTime(shown), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(formatTime(shownMs), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.weight(1f))
-        Text("-" + formatTime(ps.durationMs - shown), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("-" + formatTime(ps.durationMs - shownMs), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 
     // Transport.
@@ -247,8 +271,8 @@ private fun Controls(
             }) {
             controller?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled }
         }
-        IconButton(onClick = { controller?.let { NativeSkip.go(ctx, it, forward = false) } }, modifier = Modifier.size(56.dp)) {
-            Icon(NIcons.Prev, tr(R.string.native_previous), Modifier.size(32.dp))
+        SkipButton(NIcons.Prev, tr(R.string.native_previous), onHold = { hold(-1) }, onRelease = { letGo() }) {
+            controller?.let { NativeSkip.go(ctx, it, forward = false) }
         }
         FilledIconButton(
             onClick = { controller?.let { if (ps.playing) it.pause() else it.play() } },
@@ -257,8 +281,8 @@ private fun Controls(
         ) {
             Icon(if (ps.playing) NIcons.Pause else NIcons.Play, tr(if (ps.playing) R.string.native_pause else R.string.native_play), Modifier.size(36.dp))
         }
-        IconButton(onClick = { controller?.let { NativeSkip.go(ctx, it, forward = true) } }, modifier = Modifier.size(56.dp)) {
-            Icon(NIcons.Next, tr(R.string.native_next), Modifier.size(32.dp))
+        SkipButton(NIcons.Next, tr(R.string.native_next), onHold = { hold(1) }, onRelease = { letGo() }) {
+            controller?.let { NativeSkip.go(ctx, it, forward = true) }
         }
         val repeatLabel = tr(when (repeat) {
             1 -> R.string.native_repeat_all; 2 -> R.string.native_repeat_one; 3 -> R.string.native_repeat_shuffle
@@ -300,6 +324,28 @@ private fun produceSleep(): androidx.compose.runtime.State<Int> {
     val s = remember { mutableIntStateOf(PowerMgmt.sleepTimerSeconds) }
     LaunchedEffect(Unit) { while (true) { s.intValue = PowerMgmt.sleepTimerSeconds; delay(1000) } }
     return s
+}
+
+/** Previous or Next: a tap skips; holding calls [onHold] again and again, then [onRelease]. TalkBack only taps: it seeks with the bar. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SkipButton(icon: ImageVector, label: String, onHold: () -> Unit, onRelease: () -> Unit, onClick: () -> Unit) {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    var holding by remember { mutableStateOf(false) }
+    val hold by rememberUpdatedState(onHold)
+    val release by rememberUpdatedState(onRelease)
+    LaunchedEffect(holding, pressed) {
+        if (!holding) return@LaunchedEffect
+        if (!pressed) { holding = false; release(); return@LaunchedEffect }
+        while (true) { hold(); delay(HoldSeek.REPEAT_MS) }
+    }
+    Box(
+        Modifier.clearAndSetSemantics { role = Role.Button; contentDescription = label; onClick { onClick(); true } }
+            .size(56.dp).clip(CircleShape)
+            .combinedClickable(source, LocalIndication.current, onLongClick = { holding = true }, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, null, Modifier.size(32.dp)) }
 }
 
 /** Shuffle or Repeat: a tap steps it; holding it offers every value of the setting [cfg], then calls [picked]. */
@@ -533,43 +579,41 @@ fun SheetRow(icon: ImageVector, text: String, enabled: Boolean = true, onClick: 
 /**
  * The cover's gestures, as on Classic's While Playing Screen and switched by the same settings:
  * swipe sideways for the next or previous track, up for the queue, double-tap to play or pause,
- * hold for the track menu.
+ * hold for the track menu. Swiping down closes Now Playing. The cover follows the finger.
  */
 @Composable
-private fun Modifier.artGestures(controller: MediaController?, nnav: NativeNav, item: MediaItem, ps: PlayState): Modifier {
+private fun Modifier.artGestures(controller: MediaController?, nnav: NativeNav, item: MediaItem, ps: PlayState, slide: NowPlayingSlide, tags: Tags): Modifier {
     val ctx = LocalContext.current
     val store = remember { SettingsStore.get(ctx) }
     val rev = rememberSettingsRevision(store)
     fun on(cfg: String) = store.int(cfg) != 0
-    val swipeTracks = remember(rev) { on(llm.slop.folkbox.FolkboxSettings.SWIPE_TRACKS) }
-    val swipeQueue = remember(rev) { on(llm.slop.folkbox.FolkboxSettings.SWIPE_PLAYLIST) }
-    val doubleTap = remember(rev) { on(llm.slop.folkbox.FolkboxSettings.DOUBLE_TAP) }
-    val longPress = remember(rev) { on(llm.slop.folkbox.FolkboxSettings.LONG_PRESS) }
+    val ways = remember(rev) {
+        setOfNotNull(DragWay.DOWN, DragWay.SIDE.takeIf { on(FolkboxSettings.SWIPE_TRACKS) }, DragWay.UP.takeIf { on(FolkboxSettings.SWIPE_PLAYLIST) })
+    }
+    val doubleTap = remember(rev) { on(FolkboxSettings.DOUBLE_TAP) }
+    val longPress = remember(rev) { on(FolkboxSettings.LONG_PRESS) }
     val haptics = rememberHaptics()
     val playing = ps.playing
     val index = ps.index
-    val threshold = with(androidx.compose.ui.platform.LocalDensity.current) { 64.dp.toPx() }
+    val skip = rememberSkipSwipe(controller, item.mediaId to index, tags)
+    val done = rememberDragDone()
+    // Outside the taps, so a press held long enough for the track menu isn't dragged as well.
     return this
+        .drags(ways,
+            onMove = { way, d -> when (way) { DragWay.SIDE -> skip.drag(d.x); DragWay.DOWN -> slide.drag(d.y); DragWay.UP -> {} } },
+            onEnd = { way, d, v ->
+                when (way) {
+                    DragWay.SIDE -> skip.release(d.x, v.x)
+                    DragWay.DOWN -> slide.release(done(d.y, v.y), v.y)
+                    DragWay.UP -> if (done(-d.y, -v.y)) { haptics.press(); nnav.queue = true }
+                }
+            },
+            onCancel = { way -> when (way) { DragWay.SIDE -> skip.back(); DragWay.DOWN -> slide.release(false); DragWay.UP -> {} } })
         .pointerInput(doubleTap, longPress, playing, item.mediaId, index, controller) {
             detectTapGestures(
                 onDoubleTap = if (doubleTap) ({ haptics.press(); controller?.let { if (playing) it.pause() else it.play() } }) else null,
                 onLongPress = if (longPress) ({ haptics.press(); nnav.trackMenu = TrackRef(item, index) }) else null,
             )
         }
-        .pointerInput(swipeTracks, swipeQueue, controller) {
-            if (!swipeTracks && !swipeQueue) return@pointerInput
-            var dx = 0f
-            var dy = 0f
-            detectDragGestures(
-                onDragStart = { dx = 0f; dy = 0f },
-                onDrag = { ch, d -> ch.consume(); dx += d.x; dy += d.y },
-                onDragEnd = {
-                    when {
-                        swipeTracks && kotlin.math.abs(dx) > threshold && kotlin.math.abs(dx) > kotlin.math.abs(dy) ->
-                            { haptics.press(); controller?.let { NativeSkip.go(ctx, it, forward = dx < 0, swipe = true) } }
-                        swipeQueue && dy < -threshold && kotlin.math.abs(dy) > kotlin.math.abs(dx) -> { haptics.press(); nnav.queue = true }
-                    }
-                },
-            )
-        }
+        .skipping(skip)
 }

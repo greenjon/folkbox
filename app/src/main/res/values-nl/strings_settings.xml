@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Zuiver zwart in donkere modus</string>
     <string name="settings_shuffle_by">Willekeurig op</string>
     <string name="settings_shuffle_spread">Nummers, artiesten gespreid</string>
+    <string name="settings_swipe_songs">Nummers naar de wachtrij vegen</string>
+    <string name="settings_grid_size">Grootte van albumhoezen</string>
 </resources>

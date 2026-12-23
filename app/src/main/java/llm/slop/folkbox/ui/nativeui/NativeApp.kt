@@ -11,6 +11,7 @@
  */
 package llm.slop.folkbox.ui.nativeui
 
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -91,11 +92,16 @@ fun NativeApp(
     val albumColours = rememberSettingsRevision(themeStore).let { themeStore.int(llm.slop.folkbox.FolkboxSettings.COLOURS) == NativeColours.ALBUM }
     // Colours: Album follows the playing cover everywhere, so read it here (Now Playing shares the read).
     val cover = rememberTags(if (albumColours) ps.item else null).art
+    val slide = rememberNowPlayingSlide(nnav)
+    val swipesOn = rememberSettingsRevision(themeStore).let { themeStore.int(llm.slop.folkbox.FolkboxSettings.SWIPE_SONGS) != 0 }
+    val songSwipes = remember(swipesOn, controller) {
+        SongSwipes(swipesOn) { item, next -> controller?.let { queueSong(it, nnav, item, next) } }
+    }
     val songRows = rememberSettingsRevision(themeStore).let {
         SongRows(themeStore.int(llm.slop.folkbox.FolkboxSettings.SONG_LINE), themeStore.int(llm.slop.folkbox.FolkboxSettings.SONG_RIGHT))
     }
     NativeTheme(cover, tracksArt = true) {
-      androidx.compose.runtime.CompositionLocalProvider(LocalSongRows provides songRows) {
+      androidx.compose.runtime.CompositionLocalProvider(LocalSongRows provides songRows, LocalSongSwipes provides songSwipes) {
         BackHandler(nnav.canBack) { nnav.back() }
         // Inside Files, Back goes up a folder before it leaves the tab.
         val noLayer = !nnav.nowPlaying && nnav.settings == null && nnav.classic == null && nnav.trackMenu == null && nnav.groupMenu == null && nnav.info == null &&
@@ -126,8 +132,9 @@ fun NativeApp(
                             Box(Modifier.weight(1f).fillMaxWidth()
                                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.End))) {
                                 TabContent(controller, nnav, browser, database, pickRoot, ps)
+                                nnav.undo?.let { UndoBar(it, Modifier.align(Alignment.BottomCenter)) { nnav.undo = null } }
                             }
-                            MiniPlayer(controller, nnav, ps)
+                            MiniPlayer(controller, nnav, ps, slide)
                             Spacer(Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)))
                         }
                     }
@@ -136,8 +143,9 @@ fun NativeApp(
                         Box(Modifier.weight(1f).fillMaxWidth()
                             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
                             TabContent(controller, nnav, browser, database, pickRoot, ps)
+                            nnav.undo?.let { UndoBar(it, Modifier.align(Alignment.BottomCenter)) { nnav.undo = null } }
                         }
-                        MiniPlayer(controller, nnav, ps)
+                        MiniPlayer(controller, nnav, ps, slide)
                         NavigationBar {
                             for (t in Tab.entries) NavigationBarItem(
                                 selected = nnav.tab == t,
@@ -150,7 +158,12 @@ fun NativeApp(
                 }
             }
 
-            if (nnav.nowPlaying) NowPlayingScreen(controller, nnav, browser, ps)
+            if (nnav.nowPlaying || slide.visible) Box(Modifier.fillMaxSize().graphicsLayer {
+                slide.height = size.height.coerceAtLeast(1f)
+                translationY = (1f - slide.position) * size.height
+                // Its edge shows against tabs of the same colour while it moves.
+                shadowElevation = if (slide.position < 1f) 12.dp.toPx() else 0f
+            }) { NowPlayingScreen(controller, nnav, browser, ps, slide) }
             if (nnav.settings != null) NativeSettingsScreen(nnav, pickRoot)
             nnav.classic?.let { ClassicHost(it, controller, nnav, browser, database, pickRoot) }
             nnav.info?.let { NativeInfoScreen(it, nnav) }
@@ -201,18 +214,29 @@ private fun TabContent(
     }
 }
 
-/** What's playing, above the tabs: tap for Now Playing. */
+/** What's playing, above the tabs: tap or swipe up for Now Playing, swipe sideways to change track (Swipe Art). */
 @Composable
-private fun MiniPlayer(controller: MediaController?, nnav: NativeNav, ps: PlayState) {
+private fun MiniPlayer(controller: MediaController?, nnav: NativeNav, ps: PlayState, slide: NowPlayingSlide) {
     val item = ps.item ?: return
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val tags = rememberTags(item, withArt = false)
-    Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+    val store = remember { llm.slop.folkbox.SettingsStore.get(ctx) }
+    val swipeTracks = rememberSettingsRevision(store).let { store.int(llm.slop.folkbox.FolkboxSettings.SWIPE_TRACKS) != 0 }
+    val skip = rememberSkipSwipe(controller, item.mediaId to ps.index, tags)
+    val done = rememberDragDone()
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth().drags(
+        // Sideways is taken with the setting off too, so it doesn't end as a tap.
+        setOf(DragWay.UP, DragWay.SIDE),
+        onMove = { way, d -> if (way == DragWay.UP) slide.drag(d.y) else if (swipeTracks) skip.drag(d.x) },
+        onEnd = { way, d, v -> if (way == DragWay.SIDE) { if (swipeTracks) skip.release(d.x, v.x) } else slide.release(done(-d.y, -v.y), v.y) },
+        onCancel = { way -> if (way == DragWay.SIDE) skip.back() else slide.release(false) },
+    )) {
         Column {
             Row(
                 Modifier.fillMaxWidth().clickable { nnav.openNowPlaying() }.padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                Row(Modifier.weight(1f).skipping(skip), verticalAlignment = Alignment.CenterVertically) {
                 ItemCover(item, 44.dp, 8.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
@@ -220,6 +244,7 @@ private fun MiniPlayer(controller: MediaController?, nnav: NativeNav, ps: PlaySt
                     val artist = artistOf(item, tags)
                     if (artist.isNotEmpty()) Text(artist, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 }
                 IconButton(onClick = { controller?.let { if (ps.playing) it.pause() else it.play() } }) {
                     Icon(if (ps.playing) NIcons.Pause else NIcons.Play, tr(if (ps.playing) R.string.native_pause else R.string.native_play))

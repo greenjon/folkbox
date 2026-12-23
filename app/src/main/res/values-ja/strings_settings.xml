@@ -119,4 +119,6 @@
     <string name="settings_pure_black">ダークモードで純黒</string>
     <string name="settings_shuffle_by">シャッフルの単位</string>
     <string name="settings_shuffle_spread">曲（アーティストを分散）</string>
+    <string name="settings_swipe_songs">曲をスワイプしてキューに追加</string>
+    <string name="settings_grid_size">アルバムアートのサイズ</string>
 </resources>

@@ -173,6 +173,9 @@ fun play(ctx: Context, nnav: NativeNav, controller: MediaController?, items: Lis
  */
 object Thumbs {
     private const val PX = 320
+    /** For a cover as wide as a phone (Album Cover Size: Large). */
+    private const val LARGE_PX = 800
+    fun largeKey(key: String) = "$key|large"
     private val memory = object : LruCache<String, ImageBitmap>(24 shl 20) {
         override fun sizeOf(key: String, value: ImageBitmap) = value.asAndroidBitmap().allocationByteCount
     }
@@ -182,7 +185,7 @@ object Thumbs {
 
     fun cached(key: String): ImageBitmap? = memory[key]
 
-    suspend fun load(ctx: Context, key: String, item: () -> MediaItem?): ImageBitmap? = withContext(Dispatchers.IO) {
+    suspend fun load(ctx: Context, key: String, large: Boolean = false, item: () -> MediaItem?): ImageBitmap? = withContext(Dispatchers.IO) {
         memory[key]?.let { return@withContext it }
         if (key in none) return@withContext null
         val file = File(ctx.cacheDir, "thumbs/" + md5(key) + ".jpg")
@@ -194,7 +197,7 @@ object Thumbs {
             val art = runCatching { TagReader.read(ctx, it, withArt = true).art }.getOrNull()
             if (art == null) { none += key; return@withPermit null }
             val src = art.asAndroidBitmap()
-            val scale = PX.toFloat() / maxOf(src.width, src.height)
+            val scale = (if (large) LARGE_PX else PX).toFloat() / maxOf(src.width, src.height)
             val bmp = if (scale < 1f) Bitmap.createScaledBitmap(src, (src.width * scale).toInt().coerceAtLeast(1), (src.height * scale).toInt().coerceAtLeast(1), true) else src
             runCatching {
                 file.parentFile?.mkdirs()
@@ -210,13 +213,15 @@ object Thumbs {
 /** An album's cover key: its folder (covers are per folder in Rockbox) or the album. */
 fun Track.coverKey() = "$dir|$album"
 
+// In the covers below produceState keeps the old picture when the key changes, so each key loads its own (from memory at once).
+
 /** A cover from a database track, or a tinted square with a record when there's none. */
 @Composable
 fun Cover(track: Track?, size: Dp, radius: Dp = 12.dp, modifier: Modifier = Modifier) {
     val ctx = LocalContext.current
     val key = track?.coverKey()
     val art by produceState(key?.let { Thumbs.cached(it) }, key) {
-        if (track != null && key != null && value == null) value = Thumbs.load(ctx, key) { track.toItem(ctx) }
+        value = if (track == null || key == null) null else Thumbs.load(ctx, key) { track.toItem(ctx) }
     }
     CoverImage(art, size, radius, modifier)
 }
@@ -227,7 +232,7 @@ fun ItemCover(item: MediaItem?, size: Dp, radius: Dp = 12.dp, modifier: Modifier
     val ctx = LocalContext.current
     val key = item?.let { it.requestMetadata.extras?.getString(MusicTree.EXTRA_DIR) ?: it.mediaId }
     val art by produceState(key?.let { Thumbs.cached(it) }, key) {
-        if (item != null && key != null && value == null) value = Thumbs.load(ctx, key) { item }
+        value = if (item == null || key == null) null else Thumbs.load(ctx, key) { item }
     }
     CoverImage(art, size, radius, modifier)
 }

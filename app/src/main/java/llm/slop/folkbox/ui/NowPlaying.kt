@@ -191,7 +191,8 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
     var lastTouch by remember { mutableLongStateOf(0L) }
     var volumeAt by pb::volumeAt
     /** Position being dragged or fast-forwarded to; sought on release. */
-    var preview by remember { mutableStateOf<Long?>(null) }
+    val seek = remember { HoldSeek(llm.slop.folkbox.SettingsStore.get(ctx)) }
+    var preview by seek::target
     val curUri = s.item?.requestMetadata?.mediaUri
     LaunchedEffect(curUri) { Rater.message = null }
     val tags = pb.tags
@@ -227,29 +228,12 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
     var showTotal by remember { mutableStateOf(false) }
 
     // Holding previous / next (or the wheel's Left / Right) seeks; the release goes there.
-    var seeking by remember { mutableStateOf<G?>(null) }
-    var ffStep by remember { mutableStateOf(1000L) }
     fun seekHold(dir: Int) {
         haptics.tick()
-        seeking = if (dir < 0) G.Prev else G.Next
-        val dur = s.durationMs
-        // Rockbox gui/wps.c ffwd_rew(): start at "FF/RW Min Step", grow by
-        // step >> (accel + 3) each repeat, capped at 3% of what's left.
-        val base = preview ?: s.positionMs
-        if (preview == null) {
-            ffStep = 1000L * store.int("scan min step")
-        } else {
-            val room = if (dir > 0) (if (dur > 0) dur - base else Long.MAX_VALUE / 4) else base
-            val maxStep = maxOf(room * 3 / 100, 500L)
-            if (ffStep > maxStep) ffStep = maxStep
-        }
-        preview = (base + dir * ffStep).coerceIn(0, if (dur > 0) dur else Long.MAX_VALUE)
-        ffStep += ffStep shr (store.int("seek acceleration") + 3)
+        seek.hold(dir, s.positionMs, s.durationMs)
     }
     fun seekRelease() {
-        seeking = null
-        preview?.let { controller?.seekTo(it) }
-        preview = null
+        seek.release()?.let { controller?.seekTo(it) }
     }
 
     // The click wheel, as Rockbox's While Playing Screen keymap (button_context_wps).
@@ -534,7 +518,9 @@ fun NowPlayingScreen(controller: MediaController?, nav: Nav) {
                 longLabel = say.stop,
             ) {
                 // cabbiev2 shows what's happening: pause bars while playing, play when paused.
-                val g = seeking ?: when {
+                val g = when {
+                    seek.direction < 0 -> G.Prev
+                    seek.direction > 0 -> G.Next
                     s.ended -> G.Stop
                     s.playing -> G.Pause
                     else -> G.Play
@@ -768,7 +754,7 @@ private fun SeekButton(g: G, label: String, modifier: Modifier, glyph: Dp, onTap
                 }
                 while (true) {
                     hold(System.currentTimeMillis() - start)
-                    val up = withTimeoutOrNull(150) { waitForUpOrCancellation(); true }
+                    val up = withTimeoutOrNull(HoldSeek.REPEAT_MS) { waitForUpOrCancellation(); true }
                     if (up != null) break
                 }
                 release()

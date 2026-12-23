@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Czysta czerń w trybie ciemnym</string>
     <string name="settings_shuffle_by">Losowo według</string>
     <string name="settings_shuffle_spread">Utwory, wykonawcy rozproszeni</string>
+    <string name="settings_swipe_songs">Przesuń utwory do kolejki</string>
+    <string name="settings_grid_size">Rozmiar okładek albumów</string>
 </resources>

@@ -119,4 +119,6 @@
     <string name="settings_pure_black">深色模式使用纯黑</string>
     <string name="settings_shuffle_by">随机播放方式</string>
     <string name="settings_shuffle_spread">歌曲（分散艺人）</string>
+    <string name="settings_swipe_songs">滑动歌曲加入队列</string>
+    <string name="settings_grid_size">专辑封面大小</string>
 </resources>

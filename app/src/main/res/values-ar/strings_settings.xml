@@ -119,4 +119,6 @@
     <string name="settings_pure_black">أسود نقي في الوضع الداكن</string>
     <string name="settings_shuffle_by">الخلط حسب</string>
     <string name="settings_shuffle_spread">أغانٍ مع تباعد الفنانين</string>
+    <string name="settings_swipe_songs">اسحب الأغاني لإضافتها إلى القائمة</string>
+    <string name="settings_grid_size">حجم أغلفة الألبومات</string>
 </resources>

@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Čista crna u tamnom načinu</string>
     <string name="settings_shuffle_by">Miješaj po</string>
     <string name="settings_shuffle_spread">Pjesme, izvođači raspoređeni</string>
+    <string name="settings_swipe_songs">Povuci pjesme u red čekanja</string>
+    <string name="settings_grid_size">Veličina omota albuma</string>
 </resources>

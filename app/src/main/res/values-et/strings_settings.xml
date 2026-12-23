@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Puhas must tumedas režiimis</string>
     <string name="settings_shuffle_by">Segamise alus</string>
     <string name="settings_shuffle_spread">Laulud, esitajad hajutatud</string>
+    <string name="settings_swipe_songs">Lugude viipamine järjekorda</string>
+    <string name="settings_grid_size">Albumikaante suurus</string>
 </resources>

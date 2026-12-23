@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Alveg svart í dökkum ham</string>
     <string name="settings_shuffle_by">Stokka eftir</string>
     <string name="settings_shuffle_spread">Lög, flytjendum dreift</string>
+    <string name="settings_swipe_songs">Strjúka lög í biðröð</string>
+    <string name="settings_grid_size">Stærð plötuumslaga</string>
 </resources>

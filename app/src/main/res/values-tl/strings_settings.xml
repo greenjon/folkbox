@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Purong itim sa dark mode</string>
     <string name="settings_shuffle_by">I-shuffle ayon sa</string>
     <string name="settings_shuffle_spread">Mga kanta, magkakahiwalay ang mga artist</string>
+    <string name="settings_swipe_songs">I-swipe ang mga Kanta sa Pila</string>
+    <string name="settings_grid_size">Laki ng Pabalat ng Album</string>
 </resources>

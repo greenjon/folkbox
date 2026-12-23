@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Beltz hutsa modu ilunean</string>
     <string name="settings_shuffle_by">Nahastu honen arabera</string>
     <string name="settings_shuffle_spread">Abestiak, artistak sakabanatuta</string>
+    <string name="settings_swipe_songs">Irristatu abestiak ilarara</string>
+    <string name="settings_grid_size">Album-azalen tamaina</string>
 </resources>

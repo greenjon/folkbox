@@ -144,4 +144,6 @@
     <!-- What Shuffle mixes: Songs, Albums, Artists (native_songs, native_albums, native_artists) or this last one. -->
     <string name="settings_shuffle_by">Shuffle By</string>
     <string name="settings_shuffle_spread">Songs, Artists Spread Out</string>
+    <string name="settings_swipe_songs">Swipe Songs to Queue</string>
+    <string name="settings_grid_size">Album Cover Size</string>
 </resources>

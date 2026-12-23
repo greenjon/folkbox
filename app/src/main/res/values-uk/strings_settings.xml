@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Суто чорний у темному режимі</string>
     <string name="settings_shuffle_by">Перемішувати за</string>
     <string name="settings_shuffle_spread">Пісні, виконавці врозкид</string>
+    <string name="settings_swipe_songs">Змахувати пісні до черги</string>
+    <string name="settings_grid_size">Розмір обкладинок альбомів</string>
 </resources>

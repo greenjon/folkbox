@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Grynai juoda tamsiame režime</string>
     <string name="settings_shuffle_by">Maišyti pagal</string>
     <string name="settings_shuffle_spread">Dainos, atlikėjai išskirstyti</string>
+    <string name="settings_swipe_songs">Braukti dainas į eilę</string>
+    <string name="settings_grid_size">Albumų viršelių dydis</string>
 </resources>

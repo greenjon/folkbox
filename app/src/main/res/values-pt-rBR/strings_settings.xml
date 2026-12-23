@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Preto puro no modo escuro</string>
     <string name="settings_shuffle_by">Embaralhar por</string>
     <string name="settings_shuffle_spread">Músicas, artistas espaçados</string>
+    <string name="settings_swipe_songs">Deslizar Músicas para a Fila</string>
+    <string name="settings_grid_size">Tamanho das Capas dos Álbuns</string>
 </resources>

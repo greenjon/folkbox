@@ -119,4 +119,6 @@
     <string name="settings_pure_black">שחור טהור במצב כהה</string>
     <string name="settings_shuffle_by">ערבוב לפי</string>
     <string name="settings_shuffle_spread">שירים, אמנים מפוזרים</string>
+    <string name="settings_swipe_songs">החלקת שירים לתור</string>
+    <string name="settings_grid_size">גודל עטיפות האלבומים</string>
 </resources>

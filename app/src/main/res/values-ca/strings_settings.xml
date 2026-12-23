@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Negre pur en mode fosc</string>
     <string name="settings_shuffle_by">Barreja per</string>
     <string name="settings_shuffle_spread">Cançons, artistes separats</string>
+    <string name="settings_swipe_songs">Llisca les cançons cap a la cua</string>
+    <string name="settings_grid_size">Mida de les caràtules</string>
 </resources>

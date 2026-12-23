@@ -119,4 +119,6 @@
     <string name="settings_pure_black">Đen tuyền ở chế độ tối</string>
     <string name="settings_shuffle_by">Trộn theo</string>
     <string name="settings_shuffle_spread">Bài hát, giãn cách nghệ sĩ</string>
+    <string name="settings_swipe_songs">Vuốt bài hát vào hàng đợi</string>
+    <string name="settings_grid_size">Kích thước bìa album</string>
 </resources>

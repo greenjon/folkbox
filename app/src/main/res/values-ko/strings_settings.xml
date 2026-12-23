@@ -119,4 +119,6 @@
     <string name="settings_pure_black">다크 모드에서 순수 검정</string>
     <string name="settings_shuffle_by">셔플 기준</string>
     <string name="settings_shuffle_spread">곡 (아티스트 분산)</string>
+    <string name="settings_swipe_songs">곡을 밀어 대기열에 추가</string>
+    <string name="settings_grid_size">앨범 표지 크기</string>
 </resources>
