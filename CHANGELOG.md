@@ -11,6 +11,7 @@ Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
   - Fixes for some MP3 files that played silently, and for low-sample-rate MP3s.
   - Better noise shaping when Dithering is on.
   - SID tunes (Commodore 64) play. They have no length of their own, so each plays until you skip it.
+- **Chapters and cuesheets** are on by default: Next and Previous move between a file's chapters or cue tracks. To turn them off, use *Cuesheet Support* in *Playback Settings* (under *Folders* in Native). If you had turned it off yourself, turn it off again.
 - **Shuffle By**: shuffle songs, whole albums, whole artists, or songs with the same artist spread out. In *Playback Settings*; in Native you can also hold the shuffle button.
 - **Gestures** in Native:
   - Now Playing and its cover follow your finger. Swipe down to close it, or tap the title or artist to open the album or artist.

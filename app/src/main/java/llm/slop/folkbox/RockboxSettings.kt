@@ -226,6 +226,8 @@ class RbCatalog(
          * Colours: cabbiev2's (wps/WPSLIST), the theme Rockbox installs as its default.
          */
         private val FOLKBOX_DEFAULTS: Map<String, Any> = mapOf(
+            // On, or chapters stay hidden: Rockbox has no setting any more and always reads them.
+            "cuesheet support" to true,
             "statusbar" to 2,
             "foreground color" to 0xCCCCCC,
             "background color" to 0x000000,

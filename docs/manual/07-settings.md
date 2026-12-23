@@ -114,8 +114,9 @@ played: about a quarter of a second, or longer with crossfade on.
 - **Auto-Change Directory**: at the end of a folder, carry on with the
   next folder (or a random one from the Random Folder Advance plugin's
   list).
-- **Cuesheet Support**: read cuesheets (embedded or `.cue` files) and treat
-  their sub-tracks as tracks.
+- **Cuesheet Support** (on by default): read cuesheets (embedded or `.cue`
+  files) and the chapters in MP3 and MP4 files, and treat their sub-tracks
+  as tracks.
 - **Pause on Headphone Unplug**: what happens when wired, USB or Bluetooth
   headphones disconnect: *Off* (keep playing, out of the phone's speaker),
   *Pause* (the default) or *Pause and Resume* (pause, and play again when

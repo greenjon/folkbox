@@ -114,7 +114,7 @@ The points are marked on the progress bar with arrows, as in Rockbox.
 
 ## Cuesheets
 
-When a track has a cuesheet (embedded, or a `.cue` file beside it; see
+When a track has a cuesheet (embedded, a `.cue` file beside it, or chapters; see
 *Playback Settings › Cuesheet Support*), its sub-tracks are marked on the
 progress bar, next/previous move between them, and *Browse Cuesheet* in
 the WPS context menu lists them so you can jump to one.

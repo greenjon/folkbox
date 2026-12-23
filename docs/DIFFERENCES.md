@@ -12,7 +12,7 @@ and skin parser are Rockbox's current code. These changes in the parts Folkbox p
 followed yet:
 
 - **Cuesheet Support.** Rockbox removed the setting; cuesheets are always read. Folkbox keeps
-  the setting on purpose, so this one stays different.
+  the setting on purpose, on by default (it was off up to 1.13.0), so this one stays different.
 - **Settings table and languages.** `rockbox_settings.json` and `langs/` are still those of
   3a299f5. Regenerating them would remove Cuesheet Support, so `settings-gen/` has to add it back
   first, and would add the EQ Optimizer below.
