@@ -183,7 +183,8 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
                     Column(Modifier.fillMaxSize()) {
                         header()
                         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
-                            art(Modifier.widthIn(max = 520.dp).fillMaxWidth())
+                            // No fillMaxWidth(): on a short screen the square takes its size from the height left.
+                            art(Modifier.widthIn(max = 520.dp))
                         }
                         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 12.dp)) { controls() }
                     }
