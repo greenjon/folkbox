@@ -7,7 +7,7 @@ Status: proposed 2026-12-18, nothing built. 32-bit phones are a separate questio
 Folkbox is fully usable with physical keys and no touchscreen: flip phones, players with buttons, and Bluetooth or USB
 keyboards and remotes. The model phone is the Kyocera A202KC (3.4", 480x854, D-pad, OK, soft keys, number pad).
 
-On its own this plan helps 64-bit devices only. Whether the A202KC can install today's APK isn't known.
+On its own this plan helps 64-bit devices only. The A202KC is 32-bit only (`armeabi-v7a`), so it can't install today's APK.
 
 Rules:
 

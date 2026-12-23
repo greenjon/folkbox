@@ -13,7 +13,8 @@ phones with 1 to 2 GB of RAM do, even with a 64-bit processor. `x86` (32-bit) is
 Do this only when both are true:
 
 1. A phone someone wants to use reports `armeabi-v7a` and no `arm64-v8a`:
-   `adb shell getprop ro.product.cpu.abilist`. The A202KC's answer isn't known.
+   `adb shell getprop ro.product.cpu.abilist`. The A202KC answers `armeabi-v7a,armeabi` (reported 2026-12-22, with
+   Android 10 and 862 MB of RAM, about 380 MB free), and 1.11.2 fails to install with `INSTALL_FAILED_NO_MATCHING_ABIS`.
 2. That person, or we, can test releases on it.
 
 ## Trial build, 2026-12-18
@@ -28,7 +29,8 @@ In a scratch copy, with NDK 29:
   # and in the gcc wrapper:  -lgcc|--print-sysroot|-masm-syntax-unified) continue;;
   ```
 
-- All 40 expected codecs built, `ape` included. Only `sid` is missing, as on every ABI.
+- All 40 codecs expected then built, `ape` included. Only `sid` was missing, as on every ABI. Since the Rockbox update of
+  2026-12-23 `sid` builds for arm64-v8a and x86_64; it hasn't been tried for `armeabi-v7a`.
 - `libfolkbox.so` and a debug APK built with `abiFilters` set to `armeabi-v7a`.
 - No codec has text relocations (which Android refuses to load) or needs symbols from outside libc.
 - The ABI adds about 2.8 MB to the 44 MB APK.
