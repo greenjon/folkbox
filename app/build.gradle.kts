@@ -37,8 +37,8 @@ android {
         // 28: AAudio with usage/content type (Android 9).
         minSdk = 28
         targetSdk = 36
-        versionCode = 28
-        versionName = "1.13.0"
+        versionCode = 29
+        versionName = "1.14.0"
         // ./gradlew assembleDebug -PappIdSuffix=.ui installs next to the main
         // build, so two lines of work (or a release check) can share one phone.
         (project.findProperty("appIdSuffix") as String?)?.let { applicationIdSuffix = it }

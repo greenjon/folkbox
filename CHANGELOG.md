@@ -3,7 +3,7 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
-## 1.14.0
+## 1.14.0 (2026-12-23)
 
 - **Better sound from files that aren't 44.1 kHz.** Folkbox used to convert every file to 44.1 kHz, which added faint false tones to high notes. Now each file plays at its own sample rate, up to 192 kHz. Android may still convert it to suit the phone's speaker or headphones. Between two tracks of different rates there is a short pause, with no gapless join or crossfade; tracks of the same rate join as before. To choose one fixed rate instead, use Rockbox's **Frequency** setting: *Settings › Playback Settings* in Classic, *Settings › Sound › Outputs* in Native.
 - **Newer Rockbox decoders** (Rockbox source of 2026-12-23):
