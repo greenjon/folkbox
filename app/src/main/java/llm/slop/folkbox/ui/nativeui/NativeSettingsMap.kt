@@ -59,7 +59,7 @@ object NativeSettingsMap {
                 s("compressor makeup gain", "compressor ratio", "compressor knee", "compressor attack time", "compressor release time",
                     dep = "compressor threshold")),
             Section(Res(R.string.native_section_more_sound), s("afr enabled", "timestretch enabled", "dithering enabled")),
-            Section(Res(R.string.native_section_outputs), s(FolkboxSettings.SOUND_PER_OUTPUT)),
+            Section(Res(R.string.native_section_outputs), s("playback frequency", FolkboxSettings.SOUND_PER_OUTPUT)),
         )),
         Group("playback", R.string.native_group_playback, R.string.native_group_playback_about, listOf(
             Section(Res(R.string.native_section_order), s("shuffle", FolkboxSettings.SHUFFLE_BY, "repeat", "play selected", "single mode", "party mode")),

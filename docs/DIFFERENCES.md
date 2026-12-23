@@ -17,10 +17,18 @@ Anything new goes here in the same change that introduces it.
   is off, to keep settings changes quick.
 - **Seeking while the next track is already decoding.** Rockbox re-buffers
   the current track. Folkbox restarts the current file at the seek position.
-- **Output rate.** Folkbox's DSP always outputs 44.1 kHz (the rate Rockbox's
-  `warble` configuration fixes) and Android resamples to the device rate.
-  Rockbox's hosted builds also use a fixed rate, but hardware targets can
-  differ.
+- **Output rate.** Folkbox has Rockbox's Frequency setting, which Rockbox
+  offers only on players whose hardware has several rates (its hosted builds
+  stay at 44.1 kHz). The choices are the rates Android accepts, 44.1 to
+  192 kHz, not those of the headphones or DAC: Android resamples when the
+  output runs at another rate, and Folkbox can't tell. The output is 16-bit.
+- **Rate changes between tracks.** As in Rockbox, a track that needs another
+  rate starts after the last one has played out, with no gapless join or
+  crossfade. Rockbox restarts its buffering then; Folkbox reopens the output,
+  so the length of the pause depends on the phone.
+- **Surround and Perceptual Bass Enhancement at high rates.** Their delays are
+  a fixed number of samples in Rockbox's DSP, so above 48 kHz they are
+  shorter in time. Rockbox's players do the same.
 - **Volume.** Volume is Android's media volume, as in Rockbox's own Android
   port: the Volume setting, the Quick Screen item, the volume keys, the
   volume bar and the right-edge drag all move it, in Android's steps

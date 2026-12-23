@@ -33,7 +33,14 @@ struct sb_track_info {
 /* codec_path_fmt is a printf pattern with one %s for the codec name, e.g.
  * "/path/to/codecs/%s.codec" on a host build or "libsb_%s.so" on Android. */
 void sb_engine_init(const char *codec_path_fmt);
+/* The rate of the audio in the PCM buffer. It follows the Frequency setting,
+ * and with Automatic each file, so it can change between tracks. */
 unsigned sb_output_rate(void);
+/* The Frequency setting now gives the file being decoded another rate than it
+ * was started with (decode it again to use it). */
+bool sb_output_rate_stale(void);
+/* The output can't play this rate: don't choose it, or a higher one, again. */
+void sb_output_rate_refused(unsigned hz);
 
 /* Decode one file into the PCM buffer, starting start_ms into it. serial
  * identifies the track for position reporting; auto_skip says whether this is

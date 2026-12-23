@@ -594,6 +594,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             "compressor release time", "replaygain type", "replaygain noclip", "replaygain preamp",
             "crossfade", "crossfade fade in delay", "crossfade fade in duration",
             "crossfade fade out delay", "crossfade fade out duration", "crossfade fade out mode",
+            "playback frequency",
         ).withIndex().associate { (i, name) -> name to i }
 
         /**

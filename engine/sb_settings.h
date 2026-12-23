@@ -54,6 +54,7 @@ enum sb_setting_id {
     SB_SET_CROSSFADE_FADE_OUT_DELAY,
     SB_SET_CROSSFADE_FADE_OUT_DURATION,
     SB_SET_CROSSFADE_FADE_OUT_MIXMODE,
+    SB_SET_PLAY_FREQUENCY,
     SB_SET_COUNT
 };
 
@@ -70,6 +71,8 @@ void sb_settings_reapply_all(void);
 void sb_settings_apply_pending(void);
 /* Per-channel output gain in centibels (volume and balance). */
 void sb_settings_output_gain_cb(int *l, int *r);
+/* Rockbox's Frequency setting: 0 Automatic, or Hz. */
+int sb_settings_play_frequency(void);
 
 #ifdef __cplusplus
 }

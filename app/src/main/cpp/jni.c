@@ -4,7 +4,7 @@
  * A decode thread runs Rockbox codecs into the PCM buffer (sb_pcmbuf), file
  * after file: a queued next file follows as an automatic track change
  * (gapless or crossfade), a skip interrupts as a manual one. An output thread
- * plays the buffer through one AAudio stream. Every file gets a serial so
+ * plays the buffer through an AAudio stream, reopened when the rate changes. Every file gets a serial so
  * Kotlin can tell what's being decoded from what's being heard.
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -196,11 +196,24 @@ static void *output_main(void *arg)
     int16_t buf[1024 * 2];
     int xruns = 0;
     for (;;) {
-        int n = sb_pcmbuf_read(buf, 1024, 100);
+        unsigned rate;
+        int n = sb_pcmbuf_read(buf, 1024, 100, &rate);
         if (n < 0)
             break;
         if (n == 0)
             continue;
+        if ((int)rate != sb_aaudio_rate(out)) {
+            if (!sb_aaudio_set_rate(out, (int)rate)) {
+                if (!atomic_load(&stop_requested)) {
+                    LOG("no output at %u Hz", rate);
+                    sb_output_rate_refused(rate);
+                    atomic_store(&last_result, -20);
+                    sb_pcmbuf_abort();
+                }
+                break;
+            }
+            xruns = 0; /* counted per stream */
+        }
         note_peaks(buf, n);
         sb_output_process(buf, n);
         if (atomic_load(&pause_after_fade) && sb_fade_silent()) {
@@ -320,7 +333,12 @@ Java_llm_slop_folkbox_Engine_nativePlayFd(JNIEnv *env, jobject thiz,
     int serial = job->serial;
     atomic_store(&stop_requested, false);
     sb_pcmbuf_reset(serial, (long)start_ms);
+    /* At the last rate used; the output thread changes it if this file needs another. */
     out = sb_aaudio_open((int)sb_output_rate());
+    if (!out) {
+        sb_output_rate_refused(sb_output_rate());
+        out = sb_aaudio_open(44100);
+    }
     if (!out) {
         free_job(job);
         pthread_mutex_unlock(&player_lock);
@@ -493,6 +511,12 @@ Java_llm_slop_folkbox_Engine_nativeSetSetting(JNIEnv *env, jobject thiz,
                                               jint id, jint value)
 {
     sb_setting_set(id, value);
+}
+
+JNIEXPORT jboolean JNICALL
+Java_llm_slop_folkbox_Engine_nativeOutputRateStale(JNIEnv *env, jobject thiz)
+{
+    return sb_output_rate_stale();
 }
 
 JNIEXPORT void JNICALL

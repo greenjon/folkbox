@@ -6,6 +6,10 @@
  * command line, output through a PCM buffer (sb_pcmbuf), file-descriptor input, and DSP
  * settings that can be changed from another thread while a file plays.
  *
+ * choose_rate() follows apps/playback.c's audio_guess_frequency()
+ * (Copyright (C) 2005-2007 Miika Pekkarinen, 2007-2008 Nicolas Pennequin,
+ * 2011 Michael Sevakis).
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
@@ -239,9 +243,9 @@ void sb_beep(unsigned frequency, unsigned duration_ms, unsigned amplitude)
         amplitude = INT16_MAX;
     atomic_store(&beep_count, 0);
     beep_phase = 0;
-    atomic_store(&beep_step, (uint32_t)(((uint64_t)frequency << 32) / DSP_OUT_DEFAULT_HZ));
+    atomic_store(&beep_step, (uint32_t)(((uint64_t)frequency << 32) / sb_output_rate()));
     atomic_store(&beep_amplitude, amplitude);
-    atomic_store(&beep_count, (int)(DSP_OUT_DEFAULT_HZ / 1000 * duration_ms));
+    atomic_store(&beep_count, (int)(sb_output_rate() / 1000 * duration_ms));
 }
 
 static void mix_beep(int16_t *pcm, int frames)
@@ -294,7 +298,7 @@ static void output_gains(int16_t *pcm, int frames)
     uint32_t target = atomic_load(&fade_target);
     if (level != target) {
         /* Ramp per frame. */
-        uint32_t step = VOL_FACTOR_UNITY / (DSP_OUT_DEFAULT_HZ / 3);
+        uint32_t step = VOL_FACTOR_UNITY / (sb_output_rate() / 3);
         for (int i = 0; i < frames * 2; i += 2) {
             if (level < target)
                 level += MIN(step, target - level);
@@ -579,7 +583,40 @@ void sb_engine_init(const char *codec_path_fmt)
 
 unsigned sb_output_rate(void)
 {
-    return DSP_OUT_DEFAULT_HZ;
+    return sb_pcmbuf_rate();
+}
+
+/* Highest rate the output takes, and that of the file being decoded. */
+static atomic_uint max_rate = DSP_OUT_MAX_HZ;
+static atomic_uint cur_frequency = 0;
+
+/* The output rate for a file of this rate: Rockbox's Frequency setting, and
+ * for Automatic its audio_guess_frequency(). */
+static unsigned choose_rate(unsigned frequency)
+{
+    static const unsigned rates[] = { 44100, 48000, 88200, 96000, 176400, 192000 };
+    unsigned fixed = (unsigned)sb_settings_play_frequency();
+    unsigned most = atomic_load(&max_rate);
+    bool have_fixed = false, have_own = false;
+    for (size_t i = 0; i < sizeof(rates) / sizeof(rates[0]) && rates[i] <= most; i++) {
+        have_fixed |= rates[i] == fixed;
+        have_own |= rates[i] == frequency;
+    }
+    if (have_fixed)
+        return fixed;
+    /* Lower rates are always raised to 44.1 kHz or better. */
+    return have_own ? frequency : frequency % 4000 ? 44100 : 48000;
+}
+
+bool sb_output_rate_stale(void)
+{
+    return choose_rate(atomic_load(&cur_frequency)) != sb_output_rate();
+}
+
+void sb_output_rate_refused(unsigned hz)
+{
+    if (hz > 48000 && hz <= atomic_load(&max_rate))
+        atomic_store(&max_rate, hz > 96000 ? 96000 : 48000);
 }
 
 static void copy_str(char *dst, size_t n, const char *src)
@@ -730,7 +767,12 @@ int sb_play_fd(int fd, const char *name, long start_ms, int serial,
      * (under its lock), so a stop or seek that arrived since is kept. */
     atomic_store(&elapsed_ms, 0);
     /* Join to what's queued: gapless, crossfade, or a clean cut. */
-    sb_pcmbuf_begin_track(serial, auto_skip, start_ms > 0 ? start_ms : 0);
+    atomic_store(&cur_frequency, (unsigned)id3.frequency);
+    unsigned rate = choose_rate((unsigned)id3.frequency);
+    if (!sb_pcmbuf_begin_track(serial, auto_skip, start_ms > 0 ? start_ms : 0, rate)) {
+        input_fd = -1;
+        return 0; /* stopped while the last track was playing out */
+    }
     if (start_ms > 0) {
         /* The codec sees this on its first get_command, before decoding;
          * a command that already arrived (a stop) wins. */
@@ -748,7 +790,11 @@ int sb_play_fd(int fd, const char *name, long start_ms, int serial,
     ci.curpos = 0;
     ci.id3 = &id3;
     ci.dsp = dsp_get_config(CODEC_IDX_AUDIO);
-    dsp_configure(ci.dsp, DSP_SET_OUT_FREQUENCY, DSP_OUT_DEFAULT_HZ);
+    if (dsp_get_output_frequency(ci.dsp) != rate) {
+        /* Nothing the DSP still holds of the last track fits the new rate. */
+        dsp_configure(ci.dsp, DSP_FLUSH, 0);
+        dsp_configure(ci.dsp, DSP_SET_OUT_FREQUENCY, rate);
+    }
     dsp_configure(ci.dsp, DSP_RESET, 0);
 
     /* Re-apply every setting: DSP_RESET may have cleared some. */

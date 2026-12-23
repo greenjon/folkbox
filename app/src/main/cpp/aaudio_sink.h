@@ -7,6 +7,10 @@
 struct sb_aaudio;
 struct sb_aaudio *sb_aaudio_open(int rate);
 void sb_aaudio_close(struct sb_aaudio *a);
+int sb_aaudio_rate(struct sb_aaudio *a);
+/* Play out what was written, then go on at another rate. Call from the thread
+ * that writes. False when aborted or the device doesn't take the rate. */
+bool sb_aaudio_set_rate(struct sb_aaudio *a, int rate);
 /* Blocks until written; returns false when aborted or the device fails. */
 bool sb_aaudio_write(struct sb_aaudio *a, const int16_t *pcm, int frames);
 /* Track ended: let buffered audio play out, then stop the stream. */

@@ -179,6 +179,9 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     /** Shuffle By as last seen, to notice a change. */
     private var shuffledBy = store.int(FolkboxSettings.SHUFFLE_BY)
 
+    /** Rockbox's Frequency setting as last seen, to notice a change. */
+    private var frequencySeen = store.int("playback frequency")
+
     private val settingsListener: () -> Unit = {
         val want = setting("shuffle") != 0
         val by = setting(FolkboxSettings.SHUFFLE_BY)
@@ -186,6 +189,12 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         if (!loadingBookmark && (want != shuffled || (want && by != shuffledBy))) applyShuffle(want, keepCurrentFirst = true)
         shuffledBy = by
         Engine.setShuffle(shuffled)
+        val frequency = setting("playback frequency")
+        if (frequency != frequencySeen) {
+            frequencySeen = frequency
+            // Rockbox audio_set_playback_frequency(): heard at once, so decode this track again from here.
+            if (engineActive && Engine.outputRateStale) restartHere()
+        }
         queueFollowing()
         invalidateState()
     }
@@ -1203,10 +1212,15 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         if (Engine.decodeSerial == Engine.trackSerial) {
             engineSeek(ms)
         } else {
-            stopEngine()
-            heldPositionMs = ms
-            startCurrent(ms)
+            restartHere(ms)
         }
+    }
+
+    /** Decode the track being heard again, from [ms]. */
+    private fun restartHere(ms: Long = position) {
+        stopEngine()
+        heldPositionMs = ms
+        startCurrent(ms)
     }
 
     /**

@@ -113,6 +113,14 @@ void sb_setting_set_shuffle(bool on)
     pthread_mutex_unlock(&lock);
 }
 
+int sb_settings_play_frequency(void)
+{
+    pthread_mutex_lock(&lock);
+    int hz = pending_val[SB_SET_PLAY_FREQUENCY];
+    pthread_mutex_unlock(&lock);
+    return hz;
+}
+
 /* apps/misc.c replaygain_setting_mode() */
 static int replaygain_mode(int type)
 {

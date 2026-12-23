@@ -103,6 +103,8 @@ object Engine {
 
     /** A Rockbox setting that reaches the DSP; [id] from [EngineSetting], value as Rockbox stores it. */
     fun setSetting(id: Int, value: Int) = nativeSetSetting(id, value)
+    /** The Frequency setting now gives the file being decoded another output rate than it was started with. */
+    val outputRateStale: Boolean get() = nativeOutputRateStale()
     /** Rockbox "eq filter N": type 0 low shelf / 1 peak / 2 high shelf, Hz, Q and gain in tenths. */
     fun setEqBand(band: Int, type: Int, hz: Int, q: Int, gain: Int) = nativeSetEqBand(band, type, hz, q, gain)
     /** ReplayGain's "track gain if shuffling" mode follows this. */
@@ -116,6 +118,7 @@ object Engine {
     fun setSleepFade(cb: Int) = nativeSetSleepFadeCb(cb)
 
     private external fun nativeInit()
+    private external fun nativeOutputRateStale(): Boolean
     private external fun nativeSetRockboxDir(dir: String)
     private external fun nativeSetCodepage(cp: Int)
 

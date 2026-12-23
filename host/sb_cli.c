@@ -25,6 +25,10 @@
  *     -X M:ID:IL:OD:OL:MIX     crossfade: mode (0-5), fade-in delay/duration,
  *                              fade-out delay/duration (s), mix (0/1)
  *
+ * When the output rate changes between files (Frequency on Automatic, which
+ * is the default; -o 40=HZ fixes it), the audio from there on goes to
+ * OUT.wav.2.wav, OUT.wav.3.wav, ...
+ *
  *   sb_cli -T FILE...                   print tags (sb_read_tags) and exit
  *
  * Copyright (C) 2026 greenjon and the Folkbox contributors
@@ -50,6 +54,10 @@
 #include <pthread.h>
 
 static FILE *out;
+static const char *out_fn;
+static unsigned out_rate;
+static int parts = 1;
+static uint32_t part_frames;     /* in the current output file */
 static uint32_t frames_out;
 static long start_ms = 0;
 static long fade_at_ms = -1;
@@ -66,7 +74,7 @@ static void put_le16(uint8_t *p, uint16_t v)
 static void write_header(uint32_t frames)
 {
     uint8_t h[44];
-    unsigned rate = sb_output_rate();
+    unsigned rate = out_rate;
     memcpy(h, "RIFF", 4); put_le32(h + 4, 36 + frames * 4);
     memcpy(h + 8, "WAVEfmt ", 8); put_le32(h + 16, 16);
     put_le16(h + 20, 1); put_le16(h + 22, 2);
@@ -75,6 +83,24 @@ static void write_header(uint32_t frames)
     memcpy(h + 36, "data", 4); put_le32(h + 40, frames * 4);
     fseek(out, 0, SEEK_SET);
     fwrite(h, 1, sizeof(h), out);
+}
+
+/* Audio of another rate goes in another file. */
+static void set_out_rate(unsigned rate)
+{
+    if (rate == out_rate)
+        return;
+    if (part_frames > 0) {
+        write_header(part_frames);
+        fclose(out);
+        char fn[4096];
+        snprintf(fn, sizeof(fn), "%s.%d.wav", out_fn, ++parts);
+        out = fopen(fn, "wb");
+        if (!out) { perror(fn); exit(1); }
+        part_frames = 0;
+    }
+    out_rate = rate;
+    write_header(0);
 }
 
 /* The output side: read the PCM buffer as fast as it fills, into the WAV. */
@@ -86,11 +112,13 @@ static void *output_thread(void *arg)
         /* Like real playback, the decoder runs ahead and keeps the buffer full. */
         while (!sb_pcmbuf_ready())
             usleep(200);
-        int n = sb_pcmbuf_read(buf, 1024, 200);
+        unsigned rate;
+        int n = sb_pcmbuf_read(buf, 1024, 200, &rate);
         if (n < 0)
             break;
         if (n == 0)
             continue;
+        set_out_rate(rate);
         if (fade_at_ms >= 0 && frames_out >= (uint32_t)(fade_at_ms * (long)sb_output_rate() / 1000)) {
             sb_fade(false, true);
             fade_at_ms = -1;
@@ -112,6 +140,7 @@ static void *output_thread(void *arg)
         sb_output_process(buf, n);
         fwrite(buf, 4, n, out);  /* host is little-endian */
         frames_out += n;
+        part_frames += n;
     }
     return NULL;
 }
@@ -185,7 +214,8 @@ int main(int argc, char **argv)
         fprintf(stderr, "usage: %s [options] IN... OUT.wav\n", argv[0]);
         return 2;
     }
-    const char *out_fn = argv[argc - 1];
+    out_fn = argv[argc - 1];
+    out_rate = sb_output_rate();
     out = fopen(out_fn, "wb");
     if (!out) { perror(out_fn); return 1; }
     write_header(0);
@@ -211,7 +241,7 @@ int main(int argc, char **argv)
     }
     sb_pcmbuf_end_of_stream();
     pthread_join(th, NULL);
-    write_header(frames_out);
+    write_header(part_frames);
     fclose(out);
     return ret == 0 ? 0 : 1;
 }

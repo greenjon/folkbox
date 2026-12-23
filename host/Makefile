@@ -3,6 +3,7 @@
 # Uses Rockbox's own build system, unmodified, for the codecs and libraries:
 #   make -C host rockbox   # configure + build Rockbox's warble target
 #   make -C host           # build sb_cli against it
+#   make -C host test      # check the output rates (needs ffmpeg and numpy)
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -16,9 +17,10 @@ DEFS := -DAPPLICATION -DROCKBOX -DSDLAPP -DWARBLE -D__PCTOOL__ -DDEBUG \
         -DOS_USE_BYTESWAP_H \
         -DCODEC_PATH_FMT=\"$(CODECS)/%s.codec\"
 
-# Same include order as Rockbox's warble build; lib/rbcodec/test/file.h must
+# engine/rbconfig allows output rates above 44.1 kHz. Then the same include order
+# as Rockbox's warble build; lib/rbcodec/test/file.h must
 # win over firmware/include/file.h.
-INCS := -I$(ROOT)/engine -I$(BUILD) -I$(RB)/lib/fixedpoint \
+INCS := -I$(ROOT)/engine/rbconfig -I$(ROOT)/engine -I$(BUILD) -I$(RB)/lib/fixedpoint \
         -I$(RB)/lib/rbcodec/test -I$(RB)/apps -I$(RB)/apps/gui \
         -I$(RB)/firmware/kernel/include -I$(RB)/firmware/export \
         -I$(RB)/firmware/include -I$(RB)/firmware/target/hosted \
@@ -36,9 +38,12 @@ LIBS := $(BUILD)/lib/librbcodec.a $(BUILD)/lib/libfixedpoint.a \
         $(BUILD)/lib/libtlsf.a -lm -ldl -lpthread
 
 ENGINE := $(ROOT)/engine/sb_engine.c $(ROOT)/engine/sb_settings.c $(ROOT)/engine/sb_pcmbuf.c \
+          $(RB)/lib/rbcodec/dsp/dsp_sample_io.c $(RB)/lib/rbcodec/dsp/resample.c \
+          $(RB)/lib/rbcodec/dsp/crossfeed.c \
           $(RB)/firmware/sound.c $(RB)/firmware/drivers/audio/audiohw-swcodec.c
 
-sb_cli: sb_cli.c $(ENGINE) $(ROOT)/engine/sb_engine.h $(ROOT)/engine/sb_settings.h $(ROOT)/engine/sb_pcmbuf.h
+sb_cli: sb_cli.c $(ENGINE) $(ROOT)/engine/sb_engine.h $(ROOT)/engine/sb_settings.h $(ROOT)/engine/sb_pcmbuf.h \
+        $(ROOT)/engine/rbconfig/rbcodecconfig.h
 	$(CC) $(CFLAGS) $(DEFS) $(INCS) -o $@ sb_cli.c $(ENGINE) \
 	    $(FW_OBJS) $(LIBS)
 
@@ -49,4 +54,7 @@ rockbox:
 	    --lcdwidth=320 --lcdheight=240
 	PATH=$(ROOT)/host:$$PATH $(MAKE) -C $(BUILD)
 
-.PHONY: rockbox
+test: sb_cli
+	./test_rates.py
+
+.PHONY: rockbox test

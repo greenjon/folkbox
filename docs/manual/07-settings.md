@@ -136,6 +136,16 @@ played: about a quarter of a second, or longer with crossfade on.
   into the previous one.
 - **Rewind Before Resume**, **Rewind on Pause**: go back a few seconds when
   resuming.
+- **Frequency**: the sample rate Folkbox plays at. *Auto* (the default)
+  plays each file at its own rate, which sounds best: 44.1, 48, 88.2, 96,
+  176.4 or 192 kHz, and files below 44.1 kHz are raised to 44.1 or 48.
+  Between two tracks of different rates there is a short pause, with no
+  gapless join or crossfade. Choose a fixed rate if you'd rather have those
+  between all your tracks; files of other rates are then converted, which
+  adds a little distortion to high notes. Android may still convert the
+  sound to what the headphones, speaker or DAC use. In Native it is in
+  *Settings › Sound*, under *Outputs*. With Sound Settings per Output on,
+  each kind of output keeps its own.
 - **Album Art**: Off, Prefer Embedded, or Prefer Image File (a picture in
   the folder such as `cover.jpg` or `folder.jpg`).
 - **Logging**: writes a playback log (used by the Last.fm Logger plugin).

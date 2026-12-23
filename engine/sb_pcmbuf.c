@@ -16,9 +16,9 @@
 #include <string.h>
 #include <time.h>
 
+#include "sb_engine.h"
 #include "sb_pcmbuf.h"
 
-#define MAX_SECONDS 32          /* 7 s + 15 s fade-out, 7 s fade-in delay, slack */
 #define MAX_MARKS   8192
 
 struct mark {
@@ -36,6 +36,7 @@ static int64_t cap;             /* frames */
 static unsigned rate;
 static int64_t rpos, wpos;      /* absolute frame counters */
 static bool eos, aborted;
+static bool draining;           /* playing out before a rate change */
 
 static struct mark marks[MAX_MARKS];
 static int nmarks;
@@ -61,15 +62,52 @@ static inline int16_t *frame(int64_t pos)
     return &ring[(pos % cap) * 2];
 }
 
+/* How far ahead the decoder should run, in frames. Rockbox keeps the buffer
+ * nearly full (all but 1 s) when crossfade is on; otherwise a short buffer
+ * keeps settings changes quick. */
+static int64_t wanted_fill(void)
+{
+    if (xf_mode == 0)
+        return rate / 4;
+    return (int64_t)(xf_out_delay + xf_out_dur + 1) * rate;
+}
+
+/* Make the ring fit wanted_fill() plus a second, keeping what's queued. It only
+ * shrinks when empty. If there's no memory, the old one stays and fill_target()
+ * keeps within it. Lock held. */
+static void size_ring(void)
+{
+    int64_t need = wanted_fill() + rate;
+    if (ring && need <= cap && (wpos != rpos || need > cap / 2))
+        return;
+    int16_t *bigger = calloc((size_t)need * 2, sizeof(int16_t));
+    if (!bigger)
+        return;
+    for (int64_t p = rpos; p < wpos; p++) {
+        bigger[(p % need) * 2] = frame(p)[0];
+        bigger[(p % need) * 2 + 1] = frame(p)[1];
+    }
+    free(ring);
+    ring = bigger;
+    cap = need;
+}
+
 void sb_pcmbuf_init(unsigned out_rate)
 {
     pthread_mutex_lock(&lock);
     if (!ring) {
         rate = out_rate;
-        cap = (int64_t)rate * MAX_SECONDS;
-        ring = calloc((size_t)cap * 2, sizeof(int16_t));
+        size_ring();
     }
     pthread_mutex_unlock(&lock);
+}
+
+unsigned sb_pcmbuf_rate(void)
+{
+    pthread_mutex_lock(&lock);
+    unsigned r = rate;
+    pthread_mutex_unlock(&lock);
+    return r;
 }
 
 void sb_pcmbuf_set_crossfade(int mode, int in_delay, int in_dur, int out_delay,
@@ -82,6 +120,8 @@ void sb_pcmbuf_set_crossfade(int mode, int in_delay, int in_dur, int out_delay,
     xf_out_delay = out_delay;
     xf_out_dur = out_dur;
     xf_mix = mixmode;
+    if (ring)
+        size_ring();
     pthread_cond_broadcast(&space_cv); /* the fill target may have changed */
     pthread_mutex_unlock(&lock);
 }
@@ -93,17 +133,12 @@ void sb_pcmbuf_set_shuffle(bool on)
     pthread_mutex_unlock(&lock);
 }
 
-/* How far ahead the decoder may run. Rockbox keeps the buffer nearly full
- * (all but 1 s) when crossfade is on; otherwise a short buffer keeps
- * settings changes quick. */
+/* How far ahead the decoder may run: wanted_fill(), within the ring. */
 static int64_t fill_target(void)
 {
-    if (xf_mode == 0)
-        return rate / 4;
-    int64_t t = (int64_t)(xf_out_delay + xf_out_dur + 1) * rate;
-    if (t < rate)
-        t = rate;
-    return t > cap - rate ? cap - rate : t;
+    int64_t t = wanted_fill();
+    int64_t most = cap > 2 * (int64_t)rate ? cap - rate : cap / 2;
+    return t > most ? most : t;
 }
 
 static void clear_marks_from(int64_t pos)
@@ -216,9 +251,37 @@ static void crossfade_start(bool auto_skip, bool mixmode)
     mixing = true;
 }
 
-void sb_pcmbuf_begin_track(int serial, bool auto_skip, long elapsed_ms)
+/* Switch to another rate, with nothing left in the old one. Lock held.
+ * Rockbox does the same with its Frequency setting on Automatic: the track
+ * plays out, then playback starts again (audio_auto_change_frequency()). */
+static bool change_rate(bool auto_skip, unsigned new_rate)
+{
+    long seek_ms;
+    if (auto_skip) {
+        draining = true;
+        while (wpos > rpos && !aborted && !sb_engine_command_pending())
+            pthread_cond_wait(&space_cv, &lock);
+        draining = false;
+        /* A stop ends the wait, and the new track with it. A seek belongs to
+         * the new track, which discards what's queued when it acts on it. */
+        if (aborted || (wpos > rpos && !sb_engine_seek_pending(&seek_ms)))
+            return false;
+    }
+    wpos = rpos;
+    mixing = false;
+    nmarks = 0;
+    rate = new_rate;
+    size_ring();
+    return true;
+}
+
+bool sb_pcmbuf_begin_track(int serial, bool auto_skip, long elapsed_ms, unsigned new_rate)
 {
     pthread_mutex_lock(&lock);
+    if (new_rate != rate && !change_rate(auto_skip, new_rate)) {
+        pthread_mutex_unlock(&lock);
+        return false;
+    }
     bool crossfade = false;
     if (xf_mode != 0 && !mixing && wpos - rpos >= rate / 2) {
         switch (xf_mode) {
@@ -246,6 +309,7 @@ void sb_pcmbuf_begin_track(int serial, bool auto_skip, long elapsed_ms)
     }
     eos = false;
     pthread_mutex_unlock(&lock);
+    return true;
 }
 
 bool sb_pcmbuf_write(const int16_t *pcm, int frames, int serial, long elapsed_ms)
@@ -364,7 +428,7 @@ void sb_pcmbuf_end_of_stream(void)
     pthread_mutex_unlock(&lock);
 }
 
-int sb_pcmbuf_read(int16_t *dst, int max_frames, int timeout_ms)
+int sb_pcmbuf_read(int16_t *dst, int max_frames, int timeout_ms, unsigned *rate_out)
 {
     pthread_mutex_lock(&lock);
     if (wpos - rpos == 0 && !eos && !aborted && timeout_ms > 0) {
@@ -386,6 +450,7 @@ int sb_pcmbuf_read(int16_t *dst, int max_frames, int timeout_ms)
             dst[i * 2] = f[0];
             dst[i * 2 + 1] = f[1];
         }
+        *rate_out = rate;
         rpos += n;
         update_play_position();
         pthread_cond_broadcast(&space_cv);
@@ -427,7 +492,7 @@ void sb_pcmbuf_reset(int serial, long elapsed_ms)
 bool sb_pcmbuf_ready(void)
 {
     pthread_mutex_lock(&lock);
-    bool r = eos || aborted || wpos - rpos >= fill_target();
+    bool r = eos || aborted || (draining && !sb_engine_command_pending()) || wpos - rpos >= fill_target();
     pthread_mutex_unlock(&lock);
     return r;
 }

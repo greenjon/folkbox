@@ -20,6 +20,10 @@ add_library(folkbox SHARED
     ${ROOT}/engine/sb_engine.c
     ${ROOT}/engine/sb_settings.c
     ${ROOT}/engine/sb_pcmbuf.c
+    # Compiled again with engine/rbconfig's higher output rates; these win over librbcodec.a's.
+    ${RB}/lib/rbcodec/dsp/dsp_sample_io.c
+    ${RB}/lib/rbcodec/dsp/resample.c
+    ${RB}/lib/rbcodec/dsp/crossfeed.c
     # Rockbox's own sound settings code (bass/treble/balance/channels/width).
     ${RB}/firmware/sound.c
     ${RB}/firmware/drivers/audio/audiohw-swcodec.c
@@ -46,7 +50,7 @@ target_compile_options(folkbox PRIVATE
     -Wno-pointer-sign -Wno-override-init -Wno-unknown-warning-option
 )
 target_include_directories(folkbox PRIVATE
-    ${ROOT}/engine ${RBBUILD} ${RB}/lib/fixedpoint ${RB}/lib/rbcodec/test
+    ${ROOT}/engine/rbconfig ${ROOT}/engine ${RBBUILD} ${RB}/lib/fixedpoint ${RB}/lib/rbcodec/test
     ${RB}/apps ${RB}/apps/gui ${RB}/firmware/kernel/include
     ${RB}/firmware/export ${RB}/firmware/include
     ${RB}/firmware/target/hosted ${RB}/firmware/target/hosted/sdl

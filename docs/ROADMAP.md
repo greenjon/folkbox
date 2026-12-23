@@ -100,6 +100,9 @@ inside Folkbox's own database don't affect Rockbox.
 - Native polish (`docs/native-polish-plan.md`), built 2026-12-22: fixes
   (skip rules, sheets that don't scroll, landscape, large text, haptics),
   gestures, and a Customize page for Now Playing, Home and Library.
+- Each file at its own sample rate, with Rockbox's Frequency setting
+  (`docs/hires-output-plan.md` step 1), built 2026-12-23. It also ends the
+  distortion Rockbox's resampler added to files that aren't 44.1 kHz.
 
 ## 2.0 (maybe)
 
@@ -110,11 +113,9 @@ Ideas that may or may not happen.
 - A spectrum visualizer, fed from the engine's own output as the peak meters
   are, so it needs no microphone permission. Related: the VU meter /
   oscilloscope / FFT plugins under 1.2.
-- Output at the device's own sample rate (usually 48 kHz) instead of always
-  44.1 kHz, so Android doesn't resample again. Maybe more than 16 bits too,
-  and Android 14's bit-perfect USB mode. Matching every file's own rate
-  would mean reworking the fixed-rate DSP, so following the device (or
-  Rockbox's Frequency setting, where a target has it) is the likely form.
+- Hi-res output, steps 2 and 3 of `docs/hires-output-plan.md`: more than 16
+  bits, then Android 14's bit-perfect USB mode where the phone supports it.
+  Step 3 waits for a USB DAC to test with (February 2027 at the earliest).
 - An audio path screen: the file's format, the DSP stages in use, and the
   output's rate and device.
 - Multi-value tags in Native's Library: `Artist A; Artist B` listed under

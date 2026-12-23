@@ -17,6 +17,7 @@
 struct sb_aaudio {
     AAudioStream *stream;
     int rate;
+    int opens;              /* streams opened so far */
     pthread_mutex_t lock;
     pthread_cond_t cond;
     bool paused;
@@ -121,6 +122,7 @@ bool sb_aaudio_write(struct sb_aaudio *a, const int16_t *pcm, int frames)
             LOG("AAudio disconnected; reopening");
             AAudioStream_close(a->stream);
             a->stream = open_stream(a->rate);
+            a->opens++;
             if (!a->stream)
                 return false;
             continue;
@@ -135,6 +137,37 @@ bool sb_aaudio_write(struct sb_aaudio *a, const int16_t *pcm, int frames)
         frames -= n;
     }
     return true;
+}
+
+int sb_aaudio_rate(struct sb_aaudio *a)
+{
+    return a->rate;
+}
+
+bool sb_aaudio_set_rate(struct sb_aaudio *a, int rate)
+{
+    if (rate == a->rate)
+        return true;
+    /* Closing a stream drops what it hasn't played yet, so follow the audio
+     * with silence until all of it has been read. Pause and abort still work
+     * meanwhile. At most 5 s, should a device never report progress. */
+    static const int16_t silence[512 * 2];
+    int64_t end = AAudioStream_getFramesWritten(a->stream);
+    int opens = a->opens;
+    for (int sent = 0; sent < a->rate * 5 && AAudioStream_getFramesRead(a->stream) < end; sent += 512) {
+        if (!sb_aaudio_write(a, silence, 512))
+            break;
+        if (a->opens != opens)
+            break; /* reopened for another device: the old stream is gone */
+    }
+    if (a->stopping)
+        return false;
+    if (a->stream)
+        AAudioStream_close(a->stream);
+    a->rate = rate;
+    a->stream = open_stream(rate);
+    a->opens++;
+    return a->stream != NULL;
 }
 
 int sb_aaudio_xruns(struct sb_aaudio *a)
