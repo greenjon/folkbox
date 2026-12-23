@@ -165,7 +165,7 @@ fun NowPlayingScreen(controller: MediaController?, nnav: NativeNav, browser: Bro
                     }
                 }
                 val controls: @Composable () -> Unit = {
-                    Controls(controller, nnav, item, tags.title, titleOf(item, tags), artistOf(item, tags), ps, compact = landscape)
+                    Controls(controller, nnav, item, tags.title, ps.titleOf(item, tags), ps.artistOf(item, tags), ps, compact = landscape)
                 }
                 if (landscape) {
                     Column(Modifier.fillMaxSize()) {

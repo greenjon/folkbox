@@ -313,7 +313,9 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             val names = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { uris.map { displayName(it) } }
             val items = uris.mapIndexed { i, uri ->
+                // The screens read an item's tags again when its ID changes, so it needs one.
                 MediaItem.Builder()
+                    .setMediaId(uri.toString())
                     .setUri(uri)
                     .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(uri).build())
                     .setMediaMetadata(MediaMetadata.Builder().setTitle(names[i].substringBeforeLast('.')).build())

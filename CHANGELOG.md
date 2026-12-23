@@ -21,6 +21,7 @@ Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
   - Drag the right edge of a long list to jump by letter. Pinch the album grid to change the cover size.
 - **Customize** in Native (*Settings › Appearance*): hide and reorder Now Playing's buttons, Home's sections and Library's lists. There are also settings for the start tab, compact rows, what Now Playing shows, and opening it when a song starts. The layout stays as it was until you change it.
 - **Fixes** in Native: Next and swipes now follow Minimum Stars, Skip Length and Prevent Track Skipping. Lists return to where you were, long menus scroll, landscape and large text fit, Haptic Feedback works, and queue rows can be dragged past the edge of the screen. TalkBack has more actions.
+- The playing screens show the title of the chapter or cue track being heard, and no longer keep the last file's title when you open another from a file manager.
 - Installing a theme again under another name no longer leaves two entries for it.
 - New strings are machine translations.
 

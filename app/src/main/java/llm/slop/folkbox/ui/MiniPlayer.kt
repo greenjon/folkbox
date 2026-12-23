@@ -87,6 +87,7 @@ fun NowPlayingButton(nav: Nav) {
 private data class Mini(
     val item: MediaItem? = null,
     val title: String = "",
+    val cueTitle: String = "",
     val artist: String = "",
     val fraction: Float = 0f,
     val playing: Boolean = false,
@@ -111,6 +112,7 @@ fun MiniPlayer(controller: MediaController?, nav: Nav, atTop: Boolean) {
             m = if (c.mediaItemCount == 0) Mini() else Mini(
                 item = c.currentMediaItem,
                 title = c.mediaMetadata.title?.toString().orEmpty(),
+                cueTitle = llm.slop.folkbox.SlopPlayer.current?.cueNow?.title.orEmpty(),
                 artist = c.mediaMetadata.artist?.toString().orEmpty(),
                 fraction = if (dur != null) (c.currentPosition.toFloat() / dur).coerceIn(0f, 1f) else 0f,
                 playing = c.isPlaying || (c.playWhenReady && c.playbackState == Player.STATE_READY),
@@ -122,7 +124,7 @@ fun MiniPlayer(controller: MediaController?, nav: Nav, atTop: Boolean) {
     val item = m.item ?: return
     var tags by remember { mutableStateOf(Tags()) }
     LaunchedEffect(item.mediaId) { tags = TagReader.read(ctx, item, withArt = true) }
-    val title = tags.title.ifEmpty { m.title }.ifEmpty { item.mediaId.substringAfterLast('/') }
+    val title = m.cueTitle.ifEmpty { tags.title }.ifEmpty { m.title }.ifEmpty { item.mediaId.substringAfterLast('/') }
     val artist = m.artist.ifEmpty { tags.artist }.ifEmpty { tags.albumArtist }
 
     val line = @Composable {

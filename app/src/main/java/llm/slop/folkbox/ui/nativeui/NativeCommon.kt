@@ -71,6 +71,8 @@ data class PlayState(
     val durationMs: Long = 0,
     val playing: Boolean = false,
     val shuffle: Boolean = false,
+    /** The chapter or cue track being heard. */
+    val cue: llm.slop.folkbox.Cuesheet.Track? = null,
 ) {
     val fraction: Float get() = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
 }
@@ -89,6 +91,7 @@ fun rememberPlayState(controller: MediaController?, periodMs: Long = 250): PlayS
                 durationMs = c.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: 0,
                 playing = c.isPlaying || (c.playWhenReady && c.playbackState == Player.STATE_READY),
                 shuffle = c.shuffleModeEnabled,
+                cue = llm.slop.folkbox.SlopPlayer.current?.cueNow,
             )
             delay(periodMs)
         }
@@ -118,6 +121,11 @@ fun titleOf(item: MediaItem, tags: Tags): String =
 
 fun artistOf(item: MediaItem, tags: Tags): String =
     item.mediaMetadata.artist?.toString().orEmpty().ifEmpty { tags.artist }.ifEmpty { tags.albumArtist }
+
+/** What's playing by title and artist: the chapter's or cue track's own, else the file's. */
+fun PlayState.titleOf(item: MediaItem, tags: Tags): String = cue?.title?.ifEmpty { null } ?: llm.slop.folkbox.ui.nativeui.titleOf(item, tags)
+
+fun PlayState.artistOf(item: MediaItem, tags: Tags): String = cue?.performer?.ifEmpty { null } ?: llm.slop.folkbox.ui.nativeui.artistOf(item, tags)
 
 fun formatTime(ms: Long): String {
     val s = (ms / 1000).coerceAtLeast(0)

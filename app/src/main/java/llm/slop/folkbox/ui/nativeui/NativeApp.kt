@@ -244,8 +244,8 @@ private fun MiniPlayer(controller: MediaController?, nnav: NativeNav, ps: PlaySt
                 ItemCover(item, 44.dp, 8.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(titleOf(item, tags), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge)
-                    val artist = artistOf(item, tags)
+                    Text(ps.titleOf(item, tags), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge)
+                    val artist = ps.artistOf(item, tags)
                     if (artist.isNotEmpty()) Text(artist, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

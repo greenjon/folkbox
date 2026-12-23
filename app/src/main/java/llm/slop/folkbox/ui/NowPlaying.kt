@@ -124,6 +124,8 @@ internal data class Snap(
     val abB: Long = -1,
     /** Cuesheet track starts after the first (cue_draw_markers()). */
     val cueMarks: List<Long> = emptyList(),
+    /** The title of the chapter or cue track being heard, shown over the file's. */
+    val cueTitle: String = "",
     /** Folkbox rating filter note ("★4+"), or null when it's off. */
     val filter: String? = null,
 )
@@ -162,6 +164,7 @@ internal fun snap(c: MediaController, ctx: Context): Snap {
         abA = llm.slop.folkbox.SlopPlayer.current?.abMarkers?.first ?: -1,
         abB = llm.slop.folkbox.SlopPlayer.current?.abMarkers?.second ?: -1,
         cueMarks = llm.slop.folkbox.SlopPlayer.current?.cuesheet?.tracks?.drop(1)?.map { it.offsetMs } ?: emptyList(),
+        cueTitle = llm.slop.folkbox.SlopPlayer.current?.cueNow?.title.orEmpty(),
         filter = RatingFilter.label(store),
     )
 }
@@ -835,7 +838,7 @@ internal class Playback {
 
     val album get() = s.album.ifEmpty { tags.album }
         .ifEmpty { s.item?.requestMetadata?.extras?.getString(MusicTree.EXTRA_DIR_NAME).orEmpty() }
-    val title get() = tags.title.ifEmpty { s.title }
+    val title get() = s.cueTitle.ifEmpty { tags.title }.ifEmpty { s.title }
     val artist get() = s.artist.ifEmpty { tags.artist }.ifEmpty { tags.albumArtist }
     val nextArtist get() = nextTags.artist.ifEmpty { nextTags.albumArtist }
     val nextTitle get() = nextTags.title.ifEmpty { s.next?.mediaMetadata?.title?.toString().orEmpty() }

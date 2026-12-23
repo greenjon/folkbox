@@ -1732,6 +1732,9 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     /** For the WPS context menu's "Browse Cuesheet" (Rockbox browse_cuesheet()). */
     val cuesheet: Cuesheet? get() = currentCue
 
+    /** The cue track (or chapter) being heard. Rockbox shows its title and performer over the file's (get_cuesheetid3_token()). */
+    val cueNow: Cuesheet.Track? get() = currentCue?.tracks?.getOrNull(entries.getOrNull(index)?.cueTrack ?: -1)
+
     /** Rockbox browse_cuesheet(): jump to a cue track of the playing file. */
     fun seekToCue(ms: Long) {
         if (entries.isEmpty()) return

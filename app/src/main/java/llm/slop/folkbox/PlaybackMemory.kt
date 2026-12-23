@@ -137,7 +137,7 @@ class PlaybackMemory(private val context: Context) {
                     Bundle().apply { ex.keys().forEach { k -> putString(k, ex.getString(k)) } }
                 }
                 MediaItem.Builder()
-                    .setMediaId(o.optString("id"))
+                    .setMediaId(o.optString("id").ifEmpty { o.optString("uri") })  // "Open with" saved none up to 1.13
                     .setUri(uri)
                     .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(uri).setExtras(extras).build())
                     .setMediaMetadata(MediaMetadata.Builder()
