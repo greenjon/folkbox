@@ -142,7 +142,7 @@ object MusicTree {
         "mp1", "mp2", "mp3", "mpa", "flac", "ogg", "oga", "opus", "spx", "m4a", "m4b", "mp4", "aac",
         "alac", "wav", "w64", "wv", "ape", "mac", "mpc", "aif", "aiff", "aifc", "wma", "wmv", "asf",
         "tta", "shn", "au", "snd", "a52", "ac3", "adx", "oma", "aa3", "at3", "rm", "ra", "rmvb",
-        "vox", "smaf", "mmf", "vtx", "ay", "gbs", "hes", "kss", "nsf", "nsfe", "sap", "spc", "vgm", "vgz",
+        "vox", "smaf", "mmf", "vtx", "ay", "gbs", "hes", "kss", "nsf", "nsfe", "sap", "sid", "spc", "vgm", "vgz",
         "mod", "cmc", "cm3", "cmr", "cms", "dmc", "dlt", "mpt", "mpd", "rmt", "tmc", "tm8", "tm2", "mpu",
     )
 

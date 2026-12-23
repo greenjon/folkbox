@@ -179,7 +179,8 @@ class TagNavi private constructor() {
                 val label = c.str()
                 when ((c.next() as? Op)?.s) {
                     "==>" -> menu.entries += Entry.Sub(label, c.str().lowercase())
-                    "->" -> menu.entries += Entry.Chain(label, steps(c), shuffle = false)
+                    // %edit_menus opens Rockbox's menu editor plugin, which Folkbox doesn't have: no entry.
+                    "->" -> steps(c).let { if (it.first().tag != "%edit_menus") menu.entries += Entry.Chain(label, it, shuffle = false) }
                     "~>" -> menu.entries += Entry.Chain(label, steps(c), shuffle = true)
                 }
             }

@@ -24,10 +24,10 @@ LLVM=$NDK/toolchains/llvm/prebuilt/$NDK_HOST/bin
 JNILIBS=$ROOT/app/src/main/jniLibs
 
 [ -x "$LLVM/clang" ] || { echo "NDK not found at $NDK" >&2; exit 1; }
-# Every codec that must build (README: sid is missing everywhere, ape on
+# Every codec that must build (README: ape is missing on
 # x86_64). A codec that stops building fails the script instead of silently
 # dropping out of the APK. Update this list with a Rockbox submodule update.
-EXPECTED_CODECS="a52 a52_rm aac aac_bsf adx aiff alac asap atrac3_oma atrac3_rm au ay cook dsd flac gbs hes kss mod mpa mpc nsf opus raac sgc shorten smaf spc speex tta vgm vorbis vox vtx wav wav64 wavpack wma wmapro"
+EXPECTED_CODECS="a52 a52_rm aac aac_bsf adx aiff alac asap atrac3_oma atrac3_rm au ay cook dsd flac gbs hes kss mod mpa mpc nsf opus raac sgc shorten sid smaf spc speex tta vgm vorbis vox vtx wav wav64 wavpack wma wmapro"
 
 [ $# -gt 0 ] || set -- arm64-v8a x86_64
 
@@ -92,8 +92,7 @@ for ABI in "$@"; do
         cp "$c" "$JNILIBS/$ABI/libsb_$(basename "$c" .codec).so"
         n=$((n + 1))
     done
-    # Known gaps: sid (cRSID) uses GCC nested functions, which clang rejects;
-    # ape's MMX inline assembly doesn't build with clang on x86_64.
+    # Known gap: ape's MMX inline assembly doesn't build with clang on x86_64.
     echo "$ABI: $n codecs -> $JNILIBS/$ABI (log: $OUT/make.log)"
     EXPECTED="$EXPECTED_CODECS"
     [ "$ABI" = x86_64 ] || EXPECTED="$EXPECTED ape"

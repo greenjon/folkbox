@@ -134,8 +134,8 @@ Folkbox plays what Rockbox plays: MP3 and the other MPEG audio layers,
 FLAC, Ogg Vorbis, Opus, Speex, AAC and HE-AAC, ALAC, WAV/AIFF/AU, WavPack,
 Monkey's Audio (APE), Musepack, TTA, Shorten, WMA and WMA Pro, AC3, ATRAC3,
 Cook/RealAudio, DSD, tracker modules (MOD), and game music formats (NSF,
-SPC, VGM, GBS, AY, HES, KSS, SGC, SAP and more). SID files aren't
-supported.
+SPC, VGM, GBS, AY, HES, KSS, SGC, SAP, SID and more). A SID tune has no
+length of its own, so it plays until you skip it.
 
 ## Getting help and reporting problems
 

@@ -682,13 +682,14 @@ int sb_read_tags(int fd, const char *name, struct sb_tags *t)
     return ret;
 }
 
-/* Rockbox cue_add_chapter(): keep chapters in order of their start. */
-static void add_chapter(void *ctx, unsigned long ms, const char *title)
+/* Rockbox cue_add_chapter(): keep chapters in order of their start. False once the sheet is full
+ * and this one starts after the last kept, so that a reader can stop. */
+static bool add_chapter(void *ctx, unsigned long ms, const char *title)
 {
     struct sb_embedded_cue *cue = ctx;
     if (cue->count >= SB_CUE_MAX_CHAPTERS) {
         if (ms >= cue->chapters[SB_CUE_MAX_CHAPTERS - 1].ms)
-            return;
+            return false;
         cue->count--;
     }
     int i = cue->count++;
@@ -696,6 +697,7 @@ static void add_chapter(void *ctx, unsigned long ms, const char *title)
         cue->chapters[i] = cue->chapters[i - 1];
     cue->chapters[i].ms = ms;
     copy_str(cue->chapters[i].title, sizeof(cue->chapters[i].title), title);
+    return true;
 }
 
 int sb_read_embedded_cue(int fd, const char *name, struct sb_embedded_cue *out)

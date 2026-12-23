@@ -12,6 +12,7 @@
 package llm.slop.folkbox.ui.db
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -44,6 +45,7 @@ class TagNaviTest {
         assertEquals("main", navi.root)
         val labels = navi.menu("main")!!.entries.map { it.label }
         assertTrue(labels.containsAll(listOf("Artist", "Album", "Genre", "Year", "First Letter", "Search", "Shuffle Songs")))
+        assertFalse("Edit Menus" in labels) // %edit_menus: no menu editor here
         assertEquals(28, navi.menu("custom_artist")!!.entries.size) // Numeric, A-Z, Special
     }
 

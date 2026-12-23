@@ -5,6 +5,26 @@ it doesn't, whether it's a shortcut, an Android limitation or something not
 built yet. Each entry says what Rockbox does and what Folkbox does instead.
 Anything new goes here in the same change that introduces it.
 
+## Newer in Rockbox, not followed yet
+
+The Rockbox submodule was updated on 2026-12-23 (3a299f5 to 3911cef). The codecs, DSP, metadata
+and skin parser are Rockbox's current code. These changes in the parts Folkbox ports aren't
+followed yet:
+
+- **Cuesheet Support.** Rockbox removed the setting; cuesheets are always read. Folkbox keeps
+  the setting on purpose, so this one stays different.
+- **Settings table and languages.** `rockbox_settings.json` and `langs/` are still those of
+  3a299f5. Regenerating them would remove Cuesheet Support, so `settings-gen/` has to add it back
+  first, and would add the EQ Optimizer below.
+- **EQ Optimizer.** A new plugin and Equalizer menu item. Folkbox has neither.
+- **Edit Menus.** Rockbox's Database has an entry that opens a new menu editor plugin
+  (`%edit_menus` in `tagnavi.config`). Folkbox leaves the entry out. `%hide_special`, which hides
+  the [All tracks], [Random] and [By album] rows of a menu item, is read but has no effect.
+- **Add to Shortcuts on a file.** Rockbox now makes a "file" shortcut, which plays it, for the file
+  types it knows. Folkbox's Classic still makes a "browse" shortcut, which shows it in its folder.
+- **Update Now.** Rockbox now asks before it, as before Initialize Now. Folkbox asks only before
+  Initialize Now.
+
 ## Playback engine
 
 - **Sound-menu low latency.** Rockbox lowers its buffering while you're in
@@ -57,9 +77,8 @@ Anything new goes here in the same change that introduces it.
   paused.
 - **Fade on Stop/Pause.** Folkbox fades on pause and resume, but Stop is
   immediate. Rockbox also fades on stop.
-- **Codecs.** `sid` (cRSID) isn't built, because it uses GCC nested functions
-  that the NDK's clang rejects. `ape` is missing on x86_64 only (MMX inline
-  assembly); phones are arm64 and have it.
+- **Codecs.** `ape` is missing on x86_64 only (MMX inline assembly); phones are
+  arm64 and have it.
 - **Position.** The position shown is interpolated from stamps taken as audio
   is buffered, so it can drift slightly from Rockbox's codec-reported elapsed
   time, especially with timestretch.

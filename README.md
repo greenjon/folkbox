@@ -158,7 +158,6 @@ Codecs ship in the APK as `lib/<abi>/libsb_<codec>.so` and are loaded with
 
 ### Known gaps
 
-- `sid` (cRSID) uses GCC nested functions, which the NDK's clang rejects.
 - `ape` on x86_64 only: its MMX inline assembly doesn't build with clang
   (phones are arm64, which is fine).
 

@@ -123,7 +123,7 @@ Files: `engine/*`, `app/src/main/cpp/*`, `Engine.kt`, `android-native/*`, `host/
   `sb_settings.c` changes are made under its mutex.
 - AAudio: a disconnected stream (headphones unplugged, Bluetooth switch) is reopened. An underrun does not stop
   playback. `nativeStop` releases the stream.
-- Codecs load with `dlopen` by name. A missing codec (`sid` everywhere, `ape` on x86_64) fails cleanly, with no
+- Codecs load with `dlopen` by name. A missing codec (`ape` on x86_64) fails cleanly, with no
   crash. The known gaps match `README.md` and `docs/DIFFERENCES.md`.
 - Bounds: buffer sizes and indexes in `sb_pcmbuf.c` hold at the largest crossfade (fade-out delay + duration
   + 1 s) and at the extreme timestretch and pitch values.

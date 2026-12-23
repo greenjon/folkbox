@@ -13,14 +13,13 @@ tmp = tempfile.TemporaryDirectory()
 D = tmp.name
 
 def tone(name, rate, hz, seconds=6):
-    """A FLAC and what's in it. Rockbox's decoder takes blocks up to 8192 samples; ffmpeg's own choice is
-    larger at high rates."""
+    """A FLAC and what's in it, in ffmpeg's own block size: 16384 samples at 176.4 and 192 kHz, which
+    Rockbox's decoder refused before dd228a7b70."""
     t = np.arange(int(rate * seconds)) / rate
     pcm = np.stack([np.sin(2 * np.pi * hz * t), np.sin(2 * np.pi * hz * 1.5 * t)], 1)
     pcm = np.round(pcm * 12000).astype("<i2")
     fn = f"{D}/{name}.flac"
-    subprocess.run(["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", "2", "-i", "-",
-                    "-frame_size", "4096", fn],
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", "2", "-i", "-", fn],
                    input=pcm.tobytes(), check=True)
     return fn, pcm
 

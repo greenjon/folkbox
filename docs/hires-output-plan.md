@@ -98,9 +98,10 @@ work on each side of the change.
 Built 2026-12-23. The override is `engine/rbconfig/rbcodecconfig.h`, the rate is chosen by `choose_rate()` in `sb_engine.c`, and
 `make -C host test` runs the host test. Different from the plan: if Android refuses a rate above 48 kHz, playback pauses and
 that rate isn't chosen again until Folkbox restarts, instead of falling back within the track. In Native the setting is under
-Sound, Outputs. Changing it restarts the current track where it was. Found on the way: Rockbox's FLAC decoder refuses
-blocks over 8192 samples, which some 176.4 and 192 kHz files have (ffmpeg makes them by default). Such files don't play in
-Rockbox or in any version of Folkbox.
+Sound, Outputs. Changing it restarts the current track where it was. Found on the way: Rockbox's FLAC decoder refused
+blocks over 8192 samples, which some 176.4 and 192 kHz files have (ffmpeg makes them by default). Rockbox fixed that on
+2026-11-30 (dd228a7b70), and Folkbox has it since the submodule update of 2026-12-23. Versions up to 1.13.0 don't play
+such files.
 
 ## Step 2: more than 16 bits (M)
 
