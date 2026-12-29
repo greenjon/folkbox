@@ -236,7 +236,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         playlistModified = saved.playlistModified
         saved.original.mapNotNull { entries.getOrNull(it) }.forEach { original += it }
         if (original.size != entries.size) { original.clear(); original += entries }
-        markStart()   // for a playlist saved before the starting folder was kept
+        markStart(folderOf(entries))   // for a playlist saved before the starting folder was kept
         if (saved.startKept) {
             startFolder = saved.startFolder
             addedSinceStart = saved.addedSinceStart
@@ -435,16 +435,17 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         return if (tracks.all { it.dirId == dir }) FolderWalk.Start(tree, dir) else null
     }
 
-    /** A playlist starts with [tracks]: note the folder it was started from ([startMark]), or else the one they're all in. */
-    private fun markStart(tracks: List<Entry> = entries, mark: FolderWalk.Start? = null) {
-        startFolder = mark ?: folderOf(tracks)
+    /** A playlist starts: note the folder it's from, if it was started from one. */
+    private fun markStart(folder: FolderWalk.Start?) {
+        startFolder = folder
         addedSinceStart = false
         droppedIds.clear()
     }
 
-    /** The folder [items] were marked with by [llm.slop.folkbox.ui.MusicTree.fromFolder], if they were. */
+    /** The folder [items] were marked with by [llm.slop.folkbox.ui.MusicTree.fromFolder], if they were. Without
+     *  a mark (one song, a mixed list) the playlist has no folder to go on from. */
     private fun startMark(items: List<MediaItem>): FolderWalk.Start? {
-        val ex = items.firstOrNull()?.requestMetadata?.extras ?: return null
+        val ex = items.firstNotNullOfOrNull { i -> i.requestMetadata.extras?.takeIf { it.containsKey(EXTRA_START_FOLDER) } } ?: return null
         val dir = ex.getString(EXTRA_START_FOLDER) ?: return null
         return ex.getString(llm.slop.folkbox.ui.MusicTree.EXTRA_TREE)?.let { FolderWalk.Start(it, dir) }
     }
@@ -486,7 +487,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             items.forEach { entries += Entry(nextUid++, it) }
             lastInsertPos = -1
             playlistModified = false
-            markStart()
+            markStart(folderOf(entries))
             shuffled = false
             syncOriginal()
             if (setting("shuffle") != 0 && entries.size > 1) applyShuffle(true, keepCurrentFirst = false)
@@ -1149,7 +1150,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         // bookmark autoload, as in Rockbox's playlist viewer.
         val noAutoload = mediaItems.any { it.requestMetadata.extras?.containsKey(EXTRA_NO_AUTOLOAD) == true }
         capped(mediaItems, 0).forEach { entries += Entry(nextUid++, withoutMarks(it)) }
-        markStart(mark = startMark(mediaItems))
+        markStart(startMark(mediaItems))
         index = if (startIndex == C.INDEX_UNSET) 0 else startIndex.coerceIn(0, maxOf(0, entries.size - 1))
         heldPositionMs = if (startPositionMs == C.TIME_UNSET) 0 else startPositionMs
         shuffled = false
@@ -1176,7 +1177,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         playlistModified = true
         val added = capped(mediaItems, entries.size).map { Entry(nextUid++, withoutMarks(it)).also { e -> e.inserted = true } }
         if (added.isEmpty()) return Futures.immediateVoidFuture()
-        if (entries.isEmpty()) markStart(added, startMark(mediaItems)) else addedSinceStart = true
+        if (entries.isEmpty()) markStart(startMark(mediaItems)) else addedSinceStart = true
         entries.addAll(at, added)
         if (shuffled) original += added else syncOriginal()
         if (entries.size == added.size) {
@@ -1202,7 +1203,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         val removed = entries.subList(fromIndex, toIndex).toList()
         repeat(toIndex - fromIndex) { entries.removeAt(fromIndex) }
         original.removeAll { e -> removed.any { it === e } }
-        if (entries.isEmpty()) markStart()
+        if (entries.isEmpty()) markStart(null)
         if (removingCurrent) {
             stopEngine()
             heldPositionMs = 0
@@ -1412,7 +1413,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             e.item = e.item.buildUpon().setRequestMetadata(e.item.requestMetadata.buildUpon().setExtras(ex).build()).build()
         }
         playlistModified = false
-        markStart()   // a playlist file now, not a folder
+        markStart(null)   // a playlist file now, not a folder
         invalidateState()
         savePlaylist()
     }
@@ -1495,7 +1496,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             index = start
             lastInsertPos = -1
             playlistModified = false
-            markStart()
+            markStart(folderOf(entries))
             shuffled = bm.shuffle && entries.size > 1
             Engine.setShuffle(shuffled)
             loadingBookmark = true
@@ -1576,7 +1577,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         }
         val cursor = PlaylistRules.Cursor(index, lastInsertPos, lastShuffledStart)
         val added = items.map { Entry(nextUid++, withoutMarks(it)) }
-        if (replace || entries.isEmpty()) markStart(added, startMark(items0))
+        if (replace || entries.isEmpty()) markStart(startMark(items0))
         // With the current track kept, Previous on it mustn't throw the new tracks away.
         if (entries.isNotEmpty()) addedSinceStart = true
         PlaylistRules.insertAll(entries, original, added, position, queue,
@@ -1898,7 +1899,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
         /** Set on an item of a new playlist to start it without Autoload Bookmarks. */
         const val EXTRA_NO_AUTOLOAD = "folkbox.no_autoload"
-        /** On the first item: the folder (document ID) the playlist is started from. */
+        /** On one of the items: the folder (document ID) the playlist is started from. */
         const val EXTRA_START_FOLDER = "folkbox.start_folder"
 
         /** The player of the running playback service (same process, main thread). */

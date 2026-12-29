@@ -60,6 +60,7 @@ import llm.slop.folkbox.tr
 import llm.slop.folkbox.ui.db.TagDb
 import llm.slop.folkbox.ui.rememberHaptics
 import llm.slop.folkbox.ui.db.Track
+import llm.slop.folkbox.ui.startingFrom
 
 /** A screen's title bar inside a tab (the tab's box already keeps clear of the status bar). */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -267,6 +268,9 @@ fun EmptyState(icon: ImageVector, title: String, body: String = "", button: Stri
 
 /** Database tracks as playable items, in order, leaving out any that can't be made. */
 fun List<Track>.toItems(ctx: android.content.Context): List<MediaItem> = mapNotNull { it.toItem(ctx) }
+
+/** [toItems] for playing: a whole album also starts from its folder ([wholeAlbumFolder]). */
+fun List<Track>.toStartItems(ctx: android.content.Context): List<MediaItem> = toItems(ctx).startingFrom(this)
 
 /** The empty Library / Search state: the database isn't built (or is building). */
 @Composable

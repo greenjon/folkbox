@@ -72,7 +72,7 @@ class GroupRef(
     companion object {
         fun of(tracks: List<Track>, title: String, subtitle: String, icon: ImageVector, artist: String? = null): GroupRef {
             val oneDir = tracks.map { it.dir }.distinct().size == 1
-            return GroupRef(title, subtitle, tracks.firstOrNull(), icon, { ctx -> tracks.toItems(ctx) }, artist,
+            return GroupRef(title, subtitle, tracks.firstOrNull(), icon, { ctx -> tracks.toStartItems(ctx) }, artist,
                 reveal = if (oneDir) tracks.first() else null,
                 pinFolder = if (oneDir) tracks.first().let { Doc(it.dir, it.dirName, true) } else null)
         }

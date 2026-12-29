@@ -114,7 +114,9 @@ played: about a quarter of a second, or longer with crossfade on.
 - **Auto-Change Directory**: at the end of a folder, carry on with the
   next folder (or a random one from the Random Folder Advance plugin's
   list). Tracks you add to the playlist play first; then it goes on from
-  the folder you started with. The new folder replaces the playlist, so
+  the folder you started with. This works for folders and for whole
+  albums played from the database. A single song, a playlist or a list
+  such as a genre stops at its end. The new folder replaces the playlist, so
   save one you want to keep.
 - **Cuesheet Support** (on by default): read cuesheets (embedded or `.cue`
   files) and the chapters in MP3 and MP4 files, and treat their sub-tracks

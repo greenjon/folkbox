@@ -147,7 +147,7 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
                             onClick = {
                                 browser.cursor[dir.id] = d.id
                                 val tracks = tracksHere()
-                                play(ctx, nnav, controller, tracks.map { MusicTree.item(tree, it, dir) }, start = tracks.indexOfFirst { it.id == d.id }.coerceAtLeast(0))
+                                play(ctx, nnav, controller, MusicTree.fromFolder(tracks.map { MusicTree.item(tree, it, dir) }, dir), start = tracks.indexOfFirst { it.id == d.id }.coerceAtLeast(0))
                             },
                             onMore = { nnav.trackMenu = TrackRef(item) },
                             highlight = browser.cursor[dir.id] == d.id,

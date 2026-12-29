@@ -194,10 +194,12 @@ followed yet:
   no further effect. "Random" picks from `folder_advance_list.dat`, made by
   the Random Folder Advance plugin, as in Rockbox; without it, it moves to
   the next folder. A "folder playlist"
-  means every track it started with came from the same folder, whatever
-  screen it was started from, or it was started as a folder with its
-  subfolders; Rockbox's `dirplay` flag is set only by the
-  file browser. Rockbox stops at the end of a playlist that was edited
+  is one started from a folder, with or without its subfolders, or with a
+  whole album from the database (every track the database has in the
+  album's folder or folders). A song played by itself and any other
+  database list stop at their end. Rockbox's `dirplay` flag is set only by
+  picking a file in the file browser, never by the database or by "Play"
+  in the Playing Next menu. Rockbox stops at the end of a playlist that was edited
   (tracks inserted, queued, removed, moved or reshuffled). Folkbox goes on
   from the folder the playlist started with, passing over folders whose
   tracks were all in the playlist; Previous on the first track changes

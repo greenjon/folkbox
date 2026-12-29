@@ -138,7 +138,7 @@ fun ShortcutsScreen(controller: MediaController?, nav: Nav, browser: BrowserStat
                     d.isPlaylist -> PlaylistFiles.load(ctx, tree, d.id, d.name)
                     !d.isDir -> listOf(MusicTree.item(tree, d, Doc(d.id.substringBeforeLast('/'), "", true)))
                     recurse -> MusicTree.fromFolder(MusicTree.walk(ctx, tree, d).map { (f, fd) -> MusicTree.item(tree, f, fd) }, d)
-                    else -> MusicTree.list(ctx, tree, d.id).filter { it.isTrack }.map { MusicTree.item(tree, it, d) }
+                    else -> MusicTree.fromFolder(MusicTree.list(ctx, tree, d.id).filter { it.isTrack }.map { MusicTree.item(tree, it, d) }, d)
                 }
                 val p = SlopPlayer.current
                 if (p != null) p.addToPlaylist(items, choice.position, choice.queue, choice.replace)
@@ -175,7 +175,7 @@ fun ShortcutsScreen(controller: MediaController?, nav: Nav, browser: BrowserStat
                     } else {
                         val dir = Doc(d.id.substringBeforeLast('/'), "", true)
                         val files = MusicTree.list(ctx, tree, dir.id).filter { it.isTrack }
-                        Queue.play(c, files.map { MusicTree.item(tree, it, dir) }, files.indexOfFirst { it.id == d.id }.coerceAtLeast(0))
+                        Queue.play(c, MusicTree.fromFolder(files.map { MusicTree.item(tree, it, dir) }, dir), files.indexOfFirst { it.id == d.id }.coerceAtLeast(0))
                     }
                     nav.toNowPlaying()
                 }

@@ -213,7 +213,7 @@ fun SmartList(nnav: NativeNav) {
         }
         items(lists, key = { it.name }) { p ->
             IconRow(NIcons.Sort, p.name, p.summary(), onClick = { nnav.push(NPage.Smart(p.name)) }, onLongClick = {
-                nnav.groupMenu = GroupRef(p.name, p.summary(), null, NIcons.Sort, { ctx -> SmartPlaylists.tracks(p, TagDb.tracks, TagDb.commits, natural = llm.slop.folkbox.ui.interpretNumbers(ctx)).toItems(ctx) })
+                nnav.groupMenu = GroupRef(p.name, p.summary(), null, NIcons.Sort, { ctx -> SmartPlaylists.tracks(p, TagDb.tracks, TagDb.commits, natural = llm.slop.folkbox.ui.interpretNumbers(ctx)).toStartItems(ctx) })
             })
         }
     }

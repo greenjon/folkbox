@@ -103,9 +103,10 @@ inside Folkbox's own database don't affect Rockbox.
 - Each file at its own sample rate, with Rockbox's Frequency setting
   (`docs/hires-output-plan.md` step 1), built 2026-12-23. It also ends the
   distortion Rockbox's resampler added to files that aren't 44.1 kHz.
-- Auto-Change Directory carries on after the playlist was edited, and after
-  a folder played with its subfolders (`docs/auto-change-plan.md` steps 1
-  and 2), built 2026-12-29. Step 3 (database playlists) is next.
+- Auto-Change Directory carries on after the playlist was edited, after a
+  folder played with its subfolders and after a whole album played from the
+  database; a single song stops (`docs/auto-change-plan.md`), built
+  2026-12-29.
 
 ## 2.0 (maybe)
 

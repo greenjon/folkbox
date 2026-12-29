@@ -113,7 +113,7 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
                     else -> {
                         val dir = Doc(d.id.substringBeforeLast('/'), "", true)
                         val files = MusicTree.list(ctx, tree, dir.id).filter { it.isTrack }
-                        play(ctx, nnav, controller, files.map { MusicTree.item(tree, it, dir) }, start = files.indexOfFirst { it.id == d.id }.coerceAtLeast(0))
+                        play(ctx, nnav, controller, MusicTree.fromFolder(files.map { MusicTree.item(tree, it, dir) }, dir), start = files.indexOfFirst { it.id == d.id }.coerceAtLeast(0))
                     }
                 }
             }

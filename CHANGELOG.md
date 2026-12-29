@@ -6,7 +6,7 @@ Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 ## Next release
 
 - **Your own database menus**: a track name shorter than a `%strip` length now shows in full, as in Rockbox. It used to be an empty row.
-- **Auto-Change Directory** carries on after you add tracks: when a folder and everything you queued have played, the next folder (or a random one) follows. It used to stop if the added tracks came from another folder. A folder you queued whole isn't played again straight after. It also carries on after a folder played together with its subfolders, such as an artist with several albums.
+- **Auto-Change Directory** carries on after you add tracks: when a folder and everything you queued have played, the next folder (or a random one) follows. It used to stop if the added tracks came from another folder. A folder you queued whole isn't played again straight after. It also carries on after a folder played together with its subfolders, such as an artist with several albums. A whole album played from the database carries on too, but a single song, or a list such as a genre, now stops at its end; one song from search used to jump to the next folder.
 - Tracks added just as Auto-Change Directory looks for the next folder are no longer lost.
 - After an automatic folder change or loading a bookmark, Folkbox no longer asks to erase a "changed" playlist you haven't changed.
 

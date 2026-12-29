@@ -292,9 +292,9 @@ internal fun TrackList(
     Box(Modifier.fillMaxSize()) {
     LazyColumn(Modifier.fillMaxSize(), state = state) {
         if (header != null) item { header() }
-        item { PlayShuffle(onPlay = { play(ctx, nnav, controller, tracks.toItems(ctx)) }, onShuffle = { play(ctx, nnav, controller, tracks.toItems(ctx), shuffle = true) }) }
+        item { PlayShuffle(onPlay = { play(ctx, nnav, controller, tracks.toStartItems(ctx)) }, onShuffle = { play(ctx, nnav, controller, tracks.toStartItems(ctx), shuffle = true) }) }
         itemsIndexed(tracks, key = { _, t -> t.id }) { i, t ->
-            TrackRow(t, onClick = { play(ctx, nnav, controller, tracks.toItems(ctx), start = i) },
+            TrackRow(t, onClick = { play(ctx, nnav, controller, tracks.toStartItems(ctx), start = i) },
                 onMore = { t.toItem(ctx)?.let { nnav.trackMenu = TrackRef(it) } },
                 showCover = !numbered, number = numbered, trailing = trailing?.invoke(t).orEmpty())
         }

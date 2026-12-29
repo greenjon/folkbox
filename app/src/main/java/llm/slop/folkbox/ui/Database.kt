@@ -61,6 +61,7 @@ import llm.slop.folkbox.FileOps
 import llm.slop.folkbox.ui.db.Level
 import llm.slop.folkbox.ui.db.Query
 import llm.slop.folkbox.ui.db.TagDb
+import llm.slop.folkbox.ui.db.wholeAlbumFolder
 import llm.slop.folkbox.ui.db.TagNavi
 import llm.slop.folkbox.ui.db.Track
 
@@ -133,6 +134,10 @@ private fun Track.toItem(ctx: Context): MediaItem? {
     ).build()
 }
 
+/** These items, made from [tracks], marked with the folder of the album they are, if they're one whole album. */
+internal fun List<MediaItem>.startingFrom(tracks: List<Track>): List<MediaItem> =
+    wholeAlbumFolder(tracks, TagDb.tracks)?.let { MusicTree.fromFolder(this, Doc(it.dir, it.dirName, true)) } ?: this
+
 /** A list's scroll state, restored from and saved to [DatabaseState.scroll] under [key]. */
 @Composable
 private fun rememberScroll(state: DatabaseState, key: String): LazyListState {
@@ -166,7 +171,7 @@ fun DatabaseScreen(controller: MediaController?, nav: Nav, state: DatabaseState,
 
     fun act(a: DbAction, tracks: List<Track>) {
         val c = controller ?: return
-        val items = tracks.mapNotNull { it.toItem(ctx) }
+        val items = tracks.mapNotNull { it.toItem(ctx) }.startingFrom(tracks)
         when (a) {
             DbAction.Play -> { Queue.play(c, items, 0); nav.toNowPlaying() }
             DbAction.InsertNext -> Queue.insertNext(c, items)
@@ -180,7 +185,8 @@ fun DatabaseScreen(controller: MediaController?, nav: Nav, state: DatabaseState,
         if (playingNext) {
             PlayingNextMenu(title, folderLike = tracks.size > 1, recursable = false, onBack = { playingNext = false }) { choice, _ ->
                 menu = null; playingNext = false
-                val items = tracks.mapNotNull { it.toItem(ctx) }
+                val made = tracks.mapNotNull { it.toItem(ctx) }
+                val items = if (tracks.size > 1) made.startingFrom(tracks) else made   // a song by itself stops
                 val p = llm.slop.folkbox.SlopPlayer.current
                 if (p != null) p.addToPlaylist(items, choice.position, choice.queue, choice.replace)
                 else controller?.let { Queue.play(it, items, 0) }
@@ -324,7 +330,8 @@ private fun LevelList(
                         state.cursor[key] = i
                         val c = controller ?: return@RockRow
                         // Rockbox: picking a track plays the whole list from there.
-                        Queue.play(c, l.mapNotNull { it.second.toItem(ctx) }, i)
+                        val all = l.map { it.second }
+                        Queue.play(c, all.mapNotNull { it.toItem(ctx) }.startingFrom(all), i)
                         onPlayed()
                     }
                 }

@@ -1,6 +1,6 @@
 # Auto-Change Directory: carry on after the queue is edited
 
-Status: draft, written 2026-12-29 against 34ece66. Steps 1 and 2 were built the same day; step 3 is next. Sizes: S, M, L.
+Status: written 2026-12-29 against 34ece66. All three steps were built the same day. Sizes: S, M, L.
 
 ## Goal
 
@@ -96,8 +96,10 @@ says the setting only works from the file browser. Folkbox does it by accident, 
 - **Carry on** when the tracks are one album and include every track of the folder or folders they are in. The next *folder*
   follows, not the next album in the database's order.
 - **Stop** for one song out of a larger folder, and for artist, genre, search and smart playlist lists.
-- The test runs where database tracks become items, and passes the folder as in step 2. Without it, the player sets no
-  starting folder for a database playlist.
+- The test (`wholeAlbumFolder()`) runs where database tracks are played, and passes the folder as in step 2. It looks at the
+  tracks, not the screen: a genre or artist list that is exactly one whole album counts as that album.
+- Every start from a folder now passes its folder, single folders too, and the player no longer guesses from the tracks. A
+  playlist without a passed folder stops at its end.
 - A single file started with "Play" in the Files tab's Playing Next menu also stops: one song was asked for. Tapping a file
   still plays its whole folder.
 
@@ -118,7 +120,7 @@ says the setting only works from the file browser. Folkbox does it by accident, 
 - `CHANGELOG.md`: a line under Next release.
 - `docs/ROADMAP.md`: link this plan.
 
-## Open question
+## Decided
 
-Step 3 takes something away: a single song from search no longer leads into other music. If that turns out to be missed, the
-song could carry on with the rest of its own folder.
+A single song from search stops at its end (2026-12-29). It used to lead into the next folder. If that turns out to be missed,
+the song could carry on with the rest of its own folder.

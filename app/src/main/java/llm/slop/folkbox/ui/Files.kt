@@ -135,7 +135,8 @@ object MusicTree {
 
     /**
      * [items] are what's playable in folder [dir], with or without its subfolders: a playlist that starts
-     * with them has started from [dir] (Auto-Change Directory). The player takes the mark off again.
+     * with them has started from [dir], so Auto-Change Directory goes on from there. Without this mark it
+     * stops after them. The player takes the mark off again.
      */
     fun fromFolder(items: List<MediaItem>, dir: Doc): List<MediaItem> {
         val first = items.firstOrNull() ?: return items

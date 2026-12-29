@@ -38,6 +38,19 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
 
+/**
+ * Folkbox, for Auto-Change Directory: if [tracks] are one album and everything the database ([all]) has in
+ * the folder or folders they're in (one per disc, say), the first of them, whose folder playback goes on
+ * from. Null for a single song out of a folder and for a mixed list, which stop at their end.
+ */
+fun wholeAlbumFolder(tracks: List<Track>, all: List<Track>): Track? {
+    val first = tracks.firstOrNull() ?: return null
+    if (first.album.isEmpty() || tracks.any { it.album != first.album }) return null
+    val dirs = tracks.mapTo(HashSet()) { it.dir }
+    val ids = tracks.mapTo(HashSet()) { it.id }
+    return first.takeIf { all.none { it.dir in dirs && it.id !in ids } }
+}
+
 /** One file in the database: Rockbox's tagcache entry, give or take the runtime stats. */
 class Track(
     val id: String,          // document id

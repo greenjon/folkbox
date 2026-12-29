@@ -238,7 +238,7 @@ fun BrowserScreen(controller: MediaController?, nav: Nav, state: BrowserState, p
                             d.isPlaylist -> llm.slop.folkbox.PlaylistFiles.load(ctx, tree, d.id, d.name)
                             !d.isDir -> listOf(MusicTree.item(tree, d, dir))
                             recurse -> MusicTree.fromFolder(MusicTree.walk(ctx, tree, d).map { (f, fd) -> MusicTree.item(tree, f, fd) }, d)
-                            else -> MusicTree.list(ctx, tree, d.id).filter { it.isTrack }.map { MusicTree.item(tree, it, d) }
+                            else -> MusicTree.fromFolder(MusicTree.list(ctx, tree, d.id).filter { it.isTrack }.map { MusicTree.item(tree, it, d) }, d)
                         }
                         val p = llm.slop.folkbox.SlopPlayer.current
                         if (p != null) p.addToPlaylist(items, choice.position, choice.queue, choice.replace)
@@ -323,7 +323,7 @@ fun BrowserScreen(controller: MediaController?, nav: Nav, state: BrowserState, p
                             // Rockbox: playing a file plays its folder, starting there.
                             val files = list.filter { it.isTrack }
                             val play = {
-                                Queue.play(c, files.map { MusicTree.item(tree, it, dir) }, files.indexOf(e))
+                                Queue.play(c, MusicTree.fromFolder(files.map { MusicTree.item(tree, it, dir) }, dir), files.indexOf(e))
                                 nav.toNowPlaying()
                             }
                             if (Queue.warnOnErase(ctx)) confirmPlay = play else play()
