@@ -133,6 +133,18 @@ object MusicTree {
             .build()
     }
 
+    /**
+     * [items] are what's playable in folder [dir], with or without its subfolders: a playlist that starts
+     * with them has started from [dir] (Auto-Change Directory). The player takes the mark off again.
+     */
+    fun fromFolder(items: List<MediaItem>, dir: Doc): List<MediaItem> {
+        val first = items.firstOrNull() ?: return items
+        val ex = android.os.Bundle(first.requestMetadata.extras ?: android.os.Bundle())
+            .apply { putString(llm.slop.folkbox.SlopPlayer.EXTRA_START_FOLDER, dir.id) }
+        val marked = first.buildUpon().setRequestMetadata(first.requestMetadata.buildUpon().setExtras(ex).build()).build()
+        return listOf(marked) + items.drop(1)
+    }
+
     const val EXTRA_TREE = "folkbox.tree"
     const val EXTRA_DIR = "folkbox.dir"
     const val EXTRA_DIR_NAME = "folkbox.dirName"

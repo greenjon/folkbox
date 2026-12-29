@@ -82,7 +82,7 @@ class GroupRef(
         /** A folder and everything below it, as Files' Play button walks it. */
         fun folder(d: Doc, subtitle: String = "") = GroupRef(d.name, subtitle, null, NIcons.Folder, { ctx ->
             val tree = MusicTree.root(ctx)
-            if (tree == null) emptyList() else MusicTree.walk(ctx, tree, d).map { (f, dir) -> MusicTree.item(tree, f, dir) }
+            if (tree == null) emptyList() else MusicTree.fromFolder(MusicTree.walk(ctx, tree, d).map { (f, dir) -> MusicTree.item(tree, f, dir) }, d)
         }, pinFolder = d)
     }
 }

@@ -100,7 +100,7 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
     }
     fun tracksHere() = entries.orEmpty().filter { it.isTrack }
     fun playFolder(shuffle: Boolean) = scope.launch {
-        val items = MusicTree.walk(ctx, tree, dir).map { (f, d) -> MusicTree.item(tree, f, d) }
+        val items = MusicTree.fromFolder(MusicTree.walk(ctx, tree, dir).map { (f, d) -> MusicTree.item(tree, f, d) }, dir)
         play(ctx, nnav, controller, items, shuffle = shuffle)
     }
 

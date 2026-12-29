@@ -237,7 +237,7 @@ fun BrowserScreen(controller: MediaController?, nav: Nav, state: BrowserState, p
                         val items = when {
                             d.isPlaylist -> llm.slop.folkbox.PlaylistFiles.load(ctx, tree, d.id, d.name)
                             !d.isDir -> listOf(MusicTree.item(tree, d, dir))
-                            recurse -> MusicTree.walk(ctx, tree, d).map { (f, fd) -> MusicTree.item(tree, f, fd) }
+                            recurse -> MusicTree.fromFolder(MusicTree.walk(ctx, tree, d).map { (f, fd) -> MusicTree.item(tree, f, fd) }, d)
                             else -> MusicTree.list(ctx, tree, d.id).filter { it.isTrack }.map { MusicTree.item(tree, it, d) }
                         }
                         val p = llm.slop.folkbox.SlopPlayer.current

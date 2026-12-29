@@ -195,7 +195,8 @@ followed yet:
   the Random Folder Advance plugin, as in Rockbox; without it, it moves to
   the next folder. A "folder playlist"
   means every track it started with came from the same folder, whatever
-  screen it was started from; Rockbox's `dirplay` flag is set only by the
+  screen it was started from, or it was started as a folder with its
+  subfolders; Rockbox's `dirplay` flag is set only by the
   file browser. Rockbox stops at the end of a playlist that was edited
   (tracks inserted, queued, removed, moved or reshuffled). Folkbox goes on
   from the folder the playlist started with, passing over folders whose

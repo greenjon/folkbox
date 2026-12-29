@@ -161,4 +161,17 @@ class PlaylistRulesTest {
         assertEquals("B", folderAfter("C", "c1", "a1", "a2"))
         assertNull(folderAfter("A", "a1", "a2", "b1", "b2", "c1"))
     }
+
+    // An artist folder played with its subfolders: rule 2 passes over them both ways.
+    @Test fun folderPlayedWithSubfoldersGoesToItsNeighbours() {
+        val tree = Dir("root", false, listOf(Dir("A", false, listOf(Dir("a", true))),
+            Dir("B", false, listOf(Dir("x", true), Dir("y", true))), Dir("C", false, listOf(Dir("c", true)))))
+        fun from(direction: Int): String {
+            val l = mutableListOf<Dir>(); walk(tree, direction, l)
+            return l[FolderWalk.nextWithMusic(l.indexOfFirst { it.name == "B" }, l.size) { i ->
+                FolderWalk.hasMore(if (l[i].music) listOf(l[i].name) else emptyList(), setOf("x", "y")) }!!].name
+        }
+        assertEquals("c", from(1))
+        assertEquals("a", from(-1))
+    }
 }

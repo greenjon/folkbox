@@ -1,6 +1,6 @@
 # Auto-Change Directory: carry on after the queue is edited
 
-Status: draft, written 2026-12-29 against 34ece66. Step 1 was built the same day; steps 2 and 3 are next. Sizes: S, M, L.
+Status: draft, written 2026-12-29 against 34ece66. Steps 1 and 2 were built the same day; step 3 is next. Sizes: S, M, L.
 
 ## Goal
 
