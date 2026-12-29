@@ -130,7 +130,7 @@ object RandomFolderAdvance {
     }
 
     /** Rockbox get_next_dir() random: a listed folder (inside [basePath]) with music, or null. */
-    fun pick(ctx: Context, tree: Uri, basePath: String, hasMusic: (String) -> Boolean): String? {
+    suspend fun pick(ctx: Context, tree: Uri, basePath: String, hasMusic: suspend (String) -> Boolean): String? {
         val dirs = load(ctx) ?: return null
         if (dirs.isEmpty()) return null
         var tries = dirs.size * 4L

@@ -18,6 +18,7 @@ package llm.slop.folkbox
 import android.content.Context
 import android.net.Uri
 import androidx.media3.common.MediaItem
+import llm.slop.folkbox.plugins.RandomFolderAdvance
 import llm.slop.folkbox.ui.Doc
 import llm.slop.folkbox.ui.MusicTree
 
@@ -38,47 +39,83 @@ object FolderWalk {
     suspend fun find(
         ctx: Context, tree: Uri, currentDir: String, direction: Int, random: Boolean, inPlaylist: Set<String>,
     ): Pair<Doc, List<MediaItem>>? {
-        // Every folder, depth first in browser order, with its own tracks.
-        val folders = mutableListOf<Pair<Doc, List<Doc>>>()
-        // Previous: Rockbox get_next_dir(-1) reverses the sort order and searches
-        // forwards, so the walk lists the children backwards.
-        suspend fun walk(dir: Doc) {
-            val children = MusicTree.list(ctx, tree, dir.id)
-            folders += dir to children.filter { it.isTrack }
-            for (c in orderChildren(children, direction)) if (c.isDir) walk(c)
-        }
-        walk(Doc(MusicTree.rootId(tree), "/", true))
+        val rootId = MusicTree.rootId(tree)
+        val root = Doc(rootId, "/", true)
+        // Listing a folder is the slow part: each is listed once, and only when the search gets to it.
+        val listed = HashMap<String, List<Doc>>()
+        suspend fun list(id: String) = listed[id] ?: MusicTree.list(ctx, tree, id).also { listed[id] = it }
+        suspend fun tracks(id: String) = list(id).filter { it.isTrack }
 
-        val withMusic = folders.filter { it.second.isNotEmpty() }
-        if (withMusic.isEmpty()) return null
         // Rockbox: "Random" picks from folder_advance_list.dat (the Random
         // Folder Advance plugin's list); without one, or if nothing in it has
         // music, it goes on to the next folder as usual.
         val randomPick = if (random) {
-            val root = MusicTree.rootId(tree)
-            llm.slop.folkbox.plugins.RandomFolderAdvance.pick(ctx, tree,
-                llm.slop.folkbox.PlaylistFiles.pathOf(root)) { id -> folders.any { it.first.id == id && it.second.isNotEmpty() } }
-                ?.let { path -> folders.firstOrNull { it.first.id == llm.slop.folkbox.PlaylistFiles.docIdOf(tree, path) } }
+            RandomFolderAdvance.pick(ctx, tree, PlaylistFiles.pathOf(rootId)) { id -> tracks(id).isNotEmpty() }
+                ?.let { path -> PlaylistFiles.docIdOf(tree, path).let { if (it == rootId) root else Doc(it, path.substringAfterLast('/'), true) } }
         } else null
-        val pick: Pair<Doc, List<Doc>> = if (randomPick != null) randomPick else {
-            val at = folders.indexOfFirst { it.first.id == currentDir }
-            if (at < 0) return null
-            // Search onwards (wrapping) for a folder that has tracks the playlist didn't.
-            val n = folders.size
-            nextWithMusic(at, n) { i -> hasMore(folders[i].second.map { it.id }, inPlaylist) }?.let { folders[it] } ?: return null
-        }
-        val (dir, files) = pick
-        return dir to files.map { MusicTree.item(tree, it, dir) }
+        val pick = randomPick ?: next(root, currentDir, direction, id = { it.id },
+            folders = { d -> list(d.id).filter { it.isDir } },
+            // Folkbox: a folder that was queued whole has been heard, so the search passes over it.
+            wanted = { d -> tracks(d.id).any { it.id !in inPlaylist } }) ?: return null
+        return pick to tracks(pick.id).map { MusicTree.item(tree, it, pick) }
     }
 
-    /** Children in the order the walk visits them: backwards for Previous. */
-    fun <T> orderChildren(children: List<T>, direction: Int): List<T> =
-        if (direction < 0) children.asReversed() else children
+    /**
+     * The first folder after [current] that is [wanted], or null. The order is every folder under [root],
+     * depth first as the browser lists them, wrapping at the end; backwards ([direction] < 0) each folder's
+     * subfolders are taken in reverse, as Rockbox get_next_dir(-1) reverses the sort order and searches
+     * forwards. [folders] is asked only for the folders the search gets to: listing a library of 3000 took
+     * 12 s on the emulator.
+     */
+    suspend fun <D> next(
+        root: D, current: String, direction: Int, id: (D) -> String,
+        folders: suspend (D) -> List<D>, wanted: suspend (D) -> Boolean,
+    ): D? {
+        suspend fun children(d: D) = folders(d).let { if (direction < 0) it.asReversed() else it }
+        suspend fun firstIn(d: D): D? {
+            if (wanted(d)) return d
+            for (c in children(d)) firstIn(c)?.let { return it }
+            return null
+        }
+        // From the root down to the current folder.
+        val chain = chainTo(root, current, id, ::children) ?: return null
+        // Below it, then what follows it, then what follows each folder it's in.
+        for (c in children(chain.last())) firstIn(c)?.let { return it }
+        for (level in chain.lastIndex downTo 1) {
+            val at = id(chain[level])
+            for (c in children(chain[level - 1]).dropWhile { id(it) != at }.drop(1)) firstIn(c)?.let { return it }
+        }
+        // Round to the start: the folders it's in and what comes before it.
+        for (level in 1..chain.lastIndex) {
+            if (wanted(chain[level - 1])) return chain[level - 1]
+            val at = id(chain[level])
+            for (c in children(chain[level - 1]).takeWhile { id(it) != at }) firstIn(c)?.let { return it }
+        }
+        return null
+    }
 
-    /** Folkbox: a folder that was queued whole has been heard, so the walk passes over it. */
-    fun hasMore(tracks: List<String>, inPlaylist: Set<String>): Boolean = tracks.any { it !in inPlaylist }
-
-    /** The first folder after [at] in the (wrapping) walk order that has music. */
-    fun nextWithMusic(at: Int, n: Int, hasMusic: (Int) -> Boolean): Int? =
-        (1 until n).map { (at + it) % n }.firstOrNull(hasMusic)
+    /** The folders from [root] to [current], both included, or null if it isn't there. */
+    private suspend fun <D> chainTo(root: D, current: String, id: (D) -> String, children: suspend (D) -> List<D>): List<D>? {
+        val rootId = id(root)
+        if (current == rootId) return listOf(root)
+        // Android's own storage: the ID is the path ("primary:Music/Artist/Album"), so go straight down it.
+        val base = if (rootId.endsWith(":")) rootId else "$rootId/"
+        if (current.startsWith(base)) {
+            val chain = mutableListOf(root)
+            var at = base.length
+            while (at < current.length) {
+                val end = current.indexOf('/', at).let { if (it < 0) current.length else it }
+                chain += children(chain.last()).firstOrNull { id(it) == current.substring(0, end) } ?: return null
+                at = end + 1
+            }
+            return chain
+        }
+        // Another provider's IDs say nothing about where the folder is: look for it.
+        suspend fun look(d: D): List<D>? {
+            if (id(d) == current) return listOf(d)
+            for (c in children(d)) look(c)?.let { return listOf(d) + it }
+            return null
+        }
+        return look(root)
+    }
 }

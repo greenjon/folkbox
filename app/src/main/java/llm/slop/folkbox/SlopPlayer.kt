@@ -139,6 +139,9 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     private val memory = PlaybackMemory(context)
     private val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main + kotlinx.coroutines.SupervisorJob())
     private var folderJob: kotlinx.coroutines.Job? = null
+    /** Auto-Change Directory is looking for a folder (in [folderJob]): which way, and whether the track ended by itself. */
+    private class FolderSearch(val direction: Int, val autoSkip: Boolean)
+    private var folderSearch: FolderSearch? = null
 
     /** Album art for the media session: the current entry's, loaded off the main thread ([SessionArt]). */
     private var artUid = -1L
@@ -450,6 +453,27 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         return ex.getString(llm.slop.folkbox.ui.MusicTree.EXTRA_TREE)?.let { FolderWalk.Start(it, dir) }
     }
 
+    private fun cancelFolderJob() {
+        folderJob?.cancel()
+        folderSearch = null
+    }
+
+    /** Tracks were just added: if a folder search is on, they play instead of what it would find. */
+    private fun playAddedInSearch() {
+        val search = folderSearch ?: return
+        cancelFolderJob()
+        val next = followingIndex(failed = true)
+        when {
+            next == null -> if (search.autoSkip) endOfPlaylist() else beep(noMore = true)
+            search.autoSkip -> goOnTo(next)
+            search.direction > 0 -> { beep(noMore = false); jumpTo(next, 0) }
+            else -> beep(noMore = true)
+        }
+        updateHolds()
+        invalidateState()
+        savePlaylist()
+    }
+
     /** Go to the next (or previous, or a random) folder with music. False if it doesn't apply. */
     private fun changeFolder(direction: Int, autoSkip: Boolean): Boolean {
         val mode = setting("folder navigation")
@@ -458,23 +482,13 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         // Going back from the first track would throw away added tracks that haven't been heard.
         if (direction < 0 && addedSinceStart) return false
         val inPlaylist = entries.mapTo(HashSet(droppedIds)) { it.item.mediaId }
-        val lastUid = nextUid
-        folderJob?.cancel()
+        cancelFolderJob()
+        folderSearch = FolderSearch(direction, autoSkip)
         folderJob = scope.launch {
             val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 FolderWalk.find(context, Uri.parse(start.tree), start.dir, direction, random = mode == 2, inPlaylist)
             }
-            // Tracks added during the search play instead of being replaced.
-            if (entries.any { it.uid >= lastUid }) {
-                val next = followingIndex(failed = true)
-                when {
-                    next == null -> if (autoSkip) endOfPlaylist() else beep(noMore = true)
-                    autoSkip -> { goOnTo(next); updateHolds(); invalidateState(); savePlaylist() }
-                    direction > 0 -> { beep(noMore = false); jumpTo(next, 0) }
-                    else -> beep(noMore = true)
-                }
-                return@launch
-            }
+            folderSearch = null
             if (found == null) {
                 if (autoSkip) endOfPlaylist() else beep(noMore = true)
                 return@launch
@@ -1110,7 +1124,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         savePlaylist()
         memory.flush()
         if (engineActive) trackFinished(entries.getOrNull(index), position, autoSkip = false)
-        folderJob?.cancel()
+        cancelFolderJob()
         store.removeListener(settingsListener)
         llm.slop.folkbox.ui.db.TagDb.onStatsChanged = null
         PowerMgmt.onStopAfterTrackChange = null
@@ -1136,7 +1150,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             // Rockbox party mode: playing something new queues it last instead.
             return handleAddMediaItems(entries.size, mediaItems)
         }
-        folderJob?.cancel()
+        cancelFolderJob()
         if (engineActive) {
             autobookmark(promptOk = true)
             trackFinished(entries.getOrNull(index), position, autoSkip = false)
@@ -1193,6 +1207,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             if (playWhenReady) startCurrent(0)
         }
         queueFollowing()
+        playAddedInSearch()
         return Futures.immediateVoidFuture()
     }
 
@@ -1468,7 +1483,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         bm.pitch?.let { Pitch.setPitch(it) }
         bm.speed?.let { Pitch.setStretch(it) }
         val dirId = Bookmarks.dirDocId(tree, bm.playlist)
-        folderJob?.cancel()
+        cancelFolderJob()
         holdStart = true
         folderJob = scope.launch {
             // A folder playlist's name ends in "/"; otherwise it's a playlist file.
@@ -1566,7 +1581,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
                 autobookmark(promptOk = true)
                 trackFinished(entries.getOrNull(index), this.position, autoSkip = false)
             }
-            folderJob?.cancel()
+            cancelFolderJob()
             resetAb()
             stopEngine()
             entries.clear()
@@ -1595,6 +1610,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         } else {
             if (playbackState == Player.STATE_ENDED) playbackState = Player.STATE_READY
             queueFollowing()
+            playAddedInSearch()
         }
         updateHolds()
         invalidateState()

@@ -120,6 +120,15 @@ says the setting only works from the file browser. Folkbox does it by accident, 
 - `CHANGELOG.md`: a line under Next release.
 - `docs/ROADMAP.md`: link this plan.
 
+## Search time
+
+Measured on the emulator from Next on the last track to the new folder. The search used to list every folder in the library
+first: 2.3 s with 500 folders, 12 to 13 s with 3000. Since 2026-12-29 it lists folders only as it gets to them, in the same
+order, and Random lists only the folders it picks: 0.1 to 0.2 s with 3000 folders. A long run of folders without music still
+takes time (4 s for 2500 of them). Tracks added meanwhile end the search and play.
+
+An SD card in a phone has not been measured. If a gap is heard there, the search could start during the last track.
+
 ## Decided
 
 A single song from search stops at its end (2026-12-29). It used to lead into the next folder. If that turns out to be missed,
