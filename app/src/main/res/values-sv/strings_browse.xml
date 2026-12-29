@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Lägg till alla</string>
     <string name="browse_dup_anyway">Lägg till ändå</string>
     <string name="browse_dup_added">Tillagda: %1$d, överhoppade: %2$d</string>
+    <string name="browse_dup_here">finns redan här</string>
     <string name="browse_dup_itself">En spellista kan inte läggas till i sig själv</string>
 </resources>

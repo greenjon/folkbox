@@ -64,6 +64,24 @@ class PlaylistDuplicatesTest {
         assertFalse(PlaylistDuplicates.same("/Music/ete.mp3", "/Music/\u00e9t\u00e9.mp3"))
     }
 
+    // The quick look at a file, for the marks in the list of playlists, agrees with the full check.
+    @Test fun findsOneSong() {
+        val name = "x.m3u8"; val pl = "/Music/Playlists/$name"
+        val text = "#EXTM3U\n#/Music/C/9.mp3\n../A/1.mp3  \r\n\\Music\\B\\E\u0301t\u00e9.mp3\nC:\\Music\\D\\x1.mp3\n"
+        fun has(song: String): Boolean {
+            val quick = PlaylistDuplicates.has(text.toByteArray(), name, pl, song)
+            assertEquals(song, PlaylistDuplicates.check(PlaylistFiles.parse(text.toByteArray(), name, pl), listOf(song)).existing == 1, quick)
+            return quick
+        }
+        assertTrue(has("/music/a/1.MP3"))
+        assertTrue(has("/Music/B/\u00c9t\u00e9.mp3"))
+        assertTrue(has("/Music/D/x1.mp3"))
+        assertFalse(has("/Music/D/1.mp3"))   // another folder's file name ends the same
+        assertFalse(has("/Music/C/9.mp3"))   // a comment
+        assertFalse(has("/Music/A/2.mp3"))
+        assertFalse(PlaylistDuplicates.has(ByteArray(0), name, pl, "/Music/A/1.mp3"))
+    }
+
     // What was appended is found again, in the playlist's own path style.
     @Test fun appendedSongsAreFoundAgain() {
         for (first in listOf("/Music/A/1.mp3", "../A/1.mp3", "\\Music\\A\\1.mp3")) {

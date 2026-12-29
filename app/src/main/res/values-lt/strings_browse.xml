@@ -67,5 +67,6 @@
     <string name="browse_dup_all">Pridėti visas</string>
     <string name="browse_dup_anyway">Vis tiek pridėti</string>
     <string name="browse_dup_added">Pridėta: %1$d, praleista: %2$d</string>
+    <string name="browse_dup_here">jau čia</string>
     <string name="browse_dup_itself">Grojaraščio negalima pridėti į jį patį</string>
 </resources>

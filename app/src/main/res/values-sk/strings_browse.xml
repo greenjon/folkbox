@@ -67,5 +67,6 @@
     <string name="browse_dup_all">Pridať všetky</string>
     <string name="browse_dup_anyway">Napriek tomu pridať</string>
     <string name="browse_dup_added">Pridané: %1$d, preskočené: %2$d</string>
+    <string name="browse_dup_here">už je tu</string>
     <string name="browse_dup_itself">Zoznam skladieb nemožno pridať doň samého</string>
 </resources>

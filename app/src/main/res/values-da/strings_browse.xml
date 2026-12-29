@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Tilføj alle</string>
     <string name="browse_dup_anyway">Tilføj alligevel</string>
     <string name="browse_dup_added">Tilføjet: %1$d, sprunget over: %2$d</string>
+    <string name="browse_dup_here">findes allerede her</string>
     <string name="browse_dup_itself">En afspilningsliste kan ikke føjes til sig selv</string>
 </resources>

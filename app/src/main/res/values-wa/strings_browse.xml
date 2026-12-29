@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Radjouter totafwait</string>
     <string name="browse_dup_anyway">Radjouter tot l\' minme</string>
     <string name="browse_dup_added">Radjoutés: %1$d, passés: %2$d</string>
+    <string name="browse_dup_here">dedja cial</string>
     <string name="browse_dup_itself">Ene djoweye ni pout nén esse radjoutêye a leye-minme</string>
 </resources>

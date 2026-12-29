@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Προσθήκη όλων</string>
     <string name="browse_dup_anyway">Προσθήκη ούτως ή άλλως</string>
     <string name="browse_dup_added">Προστέθηκαν: %1$d, παραλείφθηκαν: %2$d</string>
+    <string name="browse_dup_here">υπάρχει ήδη εδώ</string>
     <string name="browse_dup_itself">Μια λίστα αναπαραγωγής δεν μπορεί να προστεθεί στον εαυτό της</string>
 </resources>

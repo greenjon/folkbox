@@ -66,5 +66,6 @@
     <string name="browse_dup_all">הוספת הכול</string>
     <string name="browse_dup_anyway">הוספה בכל זאת</string>
     <string name="browse_dup_added">נוספו: %1$d, דולגו: %2$d</string>
+    <string name="browse_dup_here">כבר כאן</string>
     <string name="browse_dup_itself">אי אפשר להוסיף רשימת השמעה לעצמה</string>
 </resources>

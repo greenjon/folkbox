@@ -1,6 +1,6 @@
 # Duplicates in playlists
 
-Status: agreed, written 2026-12-29 against 34ece66. Step 1 was built the same day; steps 2 and 3 are next. Sizes: S, M, L.
+Status: agreed, written 2026-12-29 against 34ece66. Steps 1 and 2 were built the same day; step 3 is next. Sizes: S, M, L.
 
 ## Goal
 
@@ -64,8 +64,9 @@ file isn't written.
 When one song is being added, each playlist that has it shows "already here". The list appears at once and the marks fill in
 as the files are read. Picking a marked playlist still follows the setting. Adding several songs shows no marks.
 
-Check the speed with 100 playlists of 1,000 songs on the emulator. If it is slow, remember each file's paths until its
-modified time changes.
+Only lines ending in the song's file name are worked out in full. 100 playlists of 1,000 songs took 1.7 s on the emulator
+with a debug build, from the top of the list down (5.4 s when every line was worked out), so nothing is remembered between
+visits.
 
 ## Step 3: Remove Duplicates
 

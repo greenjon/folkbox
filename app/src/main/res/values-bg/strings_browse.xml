@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Добави всички</string>
     <string name="browse_dup_anyway">Добави въпреки това</string>
     <string name="browse_dup_added">Добавени: %1$d, пропуснати: %2$d</string>
+    <string name="browse_dup_here">вече е тук</string>
     <string name="browse_dup_itself">Плейлист не може да се добави към самия себе си</string>
 </resources>

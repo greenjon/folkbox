@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Lisää kaikki</string>
     <string name="browse_dup_anyway">Lisää silti</string>
     <string name="browse_dup_added">Lisätty: %1$d, ohitettu: %2$d</string>
+    <string name="browse_dup_here">on jo täällä</string>
     <string name="browse_dup_itself">Soittolistaa ei voi lisätä itseensä</string>
 </resources>

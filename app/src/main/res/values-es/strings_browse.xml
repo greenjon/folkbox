@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Añadir todas</string>
     <string name="browse_dup_anyway">Añadir de todos modos</string>
     <string name="browse_dup_added">Añadidas: %1$d, omitidas: %2$d</string>
+    <string name="browse_dup_here">ya está aquí</string>
     <string name="browse_dup_itself">Una lista no se puede añadir a sí misma</string>
 </resources>

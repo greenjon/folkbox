@@ -66,5 +66,6 @@
     <string name="browse_dup_all">Tout ajouter</string>
     <string name="browse_dup_anyway">Ajouter quand même</string>
     <string name="browse_dup_added">Ajoutés : %1$d, ignorés : %2$d</string>
+    <string name="browse_dup_here">déjà ici</string>
     <string name="browse_dup_itself">Une playlist ne peut pas être ajoutée à elle-même</string>
 </resources>

@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Legg til alle</string>
     <string name="browse_dup_anyway">Legg til likevel</string>
     <string name="browse_dup_added">Lagt til: %1$d, hoppa over: %2$d</string>
+    <string name="browse_dup_here">finst allereie her</string>
     <string name="browse_dup_itself">Ei speleliste kan ikkje leggjast til i seg sjølv</string>
 </resources>

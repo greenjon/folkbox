@@ -64,5 +64,6 @@
     <string name="browse_dup_all">เพิ่มทั้งหมด</string>
     <string name="browse_dup_anyway">เพิ่มต่อไป</string>
     <string name="browse_dup_added">เพิ่มแล้ว: %1$d, ข้าม: %2$d</string>
+    <string name="browse_dup_here">มีอยู่แล้ว</string>
     <string name="browse_dup_itself">เพิ่มเพลย์ลิสต์ลงในตัวเองไม่ได้</string>
 </resources>

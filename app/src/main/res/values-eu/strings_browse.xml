@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Gehitu guztiak</string>
     <string name="browse_dup_anyway">Gehitu hala ere</string>
     <string name="browse_dup_added">Gehituta: %1$d, saltatuta: %2$d</string>
+    <string name="browse_dup_here">hemen dago jada</string>
     <string name="browse_dup_itself">Zerrenda bat ezin zaio bere buruari gehitu</string>
 </resources>

@@ -66,5 +66,6 @@
     <string name="browse_dup_all">Додај све</string>
     <string name="browse_dup_anyway">Ипак додај</string>
     <string name="browse_dup_added">Додато: %1$d, прескочено: %2$d</string>
+    <string name="browse_dup_here">већ је овде</string>
     <string name="browse_dup_itself">Листа нумера не може да се дода самој себи</string>
 </resources>

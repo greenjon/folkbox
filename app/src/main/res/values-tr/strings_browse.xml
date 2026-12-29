@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Tümünü ekle</string>
     <string name="browse_dup_anyway">Yine de ekle</string>
     <string name="browse_dup_added">Eklenen: %1$d, atlanan: %2$d</string>
+    <string name="browse_dup_here">zaten burada</string>
     <string name="browse_dup_itself">Bir çalma listesi kendisine eklenemez</string>
 </resources>

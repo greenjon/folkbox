@@ -56,28 +56,38 @@ object PlaylistFiles {
      * .m3u8 (or a UTF-8 BOM) is UTF-8, anything else ISO-8859-1.
      */
     fun parse(bytes: ByteArray, name: String, plPath: String): List<String> {
+        val plDir = plPath.substringBeforeLast('/', "")
+        return decode(bytes, name).split('\n', '\r').mapNotNull { resolve(it, plDir) }
+    }
+
+    /** A playlist file's text, in the encoding [parse] describes. */
+    internal fun decode(bytes: ByteArray, name: String): String {
         val bom = bytes.size >= 3 && bytes[0] == BOM[0] && bytes[1] == BOM[1] && bytes[2] == BOM[2]
         val utf8 = bom || name.lowercase().endsWith(".m3u8")
-        val text = if (utf8) String(bytes, if (bom) 3 else 0, bytes.size - (if (bom) 3 else 0), Charsets.UTF_8)
+        return if (utf8) String(bytes, if (bom) 3 else 0, bytes.size - (if (bom) 3 else 0), Charsets.UTF_8)
             else String(bytes, Charsets.ISO_8859_1)
-        val plDir = plPath.substringBeforeLast('/', "")
-        return text.split('\n', '\r').mapNotNull { raw ->
-            var line = raw.trimEnd(' ', '\t')
-            if (line.isEmpty() || line.startsWith("#")) return@mapNotNull null
-            line = line.replace('\\', '/')
-            if (line.length >= 2 && line[1] == ':' && line[0].isLetter()) line = line.substring(2)
-            normalize(if (line.startsWith("/")) line else "$plDir/$line")
-        }
     }
+
+    /** The path on one line of a playlist in the folder [plDir], or null for a blank line or a comment. */
+    internal fun resolve(raw: String, plDir: String): String? {
+        var line = raw.trimEnd(' ', '\t')
+        if (line.isEmpty() || line.startsWith("#")) return null
+        line = line.replace('\\', '/')
+        if (line.length >= 2 && line[1] == ':' && line[0].isLetter()) line = line.substring(2)
+        return normalize(if (line.startsWith("/")) line else "$plDir/$line")
+    }
+
+    /** A playlist file as it is, or null if it can't be read. */
+    suspend fun read(ctx: Context, tree: Uri, docId: String): ByteArray? =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                ctx.contentResolver.openInputStream(MusicTree.docUri(tree, docId))!!.use { it.readBytes() }
+            }.getOrNull()
+        }
 
     /** The paths in a playlist file, or null if it can't be read. */
     suspend fun paths(ctx: Context, tree: Uri, docId: String, name: String): List<String>? =
-        withContext(Dispatchers.IO) {
-            runCatching {
-                val bytes = ctx.contentResolver.openInputStream(MusicTree.docUri(tree, docId))!!.use { it.readBytes() }
-                parse(bytes, name, pathOf(docId))
-            }.getOrNull()
-        }
+        read(ctx, tree, docId)?.let { withContext(Dispatchers.Default) { parse(it, name, pathOf(docId)) } }
 
     /** The tracks of a playlist file, as [parse] reads them. */
     suspend fun load(ctx: Context, tree: Uri, playlistDocId: String, name: String): List<MediaItem> =

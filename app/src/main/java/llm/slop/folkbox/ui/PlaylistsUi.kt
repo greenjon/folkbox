@@ -36,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.remember
@@ -88,6 +89,8 @@ private fun toast(ctx: android.content.Context, text: String) = Splash.show(ctx,
  * One folder of the Playlist Catalogue: subfolders, then playlists. Back
  * leaves a subfolder before it leaves the list. [path] holds the subfolders
  * entered, so the caller keeps the place while it shows something else.
+ * [onList] runs with a folder's playlists once they are listed, until another
+ * folder is shown; [note] is a playlist's text at the right.
  */
 @Composable
 fun CatalogList(
@@ -98,6 +101,8 @@ fun CatalogList(
     actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {},
     empty: @Composable () -> Unit = { ListNote(str(LocalContext.current, "LANG_CATALOG_NO_PLAYLISTS")) },
     onLongClick: ((dir: Doc, playlist: Doc) -> Unit)? = null,
+    onList: suspend (List<Doc>) -> Unit = {},
+    note: (Doc) -> String? = { null },
     onPick: (dir: Doc, playlist: Doc) -> Unit,
 ) {
     val ctx = LocalContext.current
@@ -116,6 +121,7 @@ fun CatalogList(
         root = r; list = l
         // The catalogue folder (or music folder) changed since: start at its top.
         if (sub != null && (r == null || !sub.id.startsWith(r.id.trimEnd('/') + "/"))) path.clear()
+        else onList(l.filter { !it.isDir })
     }
     BackHandler(enabled = path.isNotEmpty()) { path.removeAt(path.lastIndex) }
     Column(Modifier.fillMaxSize()) {
@@ -129,7 +135,7 @@ fun CatalogList(
             else -> RockList(Modifier.fillMaxSize(), label = { i -> l.getOrNull(i)?.let { initial(it.name) } }) {
                 items(l) { d ->
                     if (d.isDir) RockRow(d.name, icon = G.TangoFolder) { path.add(d) }
-                    else RockRow(d.name.substringBeforeLast('.'), icon = G.ListC,
+                    else RockRow(d.name.substringBeforeLast('.'), icon = G.ListC, trailing = note(d),
                         onLongClick = onLongClick?.let { f -> { f(dir!!, d) } }) { onPick(dir!!, d) }
                 }
             }
@@ -464,6 +470,8 @@ fun AddToPlaylistScreen(nav: Nav) {
     BackHandler(enabled = picking || naming) { picking = false; naming = false }
     val paths = PlaylistsView.addPaths
     var ask by remember { mutableStateOf<Pair<Doc, PlaylistDuplicates.Check>?>(null) }
+    // For one song: does each playlist (by document id) have it? Filled in once the list shows.
+    val have = remember { mutableStateMapOf<String, Boolean>() }
     // An add is running: more taps would add the songs again.
     var busy by remember { mutableStateOf(false) }
     fun done(ok: Boolean) {
@@ -513,9 +521,18 @@ fun AddToPlaylistScreen(nav: Nav) {
     Column(Modifier.fillMaxSize()) {
         when {
             tree == null -> { TitleBar(str(ctx, "LANG_ADD_TO_PL"), onBack = { nav.pop() }); ListNote(tr(R.string.browse_choose_folder_first_dot)) }
-            picking -> CatalogList(str(ctx, "LANG_ADD_TO_EXISTING_PL"), pickPath, onBack = { picking = false }) { _, d ->
-                pick(d)
-            }
+            picking -> CatalogList(str(ctx, "LANG_ADD_TO_EXISTING_PL"), pickPath, onBack = { picking = false },
+                onList = { files ->
+                    val song = paths.singleOrNull()
+                    if (song != null) for (d in files) if (d.id !in have) {
+                        val bytes = PlaylistFiles.read(ctx, tree, d.id) ?: continue
+                        have[d.id] = withContext(Dispatchers.Default) {
+                            PlaylistDuplicates.has(bytes, d.name, PlaylistFiles.pathOf(d.id), song)
+                        }
+                    }
+                },
+                note = { d -> if (have[d.id] == true) tr(R.string.browse_dup_here) else null },
+            ) { _, d -> pick(d) }
             naming -> {
                 TitleBar(str(ctx, "LANG_CATALOG_ADD_TO_NEW"), onBack = { naming = false })
                 BasicTextField(name, { name = it }, singleLine = true, textStyle = Cabbie.body,

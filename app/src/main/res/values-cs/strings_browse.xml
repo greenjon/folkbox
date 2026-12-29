@@ -67,5 +67,6 @@
     <string name="browse_dup_all">Přidat vše</string>
     <string name="browse_dup_anyway">Přesto přidat</string>
     <string name="browse_dup_added">Přidáno: %1$d, přeskočeno: %2$d</string>
+    <string name="browse_dup_here">už je zde</string>
     <string name="browse_dup_itself">Playlist nelze přidat do něj samotného</string>
 </resources>

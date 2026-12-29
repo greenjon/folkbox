@@ -64,5 +64,6 @@
     <string name="browse_dup_all">すべて追加</string>
     <string name="browse_dup_anyway">それでも追加</string>
     <string name="browse_dup_added">追加: %1$d、スキップ: %2$d</string>
+    <string name="browse_dup_here">追加済み</string>
     <string name="browse_dup_itself">プレイリストをそれ自体に追加することはできません</string>
 </resources>

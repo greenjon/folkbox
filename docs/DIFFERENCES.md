@@ -334,7 +334,7 @@ followed yet:
   (default), Add (as Rockbox) or Skip. A duplicate is the same file: paths are compared ignoring
   case and how accents are stored, and songs repeated among those being added count too. Songs
   already in the playlist aren't changed, and new playlists and the current playlist aren't
-  checked.
+  checked. When one song is being added, the list of playlists says which already have it.
 - **Adding a playlist to itself.** Both refuse. Rockbox does nothing; Folkbox says why.
 - **"Inserted N tracks".** Adding to a playlist shows the count when it is done,
   without Rockbox's "(OFF to abort)": there is no progress to cancel.

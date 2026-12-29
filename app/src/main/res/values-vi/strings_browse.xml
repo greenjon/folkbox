@@ -64,5 +64,6 @@
     <string name="browse_dup_all">Thêm tất cả</string>
     <string name="browse_dup_anyway">Vẫn thêm</string>
     <string name="browse_dup_added">Đã thêm: %1$d, đã bỏ qua: %2$d</string>
+    <string name="browse_dup_here">đã có ở đây</string>
     <string name="browse_dup_itself">Không thể thêm danh sách phát vào chính nó</string>
 </resources>

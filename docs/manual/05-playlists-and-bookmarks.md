@@ -132,6 +132,9 @@ playlist in the catalogue (including its subfolders), or to a new one,
 without touching what's playing. Adding to an existing playlist appends to
 the file and leaves the rest of it as it was.
 
+When you add a single song, the list of playlists shows *already here* beside
+each one that has it.
+
 If the playlist already has some of the songs, Folkbox asks whether to add
 only the new ones, add them all or cancel. *Duplicates in Playlists*
 (*Settings › General Settings › Playlists*; in Native, *Settings › Queue and

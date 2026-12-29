@@ -67,5 +67,6 @@
     <string name="browse_dup_all">Dodaj vse</string>
     <string name="browse_dup_anyway">Vseeno dodaj</string>
     <string name="browse_dup_added">Dodano: %1$d, preskočeno: %2$d</string>
+    <string name="browse_dup_here">že tukaj</string>
     <string name="browse_dup_itself">Seznama predvajanja ni mogoče dodati samemu sebi</string>
 </resources>

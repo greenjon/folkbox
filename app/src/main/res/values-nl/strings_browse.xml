@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Alle toevoegen</string>
     <string name="browse_dup_anyway">Toch toevoegen</string>
     <string name="browse_dup_added">Toegevoegd: %1$d, overgeslagen: %2$d</string>
+    <string name="browse_dup_here">staat er al in</string>
     <string name="browse_dup_itself">Een afspeellijst kan niet aan zichzelf worden toegevoegd</string>
 </resources>

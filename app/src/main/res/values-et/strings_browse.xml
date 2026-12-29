@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Lisa kõik</string>
     <string name="browse_dup_anyway">Lisa ikkagi</string>
     <string name="browse_dup_added">Lisatud: %1$d, vahele jäetud: %2$d</string>
+    <string name="browse_dup_here">juba siin</string>
     <string name="browse_dup_itself">Esitusloendit ei saa lisada iseendasse</string>
 </resources>

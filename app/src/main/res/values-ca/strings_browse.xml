@@ -66,5 +66,6 @@
     <string name="browse_dup_all">Afegeix-les totes</string>
     <string name="browse_dup_anyway">Afegeix igualment</string>
     <string name="browse_dup_added">Afegides: %1$d, omeses: %2$d</string>
+    <string name="browse_dup_here">ja hi és</string>
     <string name="browse_dup_itself">Una llista no es pot afegir a si mateixa</string>
 </resources>

@@ -69,5 +69,6 @@
     <string name="browse_dup_all">إضافة الكل</string>
     <string name="browse_dup_anyway">إضافة على أي حال</string>
     <string name="browse_dup_added">أُضيفت: %1$d، تم تخطي: %2$d</string>
+    <string name="browse_dup_here">موجودة هنا بالفعل</string>
     <string name="browse_dup_itself">لا يمكن إضافة قائمة تشغيل إلى نفسها</string>
 </resources>

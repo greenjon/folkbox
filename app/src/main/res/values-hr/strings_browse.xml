@@ -66,5 +66,6 @@
     <string name="browse_dup_all">Dodaj sve</string>
     <string name="browse_dup_anyway">Ipak dodaj</string>
     <string name="browse_dup_added">Dodano: %1$d, preskočeno: %2$d</string>
+    <string name="browse_dup_here">već je ovdje</string>
     <string name="browse_dup_itself">Popis pjesama ne može se dodati samom sebi</string>
 </resources>

@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Legg til alle</string>
     <string name="browse_dup_anyway">Legg til likevel</string>
     <string name="browse_dup_added">Lagt til: %1$d, hoppet over: %2$d</string>
+    <string name="browse_dup_here">finnes allerede her</string>
     <string name="browse_dup_itself">En spilleliste kan ikke legges til i seg selv</string>
 </resources>

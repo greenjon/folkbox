@@ -66,5 +66,6 @@
     <string name="browse_dup_all">Pievienot visas</string>
     <string name="browse_dup_anyway">Tik un tā pievienot</string>
     <string name="browse_dup_added">Pievienotas: %1$d, izlaistas: %2$d</string>
+    <string name="browse_dup_here">jau ir šeit</string>
     <string name="browse_dup_itself">Atskaņošanas sarakstu nevar pievienot tam pašam</string>
 </resources>

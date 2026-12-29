@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Aldoni ĉiujn</string>
     <string name="browse_dup_anyway">Tamen aldoni</string>
     <string name="browse_dup_added">Aldonitaj: %1$d, preterpasitaj: %2$d</string>
+    <string name="browse_dup_here">jam ĉi tie</string>
     <string name="browse_dup_itself">Ludlisto ne povas esti aldonita al si mem</string>
 </resources>

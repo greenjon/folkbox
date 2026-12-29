@@ -33,10 +33,25 @@ object PlaylistDuplicates {
     }
 
     /** Android's shared storage ignores case, and accents can be stored in two ways. */
-    private fun key(path: String) =
-        Normalizer.normalize(PlaylistFiles.normalize(path), Normalizer.Form.NFC).lowercase(Locale.ROOT)
+    private fun fold(s: String) = Normalizer.normalize(s, Normalizer.Form.NFC).lowercase(Locale.ROOT)
+
+    private fun key(path: String) = fold(PlaylistFiles.normalize(path))
 
     fun same(a: String, b: String) = key(a) == key(b)
+
+    /**
+     * Does the playlist file [bytes], called [name] and at [plPath], have the song [path]? The same
+     * answer as [check], but quick enough for a whole folder of long playlists: only lines ending in
+     * the song's file name are worked out.
+     */
+    fun has(bytes: ByteArray, name: String, plPath: String, path: String): Boolean {
+        val k = key(path)
+        val file = k.substringAfterLast('/')
+        val text = fold(PlaylistFiles.decode(bytes, name))
+        if (file !in text) return false
+        val plDir = fold(plPath.substringBeforeLast('/', ""))
+        return text.split('\n', '\r').any { it.trimEnd(' ', '\t').endsWith(file) && PlaylistFiles.resolve(it, plDir) == k }
+    }
 
     fun check(playlist: List<String>, adding: List<String>): Check {
         val old = playlist.mapTo(HashSet()) { key(it) }

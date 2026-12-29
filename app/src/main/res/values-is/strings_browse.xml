@@ -65,5 +65,6 @@
     <string name="browse_dup_all">Bæta öllum við</string>
     <string name="browse_dup_anyway">Bæta samt við</string>
     <string name="browse_dup_added">Bætt við: %1$d, sleppt: %2$d</string>
+    <string name="browse_dup_here">nú þegar hér</string>
     <string name="browse_dup_itself">Ekki er hægt að bæta spilunarlista við sjálfan sig</string>
 </resources>
