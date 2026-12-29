@@ -69,4 +69,6 @@
     <string name="browse_dup_added">Pridėta: %1$d, praleista: %2$d</string>
     <string name="browse_dup_here">jau čia</string>
     <string name="browse_dup_itself">Grojaraščio negalima pridėti į jį patį</string>
+    <string name="browse_dup_remove">Šalinti dublikatus</string>
+    <string name="browse_dup_found">Rasta dublikatų: %1$d</string>
 </resources>

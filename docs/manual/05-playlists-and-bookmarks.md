@@ -143,6 +143,11 @@ same file counts as a duplicate: the same song as FLAC and as MP3 doesn't. A
 new playlist gets the songs as they are, and the current playlist is never
 checked.
 
+To clean up a saved playlist, open it, hold any track and choose *Remove
+Duplicates*. It says how many it found and asks first. The first copy of each
+song stays, in the same order. The file changes only when you save: leaving
+the playlist asks *Save Changes?*
+
 ### Playlist files
 
 Folkbox reads `.m3u` and `.m3u8` files as Rockbox does: one track per line,

@@ -67,4 +67,6 @@
     <string name="browse_dup_added">Hozzáadva: %1$d, kihagyva: %2$d</string>
     <string name="browse_dup_here">már itt van</string>
     <string name="browse_dup_itself">Egy lejátszási lista nem adható hozzá önmagához</string>
+    <string name="browse_dup_remove">Ismétlődések eltávolítása</string>
+    <string name="browse_dup_found">Talált ismétlődések: %1$d</string>
 </resources>

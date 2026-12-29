@@ -53,6 +53,9 @@ object PlaylistDuplicates {
         return text.split('\n', '\r').any { it.trimEnd(' ', '\t').endsWith(file) && PlaylistFiles.resolve(it, plDir) == k }
     }
 
+    /** [items] with only the first of each song, in the same order. [path] gives an item's path. */
+    fun <T> withoutRepeats(items: List<T>, path: (T) -> String): List<T> = items.distinctBy { key(path(it)) }
+
     fun check(playlist: List<String>, adding: List<String>): Check {
         val old = playlist.mapTo(HashSet()) { key(it) }
         val seen = HashSet<String>()

@@ -67,4 +67,6 @@
     <string name="browse_dup_added">Radjoutés: %1$d, passés: %2$d</string>
     <string name="browse_dup_here">dedja cial</string>
     <string name="browse_dup_itself">Ene djoweye ni pout nén esse radjoutêye a leye-minme</string>
+    <string name="browse_dup_remove">Oister les dobes</string>
+    <string name="browse_dup_found">Dobes trovés: %1$d</string>
 </resources>

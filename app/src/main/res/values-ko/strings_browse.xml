@@ -66,4 +66,6 @@
     <string name="browse_dup_added">추가: %1$d, 건너뜀: %2$d</string>
     <string name="browse_dup_here">이미 있음</string>
     <string name="browse_dup_itself">재생목록을 자기 자신에 추가할 수 없습니다</string>
+    <string name="browse_dup_remove">중복 곡 제거</string>
+    <string name="browse_dup_found">찾은 중복 곡: %1$d</string>
 </resources>

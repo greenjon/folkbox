@@ -69,4 +69,6 @@
     <string name="browse_dup_added">Dodano: %1$d, pominięto: %2$d</string>
     <string name="browse_dup_here">już tu jest</string>
     <string name="browse_dup_itself">Listy odtwarzania nie można dodać do niej samej</string>
+    <string name="browse_dup_remove">Usuń duplikaty</string>
+    <string name="browse_dup_found">Znalezione duplikaty: %1$d</string>
 </resources>

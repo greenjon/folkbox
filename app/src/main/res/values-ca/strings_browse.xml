@@ -68,4 +68,6 @@
     <string name="browse_dup_added">Afegides: %1$d, omeses: %2$d</string>
     <string name="browse_dup_here">ja hi és</string>
     <string name="browse_dup_itself">Una llista no es pot afegir a si mateixa</string>
+    <string name="browse_dup_remove">Elimina els duplicats</string>
+    <string name="browse_dup_found">Duplicats trobats: %1$d</string>
 </resources>

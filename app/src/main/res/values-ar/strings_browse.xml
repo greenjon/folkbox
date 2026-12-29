@@ -71,4 +71,6 @@
     <string name="browse_dup_added">أُضيفت: %1$d، تم تخطي: %2$d</string>
     <string name="browse_dup_here">موجودة هنا بالفعل</string>
     <string name="browse_dup_itself">لا يمكن إضافة قائمة تشغيل إلى نفسها</string>
+    <string name="browse_dup_remove">إزالة التكرارات</string>
+    <string name="browse_dup_found">التكرارات الموجودة: %1$d</string>
 </resources>

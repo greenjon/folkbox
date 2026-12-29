@@ -67,4 +67,6 @@
     <string name="browse_dup_added">Προστέθηκαν: %1$d, παραλείφθηκαν: %2$d</string>
     <string name="browse_dup_here">υπάρχει ήδη εδώ</string>
     <string name="browse_dup_itself">Μια λίστα αναπαραγωγής δεν μπορεί να προστεθεί στον εαυτό της</string>
+    <string name="browse_dup_remove">Αφαίρεση διπλότυπων</string>
+    <string name="browse_dup_found">Διπλότυπα που βρέθηκαν: %1$d</string>
 </resources>

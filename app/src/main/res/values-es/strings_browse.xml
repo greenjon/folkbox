@@ -67,4 +67,6 @@
     <string name="browse_dup_added">Añadidas: %1$d, omitidas: %2$d</string>
     <string name="browse_dup_here">ya está aquí</string>
     <string name="browse_dup_itself">Una lista no se puede añadir a sí misma</string>
+    <string name="browse_dup_remove">Quitar duplicados</string>
+    <string name="browse_dup_found">Duplicados encontrados: %1$d</string>
 </resources>

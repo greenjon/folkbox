@@ -67,4 +67,6 @@
     <string name="browse_dup_added">Добавени: %1$d, пропуснати: %2$d</string>
     <string name="browse_dup_here">вече е тук</string>
     <string name="browse_dup_itself">Плейлист не може да се добави към самия себе си</string>
+    <string name="browse_dup_remove">Премахване на дубликатите</string>
+    <string name="browse_dup_found">Намерени дубликати: %1$d</string>
 </resources>

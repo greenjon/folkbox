@@ -67,4 +67,6 @@
     <string name="browse_dup_added">Hinzugefügt: %1$d, übersprungen: %2$d</string>
     <string name="browse_dup_here">schon enthalten</string>
     <string name="browse_dup_itself">Eine Wiedergabeliste kann nicht zu sich selbst hinzugefügt werden</string>
+    <string name="browse_dup_remove">Duplikate entfernen</string>
+    <string name="browse_dup_found">Gefundene Duplikate: %1$d</string>
 </resources>

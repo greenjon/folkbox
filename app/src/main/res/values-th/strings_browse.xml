@@ -66,4 +66,6 @@
     <string name="browse_dup_added">เพิ่มแล้ว: %1$d, ข้าม: %2$d</string>
     <string name="browse_dup_here">มีอยู่แล้ว</string>
     <string name="browse_dup_itself">เพิ่มเพลย์ลิสต์ลงในตัวเองไม่ได้</string>
+    <string name="browse_dup_remove">ลบเพลงซ้ำ</string>
+    <string name="browse_dup_found">พบเพลงซ้ำ: %1$d</string>
 </resources>

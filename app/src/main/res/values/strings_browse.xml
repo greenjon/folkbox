@@ -75,4 +75,6 @@
     <!-- Beside a playlist that already has the song being added -->
     <string name="browse_dup_here">already here</string>
     <string name="browse_dup_itself">A playlist can\'t be added to itself</string>
+    <string name="browse_dup_remove">Remove Duplicates</string>
+    <string name="browse_dup_found">Duplicates found: %1$d</string>
 </resources>

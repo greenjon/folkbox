@@ -67,4 +67,6 @@
     <string name="browse_dup_added">जोड़े गए: %1$d, छोड़े गए: %2$d</string>
     <string name="browse_dup_here">यहाँ पहले से है</string>
     <string name="browse_dup_itself">प्लेलिस्ट को उसी में नहीं जोड़ा जा सकता</string>
+    <string name="browse_dup_remove">डुप्लिकेट हटाएँ</string>
+    <string name="browse_dup_found">मिले डुप्लिकेट: %1$d</string>
 </resources>

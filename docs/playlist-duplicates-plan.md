@@ -1,6 +1,6 @@
 # Duplicates in playlists
 
-Status: agreed, written 2026-12-29 against 34ece66. Steps 1 and 2 were built the same day; step 3 is next. Sizes: S, M, L.
+Status: agreed, written 2026-12-29 against 34ece66. All three steps were built the same day. Sizes: S, M, L.
 
 ## Goal
 
@@ -70,7 +70,8 @@ visits.
 
 ## Step 3: Remove Duplicates
 
-A command in the menu of an open playlist file. It asks first ("Remove 12 duplicates?"), keeps the first copy of each song
+A command in the track menu (hold a track) of an open playlist file, which is the viewer's only menu. It asks first
+("Duplicates found: 12", Yes or No), keeps the first copy of each song
 and leaves the order alone. It counts as an edit, so leaving the viewer asks "Save Changes?" as for any other, and answering
 No keeps the file as it was.
 

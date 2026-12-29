@@ -68,4 +68,6 @@
     <string name="browse_dup_added">Додато: %1$d, прескочено: %2$d</string>
     <string name="browse_dup_here">већ је овде</string>
     <string name="browse_dup_itself">Листа нумера не може да се дода самој себи</string>
+    <string name="browse_dup_remove">Уклони дупликате</string>
+    <string name="browse_dup_found">Пронађени дупликати: %1$d</string>
 </resources>

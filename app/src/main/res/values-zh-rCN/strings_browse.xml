@@ -66,4 +66,6 @@
     <string name="browse_dup_added">已添加：%1$d，已跳过：%2$d</string>
     <string name="browse_dup_here">已在此列表中</string>
     <string name="browse_dup_itself">无法将播放列表添加到其自身</string>
+    <string name="browse_dup_remove">移除重复歌曲</string>
+    <string name="browse_dup_found">找到的重复歌曲：%1$d</string>
 </resources>

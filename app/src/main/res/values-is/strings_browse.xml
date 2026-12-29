@@ -67,4 +67,6 @@
     <string name="browse_dup_added">Bætt við: %1$d, sleppt: %2$d</string>
     <string name="browse_dup_here">nú þegar hér</string>
     <string name="browse_dup_itself">Ekki er hægt að bæta spilunarlista við sjálfan sig</string>
+    <string name="browse_dup_remove">Fjarlægja tvítekningar</string>
+    <string name="browse_dup_found">Tvítekningar fundnar: %1$d</string>
 </resources>

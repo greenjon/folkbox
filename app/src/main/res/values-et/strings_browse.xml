@@ -67,4 +67,6 @@
     <string name="browse_dup_added">Lisatud: %1$d, vahele jäetud: %2$d</string>
     <string name="browse_dup_here">juba siin</string>
     <string name="browse_dup_itself">Esitusloendit ei saa lisada iseendasse</string>
+    <string name="browse_dup_remove">Eemalda duplikaadid</string>
+    <string name="browse_dup_found">Leitud duplikaate: %1$d</string>
 </resources>

@@ -68,4 +68,6 @@
     <string name="browse_dup_added">Adăugate: %1$d, omise: %2$d</string>
     <string name="browse_dup_here">există deja aici</string>
     <string name="browse_dup_itself">O listă de redare nu poate fi adăugată la ea însăși</string>
+    <string name="browse_dup_remove">Elimină duplicatele</string>
+    <string name="browse_dup_found">Duplicate găsite: %1$d</string>
 </resources>

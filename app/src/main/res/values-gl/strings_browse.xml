@@ -68,4 +68,6 @@
     <string name="browse_dup_added">Engadidas: %1$d, omitidas: %2$d</string>
     <string name="browse_dup_here">xa está aquí</string>
     <string name="browse_dup_itself">Unha lista non se pode engadir a si mesma</string>
+    <string name="browse_dup_remove">Quitar duplicados</string>
+    <string name="browse_dup_found">Duplicados atopados: %1$d</string>
 </resources>

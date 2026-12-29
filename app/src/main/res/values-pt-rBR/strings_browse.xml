@@ -68,4 +68,6 @@
     <string name="browse_dup_added">Adicionadas: %1$d, puladas: %2$d</string>
     <string name="browse_dup_here">já está aqui</string>
     <string name="browse_dup_itself">Uma playlist não pode ser adicionada a ela mesma</string>
+    <string name="browse_dup_remove">Remover duplicatas</string>
+    <string name="browse_dup_found">Duplicatas encontradas: %1$d</string>
 </resources>

@@ -68,4 +68,6 @@
     <string name="browse_dup_added">Pievienotas: %1$d, izlaistas: %2$d</string>
     <string name="browse_dup_here">jau ir šeit</string>
     <string name="browse_dup_itself">Atskaņošanas sarakstu nevar pievienot tam pašam</string>
+    <string name="browse_dup_remove">Noņemt dublikātus</string>
+    <string name="browse_dup_found">Atrasti dublikāti: %1$d</string>
 </resources>

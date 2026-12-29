@@ -752,7 +752,8 @@ fun PropertiesScreen(tree: Uri, doc: Doc, onBack: () -> Unit) {
  * Rockbox's playlist viewer menu for one track: Playing Next..., Add to
  * Playlist..., Remove, Move, Show Track Info, Shuffle, Save and Playlist
  * Viewer Settings. Shuffle asks first (yesno_pop_confirm). Folkbox adds Sort
- * Playlist after Shuffle when [onSort] is given (the current playlist only).
+ * Playlist after Shuffle when [onSort] is given (the current playlist only),
+ * and Remove Duplicates when [onRemoveDuplicates] is (a playlist file only).
  */
 @Composable
 fun ViewerTrackMenu(
@@ -764,6 +765,7 @@ fun ViewerTrackMenu(
     onShuffle: () -> Unit,
     onSave: () -> Unit,
     onSort: (() -> Unit)? = null,
+    onRemoveDuplicates: (() -> Unit)? = null,
 ) {
     val ctx = LocalContext.current
     var page by remember { mutableStateOf("menu") }
@@ -819,6 +821,7 @@ fun ViewerTrackMenu(
             }
             item { RockRow(str(ctx, "LANG_SHUFFLE"), icon = G.Cursor) { page = "shuffle" } }
             if (onSort != null) item { RockRow(SORT_PLAYLIST, icon = G.Cursor) { page = "sort" } }
+            if (onRemoveDuplicates != null) item { RockRow(tr(R.string.browse_dup_remove), icon = G.Cursor, onClick = onRemoveDuplicates) }
             item { RockRow(str(ctx, "LANG_SAVE"), icon = G.Cursor, onClick = onSave) }
             item {
                 RockRow(str(ctx, "LANG_PLAYLISTVIEWER_SETTINGS"), icon = G.Config) {

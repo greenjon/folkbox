@@ -222,7 +222,8 @@ fun CatalogScreen(controller: MediaController?, nav: Nav) {
  * plays the playlist from there (no bookmark autoload). The track menu edits
  * this playlist (not the one playing), and leaving after a change asks "Save
  * Changes?". Folkbox adds a Play row that plays it all from the top, as
- * Rockbox's file browser does when you pick a playlist file.
+ * Rockbox's file browser does when you pick a playlist file, and Remove
+ * Duplicates in the track menu.
  */
 @Composable
 private fun PlaylistFileScreen(controller: MediaController?, nav: Nav, tree: Uri, doc: Doc, onBack: () -> Unit) {
@@ -234,6 +235,9 @@ private fun PlaylistFileScreen(controller: MediaController?, nav: Nav, tree: Uri
     var askSave by remember { mutableStateOf(false) }
     var naming by remember { mutableStateOf(false) }
     var confirmPlay by remember { mutableStateOf<(() -> Unit)?>(null) }
+    // Remove Duplicates asks first: the list as it would be.
+    var askUnique by remember { mutableStateOf<List<MediaItem>?>(null) }
+    val scope = rememberCoroutineScope()
     LaunchedEffect(doc.id) { items = PlaylistFiles.load(ctx, tree, doc.id, doc.name) }
     fun paths() = items.orEmpty().mapNotNull { it.requestMetadata.mediaUri }.map { PlaybackMemory.pathOf(it) }
     suspend fun saveTo(name: String): Boolean {
@@ -245,6 +249,15 @@ private fun PlaylistFileScreen(controller: MediaController?, nav: Nav, tree: Uri
             target != null && PlaylistFiles.write(ctx, target.first, target.second, paths)
         }
     }
+    fun findDuplicates(l: List<MediaItem>) {
+        scope.launch {
+            val unique = withContext(Dispatchers.Default) {
+                PlaylistDuplicates.withoutRepeats(l) { it.requestMetadata.mediaUri?.let(PlaybackMemory::pathOf) ?: it.mediaId }
+            }
+            if (unique.size == l.size) toast(ctx, tr(R.string.browse_dup_found, 0))
+            else if (items === l) askUnique = unique
+        }
+    }
     fun failed() = toast(ctx, str(ctx, "LANG_SAVE") + " " + str(ctx, "LANG_FAILED"))
     fun leave() { if (modified) askSave = true else onBack() }
     // Rockbox warn_on_pl_erase() before the playlist replaces a changed one.
@@ -252,11 +265,19 @@ private fun PlaylistFileScreen(controller: MediaController?, nav: Nav, tree: Uri
         val run = { controller?.let(play); nav.toNowPlaying() }
         if (Queue.warnOnErase(ctx)) confirmPlay = run else run()
     }
-    BackHandler(enabled = menuFor == null && !naming && !askSave && confirmPlay == null) { if (moving != null) moving = null else leave() }
+    BackHandler(enabled = menuFor == null && !naming && !askSave && confirmPlay == null && askUnique == null) { if (moving != null) moving = null else leave() }
     BackHandler(enabled = menuFor != null) { menuFor = null }
 
     confirmPlay?.let { action ->
         YesNo(str(ctx, "LANG_WARN_ERASEDYNPLAYLIST_PROMPT")) { yes -> confirmPlay = null; if (yes) action() }
+        return
+    }
+
+    askUnique?.let { unique ->
+        YesNo(tr(R.string.browse_dup_remove), listOf(tr(R.string.browse_dup_found, items.orEmpty().size - unique.size))) { yes ->
+            askUnique = null
+            if (yes) { items = unique; modified = true }
+        }
         return
     }
 
@@ -285,6 +306,7 @@ private fun PlaylistFileScreen(controller: MediaController?, nav: Nav, tree: Uri
             onMove = { moving = i; menuFor = null },
             onShuffle = { items = l.shuffled(); modified = true; menuFor = null },
             onSave = { menuFor = null; naming = true },
+            onRemoveDuplicates = { menuFor = null; findDuplicates(l) },
         )
         return
     }

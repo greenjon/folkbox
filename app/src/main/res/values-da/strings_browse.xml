@@ -67,4 +67,6 @@
     <string name="browse_dup_added">Tilføjet: %1$d, sprunget over: %2$d</string>
     <string name="browse_dup_here">findes allerede her</string>
     <string name="browse_dup_itself">En afspilningsliste kan ikke føjes til sig selv</string>
+    <string name="browse_dup_remove">Fjern dubletter</string>
+    <string name="browse_dup_found">Fundne dubletter: %1$d</string>
 </resources>

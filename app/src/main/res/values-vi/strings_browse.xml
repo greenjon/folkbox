@@ -66,4 +66,6 @@
     <string name="browse_dup_added">Đã thêm: %1$d, đã bỏ qua: %2$d</string>
     <string name="browse_dup_here">đã có ở đây</string>
     <string name="browse_dup_itself">Không thể thêm danh sách phát vào chính nó</string>
+    <string name="browse_dup_remove">Xóa bài trùng</string>
+    <string name="browse_dup_found">Số bài trùng tìm thấy: %1$d</string>
 </resources>

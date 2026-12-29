@@ -58,6 +58,12 @@ class PlaylistDuplicatesTest {
         assertEquals(0, c.duplicates)
     }
 
+    @Test fun withoutRepeatsKeepsTheFirstOfEach() {
+        val l = listOf("/b.mp3", "/a.mp3", "/B.MP3", "/c.mp3", "/a.mp3", "/a.mp3")
+        assertEquals(listOf("/b.mp3", "/a.mp3", "/c.mp3"), PlaylistDuplicates.withoutRepeats(l) { it })
+        assertEquals(emptyList<String>(), PlaylistDuplicates.withoutRepeats(emptyList<String>()) { it })
+    }
+
     @Test fun caseAndAccentFormAreIgnored() {
         assertTrue(PlaylistDuplicates.same("/Music/\u00c9t\u00e9.mp3", "/music/E\u0301te\u0301.MP3"))
         assertFalse(PlaylistDuplicates.same("/Music/a.mp3", "/Music/a.flac"))

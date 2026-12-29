@@ -69,4 +69,6 @@
     <string name="browse_dup_added">Pridané: %1$d, preskočené: %2$d</string>
     <string name="browse_dup_here">už je tu</string>
     <string name="browse_dup_itself">Zoznam skladieb nemožno pridať doň samého</string>
+    <string name="browse_dup_remove">Odstrániť duplicity</string>
+    <string name="browse_dup_found">Nájdené duplicity: %1$d</string>
 </resources>
