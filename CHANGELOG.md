@@ -3,15 +3,26 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
-## Next release
+## 1.15.0
 
-- **Duplicates in playlists**: when you add songs to a saved playlist that already has some of them, Folkbox asks whether to add only the new ones or all of them. To always add or always skip duplicates, use *Duplicates in Playlists*: *Settings › General Settings › Playlists* in Classic, *Settings › Queue and playlists* in Native. When you add a single song, the list shows which playlists already have it. To clean up a playlist, open it from *Playlists*, hold a track and choose *Remove Duplicates*.
-- Adding a playlist to itself is refused, as in Rockbox. It used to double the playlist. Tapping a playlist twice no longer risks adding the songs twice.
-- **Your own database menus**: a track name shorter than a `%strip` length now shows in full, as in Rockbox. It used to be an empty row.
-- **Auto-Change Directory** carries on after you add tracks: when a folder and everything you queued have played, the next folder (or a random one) follows. It used to stop if the added tracks came from another folder. A folder you queued whole isn't played again straight after. It also carries on after a folder played together with its subfolders, such as an artist with several albums. A whole album played from the database carries on too, but a single song, or a list such as a genre, now stops at its end; one song from search used to jump to the next folder.
-- The next folder starts almost at once in a big library. Folkbox used to read the whole library first, a silence of 12 seconds with 3000 folders in a test.
-- Tracks added just as Auto-Change Directory looks for the next folder are no longer lost: they play right away.
-- After an automatic folder change or loading a bookmark, Folkbox no longer asks to erase a "changed" playlist you haven't changed.
+- **Duplicates in playlists.** Rockbox adds songs to a saved playlist without looking at what is already in it. Folkbox now checks:
+  - **It asks when you add.** If the playlist already has some of the songs, you can add only the new ones, add them all, or cancel. There is one question however many songs you add, and the message afterwards says how many were added and how many skipped.
+  - **Or it doesn't ask.** *Duplicates in Playlists* can be set to Ask (the default), Add (what Rockbox does) or Skip. It is in *Settings › General Settings › Playlists* in Classic and *Settings › Queue and playlists* in Native.
+  - **It shows where a song already is.** When you add a single song, the list of playlists says *already here* beside each one that has it.
+  - **Remove Duplicates** cleans up a playlist you already have. Open it from *Playlists*, hold any track and choose *Remove Duplicates*. It says how many it found and asks first, keeps the first copy of each song in the same order, and changes the file only when you save.
+  - A duplicate is the same file. The same song as FLAC and as MP3, or on an album and a compilation, counts as two songs. The current playlist is never checked, so you can queue a song as often as you like.
+- **Auto-Change Directory keeps the music going.** With this setting on (*Playback Settings*), Folkbox plays the next folder, or a random one, when a folder ends:
+  - It now carries on after you add tracks. What you queued plays first, then the folder after the one you started with. It used to stop if the added tracks came from another folder. A folder you queued whole isn't played again straight after.
+  - It also carries on after a folder played together with its subfolders, such as an artist with several albums, and after a whole album played from the database, even one split over disc folders.
+  - A single song, or a list such as a genre, now stops at its end. One song from search used to lead into the next folder.
+  - The next folder starts almost at once in a big library. Folkbox used to read the whole library first: 12 seconds of silence with 3000 folders in a test, now 0.1 to 0.2.
+  - Tracks added just as it looks for the next folder are no longer lost: they play right away.
+- **Your own database menus** (`tagnavi_custom.config`): a track name shorter than a `%strip` length now shows in full, as in Rockbox. It used to be an empty row.
+- **Fixes**:
+  - After an automatic folder change or loading a bookmark, Folkbox no longer asks to erase a "changed" playlist you haven't changed.
+  - Adding a playlist to itself is refused, as in Rockbox. It used to double the playlist.
+  - Tapping a playlist twice while adding to it no longer risks adding the songs twice.
+- New strings are machine translations.
 
 ## 1.14.0 (2026-12-23)
 
