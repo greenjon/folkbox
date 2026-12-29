@@ -58,4 +58,12 @@
         <item quantity="other">%d pista datubasean.</item>
     </plurals>
     <string name="browse_building_database">Datubasea eraikitzen... %1$d aurkituak</string>
+    <string name="browse_dup_in">Lehendik dago hemen: %1$s</string>
+    <string name="browse_dup_count">Lehendik %1$s zerrendan: %2$d/%3$d</string>
+    <string name="browse_dup_repeats">Errepikatutako kantak: %1$d/%2$d</string>
+    <string name="browse_dup_only_new">Gehitu berriak soilik</string>
+    <string name="browse_dup_all">Gehitu guztiak</string>
+    <string name="browse_dup_anyway">Gehitu hala ere</string>
+    <string name="browse_dup_added">Gehituta: %1$d, saltatuta: %2$d</string>
+    <string name="browse_dup_itself">Zerrenda bat ezin zaio bere buruari gehitu</string>
 </resources>

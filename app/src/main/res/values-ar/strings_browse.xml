@@ -62,4 +62,12 @@
         <item quantity="other">%d مقطع في قاعدة البيانات.</item>
     </plurals>
     <string name="browse_building_database">جارٍ بناء قاعدة البيانات... تم العثور على %1$d</string>
+    <string name="browse_dup_in">موجودة بالفعل في %1$s</string>
+    <string name="browse_dup_count">موجودة بالفعل في %1$s: %2$d من %3$d</string>
+    <string name="browse_dup_repeats">أغانٍ مكررة: %1$d من %2$d</string>
+    <string name="browse_dup_only_new">إضافة الجديدة فقط</string>
+    <string name="browse_dup_all">إضافة الكل</string>
+    <string name="browse_dup_anyway">إضافة على أي حال</string>
+    <string name="browse_dup_added">أُضيفت: %1$d، تم تخطي: %2$d</string>
+    <string name="browse_dup_itself">لا يمكن إضافة قائمة تشغيل إلى نفسها</string>
 </resources>

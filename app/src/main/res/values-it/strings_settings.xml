@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Righe degli elenchi</string>
     <string name="settings_rows_compact">Compatte</string>
     <string name="settings_open_now_playing">Apri «In riproduzione» all’inizio di un brano</string>
+    <string name="settings_playlist_duplicates">Duplicati nelle playlist</string>
+    <string name="settings_duplicates_ask">Chiedi</string>
+    <string name="settings_duplicates_add">Aggiungi</string>
+    <string name="settings_duplicates_skip">Salta</string>
 </resources>

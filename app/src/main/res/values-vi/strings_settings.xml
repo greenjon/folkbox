@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Hàng trong danh sách</string>
     <string name="settings_rows_compact">Gọn</string>
     <string name="settings_open_now_playing">Mở “Đang phát” khi bài hát bắt đầu</string>
+    <string name="settings_playlist_duplicates">Bài trùng trong danh sách phát</string>
+    <string name="settings_duplicates_ask">Hỏi</string>
+    <string name="settings_duplicates_add">Thêm</string>
+    <string name="settings_duplicates_skip">Bỏ qua</string>
 </resources>

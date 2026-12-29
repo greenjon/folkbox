@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Retci popisa</string>
     <string name="settings_rows_compact">Zbijeni</string>
     <string name="settings_open_now_playing">Otvori „Trenutno svira“ kad pjesma počne</string>
+    <string name="settings_playlist_duplicates">Duplikati na popisima pjesama</string>
+    <string name="settings_duplicates_ask">Pitaj</string>
+    <string name="settings_duplicates_add">Dodaj</string>
+    <string name="settings_duplicates_skip">Preskoči</string>
 </resources>

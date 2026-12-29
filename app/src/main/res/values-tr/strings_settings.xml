@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Liste satırları</string>
     <string name="settings_rows_compact">Sıkışık</string>
     <string name="settings_open_now_playing">Şarkı başlayınca “Şimdi Çalıyor” ekranını aç</string>
+    <string name="settings_playlist_duplicates">Çalma Listelerinde Yinelenenler</string>
+    <string name="settings_duplicates_ask">Sor</string>
+    <string name="settings_duplicates_add">Ekle</string>
+    <string name="settings_duplicates_skip">Atla</string>
 </resources>

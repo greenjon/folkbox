@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Lignes des listes</string>
     <string name="settings_rows_compact">Compactes</string>
     <string name="settings_open_now_playing">Ouvrir « En lecture » au début d’un titre</string>
+    <string name="settings_playlist_duplicates">Doublons dans les playlists</string>
+    <string name="settings_duplicates_ask">Demander</string>
+    <string name="settings_duplicates_add">Ajouter</string>
+    <string name="settings_duplicates_skip">Ignorer</string>
 </resources>

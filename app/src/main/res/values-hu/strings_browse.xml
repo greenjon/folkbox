@@ -58,4 +58,12 @@
         <item quantity="other">%d szám az adatbázisban.</item>
     </plurals>
     <string name="browse_building_database">Adatbázis építése... %1$d találat</string>
+    <string name="browse_dup_in">Már szerepel itt: %1$s</string>
+    <string name="browse_dup_count">Már szerepel itt: %1$s: %2$d / %3$d</string>
+    <string name="browse_dup_repeats">Ismétlődő dalok: %1$d / %2$d</string>
+    <string name="browse_dup_only_new">Csak az újak hozzáadása</string>
+    <string name="browse_dup_all">Összes hozzáadása</string>
+    <string name="browse_dup_anyway">Hozzáadás mindenképp</string>
+    <string name="browse_dup_added">Hozzáadva: %1$d, kihagyva: %2$d</string>
+    <string name="browse_dup_itself">Egy lejátszási lista nem adható hozzá önmagához</string>
 </resources>

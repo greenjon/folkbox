@@ -59,4 +59,12 @@
         <item quantity="other">%d שירים במסד הנתונים.</item>
     </plurals>
     <string name="browse_building_database">בונה מסד נתונים... נמצאו %1$d</string>
+    <string name="browse_dup_in">כבר נמצא ב-%1$s</string>
+    <string name="browse_dup_count">כבר ב-%1$s: %2$d מתוך %3$d</string>
+    <string name="browse_dup_repeats">שירים חוזרים: %1$d מתוך %2$d</string>
+    <string name="browse_dup_only_new">הוספת חדשים בלבד</string>
+    <string name="browse_dup_all">הוספת הכול</string>
+    <string name="browse_dup_anyway">הוספה בכל זאת</string>
+    <string name="browse_dup_added">נוספו: %1$d, דולגו: %2$d</string>
+    <string name="browse_dup_itself">אי אפשר להוסיף רשימת השמעה לעצמה</string>
 </resources>

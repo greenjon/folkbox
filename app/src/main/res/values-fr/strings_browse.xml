@@ -59,4 +59,12 @@
         <item quantity="other">%d pistes dans la base de données.</item>
     </plurals>
     <string name="browse_building_database">Création de la base de données... %1$d trouvé(s)</string>
+    <string name="browse_dup_in">Déjà dans %1$s</string>
+    <string name="browse_dup_count">Déjà dans %1$s : %2$d sur %3$d</string>
+    <string name="browse_dup_repeats">Titres répétés : %1$d sur %2$d</string>
+    <string name="browse_dup_only_new">Ajouter seulement les nouveaux</string>
+    <string name="browse_dup_all">Tout ajouter</string>
+    <string name="browse_dup_anyway">Ajouter quand même</string>
+    <string name="browse_dup_added">Ajoutés : %1$d, ignorés : %2$d</string>
+    <string name="browse_dup_itself">Une playlist ne peut pas être ajoutée à elle-même</string>
 </resources>

@@ -58,4 +58,12 @@
         <item quantity="other">%d na track sa database.</item>
     </plurals>
     <string name="browse_building_database">Binubuo ang database... %1$d ang nakita</string>
+    <string name="browse_dup_in">Nasa %1$s na</string>
+    <string name="browse_dup_count">Nasa %1$s na: %2$d sa %3$d</string>
+    <string name="browse_dup_repeats">Mga naulit na kanta: %1$d sa %2$d</string>
+    <string name="browse_dup_only_new">Idagdag lang ang bago</string>
+    <string name="browse_dup_all">Idagdag lahat</string>
+    <string name="browse_dup_anyway">Idagdag pa rin</string>
+    <string name="browse_dup_added">Naidagdag: %1$d, nilaktawan: %2$d</string>
+    <string name="browse_dup_itself">Hindi maidaragdag ang playlist sa sarili nito</string>
 </resources>

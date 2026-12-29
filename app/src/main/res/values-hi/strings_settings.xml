@@ -131,4 +131,8 @@
     <string name="settings_list_rows">सूची की पंक्तियाँ</string>
     <string name="settings_rows_compact">सघन</string>
     <string name="settings_open_now_playing">गाना शुरू होने पर “अभी चल रहा है” खोलें</string>
+    <string name="settings_playlist_duplicates">प्लेलिस्ट में डुप्लिकेट</string>
+    <string name="settings_duplicates_ask">पूछें</string>
+    <string name="settings_duplicates_add">जोड़ें</string>
+    <string name="settings_duplicates_skip">छोड़ें</string>
 </resources>

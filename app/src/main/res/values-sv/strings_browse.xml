@@ -58,4 +58,12 @@
         <item quantity="other">%d spår i databasen.</item>
     </plurals>
     <string name="browse_building_database">Bygger databas... %1$d hittade</string>
+    <string name="browse_dup_in">Finns redan i %1$s</string>
+    <string name="browse_dup_count">Redan i %1$s: %2$d av %3$d</string>
+    <string name="browse_dup_repeats">Upprepade låtar: %1$d av %2$d</string>
+    <string name="browse_dup_only_new">Lägg bara till nya</string>
+    <string name="browse_dup_all">Lägg till alla</string>
+    <string name="browse_dup_anyway">Lägg till ändå</string>
+    <string name="browse_dup_added">Tillagda: %1$d, överhoppade: %2$d</string>
+    <string name="browse_dup_itself">En spellista kan inte läggas till i sig själv</string>
 </resources>

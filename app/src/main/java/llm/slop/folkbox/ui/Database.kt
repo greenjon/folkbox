@@ -200,9 +200,7 @@ fun DatabaseScreen(controller: MediaController?, nav: Nav, state: DatabaseState,
             TitleBar(title, onBack = { menu = null })
             RockRow(cat.str("LANG_PLAYING_NEXT"), icon = G.Cursor) { playingNext = true }
             RockRow(cat.str("LANG_ADD_TO_PL"), icon = G.Cursor) {
-                PlaylistsView.addPaths = tracks.mapNotNull { it.toItem(ctx)?.requestMetadata?.mediaUri }
-                    .map { llm.slop.folkbox.PlaybackMemory.pathOf(it) }
-                PlaylistsView.addTitle = title
+                PlaylistsView.startAdd(tracks.mapNotNull { it.toItem(ctx)?.requestMetadata?.mediaUri }.map { llm.slop.folkbox.PlaybackMemory.pathOf(it) }, title)
                 menu = null
                 nav.push(Screen.AddToPlaylist)
             }

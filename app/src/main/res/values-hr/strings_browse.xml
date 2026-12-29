@@ -59,4 +59,12 @@
         <item quantity="other">%d pjesama u bazi podataka.</item>
     </plurals>
     <string name="browse_building_database">Izrada baze podataka... pronađeno: %1$d</string>
+    <string name="browse_dup_in">Već je na popisu %1$s</string>
+    <string name="browse_dup_count">Već na popisu %1$s: %2$d od %3$d</string>
+    <string name="browse_dup_repeats">Ponovljene pjesme: %1$d od %2$d</string>
+    <string name="browse_dup_only_new">Dodaj samo nove</string>
+    <string name="browse_dup_all">Dodaj sve</string>
+    <string name="browse_dup_anyway">Ipak dodaj</string>
+    <string name="browse_dup_added">Dodano: %1$d, preskočeno: %2$d</string>
+    <string name="browse_dup_itself">Popis pjesama ne može se dodati samom sebi</string>
 </resources>

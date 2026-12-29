@@ -57,4 +57,12 @@
         <item quantity="other">มี %d เพลงในฐานข้อมูล</item>
     </plurals>
     <string name="browse_building_database">กำลังสร้างฐานข้อมูล... พบ %1$d รายการ</string>
+    <string name="browse_dup_in">มีอยู่ใน %1$s แล้ว</string>
+    <string name="browse_dup_count">มีอยู่ใน %1$s แล้ว: %2$d จาก %3$d</string>
+    <string name="browse_dup_repeats">เพลงที่ซ้ำกัน: %1$d จาก %2$d</string>
+    <string name="browse_dup_only_new">เพิ่มเฉพาะเพลงใหม่</string>
+    <string name="browse_dup_all">เพิ่มทั้งหมด</string>
+    <string name="browse_dup_anyway">เพิ่มต่อไป</string>
+    <string name="browse_dup_added">เพิ่มแล้ว: %1$d, ข้าม: %2$d</string>
+    <string name="browse_dup_itself">เพิ่มเพลย์ลิสต์ลงในตัวเองไม่ได้</string>
 </resources>

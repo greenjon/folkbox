@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Listasorok</string>
     <string name="settings_rows_compact">Tömör</string>
     <string name="settings_open_now_playing">„Most szól” megnyitása, ha elindul egy dal</string>
+    <string name="settings_playlist_duplicates">Ismétlődések a lejátszási listákban</string>
+    <string name="settings_duplicates_ask">Kérdezzen</string>
+    <string name="settings_duplicates_add">Hozzáadás</string>
+    <string name="settings_duplicates_skip">Kihagyás</string>
 </resources>

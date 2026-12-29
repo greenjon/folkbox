@@ -132,8 +132,7 @@ fun GroupMenuSheet(ref: GroupRef, controller: MediaController?, nnav: NativeNav,
             SheetRow(NIcons.Shuffle, tr(R.string.native_insert_shuffled)) { with(added = true) { items -> controller?.let { insertShuffled(it, items) } } }
             SheetRow(NIcons.Playlist, tr(R.string.native_add_to_playlist)) {
                 with { items ->
-                    PlaylistsView.addPaths = items.mapNotNull { it.requestMetadata.mediaUri }.map { PlaybackMemory.pathOf(it) }
-                    PlaylistsView.addTitle = ref.title
+                    PlaylistsView.startAdd(items.mapNotNull { it.requestMetadata.mediaUri }.map { PlaybackMemory.pathOf(it) }, ref.title)
                     nnav.classic = ClassicRequest(Screen.AddToPlaylist)
                 }
             }

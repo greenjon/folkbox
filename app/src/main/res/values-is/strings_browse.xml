@@ -58,4 +58,12 @@
         <item quantity="other">%d lög í gagnagrunninum.</item>
     </plurals>
     <string name="browse_building_database">Byggi gagnagrunn... %1$d fundust</string>
+    <string name="browse_dup_in">Nú þegar á %1$s</string>
+    <string name="browse_dup_count">Nú þegar á %1$s: %2$d af %3$d</string>
+    <string name="browse_dup_repeats">Endurtekin lög: %1$d af %2$d</string>
+    <string name="browse_dup_only_new">Bæta aðeins nýjum við</string>
+    <string name="browse_dup_all">Bæta öllum við</string>
+    <string name="browse_dup_anyway">Bæta samt við</string>
+    <string name="browse_dup_added">Bætt við: %1$d, sleppt: %2$d</string>
+    <string name="browse_dup_itself">Ekki er hægt að bæta spilunarlista við sjálfan sig</string>
 </resources>

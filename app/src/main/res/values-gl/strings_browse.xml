@@ -59,4 +59,12 @@
         <item quantity="other">%d pistas na base de datos.</item>
     </plurals>
     <string name="browse_building_database">Construíndo a base de datos... %1$d atopadas</string>
+    <string name="browse_dup_in">Xa está en %1$s</string>
+    <string name="browse_dup_count">Xa en %1$s: %2$d de %3$d</string>
+    <string name="browse_dup_repeats">Cancións repetidas: %1$d de %2$d</string>
+    <string name="browse_dup_only_new">Engadir só as novas</string>
+    <string name="browse_dup_all">Engadir todas</string>
+    <string name="browse_dup_anyway">Engadir igualmente</string>
+    <string name="browse_dup_added">Engadidas: %1$d, omitidas: %2$d</string>
+    <string name="browse_dup_itself">Unha lista non se pode engadir a si mesma</string>
 </resources>

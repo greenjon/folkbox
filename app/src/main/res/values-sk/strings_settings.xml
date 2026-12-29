@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Riadky zoznamov</string>
     <string name="settings_rows_compact">Kompaktné</string>
     <string name="settings_open_now_playing">Otvoriť „Práve hrá“ pri spustení skladby</string>
+    <string name="settings_playlist_duplicates">Duplicity v zoznamoch skladieb</string>
+    <string name="settings_duplicates_ask">Opýtať sa</string>
+    <string name="settings_duplicates_add">Pridať</string>
+    <string name="settings_duplicates_skip">Preskočiť</string>
 </resources>

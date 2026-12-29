@@ -131,4 +131,8 @@
     <string name="settings_list_rows">แถวในรายการ</string>
     <string name="settings_rows_compact">กระชับ</string>
     <string name="settings_open_now_playing">เปิด “กำลังเล่น” เมื่อเพลงเริ่ม</string>
+    <string name="settings_playlist_duplicates">เพลงซ้ำในเพลย์ลิสต์</string>
+    <string name="settings_duplicates_ask">ถาม</string>
+    <string name="settings_duplicates_add">เพิ่ม</string>
+    <string name="settings_duplicates_skip">ข้าม</string>
 </resources>

@@ -60,4 +60,12 @@
         <item quantity="other">%d utworu w bibliotece.</item>
     </plurals>
     <string name="browse_building_database">Tworzę bibliotekę... znaleziono: %1$d</string>
+    <string name="browse_dup_in">Już na liście %1$s</string>
+    <string name="browse_dup_count">Już na liście %1$s: %2$d z %3$d</string>
+    <string name="browse_dup_repeats">Powtórzone utwory: %1$d z %2$d</string>
+    <string name="browse_dup_only_new">Dodaj tylko nowe</string>
+    <string name="browse_dup_all">Dodaj wszystkie</string>
+    <string name="browse_dup_anyway">Dodaj mimo to</string>
+    <string name="browse_dup_added">Dodano: %1$d, pominięto: %2$d</string>
+    <string name="browse_dup_itself">Listy odtwarzania nie można dodać do niej samej</string>
 </resources>

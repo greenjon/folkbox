@@ -64,4 +64,13 @@
     </plurals>
     <!-- Rockbox LANG_BUILDING_DATABASE without its button hint -->
     <string name="browse_building_database">Building database... %1$d found</string>
+    <!-- Adding to a playlist that already has some of the songs. %1$s is the playlist, %2$d of %3$d songs. -->
+    <string name="browse_dup_in">Already in %1$s</string>
+    <string name="browse_dup_count">Already in %1$s: %2$d of %3$d</string>
+    <string name="browse_dup_repeats">Repeated songs: %1$d of %2$d</string>
+    <string name="browse_dup_only_new">Add only new</string>
+    <string name="browse_dup_all">Add all</string>
+    <string name="browse_dup_anyway">Add anyway</string>
+    <string name="browse_dup_added">Added: %1$d, skipped: %2$d</string>
+    <string name="browse_dup_itself">A playlist can\'t be added to itself</string>
 </resources>

@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Filas de las listas</string>
     <string name="settings_rows_compact">Compactas</string>
     <string name="settings_open_now_playing">Abrir «Reproduciendo» al empezar una canción</string>
+    <string name="settings_playlist_duplicates">Duplicados en las listas</string>
+    <string name="settings_duplicates_ask">Preguntar</string>
+    <string name="settings_duplicates_add">Añadir</string>
+    <string name="settings_duplicates_skip">Omitir</string>
 </resources>

@@ -132,6 +132,14 @@ playlist in the catalogue (including its subfolders), or to a new one,
 without touching what's playing. Adding to an existing playlist appends to
 the file and leaves the rest of it as it was.
 
+If the playlist already has some of the songs, Folkbox asks whether to add
+only the new ones, add them all or cancel. *Duplicates in Playlists*
+(*Settings › General Settings › Playlists*; in Native, *Settings › Queue and
+playlists*) can be set to always *Add* or always *Skip* them instead. Only the
+same file counts as a duplicate: the same song as FLAC and as MP3 doesn't. A
+new playlist gets the songs as they are, and the current playlist is never
+checked.
+
 ### Playlist files
 
 Folkbox reads `.m3u` and `.m3u8` files as Rockbox does: one track per line,

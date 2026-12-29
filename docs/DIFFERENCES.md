@@ -329,6 +329,13 @@ followed yet:
   music folder, not `/Playlists` at the root of the storage. Android only
   grants Folkbox the folder you picked. Absolute paths in playlist files are
   still storage paths (`/Music/...`), as in Rockbox.
+- **Duplicates.** Rockbox adds songs to a saved playlist without checking what it holds. Folkbox
+  has a setting after Sort Playlists (`folkbox playlist duplicates`), Duplicates in Playlists: Ask
+  (default), Add (as Rockbox) or Skip. A duplicate is the same file: paths are compared ignoring
+  case and how accents are stored, and songs repeated among those being added count too. Songs
+  already in the playlist aren't changed, and new playlists and the current playlist aren't
+  checked.
+- **Adding a playlist to itself.** Both refuse. Rockbox does nothing; Folkbox says why.
 - **"Inserted N tracks".** Adding to a playlist shows the count when it is done,
   without Rockbox's "(OFF to abort)": there is no progress to cancel.
 - **Write access.** Saving or adding to a playlist needs write permission for

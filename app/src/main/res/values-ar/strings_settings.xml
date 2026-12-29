@@ -131,4 +131,8 @@
     <string name="settings_list_rows">صفوف القوائم</string>
     <string name="settings_rows_compact">مضغوطة</string>
     <string name="settings_open_now_playing">فتح «قيد التشغيل» عند بدء أغنية</string>
+    <string name="settings_playlist_duplicates">التكرارات في قوائم التشغيل</string>
+    <string name="settings_duplicates_ask">السؤال</string>
+    <string name="settings_duplicates_add">إضافة</string>
+    <string name="settings_duplicates_skip">تخطٍّ</string>
 </resources>

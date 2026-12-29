@@ -58,4 +58,12 @@
         <item quantity="other">%d kappaletta tietokannassa.</item>
     </plurals>
     <string name="browse_building_database">Luodaan tietokantaa... %1$d löytyi</string>
+    <string name="browse_dup_in">On jo listalla %1$s</string>
+    <string name="browse_dup_count">Jo listalla %1$s: %2$d/%3$d</string>
+    <string name="browse_dup_repeats">Toistuvat kappaleet: %1$d/%2$d</string>
+    <string name="browse_dup_only_new">Lisää vain uudet</string>
+    <string name="browse_dup_all">Lisää kaikki</string>
+    <string name="browse_dup_anyway">Lisää silti</string>
+    <string name="browse_dup_added">Lisätty: %1$d, ohitettu: %2$d</string>
+    <string name="browse_dup_itself">Soittolistaa ei voi lisätä itseensä</string>
 </resources>

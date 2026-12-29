@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Listerader</string>
     <string name="settings_rows_compact">Kompakte</string>
     <string name="settings_open_now_playing">Opne «Speler no» når ein song startar</string>
+    <string name="settings_playlist_duplicates">Duplikat i spellelister</string>
+    <string name="settings_duplicates_ask">Spør</string>
+    <string name="settings_duplicates_add">Legg til</string>
+    <string name="settings_duplicates_skip">Hopp over</string>
 </resources>

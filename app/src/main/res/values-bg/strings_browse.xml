@@ -58,4 +58,12 @@
         <item quantity="other">%d записа в базата данни.</item>
     </plurals>
     <string name="browse_building_database">Създаване на базата данни... намерени: %1$d</string>
+    <string name="browse_dup_in">Вече е в %1$s</string>
+    <string name="browse_dup_count">Вече в %1$s: %2$d от %3$d</string>
+    <string name="browse_dup_repeats">Повтарящи се песни: %1$d от %2$d</string>
+    <string name="browse_dup_only_new">Добави само новите</string>
+    <string name="browse_dup_all">Добави всички</string>
+    <string name="browse_dup_anyway">Добави въпреки това</string>
+    <string name="browse_dup_added">Добавени: %1$d, пропуснати: %2$d</string>
+    <string name="browse_dup_itself">Плейлист не може да се добави към самия себе си</string>
 </resources>

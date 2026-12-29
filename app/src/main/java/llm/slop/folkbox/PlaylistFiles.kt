@@ -51,26 +51,42 @@ object PlaylistFiles {
     /**
      * Rockbox add_indices_to_playlist() + format_track_path(): one track per
      * line; blank lines and "#" lines skipped; backslashes become slashes; a
-     * drive letter is dropped; relative paths are relative to the playlist.
+     * drive letter is dropped; relative paths are relative to the playlist,
+     * whose own path is [plPath].
      * .m3u8 (or a UTF-8 BOM) is UTF-8, anything else ISO-8859-1.
      */
+    fun parse(bytes: ByteArray, name: String, plPath: String): List<String> {
+        val bom = bytes.size >= 3 && bytes[0] == BOM[0] && bytes[1] == BOM[1] && bytes[2] == BOM[2]
+        val utf8 = bom || name.lowercase().endsWith(".m3u8")
+        val text = if (utf8) String(bytes, if (bom) 3 else 0, bytes.size - (if (bom) 3 else 0), Charsets.UTF_8)
+            else String(bytes, Charsets.ISO_8859_1)
+        val plDir = plPath.substringBeforeLast('/', "")
+        return text.split('\n', '\r').mapNotNull { raw ->
+            var line = raw.trimEnd(' ', '\t')
+            if (line.isEmpty() || line.startsWith("#")) return@mapNotNull null
+            line = line.replace('\\', '/')
+            if (line.length >= 2 && line[1] == ':' && line[0].isLetter()) line = line.substring(2)
+            normalize(if (line.startsWith("/")) line else "$plDir/$line")
+        }
+    }
+
+    /** The paths in a playlist file, or null if it can't be read. */
+    suspend fun paths(ctx: Context, tree: Uri, docId: String, name: String): List<String>? =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val bytes = ctx.contentResolver.openInputStream(MusicTree.docUri(tree, docId))!!.use { it.readBytes() }
+                parse(bytes, name, pathOf(docId))
+            }.getOrNull()
+        }
+
+    /** The tracks of a playlist file, as [parse] reads them. */
     suspend fun load(ctx: Context, tree: Uri, playlistDocId: String, name: String): List<MediaItem> =
         withContext(Dispatchers.IO) {
             val bytes = runCatching {
                 ctx.contentResolver.openInputStream(MusicTree.docUri(tree, playlistDocId))?.use { it.readBytes() }
             }.getOrNull() ?: return@withContext emptyList()
-            val bom = bytes.size >= 3 && bytes[0] == 0xEF.toByte() && bytes[1] == 0xBB.toByte() && bytes[2] == 0xBF.toByte()
-            val utf8 = bom || name.lowercase().endsWith(".m3u8")
-            val text = if (utf8) String(bytes, if (bom) 3 else 0, bytes.size - (if (bom) 3 else 0), Charsets.UTF_8)
-                else String(bytes, Charsets.ISO_8859_1)
             val plPath = pathOf(playlistDocId)
-            val plDir = plPath.substringBeforeLast('/', "")
-            text.split('\n', '\r').mapNotNull { raw ->
-                var line = raw.trimEnd(' ', '\t')
-                if (line.isEmpty() || line.startsWith("#")) return@mapNotNull null
-                line = line.replace('\\', '/')
-                if (line.length >= 2 && line[1] == ':' && line[0].isLetter()) line = line.substring(2)
-                val path = normalize(if (line.startsWith("/")) line else "$plDir/$line")
+            parse(bytes, name, plPath).map { path ->
                 val dirPath = path.substringBeforeLast('/', "")
                 val file = Doc(docIdOf(tree, path), path.substringAfterLast('/'), false)
                 val dir = Doc(docIdOf(tree, dirPath), dirPath.substringAfterLast('/'), true)
@@ -81,7 +97,7 @@ object PlaylistFiles {
             }
         }
 
-    private fun normalize(path: String): String {
+    internal fun normalize(path: String): String {
         val out = ArrayDeque<String>()
         for (p in path.split('/')) when (p) {
             "", "." -> {}

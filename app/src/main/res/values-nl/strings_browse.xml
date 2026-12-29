@@ -58,4 +58,12 @@
         <item quantity="other">%d nummers in de databank.</item>
     </plurals>
     <string name="browse_building_database">Databank opbouwen... %1$d gevonden</string>
+    <string name="browse_dup_in">Staat al in %1$s</string>
+    <string name="browse_dup_count">Al in %1$s: %2$d van %3$d</string>
+    <string name="browse_dup_repeats">Herhaalde nummers: %1$d van %2$d</string>
+    <string name="browse_dup_only_new">Alleen nieuwe toevoegen</string>
+    <string name="browse_dup_all">Alle toevoegen</string>
+    <string name="browse_dup_anyway">Toch toevoegen</string>
+    <string name="browse_dup_added">Toegevoegd: %1$d, overgeslagen: %2$d</string>
+    <string name="browse_dup_itself">Een afspeellijst kan niet aan zichzelf worden toegevoegd</string>
 </resources>

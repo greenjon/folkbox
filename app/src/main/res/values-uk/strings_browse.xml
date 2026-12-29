@@ -60,4 +60,12 @@
         <item quantity="other">%d треку в базі даних.</item>
     </plurals>
     <string name="browse_building_database">Створення бази даних... знайдено: %1$d</string>
+    <string name="browse_dup_in">Уже є в «%1$s»</string>
+    <string name="browse_dup_count">Уже в «%1$s»: %2$d із %3$d</string>
+    <string name="browse_dup_repeats">Повторювані пісні: %1$d із %2$d</string>
+    <string name="browse_dup_only_new">Додати лише нові</string>
+    <string name="browse_dup_all">Додати всі</string>
+    <string name="browse_dup_anyway">Усе одно додати</string>
+    <string name="browse_dup_added">Додано: %1$d, пропущено: %2$d</string>
+    <string name="browse_dup_itself">Плейлист не можна додати до нього самого</string>
 </resources>

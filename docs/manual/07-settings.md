@@ -176,7 +176,9 @@ played: about a quarter of a second, or longer with crossfade on.
 - **While Playing Screen**: the *WPS Hotkey* (held **C** button) and the
   four *Set Context Item* entries added to the WPS context menu. *Reset
   Settings* puts them back.
-- **Playlists**: *Sort Playlists* in the catalogue, *Playlist Viewer
+- **Playlists**: *Sort Playlists* in the catalogue, *Duplicates in Playlists*
+  (see [Adding to a saved
+  playlist](05-playlists-and-bookmarks.md#adding-to-a-saved-playlist)), *Playlist Viewer
   Settings* (icons, numbers, what each line shows), *Recursively Insert
   Directories*, and *Current Playlist* (warn before erasing, keep the
   current track when replacing, show the shuffled and queue options).

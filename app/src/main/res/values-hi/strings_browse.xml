@@ -58,4 +58,12 @@
         <item quantity="other">डेटाबेस में %d ट्रैक।</item>
     </plurals>
     <string name="browse_building_database">डेटाबेस बन रहा है... %1$d मिले</string>
+    <string name="browse_dup_in">%1$s में पहले से है</string>
+    <string name="browse_dup_count">%1$s में पहले से: %3$d में से %2$d</string>
+    <string name="browse_dup_repeats">दोहराए गए गाने: %2$d में से %1$d</string>
+    <string name="browse_dup_only_new">केवल नए जोड़ें</string>
+    <string name="browse_dup_all">सभी जोड़ें</string>
+    <string name="browse_dup_anyway">फिर भी जोड़ें</string>
+    <string name="browse_dup_added">जोड़े गए: %1$d, छोड़े गए: %2$d</string>
+    <string name="browse_dup_itself">प्लेलिस्ट को उसी में नहीं जोड़ा जा सकता</string>
 </resources>

@@ -59,4 +59,12 @@
         <item quantity="other">%d faixas na base de dados.</item>
     </plurals>
     <string name="browse_building_database">A construir a base de dados... %1$d encontradas</string>
+    <string name="browse_dup_in">Já está em %1$s</string>
+    <string name="browse_dup_count">Já em %1$s: %2$d de %3$d</string>
+    <string name="browse_dup_repeats">Músicas repetidas: %1$d de %2$d</string>
+    <string name="browse_dup_only_new">Adicionar só as novas</string>
+    <string name="browse_dup_all">Adicionar todas</string>
+    <string name="browse_dup_anyway">Adicionar mesmo assim</string>
+    <string name="browse_dup_added">Adicionadas: %1$d, ignoradas: %2$d</string>
+    <string name="browse_dup_itself">Uma playlist não pode ser adicionada a si própria</string>
 </resources>

@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Listaraðir</string>
     <string name="settings_rows_compact">Þéttar</string>
     <string name="settings_open_now_playing">Opna „Í spilun“ þegar lag byrjar</string>
+    <string name="settings_playlist_duplicates">Tvítekningar á spilunarlistum</string>
+    <string name="settings_duplicates_ask">Spyrja</string>
+    <string name="settings_duplicates_add">Bæta við</string>
+    <string name="settings_duplicates_skip">Sleppa</string>
 </resources>

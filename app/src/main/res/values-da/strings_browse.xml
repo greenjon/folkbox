@@ -58,4 +58,12 @@
         <item quantity="other">%d numre i databasen.</item>
     </plurals>
     <string name="browse_building_database">Opbygger database... %1$d fundet</string>
+    <string name="browse_dup_in">Findes allerede i %1$s</string>
+    <string name="browse_dup_count">Allerede i %1$s: %2$d af %3$d</string>
+    <string name="browse_dup_repeats">Gentagne sange: %1$d af %2$d</string>
+    <string name="browse_dup_only_new">Tilføj kun nye</string>
+    <string name="browse_dup_all">Tilføj alle</string>
+    <string name="browse_dup_anyway">Tilføj alligevel</string>
+    <string name="browse_dup_added">Tilføjet: %1$d, sprunget over: %2$d</string>
+    <string name="browse_dup_itself">En afspilningsliste kan ikke føjes til sig selv</string>
 </resources>

@@ -231,8 +231,7 @@ fun SmartPage(name: String, controller: MediaController?, nnav: NativeNav) {
     NTopBar(name, onBack = { nnav.back() }) {
         if (p != null) {
             IconButton(onClick = {
-                PlaylistsView.addPaths = tracks.toItems(ctx).mapNotNull { it.requestMetadata.mediaUri }.map { PlaybackMemory.pathOf(it) }
-                PlaylistsView.addTitle = name
+                PlaylistsView.startAdd(tracks.toItems(ctx).mapNotNull { it.requestMetadata.mediaUri }.map { PlaybackMemory.pathOf(it) }, name)
                 nnav.classic = ClassicRequest(Screen.AddToPlaylist)
             }) { Icon(NIcons.Save, tr(R.string.smart_save_playlist)) }
             TextButton(onClick = { nnav.push(NPage.SmartEdit(name)) }) { Text(tr(R.string.smart_edit)) }

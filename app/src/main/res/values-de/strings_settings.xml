@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Listenzeilen</string>
     <string name="settings_rows_compact">Kompakt</string>
     <string name="settings_open_now_playing">„Wiedergabe“ öffnen, wenn ein Titel startet</string>
+    <string name="settings_playlist_duplicates">Duplikate in Wiedergabelisten</string>
+    <string name="settings_duplicates_ask">Fragen</string>
+    <string name="settings_duplicates_add">Hinzufügen</string>
+    <string name="settings_duplicates_skip">Überspringen</string>
 </resources>

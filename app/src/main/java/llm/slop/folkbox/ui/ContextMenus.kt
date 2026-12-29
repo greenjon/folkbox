@@ -344,8 +344,7 @@ fun WpsContextMenu(controller: MediaController?, nav: Nav, browser: BrowserState
                 RockRow(str(ctx, "LANG_ADD_TO_PL"), icon = G.ListC) {
                     val p = SlopPlayer.current
                     val uri = p?.currentMediaItem?.requestMetadata?.mediaUri ?: return@RockRow
-                    PlaylistsView.addPaths = listOf(PlaybackMemory.pathOf(uri))
-                    PlaylistsView.addTitle = p.currentMediaItem?.mediaMetadata?.title?.toString() ?: ""
+                    PlaylistsView.startAdd(listOf(PlaybackMemory.pathOf(uri)), p.currentMediaItem?.mediaMetadata?.title?.toString() ?: "")
                     nav.pop(); nav.push(Screen.AddToPlaylist)
                 }
             }
@@ -644,8 +643,8 @@ fun TreeContextMenu(
                             doc.isDir -> MusicTree.walk(ctx, tree, doc).map { (f, fd) -> MusicTree.item(tree, f, fd) }
                             else -> listOf(MusicTree.item(tree, doc, dir))
                         }
-                        PlaylistsView.addPaths = items.mapNotNull { it.requestMetadata.mediaUri }.map { PlaybackMemory.pathOf(it) }
-                        PlaylistsView.addTitle = doc.name.substringBeforeLast('.')
+                        PlaylistsView.startAdd(items.mapNotNull { it.requestMetadata.mediaUri }.map { PlaybackMemory.pathOf(it) }, doc.name.substringBeforeLast('.'),
+                            from = if (doc.isPlaylist) PlaylistFiles.pathOf(doc.id) else null)
                         onClose(false)
                         nav.push(Screen.AddToPlaylist)
                     }
@@ -797,8 +796,7 @@ fun ViewerTrackMenu(
             item { RockRow(str(ctx, "LANG_PLAYING_NEXT"), icon = G.Cursor) { page = "next" } }
             item {
                 RockRow(str(ctx, "LANG_ADD_TO_PL"), icon = G.Cursor) {
-                    PlaylistsView.addPaths = listOf(path)
-                    PlaylistsView.addTitle = title
+                    PlaylistsView.startAdd(listOf(path), title)
                     onBack()
                     nav.push(Screen.AddToPlaylist)
                 }

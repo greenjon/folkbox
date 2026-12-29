@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Рядки списків</string>
     <string name="settings_rows_compact">Компактні</string>
     <string name="settings_open_now_playing">Відкривати «Зараз грає», коли починається пісня</string>
+    <string name="settings_playlist_duplicates">Повтори в плейлистах</string>
+    <string name="settings_duplicates_ask">Питати</string>
+    <string name="settings_duplicates_add">Додавати</string>
+    <string name="settings_duplicates_skip">Пропускати</string>
 </resources>

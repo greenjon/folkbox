@@ -58,4 +58,12 @@
         <item quantity="other">%d bokets dins l\' båze di dnêyes.</item>
     </plurals>
     <string name="browse_building_database">Fabricaedje di l\' båze di dnêyes... %1$d trovés</string>
+    <string name="browse_dup_in">Dedja dins %1$s</string>
+    <string name="browse_dup_count">Dedja dins %1$s: %2$d so %3$d</string>
+    <string name="browse_dup_repeats">Tchansons ripetêyes: %1$d so %2$d</string>
+    <string name="browse_dup_only_new">Radjouter seulmint les noveas</string>
+    <string name="browse_dup_all">Radjouter totafwait</string>
+    <string name="browse_dup_anyway">Radjouter tot l\' minme</string>
+    <string name="browse_dup_added">Radjoutés: %1$d, passés: %2$d</string>
+    <string name="browse_dup_itself">Ene djoweye ni pout nén esse radjoutêye a leye-minme</string>
 </resources>

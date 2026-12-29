@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Редове в списъците</string>
     <string name="settings_rows_compact">Сбити</string>
     <string name="settings_open_now_playing">Отваряне на „Сега свири“ при пускане на песен</string>
+    <string name="settings_playlist_duplicates">Дубликати в плейлистите</string>
+    <string name="settings_duplicates_ask">Питай</string>
+    <string name="settings_duplicates_add">Добавяй</string>
+    <string name="settings_duplicates_skip">Пропускай</string>
 </resources>

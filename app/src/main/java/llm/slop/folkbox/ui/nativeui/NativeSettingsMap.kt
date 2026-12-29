@@ -78,7 +78,7 @@ object NativeSettingsMap {
         Group("queue", R.string.native_group_queue, R.string.native_group_queue_about, listOf(
             Section(Lang("LANG_CURRENT_PLAYLIST"), s("warn when erasing dynamic playlist", "keep current track when replacing playlist",
                 "show shuffled adding options", "show queue options", "recursive directory insert")),
-            Section(Lang("LANG_PLAYLISTS"), s("sort playlists", "max files in playlist")),
+            Section(Lang("LANG_PLAYLISTS"), s("sort playlists", FolkboxSettings.PLAYLIST_DUPLICATES, "max files in playlist")),
             Section(Lang("LANG_PLAYLISTVIEWER_SETTINGS"), s("playlist viewer icons", "playlist viewer indices", "playlist viewer track display")),
         )),
         Group("library", R.string.native_group_library, R.string.native_group_library_about, listOf(

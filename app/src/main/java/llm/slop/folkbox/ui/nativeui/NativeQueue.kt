@@ -285,8 +285,7 @@ fun TrackMenuSheet(ref: TrackRef, controller: MediaController?, nnav: NativeNav,
                 }
             }
             if (uri != null) SheetRow(NIcons.Playlist, tr(R.string.native_add_to_playlist)) {
-                PlaylistsView.addPaths = listOf(PlaybackMemory.pathOf(uri))
-                PlaylistsView.addTitle = title
+                PlaylistsView.startAdd(listOf(PlaybackMemory.pathOf(uri)), title)
                 close(); nnav.classic = ClassicRequest(Screen.AddToPlaylist)
             }
             if (track != null && track.album.isNotEmpty()) SheetRow(NIcons.Disc, tr(R.string.native_go_to_album)) {

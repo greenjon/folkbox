@@ -131,4 +131,8 @@
     <string name="settings_list_rows">שורות ברשימה</string>
     <string name="settings_rows_compact">צפופות</string>
     <string name="settings_open_now_playing">פתיחת „מתנגן עכשיו” כששיר מתחיל</string>
+    <string name="settings_playlist_duplicates">כפילויות ברשימות השמעה</string>
+    <string name="settings_duplicates_ask">לשאול</string>
+    <string name="settings_duplicates_add">להוסיף</string>
+    <string name="settings_duplicates_skip">לדלג</string>
 </resources>

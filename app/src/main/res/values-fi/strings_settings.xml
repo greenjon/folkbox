@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Luettelon rivit</string>
     <string name="settings_rows_compact">Tiiviit</string>
     <string name="settings_open_now_playing">Avaa ”Nyt soi”, kun kappale alkaa</string>
+    <string name="settings_playlist_duplicates">Kaksoiskappaleet soittolistoissa</string>
+    <string name="settings_duplicates_ask">Kysy</string>
+    <string name="settings_duplicates_add">Lisää</string>
+    <string name="settings_duplicates_skip">Ohita</string>
 </resources>

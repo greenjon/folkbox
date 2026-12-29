@@ -156,4 +156,8 @@
     <string name="settings_list_rows">List Rows</string>
     <string name="settings_rows_compact">Compact</string>
     <string name="settings_open_now_playing">Open Now Playing When a Song Starts</string>
+    <string name="settings_playlist_duplicates">Duplicates in Playlists</string>
+    <string name="settings_duplicates_ask">Ask</string>
+    <string name="settings_duplicates_add">Add</string>
+    <string name="settings_duplicates_skip">Skip</string>
 </resources>

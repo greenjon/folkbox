@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Редови листа</string>
     <string name="settings_rows_compact">Збијени</string>
     <string name="settings_open_now_playing">Отвори „Тренутно се чује“ кад песма почне</string>
+    <string name="settings_playlist_duplicates">Дупликати на листама нумера</string>
+    <string name="settings_duplicates_ask">Питај</string>
+    <string name="settings_duplicates_add">Додај</string>
+    <string name="settings_duplicates_skip">Прескочи</string>
 </resources>

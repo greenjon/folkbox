@@ -60,4 +60,12 @@
         <item quantity="other">%d skladb v zbirki podatkov.</item>
     </plurals>
     <string name="browse_building_database">Gradnja zbirke podatkov... najdenih: %1$d</string>
+    <string name="browse_dup_in">Že na seznamu %1$s</string>
+    <string name="browse_dup_count">Že na seznamu %1$s: %2$d od %3$d</string>
+    <string name="browse_dup_repeats">Ponovljene skladbe: %1$d od %2$d</string>
+    <string name="browse_dup_only_new">Dodaj samo nove</string>
+    <string name="browse_dup_all">Dodaj vse</string>
+    <string name="browse_dup_anyway">Vseeno dodaj</string>
+    <string name="browse_dup_added">Dodano: %1$d, preskočeno: %2$d</string>
+    <string name="browse_dup_itself">Seznama predvajanja ni mogoče dodati samemu sebi</string>
 </resources>

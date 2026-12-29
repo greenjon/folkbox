@@ -131,4 +131,8 @@
     <string name="settings_list_rows">목록 행</string>
     <string name="settings_rows_compact">좁게</string>
     <string name="settings_open_now_playing">곡이 시작되면 “지금 재생 중” 열기</string>
+    <string name="settings_playlist_duplicates">재생목록의 중복 곡</string>
+    <string name="settings_duplicates_ask">묻기</string>
+    <string name="settings_duplicates_add">추가</string>
+    <string name="settings_duplicates_skip">건너뛰기</string>
 </resources>

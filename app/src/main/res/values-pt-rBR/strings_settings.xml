@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Linhas das Listas</string>
     <string name="settings_rows_compact">Compactas</string>
     <string name="settings_open_now_playing">Abrir “Tocando agora” Quando uma Música Começa</string>
+    <string name="settings_playlist_duplicates">Duplicatas nas playlists</string>
+    <string name="settings_duplicates_ask">Perguntar</string>
+    <string name="settings_duplicates_add">Adicionar</string>
+    <string name="settings_duplicates_skip">Pular</string>
 </resources>

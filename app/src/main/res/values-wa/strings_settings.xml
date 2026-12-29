@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Royes des djivêyes</string>
     <string name="settings_rows_compact">Sitroetes</string>
     <string name="settings_open_now_playing">Drovi « Dji djowe asteure » cwand ene tchanson atake</string>
+    <string name="settings_playlist_duplicates">Dobes dins les djoweyes</string>
+    <string name="settings_duplicates_ask">Dimander</string>
+    <string name="settings_duplicates_add">Radjouter</string>
+    <string name="settings_duplicates_skip">Passer</string>
 </resources>

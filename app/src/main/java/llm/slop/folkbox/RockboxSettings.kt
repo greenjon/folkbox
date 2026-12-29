@@ -640,7 +640,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.INTERFACE, FolkboxSettings.COLOURS,
             FolkboxSettings.PURE_BLACK, FolkboxSettings.ONLINE_INFO, FolkboxSettings.SLEEP_FADE, FolkboxSettings.RATING_MODE,
             FolkboxSettings.UNPLUG_MODE, FolkboxSettings.UNPLUG_AUTORESUME, FolkboxSettings.SOUND_PER_OUTPUT,
-            FolkboxSettings.BT_AUTOPLAY, FolkboxSettings.SHUFFLE_BY, FolkboxSettings.SONG_LINE, FolkboxSettings.SONG_RIGHT,
+            FolkboxSettings.BT_AUTOPLAY, FolkboxSettings.SHUFFLE_BY, FolkboxSettings.PLAYLIST_DUPLICATES, FolkboxSettings.SONG_LINE, FolkboxSettings.SONG_RIGHT,
             FolkboxSettings.SWIPE_SONGS, FolkboxSettings.GRID_SIZE,
             FolkboxSettings.NP_BUTTONS, FolkboxSettings.HOME_SECTIONS, FolkboxSettings.LIBRARY_LISTS,
             FolkboxSettings.NP_STARS, FolkboxSettings.NP_FORMAT, FolkboxSettings.NP_FROM,
@@ -754,6 +754,8 @@ object FolkboxSettings {
     const val OPEN_NOW_PLAYING = "folkbox native open now playing"
     /** What Shuffle mixes: songs, albums, artists, or songs with each artist spread out (ShuffleBy.kt). */
     const val SHUFFLE_BY = "folkbox shuffle by"
+    /** Adding songs a saved playlist already has: ask, add them again or skip them (PlaylistDuplicates.kt). */
+    const val PLAYLIST_DUPLICATES = "folkbox playlist duplicates"
     /** A set of sound settings for each kind of output, switched with the output (OutputSets.kt). */
     const val SOUND_PER_OUTPUT = "folkbox sound per output"
 
@@ -813,6 +815,10 @@ object FolkboxSettings {
         Choice(SHUFFLE_BY, R.string.settings_shuffle_by,
             listOf(R.string.native_songs, R.string.native_albums, R.string.native_artists, R.string.settings_shuffle_spread),
             listOf("songs", "albums", "artists", "songs spread out"), ShuffleBy.SONGS),
+        // Rockbox always adds (docs/playlist-duplicates-plan.md).
+        Choice(PLAYLIST_DUPLICATES, R.string.settings_playlist_duplicates,
+            listOf(R.string.settings_duplicates_ask, R.string.settings_duplicates_add, R.string.settings_duplicates_skip),
+            listOf("ask", "add", "skip"), PlaylistDuplicates.ASK),
     )
 
     /**
@@ -858,7 +864,8 @@ object FolkboxSettings {
     /** The last [PLACED] of [ALL], and the Rockbox setting each one follows in Rockbox's menus. */
     private val PLACED = listOf(UNPLUG_MODE to "cuesheet support", UNPLUG_AUTORESUME to "cuesheet support",
         BT_AUTOPLAY to "cuesheet support",
-        SLEEP_FADE to "keypress restarts sleeptimer", SOUND_PER_OUTPUT to "timestretch enabled", SHUFFLE_BY to "shuffle")
+        SLEEP_FADE to "keypress restarts sleeptimer", SOUND_PER_OUTPUT to "timestretch enabled", SHUFFLE_BY to "shuffle",
+        PLAYLIST_DUPLICATES to "sort playlists")
     /** The [PLAYBACK] before [PLACED] go at the end of Playback Settings. */
     private const val PLAYBACK = 3
     /** Where in [ALL] the Panels menu's [PANEL_ITEMS] settings start. */

@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Sąrašo eilutės</string>
     <string name="settings_rows_compact">Glaustos</string>
     <string name="settings_open_now_playing">Atverti „Dabar groja“ prasidėjus dainai</string>
+    <string name="settings_playlist_duplicates">Dublikatai grojaraščiuose</string>
+    <string name="settings_duplicates_ask">Klausti</string>
+    <string name="settings_duplicates_add">Pridėti</string>
+    <string name="settings_duplicates_skip">Praleisti</string>
 </resources>

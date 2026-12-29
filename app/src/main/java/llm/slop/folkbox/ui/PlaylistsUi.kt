@@ -52,6 +52,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.PlaybackMemory
+import llm.slop.folkbox.PlaylistDuplicates
+import llm.slop.folkbox.FolkboxSettings
 import llm.slop.folkbox.PlaylistFiles
 import llm.slop.folkbox.RockboxTagFile
 import llm.slop.folkbox.SettingsStore
@@ -61,7 +63,18 @@ import llm.slop.folkbox.SlopPlayer
 object PlaylistsView {
     /** Tracks for "Add to Playlist...": storage paths. */
     var addPaths by mutableStateOf<List<String>>(emptyList())
+        private set
     var addTitle by mutableStateOf("")
+        private set
+    /** The playlist file whose tracks [addPaths] are (its path), when a whole playlist is being added. */
+    var addFrom: String? = null
+        private set
+
+    /** Sets what the Add to Playlist screen adds; open the screen after it. */
+    fun startAdd(paths: List<String>, title: String, from: String? = null) {
+        addPaths = paths; addTitle = title; addFrom = from
+    }
+
     /** A playlist file to open in the viewer when the Playlists screen opens (Rockbox view_playlist()). */
     var viewFile by mutableStateOf<Doc?>(null)
     /** The catalogue subfolders entered, kept while you go to the playing screen and back. */
@@ -409,7 +422,36 @@ internal fun insertCountText(template: String, count: Int): String =
 
 private fun insertCount(ctx: android.content.Context, count: Int) = insertCountText(str(ctx, "LANG_PLAYLIST_INSERT_COUNT"), count)
 
-/** Rockbox "Add to Playlist...": Add to Existing Playlist / Add to New Playlist. */
+/**
+ * Folkbox: some of the songs being added are duplicates. [onAnswer] gets true to add them all,
+ * false to add only the new ones, null when cancelled.
+ */
+@Composable
+private fun DuplicatesPrompt(playlist: String, check: PlaylistDuplicates.Check, onAnswer: (Boolean?) -> Unit) {
+    val ctx = LocalContext.current
+    val total = check.fresh.size + check.duplicates
+    BackHandler { onAnswer(null) }
+    Column(Modifier.fillMaxSize()) {
+        TitleBar(str(ctx, "LANG_ADD_TO_PL"), onBack = { onAnswer(null) })
+        if (total == 1) ListNote(tr(R.string.browse_dup_in, playlist))
+        else {
+            if (check.existing > 0) ListNote(tr(R.string.browse_dup_count, playlist, check.existing, total))
+            if (check.repeats > 0) ListNote(tr(R.string.browse_dup_repeats, check.repeats, total))
+        }
+        RockList(Modifier.fillMaxSize()) {
+            if (check.fresh.isNotEmpty()) {
+                item { RockRow(tr(R.string.browse_dup_only_new), icon = G.Cursor) { onAnswer(false) } }
+                item { RockRow(tr(R.string.browse_dup_all), icon = G.Cursor) { onAnswer(true) } }
+            } else item { RockRow(tr(R.string.browse_dup_anyway), icon = G.Cursor) { onAnswer(true) } }
+            item { RockRow(tr(R.string.native_cancel), icon = G.Cursor) { onAnswer(null) } }
+        }
+    }
+}
+
+/**
+ * Rockbox "Add to Playlist...": Add to Existing Playlist / Add to New Playlist. Folkbox looks for
+ * duplicates first when the playlist exists ([FolkboxSettings.PLAYLIST_DUPLICATES]).
+ */
 @Composable
 fun AddToPlaylistScreen(nav: Nav) {
     val ctx = LocalContext.current
@@ -421,16 +463,58 @@ fun AddToPlaylistScreen(nav: Nav) {
     var name by remember { mutableStateOf(PlaylistsView.addTitle) }
     BackHandler(enabled = picking || naming) { picking = false; naming = false }
     val paths = PlaylistsView.addPaths
+    var ask by remember { mutableStateOf<Pair<Doc, PlaylistDuplicates.Check>?>(null) }
+    // An add is running: more taps would add the songs again.
+    var busy by remember { mutableStateOf(false) }
     fun done(ok: Boolean) {
         toast(ctx, if (ok) insertCount(ctx, paths.size)
             else tr(R.string.browse_cant_write))
         nav.pop()
     }
+    fun once(block: suspend () -> Unit) {
+        if (busy) return
+        busy = true
+        scope.launch { block() }
+    }
+    suspend fun addAll(d: Doc) = done(PlaylistFiles.append(ctx, tree!!, d.id, d.name, paths))
+    suspend fun addNew(d: Doc, c: PlaylistDuplicates.Check) {
+        if (c.fresh.isNotEmpty() && !PlaylistFiles.append(ctx, tree!!, d.id, d.name, c.fresh)) { done(false); return }
+        toast(ctx, if (c.fresh.isEmpty()) tr(R.string.browse_dup_in, d.name.substringBeforeLast('.'))
+            else tr(R.string.browse_dup_added, c.fresh.size, c.duplicates))
+        nav.pop()
+    }
+    fun pick(d: Doc) = once {
+        // Rockbox catalog_insert_into() refuses this too.
+        if (PlaylistsView.addFrom?.let { PlaylistDuplicates.same(it, PlaylistFiles.pathOf(d.id)) } == true) {
+            toast(ctx, tr(R.string.browse_dup_itself))
+            busy = false
+            return@once
+        }
+        val mode = SettingsStore.get(ctx).int(FolkboxSettings.PLAYLIST_DUPLICATES)
+        if (mode == PlaylistDuplicates.ADD) { addAll(d); return@once }
+        val old = PlaylistFiles.paths(ctx, tree!!, d.id, d.name) ?: run { done(false); return@once }
+        val check = withContext(Dispatchers.Default) { PlaylistDuplicates.check(old, paths) }
+        when {
+            check.duplicates == 0 -> addAll(d)
+            mode == PlaylistDuplicates.SKIP -> addNew(d, check)
+            else -> { ask = d to check; busy = false }
+        }
+    }
+    ask?.let { (d, check) ->
+        DuplicatesPrompt(d.name.substringBeforeLast('.'), check) { all ->
+            when (all) {
+                null -> if (!busy) ask = null
+                true -> once { addAll(d) }
+                false -> once { addNew(d, check) }
+            }
+        }
+        return
+    }
     Column(Modifier.fillMaxSize()) {
         when {
             tree == null -> { TitleBar(str(ctx, "LANG_ADD_TO_PL"), onBack = { nav.pop() }); ListNote(tr(R.string.browse_choose_folder_first_dot)) }
             picking -> CatalogList(str(ctx, "LANG_ADD_TO_EXISTING_PL"), pickPath, onBack = { picking = false }) { _, d ->
-                scope.launch { done(PlaylistFiles.append(ctx, tree, d.id, d.name, paths)) }
+                pick(d)
             }
             naming -> {
                 TitleBar(str(ctx, "LANG_CATALOG_ADD_TO_NEW"), onBack = { naming = false })
@@ -438,7 +522,7 @@ fun AddToPlaylistScreen(nav: Nav) {
                     cursorBrush = SolidColor(Cabbie.Text), modifier = Modifier.fillMaxWidth().padding(16.dp))
                 RockRow(str(ctx, "LANG_SAVE"), icon = G.Cursor, selected = true) {
                     val n = name.trim().ifEmpty { "Playlist" }
-                    scope.launch {
+                    once {
                         done(withContext(Dispatchers.IO) {
                             val t = PlaylistFiles.create(ctx, tree, n)
                             t != null && PlaylistFiles.write(ctx, t.first, PlaylistFiles.fileName(n), paths)

@@ -57,4 +57,12 @@
         <item quantity="other">%d bài hát trong cơ sở dữ liệu.</item>
     </plurals>
     <string name="browse_building_database">Đang tạo cơ sở dữ liệu... đã tìm thấy %1$d</string>
+    <string name="browse_dup_in">Đã có trong %1$s</string>
+    <string name="browse_dup_count">Đã có trong %1$s: %2$d/%3$d</string>
+    <string name="browse_dup_repeats">Bài hát lặp lại: %1$d/%2$d</string>
+    <string name="browse_dup_only_new">Chỉ thêm bài mới</string>
+    <string name="browse_dup_all">Thêm tất cả</string>
+    <string name="browse_dup_anyway">Vẫn thêm</string>
+    <string name="browse_dup_added">Đã thêm: %1$d, đã bỏ qua: %2$d</string>
+    <string name="browse_dup_itself">Không thể thêm danh sách phát vào chính nó</string>
 </resources>

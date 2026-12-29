@@ -59,4 +59,12 @@
         <item quantity="other">%d pistes a la base de dades.</item>
     </plurals>
     <string name="browse_building_database">S\'està creant la base de dades... %1$d trobades</string>
+    <string name="browse_dup_in">Ja és a %1$s</string>
+    <string name="browse_dup_count">Ja són a %1$s: %2$d de %3$d</string>
+    <string name="browse_dup_repeats">Cançons repetides: %1$d de %2$d</string>
+    <string name="browse_dup_only_new">Afegeix només les noves</string>
+    <string name="browse_dup_all">Afegeix-les totes</string>
+    <string name="browse_dup_anyway">Afegeix igualment</string>
+    <string name="browse_dup_added">Afegides: %1$d, omeses: %2$d</string>
+    <string name="browse_dup_itself">Una llista no es pot afegir a si mateixa</string>
 </resources>

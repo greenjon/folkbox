@@ -57,4 +57,12 @@
         <item quantity="other">데이터베이스에 트랙 %d개.</item>
     </plurals>
     <string name="browse_building_database">데이터베이스 구축 중... %1$d개 발견</string>
+    <string name="browse_dup_in">이미 %1$s에 있음</string>
+    <string name="browse_dup_count">이미 %1$s에 있음: %3$d곡 중 %2$d곡</string>
+    <string name="browse_dup_repeats">반복된 노래: %2$d곡 중 %1$d곡</string>
+    <string name="browse_dup_only_new">새 노래만 추가</string>
+    <string name="browse_dup_all">모두 추가</string>
+    <string name="browse_dup_anyway">그래도 추가</string>
+    <string name="browse_dup_added">추가: %1$d, 건너뜀: %2$d</string>
+    <string name="browse_dup_itself">재생목록을 자기 자신에 추가할 수 없습니다</string>
 </resources>

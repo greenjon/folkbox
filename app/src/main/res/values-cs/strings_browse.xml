@@ -60,4 +60,12 @@
         <item quantity="other">%d skladeb v databázi.</item>
     </plurals>
     <string name="browse_building_database">Vytvářím databázi... nalezeno: %1$d</string>
+    <string name="browse_dup_in">Už je v %1$s</string>
+    <string name="browse_dup_count">Už v %1$s: %2$d z %3$d</string>
+    <string name="browse_dup_repeats">Opakované skladby: %1$d z %2$d</string>
+    <string name="browse_dup_only_new">Přidat jen nové</string>
+    <string name="browse_dup_all">Přidat vše</string>
+    <string name="browse_dup_anyway">Přesto přidat</string>
+    <string name="browse_dup_added">Přidáno: %1$d, přeskočeno: %2$d</string>
+    <string name="browse_dup_itself">Playlist nelze přidat do něj samotného</string>
 </resources>

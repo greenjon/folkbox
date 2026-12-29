@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Zerrendetako errenkadak</string>
     <string name="settings_rows_compact">Trinkoak</string>
     <string name="settings_open_now_playing">Ireki «Orain erreproduzitzen» abesti bat hastean</string>
+    <string name="settings_playlist_duplicates">Bikoiztuak zerrendetan</string>
+    <string name="settings_duplicates_ask">Galdetu</string>
+    <string name="settings_duplicates_add">Gehitu</string>
+    <string name="settings_duplicates_skip">Saltatu</string>
 </resources>

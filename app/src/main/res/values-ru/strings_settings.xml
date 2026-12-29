@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Строки списков</string>
     <string name="settings_rows_compact">Компактные</string>
     <string name="settings_open_now_playing">Открывать «Сейчас играет» при запуске песни</string>
+    <string name="settings_playlist_duplicates">Повторы в списках воспроизведения</string>
+    <string name="settings_duplicates_ask">Спрашивать</string>
+    <string name="settings_duplicates_add">Добавлять</string>
+    <string name="settings_duplicates_skip">Пропускать</string>
 </resources>

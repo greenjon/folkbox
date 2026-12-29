@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Mga Hanay ng Listahan</string>
     <string name="settings_rows_compact">Siksik</string>
     <string name="settings_open_now_playing">Buksan ang “Kasalukuyang Tumutugtog” Kapag Nagsimula ang Kanta</string>
+    <string name="settings_playlist_duplicates">Mga Duplicate sa Playlist</string>
+    <string name="settings_duplicates_ask">Magtanong</string>
+    <string name="settings_duplicates_add">Idagdag</string>
+    <string name="settings_duplicates_skip">Laktawan</string>
 </resources>

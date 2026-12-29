@@ -59,4 +59,12 @@
         <item quantity="other">%d нумера у бази података.</item>
     </plurals>
     <string name="browse_building_database">Градим базу података... пронађено: %1$d</string>
+    <string name="browse_dup_in">Већ је на листи %1$s</string>
+    <string name="browse_dup_count">Већ на листи %1$s: %2$d од %3$d</string>
+    <string name="browse_dup_repeats">Поновљене песме: %1$d од %2$d</string>
+    <string name="browse_dup_only_new">Додај само нове</string>
+    <string name="browse_dup_all">Додај све</string>
+    <string name="browse_dup_anyway">Ипак додај</string>
+    <string name="browse_dup_added">Додато: %1$d, прескочено: %2$d</string>
+    <string name="browse_dup_itself">Листа нумера не може да се дода самој себи</string>
 </resources>

@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Saraksta rindas</string>
     <string name="settings_rows_compact">Kompaktas</string>
     <string name="settings_open_now_playing">Atvērt “Tagad skan”, kad sākas dziesma</string>
+    <string name="settings_playlist_duplicates">Dublikāti atskaņošanas sarakstos</string>
+    <string name="settings_duplicates_ask">Jautāt</string>
+    <string name="settings_duplicates_add">Pievienot</string>
+    <string name="settings_duplicates_skip">Izlaist</string>
 </resources>

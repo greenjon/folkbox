@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Wiersze list</string>
     <string name="settings_rows_compact">Zwarte</string>
     <string name="settings_open_now_playing">Otwieraj „Teraz odtwarzane”, gdy zaczyna się utwór</string>
+    <string name="settings_playlist_duplicates">Duplikaty na listach odtwarzania</string>
+    <string name="settings_duplicates_ask">Pytaj</string>
+    <string name="settings_duplicates_add">Dodawaj</string>
+    <string name="settings_duplicates_skip">Pomijaj</string>
 </resources>

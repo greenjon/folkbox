@@ -131,4 +131,8 @@
     <string name="settings_list_rows">リストの行</string>
     <string name="settings_rows_compact">コンパクト</string>
     <string name="settings_open_now_playing">曲の開始時に「再生中」を開く</string>
+    <string name="settings_playlist_duplicates">プレイリスト内の重複</string>
+    <string name="settings_duplicates_ask">確認する</string>
+    <string name="settings_duplicates_add">追加する</string>
+    <string name="settings_duplicates_skip">スキップする</string>
 </resources>

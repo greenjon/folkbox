@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Vrstice seznamov</string>
     <string name="settings_rows_compact">Strnjene</string>
     <string name="settings_open_now_playing">Odpri »Zdaj predvaja«, ko se skladba začne</string>
+    <string name="settings_playlist_duplicates">Dvojniki na seznamih predvajanja</string>
+    <string name="settings_duplicates_ask">Vprašaj</string>
+    <string name="settings_duplicates_add">Dodaj</string>
+    <string name="settings_duplicates_skip">Preskoči</string>
 </resources>

@@ -58,4 +58,12 @@
         <item quantity="other">Andmebaasis on %d lugu.</item>
     </plurals>
     <string name="browse_building_database">Andmebaasi koostamine... leitud %1$d</string>
+    <string name="browse_dup_in">Juba loendis %1$s</string>
+    <string name="browse_dup_count">Juba loendis %1$s: %2$d/%3$d</string>
+    <string name="browse_dup_repeats">Korduvad laulud: %1$d/%2$d</string>
+    <string name="browse_dup_only_new">Lisa ainult uued</string>
+    <string name="browse_dup_all">Lisa kõik</string>
+    <string name="browse_dup_anyway">Lisa ikkagi</string>
+    <string name="browse_dup_added">Lisatud: %1$d, vahele jäetud: %2$d</string>
+    <string name="browse_dup_itself">Esitusloendit ei saa lisada iseendasse</string>
 </resources>

@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Listaj vicoj</string>
     <string name="settings_rows_compact">Kompaktaj</string>
     <string name="settings_open_now_playing">Malfermi «Nun ludata» kiam kanto komenciĝas</string>
+    <string name="settings_playlist_duplicates">Duoblaĵoj en ludlistoj</string>
+    <string name="settings_duplicates_ask">Demandi</string>
+    <string name="settings_duplicates_add">Aldoni</string>
+    <string name="settings_duplicates_skip">Preterpasi</string>
 </resources>

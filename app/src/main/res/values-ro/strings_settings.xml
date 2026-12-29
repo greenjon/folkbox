@@ -131,4 +131,8 @@
     <string name="settings_list_rows">Rândurile listelor</string>
     <string name="settings_rows_compact">Compacte</string>
     <string name="settings_open_now_playing">Deschide „În redare” când începe o melodie</string>
+    <string name="settings_playlist_duplicates">Duplicate în listele de redare</string>
+    <string name="settings_duplicates_ask">Întreabă</string>
+    <string name="settings_duplicates_add">Adaugă</string>
+    <string name="settings_duplicates_skip">Omite</string>
 </resources>

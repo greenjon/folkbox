@@ -57,4 +57,12 @@
         <item quantity="other">データベースに %d トラック。</item>
     </plurals>
     <string name="browse_building_database">データベース構築中... %1$d 件見つかりました</string>
+    <string name="browse_dup_in">すでに%1$sにあります</string>
+    <string name="browse_dup_count">すでに%1$sにある曲: %2$d/%3$d</string>
+    <string name="browse_dup_repeats">重複した曲: %1$d/%2$d</string>
+    <string name="browse_dup_only_new">新しい曲だけ追加</string>
+    <string name="browse_dup_all">すべて追加</string>
+    <string name="browse_dup_anyway">それでも追加</string>
+    <string name="browse_dup_added">追加: %1$d、スキップ: %2$d</string>
+    <string name="browse_dup_itself">プレイリストをそれ自体に追加することはできません</string>
 </resources>

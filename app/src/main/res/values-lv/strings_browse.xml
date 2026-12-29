@@ -59,4 +59,12 @@
         <item quantity="other">%d dziesmas datubāzē.</item>
     </plurals>
     <string name="browse_building_database">Veido datubāzi... atrasts: %1$d</string>
+    <string name="browse_dup_in">Jau ir sarakstā %1$s</string>
+    <string name="browse_dup_count">Jau ir sarakstā %1$s: %2$d no %3$d</string>
+    <string name="browse_dup_repeats">Atkārtotas dziesmas: %1$d no %2$d</string>
+    <string name="browse_dup_only_new">Pievienot tikai jaunās</string>
+    <string name="browse_dup_all">Pievienot visas</string>
+    <string name="browse_dup_anyway">Tik un tā pievienot</string>
+    <string name="browse_dup_added">Pievienotas: %1$d, izlaistas: %2$d</string>
+    <string name="browse_dup_itself">Atskaņošanas sarakstu nevar pievienot tam pašam</string>
 </resources>
