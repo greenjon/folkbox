@@ -113,7 +113,9 @@ played: about a quarter of a second, or longer with crossfade on.
 - **Track Skip Beep**: a beep when you skip.
 - **Auto-Change Directory**: at the end of a folder, carry on with the
   next folder (or a random one from the Random Folder Advance plugin's
-  list).
+  list). Tracks you add to the playlist play first; then it goes on from
+  the folder you started with. The new folder replaces the playlist, so
+  save one you want to keep.
 - **Cuesheet Support** (on by default): read cuesheets (embedded or `.cue`
   files) and the chapters in MP3 and MP4 files, and treat their sub-tracks
   as tracks.

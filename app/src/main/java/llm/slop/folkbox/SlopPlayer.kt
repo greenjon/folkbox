@@ -126,6 +126,12 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     /** Rockbox playlist_modified(): inserted into, removed from or reordered. */
     var playlistModified = false
         private set
+    /** The folder this playlist started from, kept while it's edited: Auto-Change Directory goes on from it. */
+    private var startFolder: FolderWalk.Start? = null
+    /** Tracks were added after the start. */
+    private var addedSinceStart = false
+    /** Queued tracks (media IDs) that were played and dropped since the start. */
+    private val droppedIds = LinkedHashSet<String>()
     /** The restored position still waiting for Rewind Before Resume, and its entry. */
     private var rewindAt = -1L
     private var rewindEntry: Entry? = null
@@ -230,6 +236,12 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         playlistModified = saved.playlistModified
         saved.original.mapNotNull { entries.getOrNull(it) }.forEach { original += it }
         if (original.size != entries.size) { original.clear(); original += entries }
+        markStart()   // for a playlist saved before the starting folder was kept
+        if (saved.startKept) {
+            startFolder = saved.startFolder
+            addedSinceStart = saved.addedSinceStart
+            droppedIds += saved.droppedIds
+        }
         shuffled = saved.shuffled
         Engine.setShuffle(shuffled)
         index = saved.index.coerceIn(0, entries.size - 1)
@@ -265,6 +277,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             shuffled, index, position,
             queued = entries.map { it.queued }, inserted = entries.map { it.inserted },
             lastInsertPos = lastInsertPos, playlistModified = playlistModified,
+            startFolder = startFolder, addedSinceStart = addedSinceStart, droppedIds = droppedIds.toList(),
         )
     }
 
@@ -413,24 +426,46 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
     // ---- Auto-Change Directory (Rockbox playlist.c get_next_dir) -----------------
 
-    /** A playlist made from one folder of the music tree (Rockbox's "dirplay"). */
-    private fun folderPlaylist(): Pair<Uri, String>? {
-        val first = entries.firstOrNull() ?: return null
-        if (playlistFileOf() != null) return null
+    /** The one folder of the music tree that all of [tracks] are from (Rockbox's "dirplay"), if so. */
+    private fun folderOf(tracks: List<Entry>): FolderWalk.Start? {
+        val first = tracks.firstOrNull() ?: return null
+        if (playlistFileOf(tracks) != null) return null
         val dir = first.dirId ?: return null
-        val tree = first.treeUri?.let(Uri::parse) ?: return null
-        return if (entries.all { it.dirId == dir }) tree to dir else null
+        val tree = first.treeUri ?: return null
+        return if (tracks.all { it.dirId == dir }) FolderWalk.Start(tree, dir) else null
+    }
+
+    /** A playlist starts with [tracks]: note the folder they're from, if it's one folder. */
+    private fun markStart(tracks: List<Entry> = entries) {
+        startFolder = folderOf(tracks)
+        addedSinceStart = false
+        droppedIds.clear()
     }
 
     /** Go to the next (or previous, or a random) folder with music. False if it doesn't apply. */
     private fun changeFolder(direction: Int, autoSkip: Boolean): Boolean {
         val mode = setting("folder navigation")
         if (mode == 0) return false
-        val (tree, dir) = folderPlaylist() ?: return false
+        val start = startFolder ?: return false
+        // Going back from the first track would throw away added tracks that haven't been heard.
+        if (direction < 0 && addedSinceStart) return false
+        val inPlaylist = entries.mapTo(HashSet(droppedIds)) { it.item.mediaId }
+        val lastUid = nextUid
         folderJob?.cancel()
         folderJob = scope.launch {
             val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                FolderWalk.find(context, tree, dir, direction, random = mode == 2)
+                FolderWalk.find(context, Uri.parse(start.tree), start.dir, direction, random = mode == 2, inPlaylist)
+            }
+            // Tracks added during the search play instead of being replaced.
+            if (entries.any { it.uid >= lastUid }) {
+                val next = followingIndex(failed = true)
+                when {
+                    next == null -> if (autoSkip) endOfPlaylist() else beep(noMore = true)
+                    autoSkip -> { goOnTo(next); updateHolds(); invalidateState(); savePlaylist() }
+                    direction > 0 -> { beep(noMore = false); jumpTo(next, 0) }
+                    else -> beep(noMore = true)
+                }
+                return@launch
             }
             if (found == null) {
                 if (autoSkip) endOfPlaylist() else beep(noMore = true)
@@ -442,6 +477,9 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             stopEngine()
             entries.clear()
             items.forEach { entries += Entry(nextUid++, it) }
+            lastInsertPos = -1
+            playlistModified = false
+            markStart()
             shuffled = false
             syncOriginal()
             if (setting("shuffle") != 0 && entries.size > 1) applyShuffle(true, keepCurrentFirst = false)
@@ -803,16 +841,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             }
             startCurrent(0, autoSkip = true)
         } else if (n != null) {
-            if (current != null && singleModePause(current, entries[n], newPlaylist = false)) {
-                playWhenReady = false
-                PowerMgmt.stoppedAfterTrack()
-            }
-            val next = entries[n]
-            index = n
-            dropIfQueued(current)
-            index = entries.indexOfFirst { it === next }.coerceAtLeast(0)
-            movedOn()
-            startCurrent(0, autoSkip = true)
+            goOnTo(n)
         } else if (changeFolder(1, autoSkip = true)) {
             return
         } else {
@@ -822,6 +851,21 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         updateHolds()
         invalidateState()
         savePlaylist()
+    }
+
+    /** The current track has ended: start entry [n]. */
+    private fun goOnTo(n: Int) {
+        val current = entries.getOrNull(index)
+        val next = entries[n]
+        if (current != null && singleModePause(current, next, newPlaylist = false)) {
+            playWhenReady = false
+            PowerMgmt.stoppedAfterTrack()
+        }
+        index = n
+        dropIfQueued(current)
+        index = entries.indexOfFirst { it === next }.coerceAtLeast(0)
+        movedOn()
+        startCurrent(0, autoSkip = true)
     }
 
     private val poll = object : Runnable {
@@ -1098,6 +1142,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         // bookmark autoload, as in Rockbox's playlist viewer.
         val noAutoload = mediaItems.any { it.requestMetadata.extras?.containsKey(EXTRA_NO_AUTOLOAD) == true }
         capped(mediaItems, 0).forEach { entries += Entry(nextUid++, withoutNoAutoload(it)) }
+        markStart()
         index = if (startIndex == C.INDEX_UNSET) 0 else startIndex.coerceIn(0, maxOf(0, entries.size - 1))
         heldPositionMs = if (startPositionMs == C.TIME_UNSET) 0 else startPositionMs
         shuffled = false
@@ -1124,6 +1169,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         playlistModified = true
         val added = capped(mediaItems, entries.size).map { Entry(nextUid++, it).also { e -> e.inserted = true } }
         if (added.isEmpty()) return Futures.immediateVoidFuture()
+        if (entries.isEmpty()) markStart(added) else addedSinceStart = true
         entries.addAll(at, added)
         if (shuffled) original += added else syncOriginal()
         if (entries.size == added.size) {
@@ -1149,6 +1195,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         val removed = entries.subList(fromIndex, toIndex).toList()
         repeat(toIndex - fromIndex) { entries.removeAt(fromIndex) }
         original.removeAll { e -> removed.any { it === e } }
+        if (entries.isEmpty()) markStart()
         if (removingCurrent) {
             stopEngine()
             heldPositionMs = 0
@@ -1340,12 +1387,12 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
     /** The playlist's bookmark name, if it can be bookmarked (a folder playlist). */
     val bookmarkPlaylist: String? get() =
-        playlistFileOf() ?: folderPlaylist()?.second?.let { Bookmarks.playlistName(it) }
+        playlistFileOf() ?: folderOf(entries)?.dir?.let { Bookmarks.playlistName(it) }
 
-    /** The playlist file the whole playlist came from (Rockbox playlist name), if any. */
-    private fun playlistFileOf(): String? {
-        val name = entries.firstOrNull()?.item?.requestMetadata?.extras?.getString(PlaylistFiles.EXTRA_PLAYLIST) ?: return null
-        return if (entries.all { it.item.requestMetadata.extras?.getString(PlaylistFiles.EXTRA_PLAYLIST) == name }) name else null
+    /** The playlist file all of [tracks] came from (Rockbox playlist name), if any. */
+    private fun playlistFileOf(tracks: List<Entry> = entries): String? {
+        val name = tracks.firstOrNull()?.item?.requestMetadata?.extras?.getString(PlaylistFiles.EXTRA_PLAYLIST) ?: return null
+        return if (tracks.all { it.item.requestMetadata.extras?.getString(PlaylistFiles.EXTRA_PLAYLIST) == name }) name else null
     }
 
     /** Current playlist as track paths, without queued tracks (Rockbox pl_save_playlist()). */
@@ -1358,6 +1405,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             e.item = e.item.buildUpon().setRequestMetadata(e.item.requestMetadata.buildUpon().setExtras(ex).build()).build()
         }
         playlistModified = false
+        markStart()   // a playlist file now, not a folder
         invalidateState()
         savePlaylist()
     }
@@ -1439,6 +1487,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             entries.clear(); entries += order
             index = start
             lastInsertPos = -1
+            playlistModified = false
+            markStart()
             shuffled = bm.shuffle && entries.size > 1
             Engine.setShuffle(shuffled)
             loadingBookmark = true
@@ -1518,7 +1568,11 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             lastInsertPos = -1
         }
         val cursor = PlaylistRules.Cursor(index, lastInsertPos, lastShuffledStart)
-        PlaylistRules.insertAll(entries, original, items.map { Entry(nextUid++, it) }, position, queue,
+        val added = items.map { Entry(nextUid++, it) }
+        if (replace || entries.isEmpty()) markStart(added)
+        // With the current track kept, Previous on it mustn't throw the new tracks away.
+        if (entries.isNotEmpty()) addedSinceStart = true
+        PlaylistRules.insertAll(entries, original, added, position, queue,
             newPlaylist, cursor, kotlin.random.Random.Default)
         index = cursor.index; lastInsertPos = cursor.lastInsertPos; lastShuffledStart = cursor.lastShuffledStart
         // Rockbox onplay.c add_to_playlist() ends with playlist_set_modified(true), replace included.
@@ -1691,6 +1745,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         val at = entries.indexOfFirst { it === e }
         if (at < 0) return
         entries.removeAt(at)
+        droppedIds += e.item.mediaId
         original.removeAll { it === e }
         if (at < index) index--
         if (lastInsertPos >= 0 && at <= lastInsertPos) lastInsertPos--

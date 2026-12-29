@@ -31,8 +31,12 @@ import llm.slop.folkbox.ui.MusicTree
  * directory; see docs/DIFFERENCES.md.
  */
 object FolderWalk {
+    /** The folder a playlist started from: its music tree's Uri and its document ID. */
+    data class Start(val tree: String, val dir: String)
+
+    /** [inPlaylist]: the tracks (document IDs) of the playlist that is ending. Random ignores it. */
     suspend fun find(
-        ctx: Context, tree: Uri, currentDir: String, direction: Int, random: Boolean,
+        ctx: Context, tree: Uri, currentDir: String, direction: Int, random: Boolean, inPlaylist: Set<String>,
     ): Pair<Doc, List<MediaItem>>? {
         // Every folder, depth first in browser order, with its own tracks.
         val folders = mutableListOf<Pair<Doc, List<Doc>>>()
@@ -59,9 +63,9 @@ object FolderWalk {
         val pick: Pair<Doc, List<Doc>> = if (randomPick != null) randomPick else {
             val at = folders.indexOfFirst { it.first.id == currentDir }
             if (at < 0) return null
-            // Search onwards (wrapping) for a folder that has tracks.
+            // Search onwards (wrapping) for a folder that has tracks the playlist didn't.
             val n = folders.size
-            nextWithMusic(at, n) { folders[it].second.isNotEmpty() }?.let { folders[it] } ?: return null
+            nextWithMusic(at, n) { i -> hasMore(folders[i].second.map { it.id }, inPlaylist) }?.let { folders[it] } ?: return null
         }
         val (dir, files) = pick
         return dir to files.map { MusicTree.item(tree, it, dir) }
@@ -70,6 +74,9 @@ object FolderWalk {
     /** Children in the order the walk visits them: backwards for Previous. */
     fun <T> orderChildren(children: List<T>, direction: Int): List<T> =
         if (direction < 0) children.asReversed() else children
+
+    /** Folkbox: a folder that was queued whole has been heard, so the walk passes over it. */
+    fun hasMore(tracks: List<String>, inPlaylist: Set<String>): Boolean = tracks.any { it !in inPlaylist }
 
     /** The first folder after [at] in the (wrapping) walk order that has music. */
     fun nextWithMusic(at: Int, n: Int, hasMusic: (Int) -> Boolean): Int? =

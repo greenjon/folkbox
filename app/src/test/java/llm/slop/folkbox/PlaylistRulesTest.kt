@@ -136,4 +136,29 @@ class PlaylistRulesTest {
         val atA = fwd.indexOfFirst { it.name == "A" }
         assertEquals("x", fwd[FolderWalk.nextWithMusic(atA, fwd.size) { fwd[it].music }!!].name)
     }
+
+    // Auto-Change Directory after the queue was edited (docs/auto-change-plan.md, rule 2).
+    private val albums = listOf("A" to listOf("a1", "a2"), "B" to listOf("b1", "b2"), "art" to emptyList(), "C" to listOf("c1"))
+
+    private fun folderAfter(start: String, vararg inPlaylist: String): String? {
+        val at = albums.indexOfFirst { it.first == start }
+        return FolderWalk.nextWithMusic(at, albums.size) { FolderWalk.hasMore(albums[it].second, inPlaylist.toSet()) }
+            ?.let { albums[it].first }
+    }
+
+    @Test fun nextFolderFollowsTheStartNotTheQueuedAlbum() {
+        assertEquals("B", folderAfter("A", "a1", "a2"))
+        assertEquals("B", folderAfter("A", "a1", "a2", "c1"))
+    }
+
+    @Test fun nextFolderPassesOverOneQueuedWhole() {
+        assertEquals("C", folderAfter("A", "a1", "a2", "b1", "b2"))
+        assertEquals("B", folderAfter("A", "a1", "a2", "b1"))   // only part of it was queued
+    }
+
+    @Test fun nextFolderWrapsAndStopsWhenAllWereHeard() {
+        assertEquals("A", folderAfter("C", "c1"))
+        assertEquals("B", folderAfter("C", "c1", "a1", "a2"))
+        assertNull(folderAfter("A", "a1", "a2", "b1", "b2", "c1"))
+    }
 }

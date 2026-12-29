@@ -51,6 +51,12 @@ class PlaybackMemory(private val context: Context) {
         val inserted: List<Boolean> = emptyList(),
         val lastInsertPos: Int = -1,
         val playlistModified: Boolean = false,
+        /** Whether the file has the fields below; those from 1.14.0 and before don't. */
+        val startKept: Boolean = false,
+        /** The folder the playlist started from, for Auto-Change Directory. */
+        val startFolder: FolderWalk.Start? = null,
+        val addedSinceStart: Boolean = false,
+        val droppedIds: List<String> = emptyList(),
     )
 
     private val playlistFile = File(context.filesDir, "resume_playlist.json")
@@ -64,6 +70,7 @@ class PlaybackMemory(private val context: Context) {
         items: List<MediaItem>, original: List<Int>, shuffled: Boolean, index: Int, positionMs: Long,
         queued: List<Boolean> = emptyList(), inserted: List<Boolean> = emptyList(),
         lastInsertPos: Int = -1, playlistModified: Boolean = false,
+        startFolder: FolderWalk.Start? = null, addedSinceStart: Boolean = false, droppedIds: List<String> = emptyList(),
     ) = writer.execute {
         try {
             val rest = JSONObject()
@@ -73,6 +80,10 @@ class PlaybackMemory(private val context: Context) {
                 .put("position", positionMs)
                 .put("lastInsertPos", lastInsertPos)
                 .put("modified", playlistModified)
+                .put("startTree", startFolder?.tree.orEmpty())
+                .put("startDir", startFolder?.dir.orEmpty())
+                .put("addedSinceStart", addedSinceStart)
+                .put("dropped", JSONArray(droppedIds))
                 .toString()
             val json = "{\"items\":" + itemsJson(items, queued, inserted) + "," + rest.substring(1)
             FileOps.writeFileAtomic(playlistFile, json)
@@ -150,7 +161,12 @@ class PlaybackMemory(private val context: Context) {
                 ?: items.indices.toList()
             if (items.isEmpty()) null
             else Saved(items, orig, root.optBoolean("shuffled"), root.optInt("index"), root.optLong("position"),
-                queued, inserted, root.optInt("lastInsertPos", -1), root.optBoolean("modified"))
+                queued, inserted, root.optInt("lastInsertPos", -1), root.optBoolean("modified"),
+                startKept = root.has("startDir"),
+                startFolder = root.optString("startDir").takeIf { it.isNotEmpty() }
+                    ?.let { FolderWalk.Start(root.optString("startTree"), it) },
+                addedSinceStart = root.optBoolean("addedSinceStart"),
+                droppedIds = root.optJSONArray("dropped")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty())
         }
     } catch (e: Exception) {
         Log.w(TAG, "can't read resume info", e)
