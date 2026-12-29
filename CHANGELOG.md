@@ -3,7 +3,7 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
-## 1.15.0
+## 1.15.0 (2026-12-29)
 
 - **Duplicates in playlists.** Rockbox adds songs to a saved playlist without looking at what is already in it. Folkbox now checks:
   - **It asks when you add.** If the playlist already has some of the songs, you can add only the new ones, add them all, or cancel. There is one question however many songs you add, and the message afterwards says how many were added and how many skipped.
