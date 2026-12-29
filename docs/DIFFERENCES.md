@@ -79,6 +79,15 @@ followed yet:
   immediate. Rockbox also fades on stop.
 - **Codecs.** `ape` is missing on x86_64 only (MMX inline assembly); phones are
   arm64 and have it.
+- **Files over 2 GB.** Rockbox's players can't read past 2 GB (2^31 - 1 bytes) of a file: their
+  file offsets are signed 32-bit. Folkbox runs only on 64-bit Android, where they are 64-bit, so
+  larger files open. What works then depends on Rockbox's codecs, some of which still keep sizes
+  in 32 bits (tested with the host build, not on a phone):
+  - WAV, FLAC and ALAC in `.m4a` play and seek normally between 2 and 4 GB.
+  - MP3 over 2 GB plays from the start, but any seek or resume ends the track.
+  - FLAC over 4 GB plays from the start, but a seek to a point further into the file than its
+    size less 4 GB goes back to the start.
+  - `.m4a` over 4 GB is refused (its tags can't be read).
 - **Position.** The position shown is interpolated from stamps taken as audio
   is buffered, so it can drift slightly from Rockbox's codec-reported elapsed
   time, especially with timestretch.
