@@ -122,6 +122,15 @@ class TagNaviTest {
         assertEquals(listOf("0", "7"), rq.values(Level(entry("main", "User Rating"), 0, emptyList(), emptyMap(), "x")))
     }
 
+    @Test fun stripKeepsShorterLines() {
+        val n = TagNavi.parse("%format \"f\" \"%s\" title %strip = \"3\"\n%menu_start \"m\" \"M\"\n\"T\" -> title = \"f\"\n") { null }
+        val e = n.menu("m")!!.entries.first() as TagNavi.Entry.Chain
+        val short = listOf(t("s1", "Go", "A", "B", 1), t("s2", "One", "A", "B", 2), t("s3", "Title", "A", "B", 3))
+        val lines = Query(n, short, commits = 1, playing = null, stats = { Stats() })
+            .trackLines(Level(e, 0, emptyList(), emptyMap(), "T"))
+        assertEquals(listOf("Go", "", "le"), lines.map { it.first })
+    }
+
     @Test fun changelogLine() {
         val m = TagDb.parseChangelogLine("""artist="A \"B\"" filename="/Music/x.mp3" playcount="3" title="l1\nl2" """)
         assertEquals("A \"B\"", m["artist"])

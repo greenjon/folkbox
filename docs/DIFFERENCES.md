@@ -477,6 +477,13 @@ followed yet:
   first time the Database is opened after Folkbox starts (Rockbox: at boot),
   and again by a `%reload` entry, or after Native's smart playlist editor
   saves.
+- **`%format` on lists other than tracks.** Rockbox applies a `%format`
+  (its text, `%sort`, `%limit` and `%strip`) to any list, such as
+  `album = "fmt"`. Folkbox applies it to track lists only: other lists show
+  the plain values in name order.
+- **Menu file header.** Rockbox refuses a menu file whose first line isn't
+  `#! rockbox/tagbrowser/2.0`. Folkbox doesn't check that line, so a file
+  that works in Folkbox may not load on a player.
 - **Smart playlist editor.** Rockbox has no editor for its database menus.
   Native's Smart chip writes each smart playlist as an ordinary entry in
   the `custom` menu of `tagnavi_custom.config`, inside a block marked with

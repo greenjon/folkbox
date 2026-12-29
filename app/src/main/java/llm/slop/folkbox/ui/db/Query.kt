@@ -207,7 +207,8 @@ class Query(
         else lines.sortedWith(compareBy(order) { it.first })
         if (o.inverse) sorted = sorted.reversed()
         if (o.limit > 0) sorted = sorted.take(o.limit)
-        if (o.strip > 0) sorted = sorted.map { (s, t) -> s.drop(o.strip) to t }
+        // As in tagtree.c, a line shorter than %strip stays whole.
+        if (o.strip > 0) sorted = sorted.map { (s, t) -> (if (s.length < o.strip) s else s.drop(o.strip)) to t }
         return sorted
     }
 

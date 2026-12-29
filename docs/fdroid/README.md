@@ -25,7 +25,8 @@ signature, F-Droid ships **our** signed APK, so F-Droid and GitHub installs upda
 ## Releasing (each version)
 
 1. Commit `fastlane/metadata/android/en-US/changelogs/<next versionCode>.txt` (What's New on F-Droid, at most 500
-   characters) and the full release notes in `CHANGELOG.md`, at the top, under `## X.Y.Z`. Use bold text, not `##`,
+   characters) and the full release notes in `CHANGELOG.md`, at the top, under `## X.Y.Z`
+   (rename `## Next release`, where changes are noted as they are made). Use bold text, not `##`,
    for headings inside the notes.
 2. `scripts/release.sh X.Y.Z`. It dates the `CHANGELOG.md` heading, uses that section as the GitHub release notes with
    a link to the whole file, and deletes all but the 5 newest GitHub releases (the tags stay). The tag must
