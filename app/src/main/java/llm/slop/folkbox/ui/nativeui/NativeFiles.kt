@@ -44,7 +44,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.media3.session.MediaController
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import llm.slop.folkbox.PlaylistFiles
 import llm.slop.folkbox.R
 import llm.slop.folkbox.Shortcuts
@@ -160,14 +162,19 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
     }
 }
 
+/** Which folder's art stands for a folder, once found: scrolling back to a line shows it at once. */
+private val coverDirs = java.util.concurrent.ConcurrentHashMap<String, String>()
+
 /** A folder's album art from a track in it (or below it) in the database; the folder icon without one. */
 @Composable
 private fun FolderCover(d: Doc, path: String) {
     val ctx = LocalContext.current
-    val track = remember(d.id, TagDb.tracks) { TagDb.coverTrack(d.id, path) }
-    val key = track?.dir
-    val art by androidx.compose.runtime.produceState(key?.let { Thumbs.cached(it) }, key) {
-        if (track != null && key != null && value == null) value = Thumbs.load(ctx, key) { track.toItem(ctx) }
+    val tracks = TagDb.tracks
+    val art by androidx.compose.runtime.produceState(Thumbs.cached(coverDirs[d.id] ?: d.id), d.id, tracks) {
+        if (value != null) return@produceState
+        val track = withContext(Dispatchers.Default) { TagDb.coverTrack(d.id, path) } ?: return@produceState
+        coverDirs[d.id] = track.dir
+        value = Thumbs.cached(track.dir) ?: Thumbs.load(ctx, track.dir) { track.toItem(ctx) }
     }
     val a = art
     if (a != null) Box(Modifier.size(LocalSongRows.current.cover), contentAlignment = Alignment.Center) { CoverImage(a, LocalSongRows.current.cover - 4.dp, 8.dp) }

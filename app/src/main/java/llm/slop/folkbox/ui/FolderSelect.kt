@@ -26,10 +26,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.FileOps
 import llm.slop.folkbox.PlaylistFiles
@@ -62,6 +64,9 @@ fun FolderSelect(title: String, paths: String, onDone: (String?) -> Unit) {
     var roots by remember { mutableStateOf<List<Node>?>(null) }
     var rev by remember { mutableIntStateOf(0) }
     var askSave by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    /** The folder being read: taps wait for it, so none acts on a half-open one. */
+    var reading by remember { mutableStateOf(false) }
 
     fun load(parent: Node?): List<Node> {
         val t = tree ?: return emptyList()
@@ -78,6 +83,17 @@ fun FolderSelect(title: String, paths: String, onDone: (String?) -> Unit) {
             n.children == null -> Node.EACCESS
             n.children!!.isEmpty() -> Node.SELECTED
             else -> Node.EXPANDED
+        }
+    }
+    /** [expand] with the folder read off the main thread, then [then]. */
+    fun expandThen(n: Node, then: () -> Unit = {}) {
+        reading = true
+        scope.launch {
+            if (n.children == null) n.children = withContext(Dispatchers.IO) { runCatching { load(n) }.getOrNull() }
+            expand(n)
+            then()
+            reading = false
+            rev++
         }
     }
     /** save_folders(): every selected folder, inside open ones too. */
@@ -141,7 +157,7 @@ fun FolderSelect(title: String, paths: String, onDone: (String?) -> Unit) {
                     },
                     forceIcon = true,
                     onLongClick = {
-                        when (n.state) {
+                        if (!reading) when (n.state) {
                             Node.EXPANDED -> n.children!!.forEach {
                                 it.state = when (it.state) {
                                     Node.SELECTED, Node.EXPANDED -> Node.COLLAPSED
@@ -150,17 +166,18 @@ fun FolderSelect(title: String, paths: String, onDone: (String?) -> Unit) {
                                 }
                             }
                             Node.SELECTED, Node.COLLAPSED -> {
-                                expand(n)
-                                if (n.state != Node.EACCESS) { n.state = Node.EXPANDED.takeIf { n.children!!.isNotEmpty() } ?: Node.SELECTED; n.children!!.forEach { it.state = Node.SELECTED } }
+                                expandThen(n) {
+                                    if (n.state != Node.EACCESS) { n.state = Node.EXPANDED.takeIf { n.children!!.isNotEmpty() } ?: Node.SELECTED; n.children!!.forEach { it.state = Node.SELECTED } }
+                                }
                             }
                         }
                         rev++
                     },
                 ) {
-                    when (n.state) {
+                    if (!reading) when (n.state) {
                         Node.EXPANDED -> n.state = Node.SELECTED
                         Node.SELECTED -> n.state = Node.COLLAPSED
-                        Node.COLLAPSED -> expand(n)
+                        Node.COLLAPSED -> expandThen(n)
                     }
                     rev++
                 }

@@ -550,7 +550,8 @@ followed yet:
   to and read from the top of the music folder, not Rockbox's database
   directory. Its file names are storage paths (`/Music/...`), so a changelog
   from a Rockbox player matches when the music sits at the same path.
-  Imported ratings above 10 are lowered to 10.
+  Imported ratings above 10 are lowered to 10. After an import Folkbox says how
+  many tracks it updated; Rockbox says nothing.
   `lastoffset` is 0, and `lastelapsed` comes from
   Folkbox's Automatic Resume points (and goes back into them on import).
 

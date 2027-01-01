@@ -14,6 +14,9 @@ Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 - **Comments and works in the database.** The database now keeps each song's comment and grouping tags. Smart playlists can use them as *Comment* and *Work*, and so can your own database menus and *Export Modifications*. **Run *Update Now* once** to add them: it reads every file again and keeps your ratings and play counts.
 - **Pasting over a file is safe.** The old file stays until the new one is completely on the card. Before, a full card could leave you with neither, or with a cut-off copy that looked fine.
 - **Settings Folkbox doesn't use are no longer shown** in Classic, where they were dimmed. They're still kept in `.cfg` files. Five settings that were dimmed by mistake now show as normal: *Line Padding in Lists*, *Scroll Speed*, *Scroll Start Delay*, *Scroll Step Size* and *Bidirectional Scroll Limit*, which work with Rockbox themes.
+- **Import Modifications** says how many songs it updated.
+- **The first scan shows its progress on Native's Home** too, not only in Library.
+- **Smoother in big libraries**: opening folders in Native's Files, opening a folder in *Automatic Resume*'s folder list, and track changes with Home on screen no longer wait for files to be read.
 - **Closer to Rockbox**:
   - *Fade on Stop/Pause* fades on stop too.
   - *Add to Shortcuts* on a track or playlist makes a shortcut that plays it.

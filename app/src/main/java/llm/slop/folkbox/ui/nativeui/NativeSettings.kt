@@ -202,11 +202,7 @@ fun NativeSettingsScreen(nnav: NativeNav, pickRoot: () -> Unit) {
                 }
             }
             "text:LANG_TAGCACHE_IMPORT" -> if (tree == null) pickRoot() else llm.slop.folkbox.AppScope.launch {
-                val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                    val f = llm.slop.folkbox.FileOps.children(ctx, tree, MusicTree.rootId(tree)).firstOrNull { it.name == TagDb.CHANGELOG }
-                    f?.let { runCatching { ctx.contentResolver.openInputStream(MusicTree.docUri(tree, it.id))!!.bufferedReader().use { r -> r.readText() } }.getOrNull() }
-                }
-                if (text == null) Splash.show(ctx, cat.str("LANG_FAILED")) else TagDb.importChangelog(ctx, text)
+                Splash.show(ctx, TagDb.importMessage(cat, TagDb.importChangelogFile(ctx, tree)))
             }
             "eq_save_preset" -> { saveMode = SettingsStore.SAVE_EQ; saver.launch("eq.cfg") }
             "write_settings_file:?1" -> { saveMode = SettingsStore.SAVE_ALL; saver.launch("config.cfg") }

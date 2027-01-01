@@ -161,13 +161,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
     fun importChangelog() {
         val tree = MusicTree.root(ctx) ?: run { message = tr(R.string.settings_choose_music_folder); return }
         scope.launch {
-            val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                val f = llm.slop.folkbox.FileOps.children(ctx, tree, MusicTree.rootId(tree)).firstOrNull { it.name == CHANGELOG }
-                f?.let { runCatching {
-                    ctx.contentResolver.openInputStream(MusicTree.docUri(tree, it.id))!!.bufferedReader().use { r -> r.readText() }
-                }.getOrNull() }
-            }
-            if (text == null) toast(cat.str("LANG_FAILED")) else TagDb.importChangelog(ctx, text)
+            toast(TagDb.importMessage(cat, TagDb.importChangelogFile(ctx, tree)))
         }
     }
 
@@ -812,5 +806,3 @@ private val GAIN_LABELS = (-240..240).map { it to dbFormat(it) }
 private val Q_LABELS = (1..64).map { it to qFormat(it) }
 private val CUTOFF_LABELS = (20..22040 step 10).map { it to "$it Hz" }
 
-/** Rockbox TAGCACHE_FILE_CHANGELOG. */
-private const val CHANGELOG = TagDb.CHANGELOG

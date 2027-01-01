@@ -40,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -54,7 +55,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionCommand
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import llm.slop.folkbox.Bookmarks
 import llm.slop.folkbox.FileOps
 import llm.slop.folkbox.PlaybackService
@@ -71,6 +74,12 @@ import llm.slop.folkbox.ui.Screen
 import llm.slop.folkbox.ui.Splash
 import llm.slop.folkbox.ui.db.TagDb
 
+/** Home's two small files as last read, so coming back to Home doesn't flash without them. */
+private object HomeFiles {
+    var bookmarks by mutableStateOf<List<Bookmarks.Bookmark>>(emptyList())
+    var pins by mutableStateOf<List<Shortcuts.Shortcut>>(emptyList())
+}
+
 /** Home: where you left off, what you played and added lately, your pins, and the plugins. */
 @Composable
 fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserState, pickRoot: () -> Unit, ps: PlayState) {
@@ -79,8 +88,14 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
     val lib = rememberLibrary()
     var card by remember { mutableStateOf(NativeUi.homeCard(ctx)) }
     var pinsRev by remember { mutableIntStateOf(0) }
-    val bookmarks = remember(ps.item?.mediaId) { runCatching { Bookmarks(ctx).recent() }.getOrDefault(emptyList()).take(8) }
-    val pins = remember(pinsRev, nnav.classic) { Shortcuts(ctx).load().filter { it.type != Shortcuts.Type.SEPARATOR } }
+    LaunchedEffect(ps.item?.mediaId) {
+        HomeFiles.bookmarks = withContext(Dispatchers.IO) { runCatching { Bookmarks(ctx).recent() }.getOrDefault(emptyList()).take(8) }
+    }
+    LaunchedEffect(pinsRev, nnav.classic) {
+        HomeFiles.pins = withContext(Dispatchers.IO) { Shortcuts(ctx).load().filter { it.type != Shortcuts.Type.SEPARATOR } }
+    }
+    val bookmarks = HomeFiles.bookmarks
+    val pins = HomeFiles.pins
     @Suppress("UNUSED_VARIABLE") val statsRev = TagDb.statsRevision
     val recentPlayed = remember(lib, statsRev) {
         lib.tracks(TrackList.RecentlyPlayed, "").mapNotNull { t -> lib.album(t.albumArtist.ifEmpty { t.artist }, t.album) }.distinct().take(12)
@@ -147,6 +162,8 @@ fun HomeScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserSt
             if (browser.tree == null) item {
                 InfoCard(tr(R.string.native_welcome_body), tr(R.string.native_choose_folder), title = tr(R.string.native_welcome), onClick = pickRoot)
             }
+            // The first scan of a big library takes minutes, and the lists below are empty until it ends.
+            if (TagDb.loaded && TagDb.tracks.isEmpty()) TagDb.progress?.let { p -> item { ScanCard(p) } }
             if (sections.isEmpty()) item {
                 Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
                     androidx.compose.material3.FilledTonalButton(onClick = customize) { Text(tr(R.string.native_customize)) }
@@ -252,6 +269,23 @@ private fun InfoCard(text: String, button: String, title: String? = null, onClic
                 // Not the button's usual primary: on primaryContainer it can be too close to read.
                 TextButton(onClick = onClick, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer)) { Text(button) }
              }
+        }
+    }
+}
+
+/** The first scan's progress: "Building the database…", and how many files it has found. */
+@Composable
+private fun ScanCard(progress: String) {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(tr(R.string.native_building), style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(4.dp))
+            Text(progress, style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(12.dp))
+            androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth())
         }
     }
 }

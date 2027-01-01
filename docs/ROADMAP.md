@@ -10,11 +10,7 @@ playlists, `.scrobbler.log`) need extra thought; changes inside Folkbox's own da
 
 ## Small
 
-- Import Modifications says nothing when it finishes. Show how many tracks it updated (the code already counts them).
-- Native's Home shows nothing while the first scan runs (about 5 minutes for 5,600 tracks); only Library shows the
-  progress.
-- File reads still on the main thread: Native Home's bookmarks and shortcuts at each track change, Folder Select's
-  expand, and the sort in the first `TagDb.coverTrack` call. StrictMode in debug builds would catch new ones.
+- StrictMode in debug builds, to catch file reads on the main thread.
 - Cuesheets in `/.rockbox/cue/`, as Rockbox looks for them (Folkbox: a folder in the music folder).
 - `bookmark.ignore` and `bookmark.unignore` files.
 - `%hide_special` in database menus: read, but has no effect.

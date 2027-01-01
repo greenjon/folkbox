@@ -145,6 +145,7 @@ object TagDb {
         return ix.second[id]
     }
 
+    private val pathLock = Any()
     private var byPath: Pair<List<Track>, List<Track>>? = null
 
     /**
@@ -153,7 +154,10 @@ object TagDb {
      */
     fun coverTrack(dir: String, path: String): Track? {
         val list = tracks
-        val sorted = byPath?.takeIf { it.first === list }?.second ?: list.sortedBy { it.path }.also { byPath = list to it }
+        // One sort, however many folder rows ask at once. Sorting a big library is too slow for the main thread.
+        val sorted = synchronized(pathLock) {
+            byPath?.takeIf { it.first === list }?.second ?: list.sortedBy { it.path }.also { byPath = list to it }
+        }
         val prefix = path.trimEnd('/') + "/"
         var lo = 0
         var hi = sorted.size
@@ -474,6 +478,19 @@ object TagDb {
     }.isSuccess
 
     const val CHANGELOG = "database_changelog.txt"
+
+    /**
+     * Import Modifications: [importChangelog] on database_changelog.txt from the top of the music
+     * folder. How many tracks it updated, or null if there is no such file or it can't be read.
+     */
+    suspend fun importChangelogFile(ctx: Context, tree: Uri): Int? = withContext(Dispatchers.IO) {
+        llm.slop.folkbox.FileOps.readTopText(ctx, tree, CHANGELOG)?.let { importChangelog(ctx, it) }
+    }
+
+    /** What to say after [importChangelogFile]: "Import Modifications: 12 songs". Rockbox says nothing. */
+    fun importMessage(cat: llm.slop.folkbox.RbCatalog, n: Int?): String =
+        if (n == null) cat.str("LANG_FAILED")
+        else cat.str("LANG_TAGCACHE_IMPORT") + ": " + llm.slop.folkbox.SlopText.plural(llm.slop.folkbox.R.plurals.native_song_count, n)
 
     /** FAT date/time (Rockbox's mtime): date in the high 16 bits, time in the low. */
     private fun fatTime(ms: Long): Long {
