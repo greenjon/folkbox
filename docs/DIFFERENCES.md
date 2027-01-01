@@ -286,7 +286,8 @@ followed yet:
   (drawn as large tiles) or into hundreds. It replaces a changed playlist without the *Warn When
   Erasing Dynamic Playlist* question, which a car can't show. A play button or
   Android's media card starts a closed Folkbox at the saved position, whatever
-  *Start Screen* says; that setting acts only when the app itself is opened.
+  *Start Screen* says; that setting acts only when the app itself is opened, and not after music was
+  already played or paused from outside it.
 - **No album art.** For a track without art, Android (notification, lock screen, car) gets a
   picture of a record, also with *Album Art* off. Rockbox has no such screens.
 - **Headset Multi-Press Time.** A Folkbox addition at the end of Playback
@@ -327,8 +328,8 @@ followed yet:
 - **Show Shutdown Message** shows a toast ("Shutting down...").
 - **Bookmark files.** Rockbox writes `<folder>.bmark` beside the music and
   `/.rockbox/most-recent.bmark`. Folkbox keeps the same lines in its own
-  storage (`files/bookmarks/`, `files/most-recent.bmark`), because Android
-  grants it read-only access to the music folder. `bookmark.ignore` and
+  storage (`files/bookmarks/`, `files/most-recent.bmark`), which works without
+  write access to the music folder. `bookmark.ignore` and
   `bookmark.unignore` files aren't checked.
 - **What can be bookmarked.** Folder playlists and playlist files, as in
   Rockbox. A playlist built by inserting tracks is bookmarked by its folder

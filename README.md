@@ -50,7 +50,8 @@ picker and bundled themes. An on-screen click wheel is optional, and Rockbox
 themes (`.cfg`, `.wps`, `.sbs`) can restyle the whole app (experimental). Playback runs in a Media3 session service, so it keeps playing with
 the screen off, shows a media notification, answers
 headset/Bluetooth/lock-screen buttons, handles audio focus and pauses when
-headphones are unplugged.
+headphones are unplugged. Android Auto can browse and play the library, and a
+play button starts it again after it was closed.
 
 Tested on a Unihertz Jelly Star (Android 13, arm64) with a library of about
 5,600 tracks on an SD card. Its menus come in Rockbox's 48 languages, and it works with
@@ -77,7 +78,7 @@ Settings are stored as a Rockbox-format `config.cfg`, and Manage Settings can
 save and load `.cfg` files that Rockbox itself reads. Sound settings reach the
 DSP the way Rockbox's `settings_apply()` does; bass, treble, balance, channels
 and stereo width go through Rockbox's unmodified `firmware/sound.c`. Settings
-Folkbox doesn't act on yet are shown dimmed and still saved. Playback
+Folkbox doesn't act on aren't in its menus, but `.cfg` files keep them. Playback
 Settings follow Rockbox's rules too: shuffle and Play Selected First reorder
 the playlist like `playlist_randomise()`, Repeat (All/One/Shuffle) steers
 gapless playback, Next/Previous go through `play_hop()` (Skip Length, Skip to

@@ -145,6 +145,8 @@ object TagDb {
         return ix.second[id]
     }
 
+    private val loadStarted = java.util.concurrent.atomic.AtomicBoolean()
+
     private val pathLock = Any()
     private var byPath: Pair<List<Track>, List<Track>>? = null
 
@@ -189,7 +191,9 @@ object TagDb {
     private var scanJob: Job? = null
 
     fun load(ctx: Context) {
-        if (loaded) return
+        // Once: a car asking for covers calls this dozens of times at once, and a late second read would undo
+        // what was rated or played since the first.
+        if (loaded || !loadStarted.compareAndSet(false, true)) return
         val app = ctx.applicationContext
         scope.launch {
             val f = File(app.filesDir, FILE)

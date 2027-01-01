@@ -74,6 +74,7 @@ it out. Use `--since <rev>` to scope from somewhere else, such as a release tag.
 | 2026-12-16 | `audit-2026-12-16` | full | 1.7.2 to 1.11.1, read inline (no reviewer agents). 6 bugs, 1 wrong doc, all fixed. Report: `.planning/audit-2026-12-16.md`. |
 | 2026-12-22 | `audit-2026-12-22` | changed lanes (all due) | 1.12.0 to 1.13 before release, four reviewer agents plus A0 inline. 13 bugs, 1 wrong doc, all fixed; owner items in ROADMAP. Report: `.planning/audit-2026-12-22.md`. |
 | 2026-12-31 | `audit-2026-12-31` | full | 1.13 to after 1.15.0, read inline (no reviewer agents). No bugs; 2 stale items fixed; one Rockbox Opus item in ROADMAP. Report: `.planning/audit-2026-12-31.md`. |
+| 2027-01-01 | `audit-2027-01-01` | full | 1.15.0 to before the next release, read inline (no reviewer agents). 3 bugs, none released, and 2 wrong docs, all fixed. Report: `.planning/audit-2027-01-01.md`. |
 
 ## Testing without touching the owner's library
 
@@ -154,6 +155,8 @@ and tests.
 - Formats: `.m3u`/`.m3u8` (relative, absolute and Windows paths), bookmarks and cuesheets (embedded, chapter and
   `.cue`) still read and write files Rockbox accepts.
 - Sleep timer, Idle Poweroff and the alarm stop or start playback as documented.
+- Android Auto asks for many rows and covers at the same moment, also right after a cold start: whatever serves it
+  must cope with parallel calls.
 - The debug intents in `MainActivity` (`path`, `ab`, `sleep`) are still behind `BuildConfig.DEBUG`. "Open with
   Folkbox" handles an unreadable or vanished `content://` URI without crashing.
 

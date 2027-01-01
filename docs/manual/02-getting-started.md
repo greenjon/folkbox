@@ -94,7 +94,6 @@ artist, album, playlist or song by voice. If Folkbox isn't shown and you
 didn't install it from an app store, turn on *Unknown sources* in Android
 Auto's developer settings.
 
-
 To stop completely, pause and swipe the notification away, or hold the play
 button on the While Playing Screen (stop).
 

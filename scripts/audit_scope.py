@@ -29,6 +29,7 @@ LANES = {
         ".gitmodules"]),
     "A2": ("Playback, playlists, media session", [
         P + "SlopPlayer.kt", P + "PlaybackService.kt", P + "MediaTree.kt", P + "BrowseId.kt", P + "CoverProvider.kt", P + "ResumeReceiver.kt",
+        P + "CoverTile.kt", P + "SessionArt.kt", T + "BrowseIdTest.kt", T + "SessionArtTest.kt",
         P + "PlaybackMemory.kt", P + "PlaylistFiles.kt",
         P + "FolderWalk.kt", P + "HeadsetButton.kt", P + "PowerMgmt.kt", P + "Bookmarks.kt", P + "Cuesheet.kt",
         P + "Pitch.kt", P + "Engine.kt", P + "MainActivity.kt", UI + "BookmarksUi.kt", UI + "PlaylistsUi.kt",
@@ -41,7 +42,7 @@ LANES = {
     "A3": ("Settings, config.cfg, shortcuts", [
         P + "RockboxSettings.kt", A + "rockbox_settings.json", "settings-gen/*", "engine/sb_settings.*",
         UI + "SettingsTree.kt", UI + "GraphicalEq.kt", P + "Shortcuts.kt", UI + "ShortcutsUi.kt",
-        T + "ShortcutsTest.kt", "scripts/manual_menu_tree.py", P + "OutputSets.kt", P + "ParametricEq.kt", P + "Backup.kt",
+        T + "ShortcutsTest.kt", T + "UsedMenuTest.kt", "scripts/manual_menu_tree.py", P + "OutputSets.kt", P + "ParametricEq.kt", P + "Backup.kt",
         T + "OutputSetsTest.kt", T + "ParametricEqTest.kt", T + "BackupTest.kt", UI + "nativeui/NativeSettings.kt",
         UI + "nativeui/NativeSettingsMap.kt", T + "ui/nativeui/NativeSettingsMapTest.kt",
         P + "OrderList.kt"]),
@@ -75,7 +76,7 @@ LANES = {
         "*AndroidManifest.xml", "LICENSE", "docs/manual/COPYING-MANUAL", "third_party/rockbox", ".gitmodules",
         A + "rockbox/*", "scripts/debrand_cabbiev2.py", P + "online/*", "app/src/main/res/xml/*", "scripts/repo_checks.py"]),
     "A10": ("Build, release, F-Droid", [
-        "*build.gradle.kts", "settings.gradle.kts", "gradle/*", "gradlew*", "gradle.properties", ".github/*",
+        "app/src/debug/*", "*build.gradle.kts", "settings.gradle.kts", "gradle/*", "gradlew*", "gradle.properties", ".github/*",
         "scripts/release.sh", "scripts/fdroid_check.sh", "docs/fdroid/*", "android-native/*",
         "app/src/main/cpp/CMakeLists.txt", ".gitignore", ".gitmodules", "scripts/check.sh", "scripts/repo_checks.py"]),
     "A11": ("Docs, manual, store text", [

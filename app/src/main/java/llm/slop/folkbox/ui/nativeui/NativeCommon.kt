@@ -206,16 +206,14 @@ object Thumbs {
             BitmapFactory.decodeFile(file.path)?.asImageBitmap()?.let { memory.put(key, it); return@withContext it }
         }
         gate.withPermit {
+            memory[key]?.let { return@withPermit it }   // another row or a car asked for it at the same time
             val it = item() ?: return@withPermit null
             val art = runCatching { TagReader.read(ctx, it, withArt = true).art }.getOrNull()
             if (art == null) { none += key; return@withPermit null }
             val src = art.asAndroidBitmap()
             val scale = (if (large) LARGE_PX else PX).toFloat() / maxOf(src.width, src.height)
             val bmp = if (scale < 1f) Bitmap.createScaledBitmap(src, (src.width * scale).toInt().coerceAtLeast(1), (src.height * scale).toInt().coerceAtLeast(1), true) else src
-            runCatching {
-                file.parentFile?.mkdirs()
-                file.outputStream().use { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 88, o) }
-            }
+            save(file, bmp)
             bmp.asImageBitmap().also { b -> memory.put(key, b) }
         }
     }
@@ -226,11 +224,22 @@ object Thumbs {
         if (f.exists()) return@withContext f
         val bmp = load(ctx, key, item = item)?.asAndroidBitmap() ?: return@withContext null
         // In memory but no longer on disk (Android cleared the cache).
-        if (!f.exists()) runCatching {
-            f.parentFile?.mkdirs()
-            f.outputStream().use { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 88, o) }
-        }
+        if (!f.exists()) save(f, bmp)
         f.takeIf { it.exists() }
+    }
+
+    /** Through a temp file: a car asks for one album's cover once per song, and must never read a half-written one. */
+    private fun save(f: File, bmp: Bitmap) {
+        runCatching {
+            f.parentFile?.mkdirs()
+            val tmp = File.createTempFile("cover", null, f.parentFile)
+            try {
+                tmp.outputStream().use { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 88, o) }
+                tmp.renameTo(f)
+            } finally {
+                tmp.delete()
+            }
+        }
     }
 
     private fun md5(s: String) = MessageDigest.getInstance("MD5").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }

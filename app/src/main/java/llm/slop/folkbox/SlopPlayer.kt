@@ -98,7 +98,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
      * Android the song for its media card, and keeps a notification from appearing.
      */
     private var dormant = false
-    /** "Start Screen: Resume Playback" hasn't had its turn: it plays when the app opens, not before. */
+    /** "Start Screen: Resume Playback" hasn't had its turn: it plays when the app opens, not before, and not once someone has played or paused. */
     private var resumeOnOpen = false
     /** The engine is playing (or paused inside) the current entry. */
     private var engineActive = false
@@ -1104,6 +1104,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     override fun handleSetPlayWhenReady(playWhenReady: Boolean): ListenableFuture<*> {
         if (partyLocked && !playWhenReady) return Futures.immediateVoidFuture()   // Rockbox: no pausing in party mode
         dormant = false
+        resumeOnOpen = false
         resumeOnFocusGain = false   // a user play or pause settles it: no auto-resume at focus regain
         if (playWhenReady && playbackState == Player.STATE_ENDED && entries.isNotEmpty()) {
             // Play after the end of the queue: start it again from the top.
@@ -1193,6 +1194,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             return handleAddMediaItems(entries.size, mediaItems)
         }
         dormant = false
+        resumeOnOpen = false
         cancelFolderJob()
         if (engineActive) {
             autobookmark(promptOk = true)
