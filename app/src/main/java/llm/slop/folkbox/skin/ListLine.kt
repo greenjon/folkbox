@@ -37,8 +37,9 @@ class ListLook(
     val iconWidth get() = icons?.width ?: 0
     val iconHeight get() = icons?.let { it.height / Icons.COUNT } ?: 0
 
-    /** An item of [lines] lines: one line's height, or the lines' if they need more. */
-    fun height(lines: Int) = maxOf(lineHeight, font.height * lines)
+    /** An item of [lines] lines: one line's height, or the lines' (or its icon's, with [showIcons]) if they need more. */
+    fun height(lines: Int, showIcons: Boolean = false) =
+        maxOf(lineHeight, font.height * lines, if (showIcons) iconHeight else 0)
 
     /** Rockbox ICON_PADDING. */
     private val pad = 1
@@ -136,6 +137,17 @@ class ListLook(
     private fun blend(a: Int, b: Int, t: Int): Int {
         fun ch(s: Int) = (((a shr s) and 0xFF) * (255 - t) + ((b shr s) and 0xFF) * t) / 255
         return (ch(16) shl 16) or (ch(8) shl 8) or ch(0)
+    }
+
+    companion object {
+        /**
+         * list_init_item_height() on a touchscreen: as high as the font, and as the icons when the list
+         * draws any ([iconHeight], else 0), plus "list padding"; -1 (Auto) is at least a third of an inch.
+         */
+        fun lineHeight(fontHeight: Int, iconHeight: Int, padding: Int, dpi: Float): Int {
+            val line = maxOf(fontHeight, iconHeight)
+            return if (padding < 0) maxOf((dpi * 4 / 12).toInt(), line) else line + padding
+        }
     }
 }
 

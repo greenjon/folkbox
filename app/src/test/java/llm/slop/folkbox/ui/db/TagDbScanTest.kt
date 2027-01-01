@@ -70,6 +70,18 @@ class TagDbScanTest {
         assertEquals(8, TagDb.statsOf("a").rating)
     }
 
+    @Test fun onlyAnUpdateWithNewFilesCounts() = runBlocking {
+        suspend fun update(full: Boolean, vararg files: TagDb.Child): Int {
+            TagDb.scanCore(dir, full, "root", list = { files.toList() }, read = ::read)
+            return TagDb.commits
+        }
+        assertEquals("nothing new", 1, update(false, child("a"), child("b")))
+        assertEquals("a file gone", 1, update(false, child("a")))
+        assertEquals("a new file", 2, update(false, child("a"), child("c")))
+        assertEquals("a changed file", 3, update(false, child("a", mod = 2), child("c")))
+        assertEquals("Initialize Now", 1, update(true, child("a")))
+    }
+
     @Test fun checkpointOncePerBatch() = runBlocking {
         // 250 fresh reads, then 600 unchanged files that need no read: one checkpoint, not 600.
         val fresh = (1..250).map { child("n$it") }

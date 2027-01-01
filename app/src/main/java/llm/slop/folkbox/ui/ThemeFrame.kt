@@ -208,13 +208,13 @@ private fun themeLists(theme: Theme, font: llm.slop.folkbox.skin.RbFont, fg: Int
     val density = LocalDensity.current.density
     val p = Cabbie.palette
     val padding = store.int("list padding")
+    // The cursor of the Pointer selector is an icon too.
+    val drawsIcons = store.int("show icons") != 0 || p.selectorType == 0
     if (k <= 0f) return null // no room at all (a zero-sized window)
-    return remember(theme, font, k, p, fg, bg, padding, density) {
+    return remember(theme, font, k, p, fg, bg, padding, drawsIcons, density) {
         fun rgb(c: androidx.compose.ui.graphics.Color) = c.toArgb() and 0xFFFFFF
-        // list_init_item_height(): on a touchscreen, Auto is a third of an inch (4/12 of the dpi).
-        val lcdDpi = density * 160f / k
-        val line = (if (padding < 0) maxOf((lcdDpi * 4 / 12).toInt(), font.height) else font.height + padding)
-            .coerceAtMost(1024)
+        val iconHeight = if (drawsIcons) theme.icons?.let { it.height / llm.slop.folkbox.skin.Icons.COUNT } ?: 0 else 0
+        val line = ListLook.lineHeight(font.height, iconHeight, padding, density * 160f / k).coerceAtMost(1024)
         val sep = when { p.separatorPx < 0 -> 1; else -> p.separatorPx }
         ThemeLists(ListLook(font, fg, bg, p.selectorType, rgb(p.selStart), rgb(p.selEnd), rgb(p.selText),
             theme.icons, theme.iconsMono, line, sep, rgb(p.separator)), k, theme)

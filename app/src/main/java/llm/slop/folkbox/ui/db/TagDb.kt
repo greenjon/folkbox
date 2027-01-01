@@ -106,7 +106,7 @@ object TagDb {
 
     var tracks by mutableStateOf<List<Track>>(emptyList())
         private set
-    /** Number of scans so far (Rockbox's commit id). */
+    /** Number of scans so far that added or changed files (Rockbox's commit id). */
     var commits by mutableIntStateOf(0)
         private set
     var loaded by mutableStateOf(false)
@@ -275,6 +275,8 @@ object TagDb {
             .orEmpty().associateBy { it.id } else emptyMap()
         if (full) fullMarker.writeText("") else fullMarker.delete()
         var freshReads = 0
+        // A file that's new or changed, whether read now or by a scan that was cut short.
+        var anyNew = false
         suspend fun walk(dirId: String, dirName: String, path: String) {
             for (e in list(dirId) ?: throw ListingFailed(dirId)) {
                 if (!currentCoroutineContext().isActive) return
@@ -287,8 +289,10 @@ object TagDb {
                 val prev = old[e.id]
                 val done = cached[e.id]
                 var fresh = false
+                val unchanged = prev != null && prev.modified == e.modified && prev.size == e.size
+                if (!unchanged) anyNew = true
                 out += when {
-                    prev != null && prev.modified == e.modified && prev.size == e.size -> prev
+                    unchanged -> prev!!
                     done != null && done.modified == e.modified && done.size == e.size -> done
                     else -> {
                         fresh = true
@@ -311,7 +315,8 @@ object TagDb {
             stats.keys.retainAll(out.mapTo(HashSet()) { it.id })
         }
         tracks = out
-        commits = commit
+        // Rockbox commit(): with nothing new, commitid stays, so Recently Added doesn't age.
+        if (full || anyNew) commits = commit
         write(File(filesDir, FILE))
         partialFile.delete()
         fullMarker.delete()

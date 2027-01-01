@@ -340,7 +340,7 @@ internal fun Modifier.themedLine(lists: ThemeLists, lines: List<String>, icon: I
                                  selected: Boolean, right: String?, dim: Boolean, title: Boolean = false): Modifier = composed {
     val look = lists.look
     val k = lists.scale
-    val h = look.height(lines.size.coerceAtLeast(1))
+    val h = look.height(lines.size.coerceAtLeast(1), showIcons)
     val density = androidx.compose.ui.platform.LocalDensity.current
     height(with(density) { (h * k).toDp() }).drawWithCache {
         val w = (size.width / k).toInt().coerceAtLeast(1)

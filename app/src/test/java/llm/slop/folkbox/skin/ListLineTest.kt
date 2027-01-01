@@ -45,6 +45,19 @@ class ListLineTest {
         assertTrue((2 until 18).any { y -> (1 until 17).any { x -> p[y * 50 + x] ushr 24 != 0 } })
     }
 
+    @Test fun aLineIsAtLeastAsHighAsItsIcon() {
+        assertEquals(16, ListLook.lineHeight(8, 16, 0, 160f))
+        assertEquals(20, ListLook.lineHeight(8, 16, 4, 160f))
+        assertEquals("no icons", 8, ListLook.lineHeight(8, 0, 0, 160f))
+        assertEquals("a higher font", 24, ListLook.lineHeight(24, 16, 0, 160f))
+        assertEquals("Auto", 53, ListLook.lineHeight(8, 16, -1, 160f))
+        assertEquals("Auto, large icons", 64, ListLook.lineHeight(8, 64, -1, 160f))
+        // An icon shown with Show Icons off.
+        val low = ListLook(font, 0, 0, 1, 0, 0, 0, icons, false, font.height, 0, 0)
+        assertEquals(font.height, low.height(1))
+        assertEquals(16, low.height(1, showIcons = true))
+    }
+
     @Test fun twoLinesShareOneItem() {
         val l = look(3)
         assertEquals(20, l.height(1))

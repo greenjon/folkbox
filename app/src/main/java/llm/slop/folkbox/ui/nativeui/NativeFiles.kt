@@ -164,7 +164,7 @@ fun FilesScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserS
 @Composable
 private fun FolderCover(d: Doc, path: String) {
     val ctx = LocalContext.current
-    val track = remember(d.id, TagDb.commits) { TagDb.coverTrack(d.id, path) }
+    val track = remember(d.id, TagDb.tracks) { TagDb.coverTrack(d.id, path) }
     val key = track?.dir
     val art by androidx.compose.runtime.produceState(key?.let { Thumbs.cached(it) }, key) {
         if (track != null && key != null && value == null) value = Thumbs.load(ctx, key) { track.toItem(ctx) }

@@ -24,10 +24,6 @@ followed yet:
   types it knows. Folkbox's Classic still makes a "browse" shortcut, which shows it in its folder.
 - **Update Now.** Rockbox now asks before it, as before Initialize Now. Folkbox asks only before
   Initialize Now.
-- **An update that finds nothing new.** Rockbox no longer increases `commitid` then, so `entryage`
-  (Recently Added) counts only the updates that added or changed files. Folkbox counts every Update Now.
-- **List rows with a short font.** Rockbox now makes a row at least as high as its icon. In a theme,
-  Folkbox's rows can still be lower than the icons when Line Padding isn't Auto, which cuts the icons off.
 
 ## Playback engine
 
