@@ -3,7 +3,7 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
-## 1.16.0
+## 1.16.0 (2027-01-01)
 
 - **Android Auto.** Browse your music in the car: recently played and added, albums, artists, genres, composers, years, playlists, smart playlists and folders, with covers. Long lists are split by letter, shown as large letter tiles. You can search, or ask for an artist, album, playlist or song by voice.
 - **Carry on after Folkbox was closed.** The play button on a headset or Bluetooth device starts it again where you stopped. So does Android's media card in Quick Settings, also after a restart of the phone.
