@@ -3,31 +3,28 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
-## Next release
+## 1.16.0
 
-- **Rockbox's newest decoders** (its code of 2026-12-30):
-  - AAC files that carry volume data for quiet listening (dynamic range control) play properly. Many came out as noise.
-  - A wrong constant in the MP3 decoder is fixed, which makes MP3s slightly more accurate.
-  - Building the database reads FLAC, Ogg Vorbis, Opus and Speex tags with less work.
-- **Recently Added** no longer loses albums when *Update Now* finds nothing new.
-- **Themes with a small font**: list rows are at least as high as their icons, as in Rockbox. With *Line Padding* off the icons were cut.
-- **Comments and works in the database.** The database now keeps each song's comment and grouping tags. Smart playlists can use them as *Comment* and *Work*, and so can your own database menus and *Export Modifications*. **Run *Update Now* once** to add them: it reads every file again and keeps your ratings and play counts.
-- **Pasting over a file is safe.** The old file stays until the new one is completely on the card. Before, a full card could leave you with neither, or with a cut-off copy that looked fine.
-- **Settings Folkbox doesn't use are no longer shown** in Classic, where they were dimmed. They're still kept in `.cfg` files. Five settings that were dimmed by mistake now show as normal: *Line Padding in Lists*, *Scroll Speed*, *Scroll Start Delay*, *Scroll Step Size* and *Bidirectional Scroll Limit*, which work with Rockbox themes.
-- **Import Modifications** says how many songs it updated.
-- **The first scan shows its progress on Native's Home** too, not only in Library.
-- **Smoother in big libraries**: opening folders in Native's Files, opening a folder in *Automatic Resume*'s folder list, and track changes with Home on screen no longer wait for files to be read.
-- **Android Auto.** Browse your music in the car: recently played and added, albums, artists, genres, composers, years, playlists, smart playlists and folders, with covers. Long lists are split by letter, shown as large letter tiles. You can also ask for an artist, album, playlist or song by voice.
-- **Search finds the likely things first.** With *Any*, words that start with what you typed come before words that only contain it: *au* lists Autechre before *Beautiful*. Matches in the title and artist come first, and a song found by its album, composer or genre says so.
-- **Songs without a cover** show a record on the lock screen, in the notification and in the car, not the last song's cover for a moment.
-- **Carry on after Folkbox was closed.** The play button on a headset or Bluetooth device starts it again where you stopped, and Android's media card in Quick Settings stays for that, also after a restart of the phone.
+- **Android Auto.** Browse your music in the car: recently played and added, albums, artists, genres, composers, years, playlists, smart playlists and folders, with covers. Long lists are split by letter, shown as large letter tiles. You can search, or ask for an artist, album, playlist or song by voice.
+- **Carry on after Folkbox was closed.** The play button on a headset or Bluetooth device starts it again where you stopped. So does Android's media card in Quick Settings, also after a restart of the phone.
+- **Comments and works in the database.** Smart playlists, your own database menus and *Export Modifications* can use each song's comment and grouping tags, as *Comment* and *Work*. **Run *Update Now* once** to add them: it reads every file again and keeps your ratings and play counts.
+- **Search finds the likely things first.** With *Any*, words that start with what you typed come before words that only contain it: *au* lists Autechre before *Beautiful*. Title and artist matches come first, and a song found by its album, composer or genre says so.
+- **Pasting over a file is safe.** The old file stays until the new one is completely on the card. Before, a full card could leave you with neither, or with a cut-off copy.
+- **Rockbox's newest decoders** (its code of 2026-12-30). AAC files that carry volume data for quiet listening (dynamic range control) play properly; many came out as noise. MP3s are slightly more accurate.
+- **Settings Folkbox doesn't use are gone from Classic's menus**, where they were dimmed. They're still kept in `.cfg` files. Five that do work with Rockbox themes no longer look dimmed: *Line Padding in Lists*, *Scroll Speed*, *Scroll Start Delay*, *Scroll Step Size* and *Bidirectional Scroll Limit*.
 - **Rockbox's newest translations.** Galician now covers most of Rockbox's own menus (it was all English), and Italian, French, Ukrainian, Romanian, Moldovan and Dutch are improved.
+- **Smoother in big libraries**: opening folders, and track changes with Native's Home on screen, no longer wait for files to be read.
 - **Closer to Rockbox**:
   - *Fade on Stop/Pause* fades on stop too.
   - *Add to Shortcuts* on a track or playlist makes a shortcut that plays it.
   - *Update Now* asks first in Classic.
   - `.cue` files that don't say their text encoding are read with *Default Codepage*.
-  - A theme's bookmark button works.
+  - With a Rockbox theme, its bookmark button works, and list rows are at least as high as their icons.
+- **Small things**:
+  - *Recently Added* no longer loses albums when *Update Now* finds nothing new.
+  - Songs without a cover show a record on the lock screen, in the notification and in the car.
+  - *Import Modifications* says how many songs it updated.
+  - The first scan shows its progress on Native's Home too.
 
 ## 1.15.0 (2026-12-29)
 
