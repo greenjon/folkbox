@@ -7,8 +7,8 @@ Anything new goes here in the same change that introduces it.
 
 ## Newer in Rockbox, not followed yet
 
-The Rockbox submodule was updated on 2026-12-23 (3a299f5 to 3911cef). The codecs, DSP, metadata
-and skin parser are Rockbox's current code. These changes in the parts Folkbox ports aren't
+The Rockbox submodule was updated on 2026-12-31 (3911cef to 5ea96e8). The codecs, DSP, metadata
+and skin parser are Rockbox's code as of that commit. These changes in the parts Folkbox ports aren't
 followed yet:
 
 - **Cuesheet Support.** Rockbox removed the setting; cuesheets are always read. Folkbox keeps
@@ -24,6 +24,10 @@ followed yet:
   types it knows. Folkbox's Classic still makes a "browse" shortcut, which shows it in its folder.
 - **Update Now.** Rockbox now asks before it, as before Initialize Now. Folkbox asks only before
   Initialize Now.
+- **An update that finds nothing new.** Rockbox no longer increases `commitid` then, so `entryage`
+  (Recently Added) counts only the updates that added or changed files. Folkbox counts every Update Now.
+- **List rows with a short font.** Rockbox now makes a row at least as high as its icon. In a theme,
+  Folkbox's rows can still be lower than the icons when Line Padding isn't Auto, which cuts the icons off.
 
 ## Playback engine
 
