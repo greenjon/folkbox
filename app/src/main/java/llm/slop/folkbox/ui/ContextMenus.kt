@@ -684,11 +684,13 @@ fun TreeContextMenu(
                     nav.push(Screen.OnlineInfo)
                 }
             }
-            // onplay_add_to_shortcuts(): a "browse" shortcut to this file or folder.
+            // onplay_add_to_shortcuts(): a "file" shortcut, which plays it, for what Folkbox can open;
+            // else a "browse" shortcut to the file or folder.
             item {
                 RockRow(str(ctx, "LANG_ADD_TO_FAVES"), icon = G.Cursor) {
                     llm.slop.folkbox.Shortcuts(ctx).add(llm.slop.folkbox.Shortcuts.Shortcut(
-                        llm.slop.folkbox.Shortcuts.Type.BROWSER,
+                        if (doc.isTrack || doc.isPlaylist) llm.slop.folkbox.Shortcuts.Type.FILE
+                        else llm.slop.folkbox.Shortcuts.Type.BROWSER,
                         data = PlaylistFiles.pathOf(doc.id) + if (doc.isDir) "/" else ""))
                     onClose(false)
                 }

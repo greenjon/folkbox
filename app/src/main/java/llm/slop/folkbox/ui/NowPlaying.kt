@@ -809,6 +809,8 @@ internal fun skinAction(action: String, region: llm.slop.folkbox.skin.TouchRegio
         "playlist" -> nav.push(Screen.Playlist)
         "trackinfo" -> nav.push(Screen.TrackInfo)
         "pitch" -> nav.push(Screen.Pitch)
+        "createbookmark" -> controller?.sendCustomCommand(androidx.media3.session.SessionCommand(
+            llm.slop.folkbox.PlaybackService.CMD_BOOKMARK_CREATE, android.os.Bundle.EMPTY), android.os.Bundle.EMPTY)
         "listbookmarks" -> nav.push(Screen.BookmarkList)
         "shuffle" -> controller?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled }
         // Rockbox ACTION_TOUCH_REPMODE: Off, All, One, Shuffle, A-B.

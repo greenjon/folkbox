@@ -76,9 +76,6 @@ class Say(private val cat: RbCatalog) {
     fun of(a: String, b: String) = tr(R.string.say_of, a, b)
     fun stars(n: Int) = SlopText.plural(R.plurals.say_stars, n)
 
-    /** A setting Folkbox shows but doesn't act on yet (a dimmed line). */
-    val notUsed get() = tr(R.string.say_not_used)
-
     // Rockbox's Say File Type words. They are <voice> strings in english.lang
     // (VOICE_DIR, VOICE_EXT_MPA), which the catalog doesn't carry.
     val typeFolder get() = tr(R.string.say_type_folder)

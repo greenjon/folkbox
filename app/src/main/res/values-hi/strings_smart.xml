@@ -27,6 +27,8 @@
     <string name="smart_field_album">एल्बम</string>
     <string name="smart_field_genre">शैली</string>
     <string name="smart_field_composer">संगीतकार</string>
+    <string name="smart_field_comment">टिप्पणी</string>
+    <string name="smart_field_grouping">कृति</string>
     <string name="smart_field_path">फ़ाइल पथ</string>
     <string name="smart_field_rating">रेटिंग (सितारे)</string>
     <string name="smart_field_playcount">प्ले गिनती</string>

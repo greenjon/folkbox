@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Genre</string>
     <string name="smart_field_composer">Composer</string>
+    <string name="smart_field_comment">Pansin</string>
+    <string name="smart_field_grouping">Trabaho</string>
     <string name="smart_field_path">Path ng file</string>
     <string name="smart_field_rating">Rating (mga star)</string>
     <string name="smart_field_playcount">Bilang ng play</string>

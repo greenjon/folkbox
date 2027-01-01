@@ -12,7 +12,9 @@
 package llm.slop.folkbox
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Rename on storage that ignores case, where Android adds " (1)" to a name that is taken. */
@@ -55,5 +57,33 @@ class RenameTest {
         val f = Folder("Hard To").apply { refuse = "Hard to" }
         assertNull(f.rename("Hard To", "Hard to"))
         assertEquals(listOf("Hard To"), f.names)
+    }
+
+    /** Pasting over "song": [put] does the copy or move. */
+    private fun Folder.paste(put: () -> Boolean) =
+        FileOps.replacing("song", "song", names.toList(), ::provider, { names.remove(it) }, put)
+
+    @Test fun pasteReplacesTheOldFile() {
+        val f = Folder("song", "other")
+        assertTrue(f.paste { assertEquals(listOf("song.tmp", "other"), f.names); f.names.add("song") })
+        assertEquals(listOf("other", "song"), f.names)
+    }
+
+    @Test fun failedPasteKeepsTheOldFile() {
+        val f = Folder("song")
+        assertFalse(f.paste { false })
+        assertEquals(listOf("song"), f.names)
+    }
+
+    @Test fun pasteLeavesAnEarlierTmpAlone() {
+        val f = Folder("song", "Song.tmp")
+        assertTrue(f.paste { f.names.add("song") })
+        assertEquals(listOf("Song.tmp", "song"), f.names)
+    }
+
+    @Test fun pasteThatCantMoveTheOldFileDoesNothing() {
+        val f = Folder("song").apply { refuse = "song.tmp" }
+        assertFalse(f.paste { error("must not copy") })
+        assertEquals(listOf("song"), f.names)
     }
 }

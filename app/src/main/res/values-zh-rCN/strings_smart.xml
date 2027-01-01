@@ -27,6 +27,8 @@
     <string name="smart_field_album">专辑</string>
     <string name="smart_field_genre">流派</string>
     <string name="smart_field_composer">作曲家</string>
+    <string name="smart_field_comment">注释</string>
+    <string name="smart_field_grouping">作品</string>
     <string name="smart_field_path">文件路径</string>
     <string name="smart_field_rating">评分（星级）</string>
     <string name="smart_field_playcount">播放次数</string>

@@ -11,6 +11,15 @@ Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
   - Building the database reads FLAC, Ogg Vorbis, Opus and Speex tags with less work.
 - **Recently Added** no longer loses albums when *Update Now* finds nothing new.
 - **Themes with a small font**: list rows are at least as high as their icons, as in Rockbox. With *Line Padding* off the icons were cut.
+- **Comments and works in the database.** The database now keeps each song's comment and grouping tags. Smart playlists can use them as *Comment* and *Work*, and so can your own database menus and *Export Modifications*. **Run *Update Now* once** to add them: it reads every file again and keeps your ratings and play counts.
+- **Pasting over a file is safe.** The old file stays until the new one is completely on the card. Before, a full card could leave you with neither, or with a cut-off copy that looked fine.
+- **Settings Folkbox doesn't use are no longer shown** in Classic, where they were dimmed. They're still kept in `.cfg` files. Five settings that were dimmed by mistake now show as normal: *Line Padding in Lists*, *Scroll Speed*, *Scroll Start Delay*, *Scroll Step Size* and *Bidirectional Scroll Limit*, which work with Rockbox themes.
+- **Closer to Rockbox**:
+  - *Fade on Stop/Pause* fades on stop too.
+  - *Add to Shortcuts* on a track or playlist makes a shortcut that plays it.
+  - *Update Now* asks first in Classic.
+  - `.cue` files that don't say their text encoding are read with *Default Codepage*.
+  - A theme's bookmark button works.
 
 ## 1.15.0 (2026-12-29)
 

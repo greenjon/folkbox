@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Genere</string>
     <string name="smart_field_composer">Compositore</string>
+    <string name="smart_field_comment">Commento</string>
+    <string name="smart_field_grouping">Lavoro</string>
     <string name="smart_field_path">Percorso del file</string>
     <string name="smart_field_rating">Valutazione (stelle)</string>
     <string name="smart_field_playcount">Riproduzioni</string>

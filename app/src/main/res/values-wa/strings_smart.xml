@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Djenre</string>
     <string name="smart_field_composer">Compôseu</string>
+    <string name="smart_field_comment">Rawete</string>
+    <string name="smart_field_grouping">Ouve</string>
     <string name="smart_field_path">Tchimin do fitchî</string>
     <string name="smart_field_rating">Note (sitoeles)</string>
     <string name="smart_field_playcount">Nombe di djouwaedjes</string>

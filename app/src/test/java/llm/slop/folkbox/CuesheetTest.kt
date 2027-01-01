@@ -34,7 +34,7 @@ class CuesheetTest {
             INDEX 01 00:20:37
     """.trimIndent()
 
-    private val cue = Cuesheet.parse(sheet.toByteArray(Charsets.ISO_8859_1), 1, null)!!
+    private val cue = Cuesheet.parse(sheet.toByteArray(Charsets.ISO_8859_1), 1, Charsets.ISO_8859_1)!!
 
     @Test fun parsesSheetAndTracks() {
         assertEquals("The Mix", cue.title)
@@ -66,13 +66,21 @@ class CuesheetTest {
     @Test fun utf8Bom() {
         val bytes = byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) +
             "TRACK 01 AUDIO\n TITLE \"Ünï\"\n INDEX 01 01:00:00\n".toByteArray(Charsets.UTF_8)
-        val c = Cuesheet.parse(bytes, 1, null)!!
+        val c = Cuesheet.parse(bytes, 1, Charsets.ISO_8859_1)!!
         assertEquals("Ünï", c.tracks[0].title)
         assertEquals(60_000L, c.tracks[0].offsetMs)
     }
 
+    @Test fun defaultCodepage() {
+        val cp = llm.slop.folkbox.plugins.Lrc.charsetFor(3)   // Cyrillic
+        val sheet = "TRACK 01 AUDIO\n TITLE \"Песня\"\n INDEX 01 00:00:00\n"
+        assertEquals("Песня", Cuesheet.parse(sheet.toByteArray(charset("windows-1251")), 1, cp)!!.tracks[0].title)
+        // A sheet that says its encoding isn't read with the setting's.
+        assertEquals("Песня", Cuesheet.parse(sheet.toByteArray(), 2, cp)!!.tracks[0].title)
+    }
+
     @Test fun badIndexIsZero() {
-        val c = Cuesheet.parse("TRACK 01 AUDIO\nINDEX 01 00:61:00\n".toByteArray(), 1, null)!!
+        val c = Cuesheet.parse("TRACK 01 AUDIO\nINDEX 01 00:61:00\n".toByteArray(), 1, Charsets.ISO_8859_1)!!
         assertEquals(0L, c.tracks[0].offsetMs)   // seconds > 59: Rockbox bails to 0
     }
 }

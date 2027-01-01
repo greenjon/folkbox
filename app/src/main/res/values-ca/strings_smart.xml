@@ -27,6 +27,8 @@
     <string name="smart_field_album">Àlbum</string>
     <string name="smart_field_genre">Gènere</string>
     <string name="smart_field_composer">Compositor</string>
+    <string name="smart_field_comment">Comentari</string>
+    <string name="smart_field_grouping">Treball</string>
     <string name="smart_field_path">Camí del fitxer</string>
     <string name="smart_field_rating">Valoració (estrelles)</string>
     <string name="smart_field_playcount">Reproduccions</string>

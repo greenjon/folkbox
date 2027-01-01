@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Műfaj</string>
     <string name="smart_field_composer">Zeneszerző</string>
+    <string name="smart_field_comment">Megjegyzés</string>
+    <string name="smart_field_grouping">Mű</string>
     <string name="smart_field_path">Fájl elérési útja</string>
     <string name="smart_field_rating">Értékelés (csillag)</string>
     <string name="smart_field_playcount">Lejátszások száma</string>

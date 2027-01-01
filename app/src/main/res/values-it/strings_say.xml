@@ -21,7 +21,6 @@
     <string name="say_volume_down">Abbassa il volume</string>
     <string name="say_hours_or_minutes">Passa da ore a minuti</string>
     <string name="say_set_alarm">Imposta la sveglia</string>
-    <string name="say_not_used">non ancora usato</string>
     <string name="say_type_folder">cartella</string>
     <string name="say_type_audio">audio</string>
     <string name="say_type_playlist">playlist</string>

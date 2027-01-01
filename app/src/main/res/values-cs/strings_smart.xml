@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Žánr</string>
     <string name="smart_field_composer">Skladatel</string>
+    <string name="smart_field_comment">Komentář</string>
+    <string name="smart_field_grouping">Dílo</string>
     <string name="smart_field_path">Cesta k souboru</string>
     <string name="smart_field_rating">Hodnocení (hvězdy)</string>
     <string name="smart_field_playcount">Počet přehrání</string>

@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Žanr</string>
     <string name="smart_field_composer">Helilooja</string>
+    <string name="smart_field_comment">Kommentaar</string>
+    <string name="smart_field_grouping">Teos</string>
     <string name="smart_field_path">Faili tee</string>
     <string name="smart_field_rating">Hinnang (tähed)</string>
     <string name="smart_field_playcount">Esituskordi</string>

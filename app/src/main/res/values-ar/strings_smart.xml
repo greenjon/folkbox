@@ -27,6 +27,8 @@
     <string name="smart_field_album">الألبوم</string>
     <string name="smart_field_genre">النوع</string>
     <string name="smart_field_composer">الملحن</string>
+    <string name="smart_field_comment">تعليق</string>
+    <string name="smart_field_grouping">العمل</string>
     <string name="smart_field_path">مسار الملف</string>
     <string name="smart_field_rating">التقييم (نجوم)</string>
     <string name="smart_field_playcount">عدد مرات التشغيل</string>

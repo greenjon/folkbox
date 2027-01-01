@@ -136,6 +136,8 @@ private fun Field.label(): String = tr(when (this) {
     Field.ALBUM -> R.string.smart_field_album
     Field.GENRE -> R.string.smart_field_genre
     Field.COMPOSER -> R.string.smart_field_composer
+    Field.COMMENT -> R.string.smart_field_comment
+    Field.GROUPING -> R.string.smart_field_grouping
     Field.PATH -> R.string.smart_field_path
     Field.RATING -> R.string.smart_field_rating
     Field.PLAYCOUNT -> R.string.smart_field_playcount

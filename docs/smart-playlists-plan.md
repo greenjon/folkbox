@@ -45,5 +45,5 @@ all matches.
 
 - Date rules ("played in the last 30 days", "added this month"): `lastplayed` is a serial number and `entryage` counts
   scans, not days.
-- The `comment` and `grouping` tags: the scanner doesn't read them yet.
+- The `comment` and `grouping` tags: built 2026-12-31 (*Comment* and *Work* in the editor).
 - Editing hand-written entries. (Mixing all and any came with include groups, 2026-12-22.)

@@ -21,7 +21,6 @@
     <string name="say_volume_down">Scade volumul</string>
     <string name="say_hours_or_minutes">Comută între ore și minute</string>
     <string name="say_set_alarm">Setează alarma</string>
-    <string name="say_not_used">încă nefolosit</string>
     <string name="say_type_folder">dosar</string>
     <string name="say_type_audio">audio</string>
     <string name="say_type_playlist">listă de redare</string>

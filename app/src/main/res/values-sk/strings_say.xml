@@ -21,7 +21,6 @@
     <string name="say_volume_down">Znížiť hlasitosť</string>
     <string name="say_hours_or_minutes">Prepnúť hodiny a minúty</string>
     <string name="say_set_alarm">Nastaviť budík</string>
-    <string name="say_not_used">zatiaľ nepoužité</string>
     <string name="say_type_folder">priečinok</string>
     <string name="say_type_audio">audio</string>
     <string name="say_type_playlist">plejlist</string>

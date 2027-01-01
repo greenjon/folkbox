@@ -21,7 +21,6 @@
     <string name="say_volume_down">볼륨 낮추기</string>
     <string name="say_hours_or_minutes">시간과 분 전환</string>
     <string name="say_set_alarm">알람 설정</string>
-    <string name="say_not_used">아직 사용 안 함</string>
     <string name="say_type_folder">폴더</string>
     <string name="say_type_audio">오디오</string>
     <string name="say_type_playlist">재생목록</string>

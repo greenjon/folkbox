@@ -21,7 +21,6 @@
     <string name="say_volume_down">वॉल्यूम घटाएँ</string>
     <string name="say_hours_or_minutes">घंटे और मिनट बदलें</string>
     <string name="say_set_alarm">अलार्म सेट करें</string>
-    <string name="say_not_used">अभी उपयोग में नहीं</string>
     <string name="say_type_folder">फ़ोल्डर</string>
     <string name="say_type_audio">ऑडियो</string>
     <string name="say_type_playlist">प्लेलिस्ट</string>

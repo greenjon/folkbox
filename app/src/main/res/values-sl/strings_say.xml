@@ -21,7 +21,6 @@
     <string name="say_volume_down">Tišje</string>
     <string name="say_hours_or_minutes">Preklopi med urami in minutami</string>
     <string name="say_set_alarm">Nastavi alarm</string>
-    <string name="say_not_used">še ni v uporabi</string>
     <string name="say_type_folder">mapa</string>
     <string name="say_type_audio">zvok</string>
     <string name="say_type_playlist">seznam predvajanja</string>

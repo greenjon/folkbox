@@ -755,6 +755,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         seekTarget = -1
         loadCue(entry)
         serialEntries.clear()
+        handler.removeCallbacks(endFade)   // Engine.play() ends a stop's fade-out itself
+        fadingOut = false
         val serial = Engine.play(pfd.detachFd(), name, startMs, paused = !playWhenReady)
         engineActive = serial >= 0
         serialEntries[serial] = entry
@@ -809,15 +811,26 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         if (e != null && !engineActive && entries.getOrNull(index) === e) advanceAfterEnd(failed = true)
     }
 
-    private fun stopEngine() {
+    /** True while [stopEngine]'s fade-out is still heard: playback has stopped as far as the player knows. */
+    private var fadingOut = false
+    private val endFade = Runnable { fadingOut = false; Engine.stop() }
+
+    /** [fade]: Rockbox "Fade on Stop/Pause"; the output closes once the fade has ended. */
+    private fun stopEngine(fade: Boolean = false) {
         handler.removeCallbacks(retryNext)
         retryEntry = null
         failedInARow = 0
         queuedNext = null
         serialEntries.clear()
         decodeEntry = null
-        if (engineActive) {
-            heldPositionMs = Engine.elapsedMs
+        handler.removeCallbacks(endFade)
+        if (engineActive) heldPositionMs = Engine.elapsedMs
+        if (engineActive && fade) {
+            fadingOut = true
+            Engine.setPaused(true, fade = true)
+            handler.postDelayed(endFade, STOP_FADE_MS)
+        } else if (engineActive || fadingOut) {
+            fadingOut = false
             Engine.stop()
         }
         engineActive = false
@@ -1096,7 +1109,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         if (engineActive) trackFinished(entries.getOrNull(index), position, autoSkip = false)
         savePlaylist()
         resetAb()
-        stopEngine()
+        stopEngine(fade = setting("volume fade") != 0 && isPlayingNow)
         playbackState = Player.STATE_IDLE
         updateHolds()
         return Futures.immediateVoidFuture()
@@ -1865,7 +1878,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             updateHolds()
             invalidateState()
             done()
-        }, if (fade) 400L else 0L)
+        }, if (fade) STOP_FADE_MS else 0L)
     }
 
     /** Rockbox manual track change, keeping the output going. False if the engine can't. */
@@ -1901,6 +1914,8 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         private const val B_WINDOW_MS = 200L
         private const val A_MARKER_VIRTUAL_MS = 1000L
         private const val AB_POLL_MS = 50L
+        /** The fade-out of a stop, with room for what the output has buffered. */
+        private const val STOP_FADE_MS = 400L
         private const val SAVE_EVERY_MS = 15_000L
         /** "single mode" values (settings.h SINGLE_MODE_*). */
         private const val SINGLE_TRACK = 1

@@ -27,6 +27,8 @@
     <string name="smart_field_album">Албум</string>
     <string name="smart_field_genre">Жанр</string>
     <string name="smart_field_composer">Композитор</string>
+    <string name="smart_field_comment">Коментар</string>
+    <string name="smart_field_grouping">Дело</string>
     <string name="smart_field_path">Путања датотеке</string>
     <string name="smart_field_rating">Оцена (звездице)</string>
     <string name="smart_field_playcount">Број пуштања</string>

@@ -33,6 +33,8 @@ class Tags(private val commits: Int, private val stats: (String) -> Stats = { Ta
         "canonicalartist" -> t.artist.ifEmpty { t.albumArtist }
         "genre" -> t.genre
         "composer" -> t.composer
+        "comment" -> t.comment
+        "grouping" -> t.groupingOrTitle
         "filename" -> t.path
         "basename" -> t.name
         in TagNavi.NUMERIC -> num(t, tag).toString()

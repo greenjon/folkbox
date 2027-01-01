@@ -27,6 +27,8 @@
     <string name="smart_field_album">Albumo</string>
     <string name="smart_field_genre">Ĝenro</string>
     <string name="smart_field_composer">Komponisto</string>
+    <string name="smart_field_comment">Komento</string>
+    <string name="smart_field_grouping">Verko</string>
     <string name="smart_field_path">Dosiervojo</string>
     <string name="smart_field_rating">Takso (steloj)</string>
     <string name="smart_field_playcount">Nombro de ludoj</string>

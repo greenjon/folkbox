@@ -21,7 +21,6 @@
     <string name="say_volume_down">Ciszej</string>
     <string name="say_hours_or_minutes">Przełącz godziny i minuty</string>
     <string name="say_set_alarm">Ustaw budzik</string>
-    <string name="say_not_used">jeszcze nieużywane</string>
     <string name="say_type_folder">katalog</string>
     <string name="say_type_audio">dźwięk</string>
     <string name="say_type_playlist">lista odtwarzania</string>

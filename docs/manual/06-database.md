@@ -17,8 +17,10 @@ Folkbox reads every audio file in your music folder. The scan:
   next start without reading the same files again,
 - leaves the old database in use until it finishes.
 
-Afterwards, **Update Now** reads only new and changed files and drops
-missing ones. Turn on **Auto Update** to update the database each time
+Afterwards, **Update Now** (it asks first in Classic) reads only new and changed files and drops
+missing ones. After updating Folkbox from 1.15.0 or
+older, one *Update Now* reads every file again, to add comments and works
+(the grouping tag); ratings and play counts stay. Turn on **Auto Update** to update the database each time
 Folkbox starts. **Initialize Now** starts again from nothing and loses the
 runtime data (below), so it asks for confirmation first; Update Now keeps
 it. If a folder can't be read during a scan (for example the card was
@@ -110,14 +112,15 @@ least 4 stars and play count less than 3". In Native, open the Library's
   groups mean "this or that". **Add condition** adds to a group, and **Add
   another group** starts a new one.
 - Each condition is a field, a test and a value. Text fields (title, artist,
-  album artist, album, genre, composer, file path) can be tested with *is*,
+  album artist, album, genre, composer, comment, work, file path) can be tested with *is*,
   *is not*, *contains*, *does not contain*, *starts with*, *does not start
   with*, *ends with*, *does not end with*, *is one of* and *is not one of*
   (values separated by `|`, such as `Folk|Jazz`). Number fields (rating in
   stars, play count, autoscore, year, bitrate, scans since added) can be
   tested with *is*, *is not*, *more than*, *at least*, *less than* and *at
   most*. Length takes minutes and seconds, such as `3:30`. For one file
-  type, use "file path ends with `.flac`".
+  type, use "file path ends with `.flac`". *Work* is the grouping tag, or the
+  title for a song without one, as in Rockbox.
 - When a group has a rating condition, **Include unrated songs** lets in
   songs with no rating too, as long as they pass the group's other
   conditions.

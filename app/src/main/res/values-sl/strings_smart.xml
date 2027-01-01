@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Zvrst</string>
     <string name="smart_field_composer">Skladatelj</string>
+    <string name="smart_field_comment">Komentar</string>
+    <string name="smart_field_grouping">Delo</string>
     <string name="smart_field_path">Pot datoteke</string>
     <string name="smart_field_rating">Ocena (zvezdice)</string>
     <string name="smart_field_playcount">Število predvajanj</string>

@@ -321,8 +321,6 @@ Every menu and browser is a list.
   right or turns it off; *Scroll Bar Width* sets how thick it is.
 - **Icons.** *Theme Settings › Show Icons* turns the icons in front of each
   line on and off.
-- **Dimmed lines** in the Settings menu are settings Folkbox doesn't act on
-  yet. You can still change them and they're saved.
 
 ## Panels
 
@@ -486,10 +484,12 @@ Hold any track, folder or playlist to open its context menu, Rockbox's
   Info](09-advanced.md#online-info) on)
 - **Open With…** hands the file to another Android app.
 - **Set As…** Start Directory or Playlist Directory
-- **Add to Shortcuts**
+- **Add to Shortcuts**: a shortcut to a track or playlist plays it, one to
+  anything else opens the folder it's in
 
 Pasting a folder onto one with the same name merges the two, as in Rockbox;
-it won't paste a folder into itself.
+it won't paste a folder into itself. Pasting over a file keeps the old one
+until the new one is safely on the card, so there must be room for both.
 
 Not every item appears for every kind of file, as in Rockbox.
 

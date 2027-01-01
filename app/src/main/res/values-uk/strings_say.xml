@@ -21,7 +21,6 @@
     <string name="say_volume_down">Тихіше</string>
     <string name="say_hours_or_minutes">Перемкнути години та хвилини</string>
     <string name="say_set_alarm">Встановити будильник</string>
-    <string name="say_not_used">ще не використовується</string>
     <string name="say_type_folder">тека</string>
     <string name="say_type_audio">аудіо</string>
     <string name="say_type_playlist">список відтворення</string>

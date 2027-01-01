@@ -71,8 +71,14 @@ class Track(
     val modified: Long,
     val size: Long,
     val commitId: Int,       // scan that added it
+    val comment: String = "",
+    val grouping: String = "",
+    /** From a database older than comment and grouping: Update Now reads its tags again. */
+    val stale: Boolean = false,
 ) {
     val name: String get() = path.substringAfterLast('/')
+    /** Rockbox's database stores the title as the grouping of a file that has none (tagcache.c add_tagcache()). */
+    val groupingOrTitle: String get() = grouping.ifEmpty { title }
 }
 
 /**
@@ -102,7 +108,9 @@ object TagDb {
     private const val PARTIAL = "tagdb.partial.bin"
     private const val PARTIAL_FULL = "tagdb.partial.full"
     private const val CHECKPOINT = 250
-    private const val VERSION = 2
+    private const val VERSION = 3
+    /** Rockbox's TAG_MAXLEN (two MAX_PATHs of 260), in bytes: a comment can be any length. */
+    private const val TAG_MAXLEN = 520
 
     var tracks by mutableStateOf<List<Track>>(emptyList())
         private set
@@ -292,12 +300,14 @@ object TagDb {
                 val unchanged = prev != null && prev.modified == e.modified && prev.size == e.size
                 if (!unchanged) anyNew = true
                 out += when {
-                    unchanged -> prev!!
-                    done != null && done.modified == e.modified && done.size == e.size -> done
+                    unchanged && !prev!!.stale -> prev
+                    done != null && !done.stale && done.modified == e.modified && done.size == e.size -> done
                     else -> {
                         fresh = true
                         freshReads++
-                        read(e, dirId, dirName, "$path/${e.name}", prev?.commitId ?: commit)
+                        val t = read(e, dirId, dirName, "$path/${e.name}", prev?.commitId ?: commit)
+                        // Reread only for the tags an old database lacks: a file that can't be read now keeps the rest.
+                        if (unchanged && t.lengthMs == 0L && prev!!.lengthMs != 0L) prev else t
                     }
                 }
                 // Save progress now and then, so closing the app doesn't lose it.
@@ -358,7 +368,10 @@ object TagDb {
     }
 
     private fun Track.copyWithCommit(c: Int) = Track(id, dir, dirName, path, title, artist, album, albumArtist,
-        genre, composer, year, trackNum, discNum, lengthMs, bitrate, modified, size, c)
+        genre, composer, year, trackNum, discNum, lengthMs, bitrate, modified, size, c, comment, grouping, stale)
+
+    private fun Track.with(comment: String, grouping: String, stale: Boolean) = Track(id, dir, dirName, path, title, artist, album,
+        albumArtist, genre, composer, year, trackNum, discNum, lengthMs, bitrate, modified, size, commitId, comment, grouping, stale)
 
     // ---- Runtime data (Rockbox tagtree.c tagtree_track_finish_event()) ----------
 
@@ -425,8 +438,8 @@ object TagDb {
                 }
                 val lastElapsed = tree?.let { memory.resumePoint(MusicTree.docUri(it, t.id).toString()) } ?: 0L
                 tag("artist", t.artist); tag("album", t.album); tag("genre", t.genre); tag("title", t.title)
-                tag("filename", volumePath(t.id)); tag("composer", t.composer); tag("comment", "")
-                tag("albumartist", t.albumArtist); tag("grouping", ""); tag("year", t.year.toString())
+                tag("filename", volumePath(t.id)); tag("composer", t.composer); tag("comment", t.comment)
+                tag("albumartist", t.albumArtist); tag("grouping", t.groupingOrTitle); tag("year", t.year.toString())
                 tag("discnumber", t.discNum.toString()); tag("tracknumber", t.trackNum.toString())
                 tag("canonicalartist", t.artist.ifEmpty { t.albumArtist }); tag("bitrate", t.bitrate.toString())
                 tag("length", t.lengthMs.toString()); tag("playcount", st.playcount.toString())
@@ -592,7 +605,18 @@ object TagDb {
             discNum = t.discNum.coerceAtLeast(0),
             lengthMs = t.lengthMs, bitrate = t.bitrate,
             modified = e.modified, size = e.size, commitId = commit,
+            comment = fit(t.comment.trim()), grouping = fit(t.grouping.trim()),
         )
+    }
+
+    /** [s] cut to [TAG_MAXLEN] bytes, as Rockbox's check_if_empty() cuts tags, without splitting a character. */
+    internal fun fit(s: String): String {
+        if (s.length * 3 <= TAG_MAXLEN) return s
+        val b = s.toByteArray()
+        if (b.size <= TAG_MAXLEN) return s
+        var end = TAG_MAXLEN
+        while (b[end].toInt() and 0xC0 == 0x80) end--
+        return String(b, 0, end)
     }
 
     @Synchronized
@@ -614,6 +638,7 @@ object TagDb {
                 val st = synchronized(stats) { stats[t.id] } ?: Stats()
                 o.writeInt(st.playcount); o.writeInt(st.rating); o.writeLong(st.playtime)
                 o.writeLong(st.lastplayed); o.writeBoolean(st.dirty)
+                o.writeUTF(t.comment); o.writeUTF(t.grouping); o.writeBoolean(t.stale)
             }
             o.flush()
             fos.fd.sync() // on flash before the rename, so a power cut can't leave an empty file
@@ -642,7 +667,7 @@ object TagDb {
     private fun parse(f: File): Parsed? {
         DataInputStream(f.inputStream().buffered()).use { i ->
             val version = i.readInt()
-            if (version != 1 && version != VERSION) return null
+            if (version !in 1..VERSION) return null
             val c = i.readInt()
             val ser = if (version >= 2) i.readLong() else 0L
             val n = i.readInt()
@@ -650,16 +675,16 @@ object TagDb {
             val st = HashMap<String, Stats>()
             repeat(n) {
                 val s = Array(10) { i.readUTF() }
-                val t = Track(
+                val old = Track(
                     s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9],
                     i.readInt(), i.readInt(), i.readInt(), i.readLong(), i.readInt(),
                     i.readLong(), i.readLong(), i.readInt(),
                 )
-                list += t
                 if (version >= 2) {
                     val x = Stats(i.readInt(), i.readInt(), i.readLong(), i.readLong(), i.readBoolean())
-                    if (x.playcount != 0 || x.rating != 0 || x.playtime != 0L || x.dirty) st[t.id] = x
+                    if (x.playcount != 0 || x.rating != 0 || x.playtime != 0L || x.dirty) st[old.id] = x
                 }
+                list += if (version >= 3) old.with(i.readUTF(), i.readUTF(), i.readBoolean()) else old.with("", "", stale = true)
             }
             return Parsed(c, ser, list, st)
         }

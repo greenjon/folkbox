@@ -9,10 +9,9 @@ effect at once and is saved. Hold a setting for *Reset Setting* and to put
 it on the Quick Screen or in Shortcuts (see [The
 interface](03-interface.md#context-menus)).
 
-**Dimmed settings** are ones Folkbox doesn't act on yet, mostly for screens
-and hardware Folkbox doesn't have (scrolling, keyclick, voice,
-fonts). They can still be changed and are saved, so a `.cfg` file keeps
-them for a Rockbox player.
+**Missing settings**: Rockbox settings that Folkbox doesn't act on, mostly for
+hardware a phone doesn't have (keyclick, key lock), aren't shown. A `.cfg`
+file you load keeps its values for them, for a Rockbox player.
 
 This chapter goes through the menus, concentrating on what each setting
 does on a phone. Rockbox's manual has more detail on the sound processing.
@@ -97,7 +96,7 @@ played: about a quarter of a second, or longer with crossfade on.
   first.
 - **Fast-Forward/Rewind**: *FF/RW Min Step* (the first step) and *FF/RW
   Accel* (how quickly the steps grow while you hold the button).
-- **Fade on Stop/Pause**: fades out on pause and in on resume.
+- **Fade on Stop/Pause**: fades out on pause and stop, and in on resume.
 - **Single Mode**: stop when the track, album, album artist, artist,
   composer, work, genre or playlist changes.
 - **Party Mode**: new tracks are queued instead of replacing the playlist,
@@ -183,17 +182,18 @@ played: about a quarter of a second, or longer with crossfade on.
   Directories*, and *Current Playlist* (warn before erasing, keep the
   current track when replacing, show the shuffled and queue options).
 - **File View**: sorting, *Show Files*, *Show Filename Extensions*,
-  *Follow Playlist*, *Show Path*, *Always remember last folder*, *Start
-  File Browser at /* and the *File Browser Hotkey*. See [The file
+  *Follow Playlist*, *Show Path*, *Always remember last folder*, and *Start
+  File Browser at /*. See [The file
   browser](03-interface.md#the-file-browser-files).
 - **Database**: *Auto Update*, *Initialize Now*, *Update Now*, *Gather
   Runtime Data*, *Export/Import Modifications* and *Select directories to
   scan* (which chooses your music folder). See [The
   database](06-database.md).
-- **Display**: *Default Codepage* (for tags without a text encoding) and
-  *Peak Meter* (for themes that draw one: how fast it falls, how long it
-  holds peaks and clips, and its scale and range) are used; the rest is
-  for player screens.
+- **Display**: *Default Codepage* (for tags and `.cue` files that don't say
+  their text encoding), *List Wraparound*, and settings for Rockbox themes:
+  *Scrolling* (how long lines scroll on the While Playing Screen), *Line
+  Padding in Lists*, and *Peak Meter* (how fast it falls, how long it holds
+  peaks and clips, and its scale and range).
 - **System**: *Limits* (*Max Entries in File Browser*, *Max Playlist Size*)
   and *Use Shortcuts Menu Instead of Quick Screen*.
 - **Startup/Shutdown**:

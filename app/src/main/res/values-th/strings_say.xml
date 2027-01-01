@@ -21,7 +21,6 @@
     <string name="say_volume_down">ลดความดัง</string>
     <string name="say_hours_or_minutes">สลับชั่วโมงและนาที</string>
     <string name="say_set_alarm">ตั้งปลุก</string>
-    <string name="say_not_used">ยังไม่ได้ใช้</string>
     <string name="say_type_folder">โฟลเดอร์</string>
     <string name="say_type_audio">เสียง</string>
     <string name="say_type_playlist">รายการเพลง</string>

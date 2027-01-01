@@ -449,7 +449,7 @@ private fun FileViewer(tree: Uri, doc: Doc, nav: Nav, onBack: () -> Unit) {
     when (ext) {
         // display_cuesheet_content(): title, performer, then each track.
         "cue" -> {
-            val cue = bytes?.let { llm.slop.folkbox.Cuesheet.parse(it, 1, null) }
+            val cue = bytes?.let { llm.slop.folkbox.Cuesheet.parse(it, 1, llm.slop.folkbox.Cuesheet.codepage(ctx)) }
             Column(Modifier.fillMaxSize()) {
                 TitleBar(doc.name, onBack = onBack)
                 if (cue == null) { ListNote(st.catalog.str("LANG_FAILED")); return@Column }

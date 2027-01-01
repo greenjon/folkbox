@@ -27,6 +27,8 @@
     <string name="smart_field_album">Άλμπουμ</string>
     <string name="smart_field_genre">Είδος</string>
     <string name="smart_field_composer">Συνθέτης</string>
+    <string name="smart_field_comment">Σχόλειο</string>
+    <string name="smart_field_grouping">Εργασία</string>
     <string name="smart_field_path">Διαδρομή αρχείου</string>
     <string name="smart_field_rating">Βαθμολογία (αστέρια)</string>
     <string name="smart_field_playcount">Αριθμός αναπαραγωγών</string>

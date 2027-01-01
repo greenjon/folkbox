@@ -21,7 +21,6 @@
     <string name="say_volume_down">調低音量</string>
     <string name="say_hours_or_minutes">切換小時和分鐘</string>
     <string name="say_set_alarm">設定鬧鐘</string>
-    <string name="say_not_used">尚未使用</string>
     <string name="say_type_folder">資料夾</string>
     <string name="say_type_audio">音訊</string>
     <string name="say_type_playlist">播放清單</string>

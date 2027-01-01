@@ -27,6 +27,8 @@
     <string name="smart_field_album">Albuma</string>
     <string name="smart_field_genre">Generoa</string>
     <string name="smart_field_composer">Konpositorea</string>
+    <string name="smart_field_comment">Iruzkina</string>
+    <string name="smart_field_grouping">Lana</string>
     <string name="smart_field_path">Fitxategiaren bidea</string>
     <string name="smart_field_rating">Balorazioa (izarrak)</string>
     <string name="smart_field_playcount">Erreprodukzio kopurua</string>

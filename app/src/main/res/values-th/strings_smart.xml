@@ -27,6 +27,8 @@
     <string name="smart_field_album">อัลบั้ม</string>
     <string name="smart_field_genre">แนวเพลง</string>
     <string name="smart_field_composer">ผู้ประพันธ์</string>
+    <string name="smart_field_comment">หมายเหตุ</string>
+    <string name="smart_field_grouping">งาน</string>
     <string name="smart_field_path">พาธไฟล์</string>
     <string name="smart_field_rating">คะแนน (ดาว)</string>
     <string name="smart_field_playcount">จำนวนครั้งที่เล่น</string>

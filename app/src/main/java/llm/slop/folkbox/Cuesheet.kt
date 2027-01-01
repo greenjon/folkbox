@@ -73,7 +73,7 @@ class Cuesheet(
                 val dir = File(uri.path!!).parentFile ?: return null
                 for (n in candidates) {
                     val f = File(dir, n)
-                    if (f.exists()) return parse(f.readBytes(), 1, null)
+                    if (f.exists()) return parse(f.readBytes(), 1, codepage(ctx))
                 }
                 return null
             }
@@ -93,10 +93,14 @@ class Cuesheet(
                     ctx.contentResolver.openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree, id))
                         ?.use { it.readBytes() }
                 }.getOrNull() ?: continue
-                return parse(bytes, 1, null)
+                return parse(bytes, 1, codepage(ctx))
             }
             return null
         }
+
+        /** Rockbox's Default Codepage, for a cuesheet that doesn't say its encoding (iso_decode_ex()). */
+        fun codepage(ctx: Context): Charset =
+            llm.slop.folkbox.plugins.Lrc.charsetFor(SettingsStore.get(ctx).int("default codepage"))
 
         private fun embedded(ctx: Context, uri: Uri, name: String): Cuesheet? {
             val pfd = runCatching {
@@ -119,13 +123,13 @@ class Cuesheet(
                         ch.read(buf, pos)
                         buf.array().copyOf(buf.position())
                     }
-                    parse(bytes, enc, null)
+                    parse(bytes, enc, codepage(ctx))
                 }
             }
         }
 
-        /** Rockbox parse_cuesheet(). [encoding]: 1 ISO-8859-1, 2 UTF-8, 3/4 UTF-16 LE/BE. */
-        fun parse(bytes: ByteArray, encoding: Int, @Suppress("UNUSED_PARAMETER") unused: Any?): Cuesheet? {
+        /** Rockbox parse_cuesheet(). [encoding]: 1 none given (read as [default]), 2 UTF-8, 3/4 UTF-16 LE/BE. */
+        fun parse(bytes: ByteArray, encoding: Int, default: Charset): Cuesheet? {
             var enc = encoding
             var start = 0
             // A Unicode BOM overrides the encoding.
@@ -140,7 +144,7 @@ class Cuesheet(
                 2 -> Charsets.UTF_8
                 3 -> Charsets.UTF_16LE
                 4 -> Charsets.UTF_16BE
-                else -> Charsets.ISO_8859_1
+                else -> default
             }
             val text = String(bytes, start, bytes.size - start, charset)
 

@@ -21,7 +21,6 @@
     <string name="say_volume_down">Pli mallaŭte</string>
     <string name="say_hours_or_minutes">Ŝanĝi inter horoj kaj minutoj</string>
     <string name="say_set_alarm">Agordi alarmon</string>
-    <string name="say_not_used">ankoraŭ ne uzata</string>
     <string name="say_type_folder">dosierujo</string>
     <string name="say_type_audio">sono</string>
     <string name="say_type_playlist">leglisto</string>

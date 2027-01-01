@@ -21,7 +21,6 @@
     <string name="say_volume_down">Sesi azalt</string>
     <string name="say_hours_or_minutes">Saat ve dakika arasında geç</string>
     <string name="say_set_alarm">Alarm kur</string>
-    <string name="say_not_used">henüz kullanılmıyor</string>
     <string name="say_type_folder">klasör</string>
     <string name="say_type_audio">ses</string>
     <string name="say_type_playlist">şarkı listesi</string>

@@ -27,6 +27,8 @@
     <string name="smart_field_album">アルバム</string>
     <string name="smart_field_genre">ジャンル</string>
     <string name="smart_field_composer">作曲者</string>
+    <string name="smart_field_comment">コメント</string>
+    <string name="smart_field_grouping">ワーク</string>
     <string name="smart_field_path">ファイルパス</string>
     <string name="smart_field_rating">評価(星)</string>
     <string name="smart_field_playcount">再生回数</string>

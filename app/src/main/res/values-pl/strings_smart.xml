@@ -28,6 +28,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Gatunek</string>
     <string name="smart_field_composer">Kompozytor</string>
+    <string name="smart_field_comment">Komentarz</string>
+    <string name="smart_field_grouping">Praca</string>
     <string name="smart_field_path">Ścieżka pliku</string>
     <string name="smart_field_rating">Ocena (gwiazdki)</string>
     <string name="smart_field_playcount">Liczba odtworzeń</string>

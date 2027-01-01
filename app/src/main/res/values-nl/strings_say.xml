@@ -21,7 +21,6 @@
     <string name="say_volume_down">Volume omlaag</string>
     <string name="say_hours_or_minutes">Wisselen tussen uren en minuten</string>
     <string name="say_set_alarm">Wekker instellen</string>
-    <string name="say_not_used">nog niet in gebruik</string>
     <string name="say_type_folder">map</string>
     <string name="say_type_audio">audio</string>
     <string name="say_type_playlist">afspeellijst</string>

@@ -21,7 +21,6 @@
     <string name="say_volume_down">Hinaan ang volume</string>
     <string name="say_hours_or_minutes">Magpalit sa pagitan ng oras at minuto</string>
     <string name="say_set_alarm">Itakda ang alarm</string>
-    <string name="say_not_used">hindi pa ginagamit</string>
     <string name="say_type_folder">folder</string>
     <string name="say_type_audio">audio</string>
     <string name="say_type_playlist">playlist</string>

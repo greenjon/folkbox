@@ -21,7 +21,6 @@
     <string name="say_volume_down">خفض الصوت</string>
     <string name="say_hours_or_minutes">التبديل بين الساعات والدقائق</string>
     <string name="say_set_alarm">ضبط المنبه</string>
-    <string name="say_not_used">غير مستخدم بعد</string>
     <string name="say_type_folder">مجلد</string>
     <string name="say_type_audio">صوت</string>
     <string name="say_type_playlist">قائمة تشغيل</string>

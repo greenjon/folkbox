@@ -28,6 +28,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Gen</string>
     <string name="smart_field_composer">Compozitor</string>
+    <string name="smart_field_comment">Comentariu</string>
+    <string name="smart_field_grouping">Lucrare</string>
     <string name="smart_field_path">Calea fișierului</string>
     <string name="smart_field_rating">Evaluare (stele)</string>
     <string name="smart_field_playcount">Număr de redări</string>

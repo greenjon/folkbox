@@ -21,7 +21,6 @@
     <string name="say_volume_down">Diminuir volume</string>
     <string name="say_hours_or_minutes">Alternar entre horas e minutos</string>
     <string name="say_set_alarm">Definir alarme</string>
-    <string name="say_not_used">ainda não utilizado</string>
     <string name="say_type_folder">pasta</string>
     <string name="say_type_audio">áudio</string>
     <string name="say_type_playlist">playlist</string>

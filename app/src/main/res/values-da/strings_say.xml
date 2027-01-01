@@ -21,7 +21,6 @@
     <string name="say_volume_down">Lydstyrke ned</string>
     <string name="say_hours_or_minutes">Skift mellem timer og minutter</string>
     <string name="say_set_alarm">Sæt alarm</string>
-    <string name="say_not_used">ikke i brug endnu</string>
     <string name="say_type_folder">mappe</string>
     <string name="say_type_audio">lyd</string>
     <string name="say_type_playlist">sætliste</string>

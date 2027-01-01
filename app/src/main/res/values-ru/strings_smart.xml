@@ -28,6 +28,8 @@
     <string name="smart_field_album">Альбом</string>
     <string name="smart_field_genre">Жанр</string>
     <string name="smart_field_composer">Композитор</string>
+    <string name="smart_field_comment">Комментарий</string>
+    <string name="smart_field_grouping">Работа</string>
     <string name="smart_field_path">Путь к файлу</string>
     <string name="smart_field_rating">Оценка (звёзды)</string>
     <string name="smart_field_playcount">Число воспроизведений</string>

@@ -20,10 +20,10 @@ followed yet:
 - **Edit Menus.** Rockbox's Database has an entry that opens a new menu editor plugin
   (`%edit_menus` in `tagnavi.config`). Folkbox leaves the entry out. `%hide_special`, which hides
   the [All tracks], [Random] and [By album] rows of a menu item, is read but has no effect.
-- **Add to Shortcuts on a file.** Rockbox now makes a "file" shortcut, which plays it, for the file
-  types it knows. Folkbox's Classic still makes a "browse" shortcut, which shows it in its folder.
-- **Update Now.** Rockbox now asks before it, as before Initialize Now. Folkbox asks only before
-  Initialize Now.
+- **Add to Shortcuts on a file.** As in Rockbox, a "file" shortcut, which opens it, but only for audio
+  files and playlists. Rockbox makes one for every file type it knows; for the rest Folkbox makes a
+  "browse" shortcut, which shows the file in its folder.
+- **Update Now.** Classic asks before it, as Rockbox now does. Native starts at once: an update loses nothing.
 
 ## Playback engine
 
@@ -75,8 +75,9 @@ followed yet:
   scaled by master volume, and it can sound while playback is paused. Folkbox
   mixes it into the output after volume and balance, and it isn't heard while
   paused.
-- **Fade on Stop/Pause.** Folkbox fades on pause and resume, but Stop is
-  immediate. Rockbox also fades on stop.
+- **Fade on Stop/Pause.** Folkbox fades on pause, resume and stop, as Rockbox
+  does. Rockbox waits for a stop's fade to end; in Folkbox the player counts as
+  stopped at once, and starting something else cuts the fade short.
 - **Codecs.** `ape` is missing on x86_64 only (MMX inline assembly); phones are
   arm64 and have it.
 - **Files over 2 GB.** Rockbox's players can't read past 2 GB (2^31 - 1 bytes) of a file: their
@@ -98,9 +99,19 @@ followed yet:
   (`sdlapp`) configuration. Settings that exist only for other targets, such
   as recording, radio or hardware EQ, are absent.
 - **Menu callbacks** (e.g. `lowlatency_callback`, `eq_setting_callback`,
-  item-hiding callbacks) aren't run. Every item is always shown.
-- **Dimmed items.** These are a Folkbox addition: settings Folkbox doesn't act
-  on yet are shown dimmed, but are still editable and saved.
+  item-hiding callbacks) aren't run.
+- **Items left out.** Rockbox settings that Folkbox doesn't act on aren't in
+  its menus, in either interface. They keep their values in `config.cfg` and
+  `.cfg` files. They are Volume Display, Volume Adjustment Mode, Number of
+  Volume Steps, Advanced Key Lock, Screen Scrolls Out of View, Disable main
+  menu scrolling, Screen Scroll Step Size, Paged Scrolling, List Order, the
+  two List Acceleration settings, Voice Directories, Voice Filenames, the two
+  .talk clip settings, Glyphs To Cache, Keyclick, Keyclick Repeats, Touchscreen
+  Mode and Touchscreen Flick Shortcuts. Time & Date, Clear Backdrop,
+  touchscreen calibration and the File Browser Hotkey are left out too.
+- **Settings for themes only.** Line Padding in Lists, Scroll Speed, Scroll
+  Start Delay, Scroll Step Size and Bidirectional Scroll Limit work when a
+  Rockbox theme is on, and do nothing in Folkbox's own look.
 - **Value screens.** In Rockbox you scroll through values and the setting
   changes as you go (live for sound settings), then you confirm or cancel. In
   Folkbox you tap a value, which applies it and goes back.
@@ -110,7 +121,7 @@ followed yet:
   touchscreen keymap for this screen is a 3x3 grid instead.
 - **Not editable yet.** Custom-type settings other than the EQ
   bands, the While Playing Screen items and the
-  Quick Screen items (e.g. touchscreen calibration).
+  Quick Screen items.
 - **Automatic Resume custom folders.** "In custom directories only" opens a
   port of Rockbox's db_folder_select plugin over the music folder, and the
   list is matched as Rockbox's autoresumable() does.
@@ -151,8 +162,6 @@ followed yet:
   Type and Line Separator only) rather than Rockbox's, marks the one in use,
   and stays open so several can be tried; "Other theme file…" opens
   Android's file picker for themes of your own.
-- **Stored but unused.** Most General and Theme settings are saved and
-  written to `.cfg` files but don't change anything yet.
 - **`.cfg` header.** Saved files say they were created by Folkbox, and give
   the Rockbox revision the settings were taken from.
 - **`.cfg` values.** Numbers are clamped to each setting's range and unknown
@@ -178,9 +187,10 @@ followed yet:
 
 ## Playback settings
 
-- **Shuffle.** Tracks added while shuffled are appended to the remembered
-  natural order. Turning shuffle off therefore puts them at the end, not where
-  they were inserted.
+- **Shuffle.** Tracks added to a playlist go to the end when shuffle is turned
+  off, in the order they were added. Rockbox's sort does the same
+  (`sort_compare_fn()`), except that tracks inserted before the first one
+  go to the front there.
 - **Repeat from the player buttons.** The playing screen's repeat button
   steps through all five Rockbox modes (Off, All, One, Shuffle, A-B), as
   cabbiev2's does. The notification and lock screen know only Media3's
@@ -220,8 +230,8 @@ followed yet:
   repeat rate.
 - **Cuesheets.** Rockbox also looks in `/.rockbox/cue/`. Folkbox doesn't,
   and checks only the embedded cuesheet or chapters, `<name>.cue` beside the
-  file, and `<file>.cue`. Cuesheets without a BOM are read as ISO-8859-1;
-  Rockbox uses the Default Codepage setting.
+  file, and `<file>.cue`. Cuesheets without a BOM are read with the Default
+  Codepage setting, as in Rockbox, but through Android's own character tables.
 - **Automatic Resume.** Resume points are kept per file in Folkbox. Rockbox
   keeps them in the database (`tagcache`), so there only database tracks get
   them.
@@ -444,7 +454,9 @@ followed yet:
   first. There's no "Copying..." or "Deleting..." progress and no way to
   cancel. A failure shows "Paste Failed" (and so on) without Rockbox's error
   number. Pasting a folder over one with the same name merges into it, as in
-  Rockbox; a file being replaced is deleted before the new one is copied in.
+  Rockbox. A file being replaced is renamed to `<name>.tmp` until the new one
+  is safely on the card, and gets its name back if the paste fails, so the
+  card needs room for both. Rockbox writes over it.
 - **Safe saving.** Settings, shortcuts, bookmarks and theme files in Folkbox's
   own storage are written to a temporary file that then replaces the old one,
   as Rockbox does for `config.cfg`. Playlists and `.scrobbler.log` on the card
@@ -453,8 +465,8 @@ followed yet:
   one leaves the new contents in `<name>.tmp`. Add to Existing Playlist keeps
   the file's lines as they were and adds the new tracks at the end, in the
   playlist's own line endings, encoding and path style.
-- **File View.** Only `.cfg`, `.cue` and `.bmark` files are opened, and only
-  their first 1 MiB is read.
+- **Large text files.** Only the first 1 MiB of a `.cfg`, `.cue` or `.bmark`
+  file is read. (Which files open at all: File View, under Settings.)
 - **Names.** Rename and Create Directory use a text field rather than
   Rockbox's on-screen keyboard. Rename refuses a name another file has in
   different capitals, since Android's storage treats them as the same.
@@ -478,6 +490,10 @@ followed yet:
   `tagcache`. Tags are read with Rockbox's metadata parser.
 - **Track numbers.** Rockbox reports "no track number" as -1; the database
   stores 0.
+- **Comment and grouping.** Kept as in Rockbox, up to 520 bytes each, and a
+  file with no grouping has its title there. A database made before Folkbox
+  kept them (up to 1.15.0) has neither until the next Update Now, which reads
+  every file once more; ratings, play counts and Recently Added stay.
 - **Scans.** As in Rockbox, the old database stays in use until a scan
   finishes. A scan saves its progress every 250 newly read files; if
   Folkbox is closed mid-scan, the scan carries on at the next start without
@@ -486,8 +502,8 @@ followed yet:
   missing or the folder permission was lost), the scan stops and the old
   database and its statistics are kept unchanged; the Database screen says
   so.
-- **Initialize Now.** It asks before starting, with a warning that ratings and
-  play counts will be erased. Rockbox starts at once.
+- **Initialize Now.** Its question warns that ratings and play counts will be
+  erased. Rockbox asks too, but shows only the item's name.
 - **All tracks sorted by album.** Album lists offer it as in Rockbox, but the
   tracks use the track list's own format and order within each album, so
   discs may not be grouped exactly as Rockbox groups them.
@@ -496,7 +512,8 @@ followed yet:
   last-played serial, kept on Update Now and lost on Initialize Now). A file
   that moved gets its statistics back as in Rockbox, but Folkbox compares the
   file name, artist, album and title themselves rather than their CRC32
-  hashes. The playing screen doesn't show them, because there are no skins.
+  hashes. A Rockbox theme shows them where its skin does; of Folkbox's own
+  layouts only the Rater shows the rating.
 - **Your own menus.** `tagnavi_user.config` and `tagnavi_custom.config`
   (and any other file a `%include` names) are looked for at the top of the
   music folder, by file name only, not in `/.rockbox/`. They are read the
@@ -534,8 +551,7 @@ followed yet:
   directory. Its file names are storage paths (`/Music/...`), so a changelog
   from a Rockbox player matches when the music sits at the same path.
   Imported ratings above 10 are lowered to 10.
-  `comment` and `grouping` are written empty because Folkbox's database
-  doesn't keep them, `lastoffset` is 0, and `lastelapsed` comes from
+  `lastoffset` is 0, and `lastelapsed` comes from
   Folkbox's Automatic Resume points (and goes back into them on import).
 
 ## Plugins
@@ -582,8 +598,7 @@ followed yet:
   has no screen reader. On Android that's TalkBack's job, so Folkbox
   describes its screens to TalkBack instead of voicing them. List lines
   are read with their state: a setting's value (which Rockbox lists don't
-  show), "selected" for the current choice or track, "not used yet" for a
-  dimmed setting. Holding a line is announced as Context Menu. Gestures
+  show), "selected" for the current choice or track. Holding a line is announced as Context Menu. Gestures
   TalkBack can't make have actions: in the playlist viewer, Remove (with
   Undo) and Move Item Up and Down replace swiping a line away and dragging
   its handle; each Quick Screen item steps its setting as a tap on it
@@ -906,7 +921,7 @@ followed yet:
   - `%St` gives a setting's value as Rockbox's settings table words it;
     settings Folkbox doesn't have give nothing.
   - `%T` regions: `hotkey` runs WPS Hotkey through the context menu, as
-    the C key's long press does; `createbookmark` does nothing; `lock`
+    the C key's long press does; `lock`
     locks the skin's other regions until it's pressed again (`%mh` shows
     it), as Rockbox's touch lock does.
   - Rockbox's whole font pack is built in (a player needs it installed
@@ -945,8 +960,7 @@ followed yet:
   with Skip Rated on), while the buttons keep Rockbox's skip rules, so with
   Skip Length set they hop through the track. It replaces the Track Rater
   plugin of 1.1.0: its Play Playlist is the Playlist Catalogue or the file
-  browser, and its Order is Shuffle or the database's views. Sorting the
-  queue that's playing by artist, album, year or title went with it.
+  browser, and its Order is Shuffle, the database's views or Sort Playlist.
 - **Look.** Theme Settings › Folkbox › Flat Style (off by default) drops
   the gloss from bars, buttons and icons. Text Size (Small, Normal, Large,
   Huge) scales the type and line heights; it's Folkbox's own setting, and
@@ -1030,8 +1044,7 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   track (with Swipe Art to Change Track).
 - **Settings are regrouped.** Rockbox's menus become nine groups, at most two levels deep, with
   a search box that finds a setting by its title, its Rockbox menu path or its value. Settings
-  keep Rockbox's names. Settings Folkbox doesn't use (those that are greyed out in Classic) are
-  left out instead of shown dimmed. A setting that depends on another is shown under it. Some
+  keep Rockbox's names. A setting that depends on another is shown under it. Some
   settings change at once with a switch or slider where Rockbox opens a list.
 - **Native-only settings.** Colours (System: wallpaper colours on Android 12 and later; Album:
   the playing cover's; Light or Dark: Folkbox green), Pure Black, Rating Mode, Swipe Songs to

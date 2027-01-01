@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Žanr</string>
     <string name="smart_field_composer">Skladatelj</string>
+    <string name="smart_field_comment">Komentar</string>
+    <string name="smart_field_grouping">Posao</string>
     <string name="smart_field_path">Putanja datoteke</string>
     <string name="smart_field_rating">Ocjena (zvjezdice)</string>
     <string name="smart_field_playcount">Broj reprodukcija</string>

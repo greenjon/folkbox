@@ -21,7 +21,6 @@
     <string name="say_volume_down">Bolumena jaitsi</string>
     <string name="say_hours_or_minutes">Aldatu orduen eta minutuen artean</string>
     <string name="say_set_alarm">Ezarri alarma</string>
-    <string name="say_not_used">oraindik erabili gabe</string>
     <string name="say_type_folder">karpeta</string>
     <string name="say_type_audio">audioa</string>
     <string name="say_type_playlist">zerrenda</string>

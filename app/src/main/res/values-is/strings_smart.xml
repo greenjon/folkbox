@@ -27,6 +27,8 @@
     <string name="smart_field_album">Plata</string>
     <string name="smart_field_genre">Tegund</string>
     <string name="smart_field_composer">Tónskáld</string>
+    <string name="smart_field_comment">Athugasemd</string>
+    <string name="smart_field_grouping">Verk</string>
     <string name="smart_field_path">Slóð skrár</string>
     <string name="smart_field_rating">Einkunn (stjörnur)</string>
     <string name="smart_field_playcount">Fjöldi spilana</string>

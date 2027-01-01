@@ -21,7 +21,6 @@
     <string name="say_volume_down">Sänk volymen</string>
     <string name="say_hours_or_minutes">Växla mellan timmar och minuter</string>
     <string name="say_set_alarm">Ställ alarm</string>
-    <string name="say_not_used">inte använd ännu</string>
     <string name="say_type_folder">mapp</string>
     <string name="say_type_audio">ljud</string>
     <string name="say_type_playlist">spellista</string>

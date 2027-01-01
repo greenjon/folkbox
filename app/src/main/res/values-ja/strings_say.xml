@@ -21,7 +21,6 @@
     <string name="say_volume_down">音量を下げる</string>
     <string name="say_hours_or_minutes">時と分を切り替え</string>
     <string name="say_set_alarm">アラームを設定</string>
-    <string name="say_not_used">未使用</string>
     <string name="say_type_folder">フォルダ</string>
     <string name="say_type_audio">オーディオ</string>
     <string name="say_type_playlist">プレイリスト</string>

@@ -21,7 +21,6 @@
     <string name="say_volume_down">Утишај</string>
     <string name="say_hours_or_minutes">Пребаци сате и минуте</string>
     <string name="say_set_alarm">Постави аларм</string>
-    <string name="say_not_used">још се не користи</string>
     <string name="say_type_folder">директоријум</string>
     <string name="say_type_audio">звук</string>
     <string name="say_type_playlist">плејлиста</string>

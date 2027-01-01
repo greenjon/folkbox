@@ -27,6 +27,8 @@
     <string name="smart_field_album">앨범</string>
     <string name="smart_field_genre">장르</string>
     <string name="smart_field_composer">작곡가</string>
+    <string name="smart_field_comment">설명</string>
+    <string name="smart_field_grouping">작업</string>
     <string name="smart_field_path">파일 경로</string>
     <string name="smart_field_rating">평점(별)</string>
     <string name="smart_field_playcount">재생 횟수</string>

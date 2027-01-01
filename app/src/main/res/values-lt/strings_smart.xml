@@ -28,6 +28,8 @@
     <string name="smart_field_album">Albumas</string>
     <string name="smart_field_genre">Žanras</string>
     <string name="smart_field_composer">Kompozitorius</string>
+    <string name="smart_field_comment">Komentarai</string>
+    <string name="smart_field_grouping">Darbas</string>
     <string name="smart_field_path">Failo kelias</string>
     <string name="smart_field_rating">Įvertinimas (žvaigždutės)</string>
     <string name="smart_field_playcount">Grojimų skaičius</string>

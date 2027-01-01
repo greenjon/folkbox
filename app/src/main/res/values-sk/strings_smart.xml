@@ -28,6 +28,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Žáner</string>
     <string name="smart_field_composer">Skladateľ</string>
+    <string name="smart_field_comment">Komentár</string>
+    <string name="smart_field_grouping">Práca</string>
     <string name="smart_field_path">Cesta k súboru</string>
     <string name="smart_field_rating">Hodnotenie (hviezdičky)</string>
     <string name="smart_field_playcount">Počet prehraní</string>

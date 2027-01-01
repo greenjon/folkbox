@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Genre</string>
     <string name="smart_field_composer">Kompositör</string>
+    <string name="smart_field_comment">Kommentar</string>
+    <string name="smart_field_grouping">Verk</string>
     <string name="smart_field_path">Filsökväg</string>
     <string name="smart_field_rating">Betyg (stjärnor)</string>
     <string name="smart_field_playcount">Antal uppspelningar</string>

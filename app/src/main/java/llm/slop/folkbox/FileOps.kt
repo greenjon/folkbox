@@ -19,8 +19,11 @@ package llm.slop.folkbox
 
 import android.content.Context
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
+import android.system.Os
+import android.system.OsConstants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import llm.slop.folkbox.ui.Doc
@@ -85,11 +88,7 @@ object FileOps {
     /** Rockbox rename_file(): null if it failed (or the name is taken). */
     fun rename(ctx: Context, tree: Uri, parentId: String, doc: Doc, newName: String): String? {
         val siblings = listChildren(ctx, tree, parentId) ?: return null
-        return renameIn(siblings, doc.id, doc.name, newName) { id, name ->
-            runCatching {
-                DocumentsContract.renameDocument(ctx.contentResolver, MusicTree.docUri(tree, id), name)
-            }.getOrNull()?.let { DocumentsContract.getDocumentId(it) }
-        }
+        return renameIn(siblings, doc.id, doc.name, newName) { id, name -> renameDoc(ctx, tree, id, name) }
     }
 
     /**
@@ -158,15 +157,52 @@ object FileOps {
             if (!kids.all { transfer(ctx, tree, it.id, it.name, it.isDir, id, newDir, cut, overwrite) }) return false
             return !cut || delete(ctx, tree, id)
         }
-        if (existing != null && !delete(ctx, tree, existing.id)) return false
-        return if (cut) move(ctx, tree, id, parentId, destId) || (copyFile(ctx, tree, id, name, destId) && delete(ctx, tree, id))
-        else copyFile(ctx, tree, id, name, destId)
+        var copied = false
+        val put = {
+            (cut && move(ctx, tree, id, parentId, destId)) || copyFile(ctx, tree, id, name, destId).also { copied = it }
+        }
+        val ok = if (existing == null) put()
+            else replacing(existing.id, name, dest.map { it.name }, { doc, to -> renameDoc(ctx, tree, doc, to) },
+                { delete(ctx, tree, it) }, put)
+        return ok && (!(cut && copied) || delete(ctx, tree, id))
     }
+
+    /**
+     * Puts a new file where the document [oldId] called [name] is, and never loses the old one on the way:
+     * it is renamed to "[name].tmp" first, deleted only once [put] has worked, and gets its name back if
+     * it hasn't. [taken]: the names in the folder (a .tmp left by a crash may be the only copy of something).
+     */
+    internal fun replacing(oldId: String, name: String, taken: List<String>, renameDoc: (String, String) -> String?,
+                           delete: (String) -> Boolean, put: () -> Boolean): Boolean {
+        val aside = generateSequence(1) { it + 1 }.map { if (it == 1) "$name.tmp" else "$name.$it.tmp" }
+            .first { n -> taken.none { it.equals(n, ignoreCase = true) } }
+        val kept = renameDoc(oldId, aside) ?: return false
+        if (put()) { delete(kept); return true }
+        renameDoc(kept, name)
+        return false
+    }
+
+    private fun renameDoc(ctx: Context, tree: Uri, id: String, name: String): String? = runCatching {
+        DocumentsContract.renameDocument(ctx.contentResolver, MusicTree.docUri(tree, id), name)
+    }.getOrNull()?.let { DocumentsContract.getDocumentId(it) }
 
     private fun move(ctx: Context, tree: Uri, id: String, parentId: String, destId: String) = runCatching {
         DocumentsContract.moveDocument(ctx.contentResolver, MusicTree.docUri(tree, id),
             MusicTree.docUri(tree, parentId), MusicTree.docUri(tree, destId))
     }.getOrNull() != null
+
+    /**
+     * Writes a document and makes sure it's on the card. Android's storage takes writes into memory first, so on a
+     * full card every write "works" and only the sync fails; without it a cut-off copy would pass for a good one.
+     */
+    private fun writeSynced(ctx: Context, doc: Uri, write: (java.io.OutputStream) -> Unit) {
+        ParcelFileDescriptor.AutoCloseOutputStream(ctx.contentResolver.openFileDescriptor(doc, "wt")!!).use { o ->
+            write(o)
+            o.flush()
+            // A cloud folder may give a pipe, which can't be synced.
+            if (OsConstants.S_ISREG(Os.fstat(o.fd).st_mode)) o.fd.sync()
+        }
+    }
 
     private fun copyFile(ctx: Context, tree: Uri, id: String, name: String, destId: String): Boolean {
         val r = ctx.contentResolver
@@ -174,7 +210,7 @@ object FileOps {
         val out = runCatching { DocumentsContract.createDocument(r, MusicTree.docUri(tree, destId), mime, name) }
             .getOrNull() ?: return false
         val ok = runCatching {
-            r.openInputStream(MusicTree.docUri(tree, id))!!.use { i -> r.openOutputStream(out, "w")!!.use { o -> i.copyTo(o) } }
+            r.openInputStream(MusicTree.docUri(tree, id))!!.use { i -> writeSynced(ctx, out) { o -> i.copyTo(o, 1 shl 16) } }
             true
         }.getOrDefault(false)
         if (!ok) runCatching { DocumentsContract.deleteDocument(r, out) }      // Rockbox removes a failed copy
@@ -215,7 +251,7 @@ object FileOps {
         val tmp = runCatching {
             DocumentsContract.createDocument(r, MusicTree.docUri(tree, parent), "application/octet-stream", tmpName)
         }.getOrNull() ?: return null
-        val wrote = runCatching { r.openOutputStream(tmp, "wt")!!.use { it.write(bytes) } }.isSuccess
+        val wrote = runCatching { writeSynced(ctx, tmp) { it.write(bytes) } }.isSuccess
         if (!wrote || !delete(ctx, tree, docId)) {
             runCatching { DocumentsContract.deleteDocument(r, tmp) }
             return null

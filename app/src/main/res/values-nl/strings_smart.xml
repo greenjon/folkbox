@@ -28,6 +28,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Genre</string>
     <string name="smart_field_composer">Componist</string>
+    <string name="smart_field_comment">Commentaar</string>
+    <string name="smart_field_grouping">Werk</string>
     <string name="smart_field_path">Bestandspad</string>
     <string name="smart_field_rating">Beoordeling (sterren)</string>
     <string name="smart_field_playcount">Aantal keer afgespeeld</string>

@@ -22,6 +22,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.media.AudioManager
 import android.util.Log
+import llm.slop.folkbox.ui.nativeui.NativeSettingsMap
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -192,8 +193,11 @@ class RbCatalog(
             val extra = (FolkboxSettings.ALL + FolkboxSettings.NATIVE_ONLY).mapIndexed { i, x -> x.setting(rockbox.size + i, lang) }
             val settings = rockbox + extra
             val limit = rockbox.firstOrNull { it.cfg == "volume limit" }?.index ?: -1
-            val menu = FolkboxSettings.addMenu(
-                withoutSetting(tr.parseMenu(json.getJSONObject("menu"), settings), limit), lang, rockbox.size, settings)
+            val unavailable = NativeSettingsMap.NOT_AVAILABLE.mapNotNull { k -> lang[k.removePrefix("text:")].takeIf { k.startsWith("text:") } }
+            val menu = usedOnly(FolkboxSettings.addMenu(
+                withoutSetting(tr.parseMenu(json.getJSONObject("menu"), settings), limit), lang, rockbox.size, settings),
+                { SettingsStore.isUsed(settings.getOrNull(it.setting)?.cfg) },
+                { it.function in NativeSettingsMap.NOT_AVAILABLE || (it.function == null && it.textFn == null && it.text in unavailable) })
             val voice = HashMap<String, String>()
             val english = runCatching { JSONObject(context.assets.open("langs/english.json").bufferedReader().readText()) }.getOrNull()
             for (o in listOfNotNull(english?.optJSONObject("voice"), over?.optJSONObject("voice")))
@@ -219,6 +223,16 @@ class RbCatalog(
             else RbMenuItem(m.type, m.text, m.setting, m.function, m.param,
                 m.items.filter { it.setting != setting || !it.isSetting }.map { withoutSetting(it, setting) }, m.textFn)
 
+
+        /** Folkbox leaves out settings it doesn't use, items it doesn't have, and the submenus that leaves empty. */
+        internal fun usedOnly(m: RbMenuItem, used: (RbMenuItem) -> Boolean, unavailable: (RbMenuItem) -> Boolean): RbMenuItem =
+            RbMenuItem(m.type, m.text, m.setting, m.function, m.param, m.items.mapNotNull { i ->
+                when {
+                    i.isMenu -> usedOnly(i, used, unavailable).takeIf { it.items.isNotEmpty() }
+                    i.isSetting -> i.takeIf(used)
+                    else -> i.takeUnless(unavailable)
+                }
+            }, m.textFn)
 
         /**
          * Defaults Folkbox changes from Rockbox's (each listed in DIFFERENCES.md).
@@ -290,7 +304,8 @@ class RbCatalog(
             fun parseMenu(o: JSONObject, settings: List<RbSetting>): RbMenuItem {
                 val type = o.getInt("type")
                 val setting = o.optInt("setting", -1)
-                val text = text(o.opt("text"))
+                // MT_SETTING_W_TEXT's own text is only what its value screen shows; menus list the setting's title.
+                val text = text(o.opt("text")).takeIf { type != RbMenuItem.MT_SETTING_W_TEXT }
                     ?: settings.getOrNull(setting)?.title
                     ?: when (o.optString("text_fn")) {
                         "sleeptimer_getname" -> lang["LANG_SLEEP_TIMER"]
@@ -537,9 +552,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
     // ---- Engine ----------------------------------------------------------------
 
     /** Is this setting wired to anything in Folkbox yet? */
-    fun isLive(s: RbSetting): Boolean =
-        s.cfg in ENGINE_IDS || s.cfg in PLAYER_SETTINGS || s.cfg?.startsWith("eq filter ") == true ||
-            s.cfg in VOICE_SETTINGS
+    fun isLive(s: RbSetting): Boolean = isUsed(s.cfg)
 
     fun applyAllToEngine() {
         Engine.prepare(context)
@@ -629,6 +642,7 @@ class SettingsStore private constructor(private val context: Context, initial: R
             "foreground color", "background color", "line selector start color", "line selector end color",
             "line selector text color", "list separator color", "list separator height", "selector type",
             "scrollbar", "scrollbar width",
+            "list padding", "scroll speed", "scroll delay", "scroll step", "bidir limit",
             "peak meter release", "peak meter hold", "peak meter clip hold", "peak meter dbfs",
             FolkboxSettings.SWIPE_TRACKS, FolkboxSettings.SWIPE_PLAYLIST, FolkboxSettings.DOUBLE_TAP,
             FolkboxSettings.LONG_PRESS, FolkboxSettings.EDGE_VOLUME, FolkboxSettings.HAPTICS,
@@ -646,6 +660,10 @@ class SettingsStore private constructor(private val context: Context, initial: R
             FolkboxSettings.NP_STARS, FolkboxSettings.NP_FORMAT, FolkboxSettings.NP_FROM,
             FolkboxSettings.START_TAB, FolkboxSettings.LIST_ROWS, FolkboxSettings.OPEN_NOW_PLAYING,
         )
+
+        /** Does Folkbox act on the setting [cfg]? The ones it doesn't are saved, but are in no menu. */
+        fun isUsed(cfg: String?): Boolean =
+            cfg in ENGINE_IDS || cfg in PLAYER_SETTINGS || cfg?.startsWith("eq filter ") == true || cfg in VOICE_SETTINGS
 
         @Volatile private var instance: SettingsStore? = null
 

@@ -28,6 +28,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Sjanger</string>
     <string name="smart_field_composer">Komponist</string>
+    <string name="smart_field_comment">Merknad</string>
+    <string name="smart_field_grouping">Arbeid</string>
     <string name="smart_field_path">Filsti</string>
     <string name="smart_field_rating">Vurdering (stjerner)</string>
     <string name="smart_field_playcount">Tal avspelingar</string>

@@ -27,6 +27,8 @@
     <string name="smart_field_album">Albüm</string>
     <string name="smart_field_genre">Tür</string>
     <string name="smart_field_composer">Besteci</string>
+    <string name="smart_field_comment">Yorumcu</string>
+    <string name="smart_field_grouping">Çalış</string>
     <string name="smart_field_path">Dosya yolu</string>
     <string name="smart_field_rating">Puan (yıldız)</string>
     <string name="smart_field_playcount">Çalma sayısı</string>

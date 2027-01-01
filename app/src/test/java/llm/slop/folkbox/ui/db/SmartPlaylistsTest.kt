@@ -63,6 +63,17 @@ class SmartPlaylistsTest {
         assertEquals(4, run(Playlist("x", listOf(listOf(Rule(Field.GENRE, Op.IS, ""))))).size)
     }
 
+    @Test fun commentAndGroupingRules() {
+        val list = listOf(
+            Track("x", "d", "dir", "/x.flac", "Gloria", "Ann", "Al", "", "", "", 0, 1, 0, 1000, 320, 0, 0, 1, comment = "Live in Oslo", grouping = "Mass"),
+            Track("y", "d", "dir", "/y.flac", "Mass", "Bob", "Al", "", "", "", 0, 1, 0, 1000, 320, 0, 0, 1))
+        fun ids(r: Rule) = SmartPlaylists.tracks(Playlist("x", listOf(listOf(r))), list, 1, stats = { Stats() }).map { it.id }
+        assertEquals(listOf("x"), ids(Rule(Field.COMMENT, Op.CONTAINS, "live")))
+        assertEquals(listOf("y"), ids(Rule(Field.COMMENT, Op.NOT_CONTAINS, "live")))
+        // A song with no grouping has its title there, as in Rockbox's database.
+        assertEquals(listOf("x", "y"), ids(Rule(Field.GROUPING, Op.IS, "Mass")))
+    }
+
     @Test fun textSorts() {
         val b = SmartPlaylists.block(listOf(Playlist("T", sort = Sort.TITLE, descending = true), Playlist("Y", sort = Sort.GENRE)))
         assertTrue(b, "%format \"fmt_folkbox_1\" \"%s - %s\" title canonicalartist %sort = \"inverse\"" in b)

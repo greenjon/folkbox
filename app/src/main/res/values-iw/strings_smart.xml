@@ -27,6 +27,8 @@
     <string name="smart_field_album">אלבום</string>
     <string name="smart_field_genre">ז\'אנר</string>
     <string name="smart_field_composer">מלחין</string>
+    <string name="smart_field_comment">הערה</string>
+    <string name="smart_field_grouping">עבודה</string>
     <string name="smart_field_path">נתיב הקובץ</string>
     <string name="smart_field_rating">דירוג (כוכבים)</string>
     <string name="smart_field_playcount">מספר השמעות</string>

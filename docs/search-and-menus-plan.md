@@ -126,8 +126,7 @@ form can be richer without hand-editing tagnavi.
 
 - **Files added in the last N days** and **file modified:** tagnavi has no file-modified-time (mtime) match, and `entryage` counts
   scans.
-- **Performer, original date and comment:** the scanner doesn't read these tags. Comment and grouping are already in the
-  roadmap.
+- **Performer and original date:** the scanner doesn't read these tags. (Comment and grouping: built 2026-12-31.)
 - **An "Any field" rule:** this could be written as an OR across fields. It costs one clause per field per include rule,
   so it is left out.
 

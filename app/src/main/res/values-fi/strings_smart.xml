@@ -27,6 +27,8 @@
     <string name="smart_field_album">Albumi</string>
     <string name="smart_field_genre">Tyylilaji</string>
     <string name="smart_field_composer">Säveltäjä</string>
+    <string name="smart_field_comment">Kommentti</string>
+    <string name="smart_field_grouping">Työ</string>
     <string name="smart_field_path">Tiedostopolku</string>
     <string name="smart_field_rating">Arvostelu (tähdet)</string>
     <string name="smart_field_playcount">Soittokerrat</string>

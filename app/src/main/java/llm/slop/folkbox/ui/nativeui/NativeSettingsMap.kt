@@ -129,7 +129,7 @@ object NativeSettingsMap {
             Section(Lang("LANG_COLORS_MENU"), a("set_color_func:?2", "set_color_func:?3", "set_color_func:?4", "set_color_func:?5",
                 "set_color_func:?1", "set_color_func", "reset_color")),
             Section(Res(R.string.native_section_lists), s("show icons", "selector type", "list separator height", "list wraparound",
-                "scrollbar", "scrollbar width", "statusbar")),
+                "scrollbar", "scrollbar width", "list padding", "scroll speed", "scroll delay", "scroll step", "bidir limit", "statusbar")),
             Section(Res(R.string.native_section_panels), s(FolkboxSettings.WHEEL, FolkboxSettings.PANEL_PLAYLIST,
                 FolkboxSettings.WHEEL_SIDE, FolkboxSettings.WHEEL_SENSITIVITY)),
             Section(Lang("LANG_PM_MENU"), s("peak meter release", "peak meter hold", "peak meter clip hold") +
@@ -140,8 +140,8 @@ object NativeSettingsMap {
     )
 
     /**
-     * Rockbox menu items Folkbox doesn't do (Classic says "not available"), so Native leaves
-     * them out: Time & Date, Clear Backdrop, touchscreen calibration, selective key lock and
+     * Rockbox menu items Folkbox doesn't do, so neither interface shows
+     * them: Time & Date, Clear Backdrop, touchscreen calibration, selective key lock and
      * the file browser hotkey.
      */
     val NOT_AVAILABLE = setOf("time_screen", "clear_main_backdrop", "text:LANG_TOUCHSCREEN_CALIBRATE",

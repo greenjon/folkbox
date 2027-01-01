@@ -171,7 +171,6 @@ fun RockRow(
     selected: Boolean = false,
     enabled: Boolean = true,
     /** Greyed but still clickable (e.g. a setting Folkbox doesn't act on yet). */
-    dim: Boolean = false,
     /** Shown at the right, e.g. a value. */
     trailing: String? = null,
     onLongClick: (() -> Unit)? = null,
@@ -221,7 +220,7 @@ fun RockRow(
     val bar = hit && selBrush != null
     val pointer = hit && selBrush == null
     val color = when {
-        !enabled || (dim && !bar) -> Cabbie.Dim
+        !enabled -> Cabbie.Dim
         bar -> Cabbie.selectorText
         else -> Cabbie.Text
     }
@@ -249,7 +248,7 @@ fun RockRow(
                         Modifier.themedItem(lists, cfg, item)
                     }
                     else Modifier.themedLine(lists, listOfNotNull(label, text, sub),
-                        if (icon != null && showIcons) icon.rbIcon() else -1, showIcons, hit, trailing, !enabled || dim)
+                        if (icon != null && showIcons) icon.rbIcon() else -1, showIcons, hit, trailing, !enabled)
                 }
                 else Modifier.heightIn(min = 56.dp * Cabbie.scale.coerceAtLeast(1f))
                     .then(if (bar) Modifier.background(selBrush!!) else Modifier))
@@ -264,7 +263,7 @@ fun RockRow(
                 ))
                 .semantics {
                     if (selected) this.selected = true
-                    val states = listOfNotNull(state, if (dim) say.notUsed else null)
+                    val states = listOfNotNull(state)
                     if (states.isNotEmpty()) stateDescription = states.joinToString(", ")
                     // A themed line is drawn, not text: it says what the text would.
                     if (type != null || lists != null || label != null)

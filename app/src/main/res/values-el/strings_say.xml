@@ -21,7 +21,6 @@
     <string name="say_volume_down">Μείωση έντασης</string>
     <string name="say_hours_or_minutes">Εναλλαγή ωρών και λεπτών</string>
     <string name="say_set_alarm">Ορισμός ξυπνητηριού</string>
-    <string name="say_not_used">δεν χρησιμοποιείται ακόμη</string>
     <string name="say_type_folder">φάκελος</string>
     <string name="say_type_audio">ήχος</string>
     <string name="say_type_playlist">λίστα αναπαραγωγής</string>

@@ -82,6 +82,50 @@ class TagDbScanTest {
         assertEquals("Initialize Now", 1, update(true, child("a")))
     }
 
+    @Test fun oldDatabaseIsReadAgainForItsNewTags() = runBlocking {
+        fun old(id: String) = Track(id, "root", "", "/$id.flac", id, "", "", "", "", "", 0, 0, 0, 1000, 0, 1, 10, 1, stale = true)
+        TagDb.seed(listOf(old("a"), old("b")), mapOf("a" to Stats(3, 8, 100, 5, true)))
+        var reads = 0
+        val readTags = { c: TagDb.Child, _: String, _: String, _: String, commit: Int ->
+            reads++
+            // "b" can't be read just now.
+            if (c.id == "b") Track("b", "root", "", "/b.flac", "", "", "", "", "", "", 0, 0, 0, 0, 0, 1, 10, commit)
+            else Track(c.id, "root", "", "/a.flac", "a", "", "", "", "", "", 0, 0, 0, 1000, 0, 1, 10, commit, "Live", "Suite")
+        }
+        val files = listOf(child("a"), child("b"))
+        TagDb.scanCore(dir, false, "root", list = { files }, read = readTags)
+        assertEquals("Live", TagDb.track("a")!!.comment)
+        assertEquals("keeps its tags", "b", TagDb.track("b")!!.title)
+        assertEquals(8, TagDb.statsOf("a").rating)
+        assertEquals("nothing new was added", 1, TagDb.commits)
+        assertEquals(2, reads)
+        TagDb.scanCore(dir, false, "root", list = { files }, read = readTags)
+        assertEquals("only b is tried again", 3, reads)
+    }
+
+    /** Written by [TagDb] and read back: the partial file of a scan goes through the same code. */
+    @Test fun commentAndGroupingAreSaved() = runBlocking {
+        val files = (1..251).map { child("n$it") }
+        var reads = 0
+        val readTags = { c: TagDb.Child, _: String, _: String, _: String, commit: Int ->
+            if (++reads == 251) throw IllegalStateException("closed")
+            Track(c.id, "root", "", "/${c.id}.flac", c.id, "", "", "", "", "", 0, 0, 0, 1000, 0, 1, 10, commit, "C ${c.id}", "G")
+        }
+        TagDb.seed(emptyList(), emptyMap())
+        runCatching { TagDb.scanCore(dir, false, "root", list = { files }, read = readTags) }
+        TagDb.scanCore(dir, false, "root", list = { files }, read = readTags)
+        assertEquals("carried on, not started over", 252, reads)
+        assertEquals("C n7", TagDb.track("n7")!!.comment)
+        assertEquals("G", TagDb.track("n7")!!.grouping)
+    }
+
+    @Test fun longCommentsAreCutWhole() {
+        assertEquals("short", TagDb.fit("short"))
+        assertEquals(520, TagDb.fit("x".repeat(600)).length)
+        // 3 bytes each: 173 fit in 520 bytes, and the next isn't split.
+        assertEquals("語".repeat(173), TagDb.fit("語".repeat(300)))
+    }
+
     @Test fun checkpointOncePerBatch() = runBlocking {
         // 250 fresh reads, then 600 unchanged files that need no read: one checkpoint, not 600.
         val fresh = (1..250).map { child("n$it") }

@@ -27,6 +27,8 @@
     <string name="smart_field_album">Album</string>
     <string name="smart_field_genre">Thể loại</string>
     <string name="smart_field_composer">Nhà soạn nhạc</string>
+    <string name="smart_field_comment">Bình luận</string>
+    <string name="smart_field_grouping">Công việc</string>
     <string name="smart_field_path">Đường dẫn tệp</string>
     <string name="smart_field_rating">Xếp hạng (sao)</string>
     <string name="smart_field_playcount">Số lần phát</string>

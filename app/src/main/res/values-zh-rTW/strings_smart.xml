@@ -27,6 +27,8 @@
     <string name="smart_field_album">專輯</string>
     <string name="smart_field_genre">類型</string>
     <string name="smart_field_composer">作曲者</string>
+    <string name="smart_field_comment">註解</string>
+    <string name="smart_field_grouping">作品</string>
     <string name="smart_field_path">檔案路徑</string>
     <string name="smart_field_rating">評分（星級）</string>
     <string name="smart_field_playcount">播放次數</string>

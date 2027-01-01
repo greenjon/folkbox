@@ -66,6 +66,7 @@ object SmartPlaylists {
     enum class Field(val tag: String, val kind: Kind, val legacy: Boolean = false) {
         TITLE("title", Kind.TEXT), ARTIST("artist", Kind.TEXT), ALBUM_ARTIST("albumartist", Kind.TEXT),
         ALBUM("album", Kind.TEXT), GENRE("genre", Kind.TEXT), COMPOSER("composer", Kind.TEXT),
+        COMMENT("comment", Kind.TEXT), GROUPING("grouping", Kind.TEXT),
         PATH("filename", Kind.TEXT),
         RATING("rating", Kind.STARS), PLAYCOUNT("playcount", Kind.NUMBER), AUTOSCORE("autoscore", Kind.NUMBER),
         YEAR("year", Kind.NUMBER), LENGTH("length", Kind.TIME), BITRATE("bitrate", Kind.NUMBER),

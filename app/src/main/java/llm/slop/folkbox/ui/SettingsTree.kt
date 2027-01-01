@@ -212,13 +212,14 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                 if (tree == null) message = tr(R.string.settings_choose_music_folder_scan, cat.str("LANG_SELECT_DATABASE_DIRS"))
                 else {
                     val full = item.function == "tagcache_rebuild_with_splash"
-                    val go = {
+                    val go: () -> Unit = {
                         TagDb.scan(ctx, tree, full = full)
                         toast(cat.str("LANG_TAGCACHE_FORCE_UPDATE_SPLASH"))
                     }
                     // Initialize Now erases every rating and play count, so it asks first.
                     if (full) confirm = tr(R.string.browse_initialize_warning) + " " + cat.str("LANG_ARE_YOU_SURE") to go
-                    else go()
+                    // Update Now asks too, as Rockbox's gui_syncyesno_run() does with the item's name.
+                    else confirm = item.text to go
                 }
             "dirs_to_scan" -> pickRoot()
             // Display › Peak Meter (display_menu.c): Scale converts the range to the new one's units.
@@ -381,7 +382,6 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
                             @Suppress("UNUSED_EXPRESSION") revision
                             "%06X".format(ThemeColours.get(store, ThemeColours.index(item.param)))
                         } else null,
-                        dim = item.isSetting && setting != null && !store.isLive(setting),
                         // Rockbox lists don't show a setting's value; TalkBack says it.
                         state = if (item.isSetting && setting != null && setting.labels.isNotEmpty()) {
                             @Suppress("UNUSED_EXPRESSION") revision

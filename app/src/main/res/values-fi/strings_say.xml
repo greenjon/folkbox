@@ -21,7 +21,6 @@
     <string name="say_volume_down">Äänenvoimakkuus alas</string>
     <string name="say_hours_or_minutes">Vaihda tunnit ja minuutit</string>
     <string name="say_set_alarm">Aseta herätys</string>
-    <string name="say_not_used">ei vielä käytössä</string>
     <string name="say_type_folder">kansio</string>
     <string name="say_type_audio">ääni</string>
     <string name="say_type_playlist">soittolista</string>

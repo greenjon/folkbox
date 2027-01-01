@@ -34,13 +34,10 @@ headset and Bluetooth buttons.
 
 ## What it isn't
 
-Folkbox doesn't load Rockbox skins (`.wps`, `.sbs`) or fonts,
-and it doesn't speak its own menus: it works with TalkBack, Android's
-screen reader, instead. It has no recording, radio or games. Its own
-layouts and themes take the place of skins (see
-[Settings](07-settings.md#theme-settings)). Settings that Folkbox doesn't act
-on yet are still in the menu, dimmed, and are saved with your settings. The
-[Settings menu appendix](menu-tree.md) marks which they are.
+Folkbox doesn't speak its own menus: it works with TalkBack, Android's
+screen reader, instead. It has no recording, radio or games. Rockbox settings
+that Folkbox doesn't act on aren't in its menus, but a `.cfg` file keeps them.
+The [Settings menu appendix](menu-tree.md) lists everything that is there.
 
 ## About this manual
 

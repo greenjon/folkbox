@@ -21,7 +21,6 @@
     <string name="say_volume_down">Tugevus alla</string>
     <string name="say_hours_or_minutes">Vaheta tunnid ja minutid</string>
     <string name="say_set_alarm">Sea äratus</string>
-    <string name="say_not_used">pole veel kasutusel</string>
     <string name="say_type_folder">kaust</string>
     <string name="say_type_audio">heli</string>
     <string name="say_type_playlist">playlist</string>

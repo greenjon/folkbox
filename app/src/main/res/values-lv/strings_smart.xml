@@ -28,6 +28,8 @@
     <string name="smart_field_album">Albums</string>
     <string name="smart_field_genre">Žanrs</string>
     <string name="smart_field_composer">Komponists</string>
+    <string name="smart_field_comment">Komentāri</string>
+    <string name="smart_field_grouping">Darbs</string>
     <string name="smart_field_path">Faila ceļš</string>
     <string name="smart_field_rating">Vērtējums (zvaigznes)</string>
     <string name="smart_field_playcount">Atskaņojumu skaits</string>
