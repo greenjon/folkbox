@@ -301,8 +301,12 @@ Files: `README.md`, `CHANGELOG.md`, `docs/*`, `fastlane/metadata/**`.
 
 - Every deviation from Rockbox introduced since the baseline is in `docs/DIFFERENCES.md` (the owner's rule: the
   entry goes in with the change). Walk the commits since the baseline and check each behaviour change against it.
-  Entries for gaps that have since closed are removed. `DIFFERENCES.md` doesn't contradict itself (no entry says
-  something another entry or the manual says the opposite of).
+- **Every entry in `docs/DIFFERENCES.md` is still true.** It goes stale fast, and a change can make an old entry wrong
+  without touching the file, so checking only what's new isn't enough. In a full audit and before every release, read the
+  whole file and check each entry against the code, and against Rockbox's source at the current submodule commit. In
+  other targeted audits, check the entries about the lanes that are due. Remove entries for gaps that have closed.
+  No entry contradicts another one or the manual. The report says which sections were checked; if none were, it goes
+  under "Not checked".
 - The manual describes the current UI and menus. Its version line ("For Folkbox X.Y", checked by `release.sh`) is current, and
   `menu-tree.md` is regenerated (A3).
 - `README.md`: the feature list, the layout table and the build steps still work as written.
@@ -334,7 +338,7 @@ These are listed in the report as **decision** items and are never marked clean 
    D (polish), E (owner decisions) and F (new checks).
 5. **Fix**, with a test where practical. User-visible fixes get a changelog line, and deviations from Rockbox get
    a `docs/DIFFERENCES.md` entry.
-6. **Docs pass** last. Covers `docs/DIFFERENCES.md`, the manual, the changelog, the store text and this page.
+6. **Docs pass** last. Covers `docs/DIFFERENCES.md` (every entry, see A11), the manual, the changelog, the store text and this page.
 7. **New checks.** Turn any finding type seen twice into an automatic check.
 8. **Close.** Tag the commit (see above), add a row to the audit table, and move open items to
    `docs/ROADMAP.md`. Keep the merged report and the lane files until the next audit closes, then delete them (git
