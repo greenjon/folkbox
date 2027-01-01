@@ -17,6 +17,7 @@ Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 - **Import Modifications** says how many songs it updated.
 - **The first scan shows its progress on Native's Home** too, not only in Library.
 - **Smoother in big libraries**: opening folders in Native's Files, opening a folder in *Automatic Resume*'s folder list, and track changes with Home on screen no longer wait for files to be read.
+- **Rockbox's newest translations.** Galician now covers most of Rockbox's own menus (it was all English), and Italian, French, Ukrainian, Romanian, Moldovan and Dutch are improved.
 - **Closer to Rockbox**:
   - *Fade on Stop/Pause* fades on stop too.
   - *Add to Shortcuts* on a track or playlist makes a shortcut that plays it.

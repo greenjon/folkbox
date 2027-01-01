@@ -27,8 +27,6 @@ playlists, `.scrobbler.log`) need extra thought; changes inside Folkbox's own da
 ## Medium
 
 - Paste and delete with progress and a way to cancel, as in Rockbox.
-- Regenerate `rockbox_settings.json` and `langs/` from the current Rockbox (they're from 3a299f5). `settings-gen/` has
-  to add Cuesheet Support back first. It gets harder the longer it waits.
 - Long selected lines scroll in themed lists; then a theme's `%LB` scroll bar and tiled `%Lb` lists.
 - EQ and other sound changes heard at once with crossfade on (Rockbox's `lowlatency_callback`).
 - Home-screen widget and Quick Settings tile (`docs/ui-plan.md` step 16). In Native, the widget follows its colours.

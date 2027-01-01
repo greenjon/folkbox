@@ -13,10 +13,9 @@ followed yet:
 
 - **Cuesheet Support.** Rockbox removed the setting; cuesheets are always read. Folkbox keeps
   the setting on purpose, on by default (it was off up to 1.13.0), so this one stays different.
-- **Settings table and languages.** `rockbox_settings.json` and `langs/` are still those of
-  3a299f5. Regenerating them would remove Cuesheet Support, so `settings-gen/` has to add it back
-  first, and would add the EQ Optimizer below.
-- **EQ Optimizer.** A new plugin and Equalizer menu item. Folkbox has neither.
+  `settings-gen/` adds it to the settings table, with the titles Rockbox's languages had.
+- **EQ Optimizer.** A new plugin and Equalizer menu item. Folkbox doesn't have the plugin and
+  leaves the item out.
 - **Edit Menus.** Rockbox's Database has an entry that opens a new menu editor plugin
   (`%edit_menus` in `tagnavi.config`). Folkbox leaves the entry out. `%hide_special`, which hides
   the [All tracks], [Random] and [By album] rows of a menu item, is read but has no effect.

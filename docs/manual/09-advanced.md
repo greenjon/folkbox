@@ -74,7 +74,7 @@ Folkbox saves settings in Rockbox's `.cfg` format: plain text, one setting
 per line, written `name: value`, with lines starting with `#` ignored.
 
 ```
-# .cfg file created by Folkbox (settings from Rockbox 3a299f5dea)
+# .cfg file created by Folkbox (settings from Rockbox 5ea96e8307)
 bass: 2
 crossfeed: meier
 eq enabled: on

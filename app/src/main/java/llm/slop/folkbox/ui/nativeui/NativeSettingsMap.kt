@@ -141,11 +141,11 @@ object NativeSettingsMap {
 
     /**
      * Rockbox menu items Folkbox doesn't do, so neither interface shows
-     * them: Time & Date, Clear Backdrop, touchscreen calibration, selective key lock and
-     * the file browser hotkey.
+     * them: Time & Date, Clear Backdrop, touchscreen calibration, selective key lock,
+     * the file browser hotkey and EQ Optimizer.
      */
     val NOT_AVAILABLE = setOf("time_screen", "clear_main_backdrop", "text:LANG_TOUCHSCREEN_CALIBRATE",
-        "text:LANG_TOUCHSCREEN_RESET_CALIBRATION", "selectivesoftlock_set_mask", "text:LANG_HOTKEY_FILE_BROWSER")
+        "text:LANG_TOUCHSCREEN_RESET_CALIBRATION", "selectivesoftlock_set_mask", "text:LANG_HOTKEY_FILE_BROWSER", "eq_optimizer")
 
     /** The key of a Rockbox menu item, as [Action] names it; [langOf] gives a text's LANG_ id. */
     fun keyOf(function: String?, param: String?, textFn: String?, langOf: () -> String?): String? = when {

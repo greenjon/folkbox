@@ -37,6 +37,9 @@ def voice_strings(lang):
                 voice[cur] = t
     return voice
 
+# Rockbox's languages no longer have the title of Cuesheet Support, which Folkbox keeps (gen_settings.py).
+cue_titles = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cuesheet_titles.json"), encoding="utf-8"))
+
 en = json.load(open(english_json))
 names = en["lang_names"]
 en_labels = {s["index"]: s.get("labels") for s in en["settings"]}
@@ -49,6 +52,8 @@ for f in files:
     d = json.loads(raw)
     strings = {names[i]: t for i, t in enumerate(d["lang_strings"])
                if i < len(names) and t and t != en["lang"].get(names[i])}
+    if cue_titles.get(f, cue_titles["english"]) != cue_titles["english"]:
+        strings["LANG_CUESHEET_ENABLE"] = cue_titles[f]
     labels = {str(s["index"]): s["labels"] for s in d["settings"]
               if s.get("labels") and s["labels"] != en_labels.get(s["index"])}
     with open(os.path.join(outdir, f + ".json"), "w") as o:
