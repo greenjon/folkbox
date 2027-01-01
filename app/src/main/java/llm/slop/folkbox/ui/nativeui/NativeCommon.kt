@@ -220,6 +220,19 @@ object Thumbs {
         }
     }
 
+    /** The cover as a file, made if it isn't there, for other apps (CoverProvider.kt). */
+    suspend fun file(ctx: Context, key: String, item: () -> MediaItem?): File? = withContext(Dispatchers.IO) {
+        val f = File(ctx.cacheDir, "thumbs/" + md5(key) + ".jpg")
+        if (f.exists()) return@withContext f
+        val bmp = load(ctx, key, item = item)?.asAndroidBitmap() ?: return@withContext null
+        // In memory but no longer on disk (Android cleared the cache).
+        if (!f.exists()) runCatching {
+            f.parentFile?.mkdirs()
+            f.outputStream().use { o -> bmp.compress(Bitmap.CompressFormat.JPEG, 88, o) }
+        }
+        f.takeIf { it.exists() }
+    }
+
     private fun md5(s: String) = MessageDigest.getInstance("MD5").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
 }
 

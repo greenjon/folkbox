@@ -46,13 +46,10 @@ playlists, `.scrobbler.log`) need extra thought; changes inside Folkbox's own da
 - Native versions of screens that still look like Classic: Playlists first, then Track Info and Shortcuts
   (`docs/native-polish-plan.md`, Later).
 - Faster database scans.
+- Android Auto, later: Shuffle and rating buttons on its player, and lists that refresh after a database update.
 
 ## Large
 
-- Android Auto: a `MediaLibraryService` browse tree (artists, albums, playlists, folders). The manifest declares the
-  browse action, but nothing answers it. The same work likely fixes playback resumption: starting from the system's
-  media card, or from a headset or Bluetooth play button, after Folkbox was closed. Neither worked on the emulator in
-  the 2026-12-13 audit without such a service.
 - Keys only, for flip phones and players with buttons (`docs/keypad-plan.md`).
 - A desktop app, Linux first (`docs/desktop-plan.md`, agreed 2026-12-13).
 - Multi-value tags in Native's Library: `Artist A; Artist B` listed under both (likewise genres and composers). Needs a
@@ -72,7 +69,7 @@ playlists, `.scrobbler.log`) need extra thought; changes inside Folkbox's own da
 
 ## Waiting for something
 
-- Phone tests by the owner: a restore from backup, Sound Settings per Output and Play When Bluetooth Connects with
+- Phone tests by the owner: Android Auto in a car or Google's Desktop Head Unit, a restore from backup, Sound Settings per Output and Play When Bluetooth Connects with
   real devices, End of This Track near a track's end. Sound Settings per Output reads the route 300 ms after a device
   change, but Bluetooth can take about 1.5 s to move.
 - Reviewed translations of Folkbox's own text: all are machine drafts.

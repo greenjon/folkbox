@@ -92,6 +92,14 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     private var index = 0
     private var playWhenReady = false
     private var playbackState = Player.STATE_IDLE
+    /**
+     * The saved queue is loaded, but nobody has asked for it yet: Android may have started the service only
+     * to look at what could be resumed. The session then says "idle", which is what makes Media3 give
+     * Android the song for its media card, and keeps a notification from appearing.
+     */
+    private var dormant = false
+    /** "Start Screen: Resume Playback" hasn't had its turn: it plays when the app opens, not before. */
+    private var resumeOnOpen = false
     /** The engine is playing (or paused inside) the current entry. */
     private var engineActive = false
     /** Tracks that wouldn't open, one after another. */
@@ -255,7 +263,23 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         rewindEntry = entries[index]
         playbackState = Player.STATE_READY
         playWhenReady = false
-        if (setting("start in screen") == START_SCREEN_RESUME_PLAYBACK && Headphones.resumeAllowed(context)) {
+        dormant = true
+        resumeOnOpen = true
+    }
+
+    /** The app or a car shows the player now: the restored queue is there, paused. */
+    fun wake() {
+        if (!dormant) return
+        dormant = false
+        invalidateState()
+    }
+
+    /** Folkbox itself was opened. */
+    fun appOpened() {
+        wake()
+        if (!resumeOnOpen) return
+        resumeOnOpen = false
+        if (!engineActive && !playWhenReady && setting("start in screen") == START_SCREEN_RESUME_PLAYBACK && Headphones.resumeAllowed(context)) {
             handler.post { setPlaying(true); invalidateState() }
         }
     }
@@ -660,7 +684,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     /** Android first reports the outputs already there when the callback is registered: not a connection. */
     private var devicesPrimed = false
 
-    private fun canResume() = !playWhenReady && playbackState == Player.STATE_READY && entries.isNotEmpty()
+    private fun canResume() = !dormant && !playWhenReady && playbackState == Player.STATE_READY && entries.isNotEmpty()
 
     /** Play When Bluetooth Connects, once the route has moved to the device. */
     private val bluetoothPlay = Runnable { if (canResume()) { setPlaying(true); invalidateState() } }
@@ -1059,7 +1083,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
         val builder = State.Builder()
             .setAvailableCommands(commands)
             .setPlayWhenReady(playWhenReady, Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST)
-            .setPlaybackState(playbackState)
+            .setPlaybackState(if (dormant) Player.STATE_IDLE else playbackState)
             // Rockbox pitch x timestretch: how fast the track's time runs.
             .setPlaybackParameters(androidx.media3.common.PlaybackParameters(
                 Pitch.getSpeed(Pitch.pitch, Pitch.stretch) / Pitch.P100.toFloat()))
@@ -1079,6 +1103,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
 
     override fun handleSetPlayWhenReady(playWhenReady: Boolean): ListenableFuture<*> {
         if (partyLocked && !playWhenReady) return Futures.immediateVoidFuture()   // Rockbox: no pausing in party mode
+        dormant = false
         resumeOnFocusGain = false   // a user play or pause settles it: no auto-resume at focus regain
         if (playWhenReady && playbackState == Player.STATE_ENDED && entries.isNotEmpty()) {
             // Play after the end of the queue: start it again from the top.
@@ -1092,6 +1117,10 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
     }
 
     override fun handlePrepare(): ListenableFuture<*> {
+        if (dormant) {   // the queue is ready as it is; play() starts it
+            dormant = false
+            return Futures.immediateVoidFuture()
+        }
         playbackState = if (entries.isEmpty()) Player.STATE_ENDED else Player.STATE_READY
         if (playbackState == Player.STATE_READY && !engineActive) {
             if (playWhenReady && !requestFocus()) playWhenReady = false
@@ -1163,6 +1192,7 @@ class SlopPlayer(private val context: Context) : SimpleBasePlayer(Looper.getMain
             // Rockbox party mode: playing something new queues it last instead.
             return handleAddMediaItems(entries.size, mediaItems)
         }
+        dormant = false
         cancelFolderJob()
         if (engineActive) {
             autobookmark(promptOk = true)

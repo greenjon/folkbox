@@ -28,7 +28,8 @@ LANES = {
         "engine/*", "app/src/main/cpp/*", P + "Engine.kt", "android-native/*", "host/*", "third_party/rockbox",
         ".gitmodules"]),
     "A2": ("Playback, playlists, media session", [
-        P + "SlopPlayer.kt", P + "PlaybackService.kt", P + "PlaybackMemory.kt", P + "PlaylistFiles.kt",
+        P + "SlopPlayer.kt", P + "PlaybackService.kt", P + "MediaTree.kt", P + "BrowseId.kt", P + "CoverProvider.kt", P + "ResumeReceiver.kt",
+        P + "PlaybackMemory.kt", P + "PlaylistFiles.kt",
         P + "FolderWalk.kt", P + "HeadsetButton.kt", P + "PowerMgmt.kt", P + "Bookmarks.kt", P + "Cuesheet.kt",
         P + "Pitch.kt", P + "Engine.kt", P + "MainActivity.kt", UI + "BookmarksUi.kt", UI + "PlaylistsUi.kt",
         UI + "PlaylistMenu.kt", UI + "PitchScreen.kt", T + "CuesheetTest.kt", T + "PitchTest.kt",

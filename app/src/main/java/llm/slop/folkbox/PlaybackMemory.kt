@@ -59,7 +59,7 @@ class PlaybackMemory(private val context: Context) {
         val droppedIds: List<String> = emptyList(),
     )
 
-    private val playlistFile = File(context.filesDir, "resume_playlist.json")
+    private val playlistFile = File(context.filesDir, PLAYLIST_FILE)
 
     /**
      * Saves the queue on a background thread, in call order: it happens at
@@ -223,6 +223,11 @@ class PlaybackMemory(private val context: Context) {
 
     companion object {
         private const val TAG = "PlaybackMemory"
+        private const val PLAYLIST_FILE = "resume_playlist.json"
+
+        /** Is there a saved queue to go on with? */
+        fun hasPlaylist(context: Context) = File(context.filesDir, PLAYLIST_FILE).length() > 0
+
         @Volatile private var logStarted = false
         /** One per process, so saves stay in order across service restarts. */
         private val writer = Executors.newSingleThreadExecutor { Thread(it, "resume-writer") }

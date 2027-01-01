@@ -15,21 +15,33 @@ import android.app.PendingIntent
 import android.content.Intent
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.session.LibraryResult
+import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaSession
-import androidx.media3.session.MediaSessionService
 import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionResult
+import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.SettableFuture
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 /**
  * Keeps playback going in the background and publishes the MediaSession:
  * the media notification, lock screen controls, headset and Bluetooth buttons.
- * Media3 runs it in the foreground while something plays.
+ * Media3 runs it in the foreground while something plays. Android Auto and the like browse the music
+ * through it ([MediaTree]).
  */
 @UnstableApi
-class PlaybackService : MediaSessionService() {
-    private var session: MediaSession? = null
+class PlaybackService : MediaLibraryService() {
+    private var session: MediaLibrarySession? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val tree by lazy { MediaTree(applicationContext) }
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
     private var power: PowerMgmt.Target? = null
     /** Rockbox's battery announcements, while Folkbox is playing (Announce Battery Level). */
     private var battery: Talk.BatteryWatch? = null
@@ -76,9 +88,7 @@ class PlaybackService : MediaSessionService() {
             }, androidx.core.content.ContextCompat.getMainExecutor(this))
             true
         }
-        session = MediaSession.Builder(this, player)
-            .setSessionActivity(openApp)
-            .setCallback(object : MediaSession.Callback {
+        session = MediaLibrarySession.Builder(this, player, object : MediaLibrarySession.Callback {
                 override fun onConnect(
                     session: MediaSession,
                     controller: MediaSession.ControllerInfo,
@@ -86,12 +96,25 @@ class PlaybackService : MediaSessionService() {
                     // A-B and bookmark commands write files and change the
                     // queue: only Folkbox's own controllers (same app) get them.
                     val own = controller.packageName == packageName && controller.uid == android.os.Process.myUid()
+                    // Android checks the name a framework browser gives; a Media3 one only says it.
+                    val named = controller.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION ||
+                        packageManager.getPackagesForUid(controller.uid)?.contains(controller.packageName) == true
+                    val car = named && (session.isAutoCompanionController(controller) || session.isAutomotiveController(controller))
                     if (!own) {
+                        if (car) player.wake()
+                        // The library only for a car, and for apps Android trusts with media (its own
+                        // screens, Bluetooth, those with notification access): not for every app.
+                        val browse = car || (named && (controller.isTrusted || controller.packageName == "com.android.systemui"))
+                        if (browse) CoverProvider.grant(this@PlaybackService, controller.packageName)
                         return MediaSession.ConnectionResult.AcceptedResultBuilder(session)
-                            .setAvailableSessionCommands(MediaSession.ConnectionResult.DEFAULT_SESSION_COMMANDS)
+                            .setAvailableSessionCommands(if (browse) MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS
+                                else MediaSession.ConnectionResult.DEFAULT_SESSION_COMMANDS)
                             .build()
                     }
-                    val commands = MediaSession.ConnectionResult.DEFAULT_SESSION_COMMANDS.buildUpon()
+                    if (!session.isMediaNotificationController(controller)) player.appOpened()
+                    // With the library: Media3 gives Android's media card the commands of its own notification
+                    // controller, and without these the card can't be used to resume.
+                    val commands = MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon()
                         .add(SessionCommand(CMD_AB_SET_A, android.os.Bundle.EMPTY))
                         .add(SessionCommand(CMD_AB_SET_B, android.os.Bundle.EMPTY))
                         .add(SessionCommand(CMD_AB_RESET, android.os.Bundle.EMPTY))
@@ -152,11 +175,120 @@ class PlaybackService : MediaSessionService() {
                         if (uri == null || !playableScheme(uri.scheme)) null else item.buildUpon().setUri(uri).build()
                     }.toMutableList()
                 )
+
+                // A song chosen in the library comes as its ID alone, a spoken request as its words.
+                override fun onSetMediaItems(
+                    mediaSession: MediaSession,
+                    controller: MediaSession.ControllerInfo,
+                    mediaItems: MutableList<MediaItem>,
+                    startIndex: Int,
+                    startPositionMs: Long,
+                ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+                    val one = mediaItems.singleOrNull()
+                    val words = one?.requestMetadata?.searchQuery
+                    if (one == null || (words == null && !BrowseId.isSong(one.mediaId))) {
+                        return super.onSetMediaItems(mediaSession, controller, mediaItems, startIndex, startPositionMs)
+                    }
+                    PowerMgmt.userActivity()
+                    if (words != null && words.isBlank() && player.mediaItemCount > 0) {
+                        // "Play music": go on with what's there.
+                        androidx.media3.common.util.Util.handlePlayButtonAction(player)
+                        return Futures.immediateFailedFuture(UnsupportedOperationException("resumed"))
+                    }
+                    return future {
+                        val (items, start) = (if (words != null) tree.spoken(words) else tree.queueFor(one.mediaId))
+                            ?: throw IllegalArgumentException("nothing to play")
+                        MediaSession.MediaItemsWithStartPosition(items, start, 0)
+                    }
+                }
+
+                // For Android's media card after a restart. A play button finds the queue already in the player.
+                override fun onPlaybackResumption(
+                    mediaSession: MediaSession,
+                    controller: MediaSession.ControllerInfo,
+                ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> = future {
+                    val (items, index, position) = tree.saved() ?: throw UnsupportedOperationException("no saved queue")
+                    MediaSession.MediaItemsWithStartPosition(items, index, position)
+                }
+
+                override fun onGetLibraryRoot(
+                    session: MediaLibrarySession,
+                    browser: MediaSession.ControllerInfo,
+                    params: LibraryParams?,
+                ): ListenableFuture<LibraryResult<MediaItem>> = Futures.immediateFuture(LibraryResult.ofItem(tree.root(), params))
+
+                override fun onGetChildren(
+                    session: MediaLibrarySession,
+                    browser: MediaSession.ControllerInfo,
+                    parentId: String,
+                    page: Int,
+                    pageSize: Int,
+                    params: LibraryParams?,
+                ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = future {
+                    tree.children(parentId)?.let { LibraryResult.ofItemList(BrowseId.slice(it, page, pageSize), params) }
+                        ?: LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE)
+                }
+
+                override fun onSearch(
+                    session: MediaLibrarySession,
+                    browser: MediaSession.ControllerInfo,
+                    query: String,
+                    params: LibraryParams?,
+                ): ListenableFuture<LibraryResult<Void>> {
+                    scope.launch { session.notifySearchResultChanged(browser, query, tree.search(query).size, params) }
+                    return Futures.immediateFuture(LibraryResult.ofVoid())
+                }
+
+                override fun onGetSearchResult(
+                    session: MediaLibrarySession,
+                    browser: MediaSession.ControllerInfo,
+                    query: String,
+                    page: Int,
+                    pageSize: Int,
+                    params: LibraryParams?,
+                ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = future {
+                    LibraryResult.ofItemList(BrowseId.slice(tree.search(query), page, pageSize), params)
+                }
             })
+            .setSessionActivity(openApp)
             .build()
     }
 
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
+    private fun <T> future(work: suspend () -> T): ListenableFuture<T> {
+        val f = SettableFuture.create<T>()
+        scope.launch {
+            try { f.set(work()) } catch (e: Exception) { f.setException(e) }
+        }
+        return f
+    }
+
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = session
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == Intent.ACTION_MEDIA_BUTTON) {
+            handler.removeCallbacks(keepPromise)
+            handler.postDelayed(keepPromise, PROMISE_MS)
+        }
+        return super.onStartCommand(intent, flags, startId)
+    }
+
+    /**
+     * Android ends an app whose service was started for playback and never came to the foreground. When a
+     * play button started it but nothing plays (a phone call, the card is out), show that briefly.
+     */
+    private val keepPromise = Runnable {
+        if (session?.player?.isPlaying != false) return@Runnable
+        runCatching {
+            val nm = getSystemService(android.app.NotificationManager::class.java)
+            nm.createNotificationChannel(android.app.NotificationChannel(PROMISE_CHANNEL, getString(R.string.app_name),
+                android.app.NotificationManager.IMPORTANCE_LOW))
+            val n = android.app.Notification.Builder(this, PROMISE_CHANNEL)
+                .setSmallIcon(R.drawable.media3_notification_small_icon).setContentTitle(getString(R.string.app_name)).build()
+            androidx.core.app.ServiceCompat.startForeground(this, PROMISE_ID, n,
+                if (android.os.Build.VERSION.SDK_INT >= 29) android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0)
+            stopForeground(STOP_FOREGROUND_REMOVE)
+        }.onFailure { android.util.Log.w("PlaybackService", "foreground for a play button failed", it) }
+    }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         // Swiping the app away keeps music playing, but not a paused player.
@@ -165,6 +297,11 @@ class PlaybackService : MediaSessionService() {
     }
 
     companion object {
+        /** Android allows 10 s at most; a headset's presses are counted for up to 1.6 s first. */
+        private const val PROMISE_MS = 4_000L
+        private const val PROMISE_ID = 2001
+        private const val PROMISE_CHANNEL = "resume"
+
         /** A-B repeat, for controllers: send these as custom session commands. The
          *  markers come back in the session extras (ms, -1 when unset). */
         const val CMD_AB_SET_A = "folkbox.AB_SET_A"
@@ -186,6 +323,8 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        handler.removeCallbacks(keepPromise)
+        scope.cancel()
         headset.release()
         battery?.stop()
         battery = null

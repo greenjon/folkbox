@@ -279,6 +279,14 @@ followed yet:
   settings in use) with a splash naming it. Volume and Channel Configuration aren't in the
   sets. All Bluetooth devices share one set. The output is noticed only while the player
   runs. English titles only.
+- **Android Auto and resuming from Android.** Folkbox additions. A car (or
+  another media browser Android trusts) can browse Home, Library, Playlists and
+  Files, and search. Choosing a song queues its whole list; a song found by
+  searching plays alone, as in Native. Lists over 100 rows are split by letter
+  or into hundreds. It replaces a changed playlist without the *Warn When
+  Erasing Dynamic Playlist* question, which a car can't show. A play button or
+  Android's media card starts a closed Folkbox at the saved position, whatever
+  *Start Screen* says; that setting acts only when the app itself is opened.
 - **Headset Multi-Press Time.** A Folkbox addition at the end of Playback
   Settings. The headset button (KEYCODE_HEADSETHOOK or MEDIA_PLAY_PAUSE)
   plays/pauses with one press, skips to the next track with two and the

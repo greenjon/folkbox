@@ -83,6 +83,18 @@ times for the previous one (see Headset Multi-Press Time in
 headphones are unplugged, and pauses or ducks for calls and other apps'
 sounds.
 
+After Folkbox was closed, a headset's or Bluetooth device's play button
+starts it again where you stopped. So does the media card Android keeps in
+Quick Settings, also after the phone was restarted.
+
+**In the car:** Folkbox works with Android Auto. Home, Library, Playlists and
+Files are there as in the Native interface; Home and Library need the
+database. Choose a song to play its whole list from there, or ask for an
+artist, album, playlist or song by voice. If Folkbox isn't shown and you
+didn't install it from an app store, turn on *Unknown sources* in Android
+Auto's developer settings.
+
+
 To stop completely, pause and swipe the notification away, or hold the play
 button on the While Playing Screen (stop).
 
