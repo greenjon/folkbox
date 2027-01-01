@@ -34,13 +34,16 @@ LANES = {
         UI + "PlaylistMenu.kt", UI + "PitchScreen.kt", T + "CuesheetTest.kt", T + "PitchTest.kt",
         "app/src/test/resources/pitch_vectors.txt", P + "AppScope.kt", P + "Headphones.kt", P + "BluetoothAutoplay.kt",
         P + "OutputSets.kt", T + "BluetoothAutoplayTest.kt", T + "OutputSetsTest.kt", T + "PlayableSchemeTest.kt",
-        UI + "nativeui/NativeQueue.kt", UI + "nativeui/NativeGroupMenu.kt", UI + "nativeui/NativeCommon.kt"]),
+        UI + "nativeui/NativeQueue.kt", UI + "nativeui/NativeGroupMenu.kt", UI + "nativeui/NativeCommon.kt",
+        P + "PlaylistRules.kt", P + "PlaylistDuplicates.kt", P + "ShuffleBy.kt", T + "FolderWalkTest.kt",
+        T + "PlaylistRulesTest.kt", T + "PlaylistDuplicatesTest.kt", T + "ShuffleByTest.kt"]),
     "A3": ("Settings, config.cfg, shortcuts", [
         P + "RockboxSettings.kt", A + "rockbox_settings.json", "settings-gen/*", "engine/sb_settings.*",
         UI + "SettingsTree.kt", UI + "GraphicalEq.kt", P + "Shortcuts.kt", UI + "ShortcutsUi.kt",
         T + "ShortcutsTest.kt", "scripts/manual_menu_tree.py", P + "OutputSets.kt", P + "ParametricEq.kt", P + "Backup.kt",
         T + "OutputSetsTest.kt", T + "ParametricEqTest.kt", T + "BackupTest.kt", UI + "nativeui/NativeSettings.kt",
-        UI + "nativeui/NativeSettingsMap.kt", T + "ui/nativeui/NativeSettingsMapTest.kt"]),
+        UI + "nativeui/NativeSettingsMap.kt", T + "ui/nativeui/NativeSettingsMapTest.kt",
+        P + "OrderList.kt"]),
     "A4": ("Database, tagnavi, ratings", [
         UI + "db/*", P + "RockboxTagFile.kt", UI + "Database.kt", UI + "Rater.kt", UI + "RatingFilter.kt",
         T + "ui/db/*", UI + "nativeui/NativeSmart.kt", UI + "nativeui/NativeLibrary.kt", UI + "nativeui/SearchFilter.kt",

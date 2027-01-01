@@ -3,6 +3,15 @@
 Every release of Folkbox and its date, newest first. GitHub keeps only the 5 newest releases to download.
 Folkbox was called SlopBox up to 1.3.3 and Sockhop in 1.4.0.
 
+## Next release
+
+- **Rockbox's newest decoders** (its code of 2026-12-30):
+  - AAC files that carry volume data for quiet listening (dynamic range control) play properly. Many came out as noise.
+  - A wrong constant in the MP3 decoder is fixed, which makes MP3s slightly more accurate.
+  - Building the database reads FLAC, Ogg Vorbis, Opus and Speex tags with less work.
+- **Recently Added** no longer loses albums when *Update Now* finds nothing new.
+- **Themes with a small font**: list rows are at least as high as their icons, as in Rockbox. With *Line Padding* off the icons were cut.
+
 ## 1.15.0 (2026-12-29)
 
 - **Duplicates in playlists.** Rockbox adds songs to a saved playlist without looking at what is already in it. Folkbox now checks:

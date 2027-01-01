@@ -73,12 +73,16 @@ it out. Use `--since <rev>` to scope from somewhere else, such as a release tag.
 | 2026-12-13 | `audit-2026-12-13` | full | First audit. 50 bug/wrong findings (47 distinct), all verified; fixed in 621b975 and c1574de except playback resumption (ROADMAP). Report: `.planning/audit-2026-12-13.md`. |
 | 2026-12-16 | `audit-2026-12-16` | full | 1.7.2 to 1.11.1, read inline (no reviewer agents). 6 bugs, 1 wrong doc, all fixed. Report: `.planning/audit-2026-12-16.md`. |
 | 2026-12-22 | `audit-2026-12-22` | changed lanes (all due) | 1.12.0 to 1.13 before release, four reviewer agents plus A0 inline. 13 bugs, 1 wrong doc, all fixed; owner items in ROADMAP. Report: `.planning/audit-2026-12-22.md`. |
+| 2026-12-31 | `audit-2026-12-31` | full | 1.13 to after 1.15.0, read inline (no reviewer agents). No bugs; 2 stale items fixed; one Rockbox Opus item in ROADMAP. Report: `.planning/audit-2026-12-31.md`. |
 
 ## Testing without touching the owner's library
 
 The owner's phone holds their real library, playlist, resume point, settings, playback log and runtime database.
 An audit must never change them.
 
+- Run `export ANDROID_SERIAL=emulator-5554` (or the serial `adb devices` shows for the emulator) before any other
+  `adb` command, in every shell. Without it `adb` uses whatever is connected: on 2026-12-31 the audit build went to the
+  owner's phone because the emulator wasn't up yet.
 - Test on the emulator (AVD `lsd_test`) with a small test library: a few FLAC, MP3, Opus and AAC files, one album
   with a `.cue` sheet, one track with an `.lrc` file and one with embedded art. Push it to
   `/sdcard/Music/folkbox-audit/`.

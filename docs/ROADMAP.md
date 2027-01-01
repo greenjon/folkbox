@@ -228,3 +228,11 @@ changelog 17.
   folder changes~~ (fixed 2026-12-22).
 - The panel dots are 32 dp high, under the 48 dp touch target. Undecided:
   a taller strip takes 16 dp from the theme in portrait.
+
+## From the 2026-12-31 audit
+
+- Opus files end a few milliseconds early (312 frames, 6.5 ms, in a 5 s test
+  file): Rockbox's `opus.c` skips the packet marked end-of-stream and returns
+  an error at a normal end. Report it on the Rockbox forum.
+- MP3 precision: a patch went to the Rockbox forum on 2026-12-31. If Rockbox
+  takes it, it comes with the next submodule update.
