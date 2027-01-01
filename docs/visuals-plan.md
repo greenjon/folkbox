@@ -5,7 +5,7 @@ Status: **draft 2026-12-21**, not agreed, nothing built. File references are as 
 Pictures that move with the music. This comes in two steps:
 
 1. **Rockbox's own visualizers** (spectrum, oscilloscope, VU meter), ported like the other plugins. They are cheap,
-   they are what Rockbox does, and they are on the roadmap already (`docs/ROADMAP.md`, 1.2 and 2.0).
+   they are what Rockbox does, and they are on the roadmap already (`docs/ROADMAP.md`, Medium).
 2. **Liquid LSD**, optional. These are the full-screen GPU visuals from `~/projects/liquid-lsd` that spazradio uses.
    They give Folkbox the Winamp/MilkDrop effect, but they cost app size, battery and a licence decision. They are not
    Rockbox, so step 2 goes in `docs/DIFFERENCES.md` as an addition.

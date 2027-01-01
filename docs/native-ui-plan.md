@@ -1,6 +1,6 @@
 # Folkbox Native interface
 
-Status: agreed 2026-12-20, nothing built yet. File references as of 1.11.4.
+Status: agreed 2026-12-20, released in 1.12.0. File references as of 1.11.4.
 Mockup (private to the owner): https://claude.ai/artifact/YGZPP7RMVD2MPVoCACbmNu
 
 ## Goal

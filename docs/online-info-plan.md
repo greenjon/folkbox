@@ -1,6 +1,6 @@
 # Online Info: plan
 
-Status: **agreed and built 2026-12-21** (phases 1–6), checked on the emulator. Not released yet.
+Status: **agreed and built 2026-12-21** (phases 1–6), released in 1.13.0.
 
 Cantata-style information about what is playing: an artist's biography, an album's story, a song's background, and
 lyrics fetched when none are on the phone. Rockbox has none of this (it never goes online), so the whole feature is a
