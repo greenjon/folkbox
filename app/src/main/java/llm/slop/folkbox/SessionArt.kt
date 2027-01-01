@@ -20,7 +20,8 @@ import java.io.ByteArrayOutputStream
 /**
  * Album art for the media session (notification, lock screen, head units): the
  * art the playing screen resolves ([llm.slop.folkbox.ui.TagReader], honouring
- * "Album Art"), scaled to at most [MAX_PX] and encoded as JPEG. Blocking: call
+ * "Album Art") or a record if there is none (a head unit would keep the last
+ * song's cover for a while, then show nothing), scaled to at most [MAX_PX] and encoded as JPEG. Blocking: call
  * off the main thread.
  */
 object SessionArt {
@@ -34,7 +35,7 @@ object SessionArt {
     }
 
     suspend fun load(ctx: Context, item: MediaItem): ByteArray? = try {
-        val art = llm.slop.folkbox.ui.TagReader.read(ctx, item, withArt = true).art ?: return null
+        val art = llm.slop.folkbox.ui.TagReader.read(ctx, item, withArt = true).art ?: return CoverTile.record(ctx).readBytes()
         var bmp = art.asAndroidBitmap()
         val (w, h) = fit(bmp.width, bmp.height)
         if (w != bmp.width || h != bmp.height) bmp = Bitmap.createScaledBitmap(bmp, w, h, true)

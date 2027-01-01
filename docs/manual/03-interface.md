@@ -82,7 +82,10 @@ icon.
 
 Type to search your music. With **Any** chosen (the first chip under the
 box) the results are grouped into artists, albums, songs and folders. Songs
-match on title, artist, album, album artist, composer or genre. The last
+match on title, artist, album, album artist, composer or genre. Words that
+start with what you typed come before words that only contain it, and matches in the title and artist
+come first. A song found by something else, such as its composer, shows that
+on its second line. The last
 line, **Search settings for …**, looks for the same words in Settings.
 
 The other chips search one field and show one list:

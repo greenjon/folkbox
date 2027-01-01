@@ -10,7 +10,6 @@ playlists, `.scrobbler.log`) need extra thought; changes inside Folkbox's own da
 
 ## Small
 
-- StrictMode in debug builds, to catch file reads on the main thread.
 - Cuesheets in `/.rockbox/cue/`, as Rockbox looks for them (Folkbox: a folder in the music folder).
 - `bookmark.ignore` and `bookmark.unignore` files.
 - `%hide_special` in database menus: read, but has no effect.
@@ -69,7 +68,7 @@ playlists, `.scrobbler.log`) need extra thought; changes inside Folkbox's own da
 
 ## Waiting for something
 
-- Phone tests by the owner: Android Auto in a car or Google's Desktop Head Unit, a restore from backup, Sound Settings per Output and Play When Bluetooth Connects with
+- Phone tests by the owner: a restore from backup, Sound Settings per Output and Play When Bluetooth Connects with
   real devices, End of This Track near a track's end. Sound Settings per Output reads the route 300 ms after a device
   change, but Bluetooth can take about 1.5 s to move.
 - Reviewed translations of Folkbox's own text: all are machine drafts.

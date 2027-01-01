@@ -38,6 +38,34 @@ class SearchFilterTest {
         assertEquals(listOf("Dub Album"), searchLibrary(lib, "someone", SearchField.Any).albums.map { it.name })
     }
 
+    @Test fun anyListsWordStartsFirst() {
+        // Alphabetically "Beautiful" comes first, and enough of them would push Autechre off the list.
+        val many = LibraryIndex((1..60).map { t("b$it", "A Beautiful Day $it", "Band", "Days") } +
+            t("x", "Zoo", "Autechre", "Amber") + t("y", "Rising (Aurora)", "Zed", "Zed"))
+        val r = searchLibrary(many, "AU", SearchField.Any)
+        assertEquals(listOf("y", "x"), r.songs.take(2).map { it.id })
+        assertEquals(50, r.songs.size)
+    }
+
+    @Test fun anyListsTheTitleBeforeHiddenFields() {
+        val l = LibraryIndex(listOf(t("c", "Copy Cat", "Skream", "Outside", composer = "Autumn Rowe"), t("a", "Breakin", "LSN", "Automation EP"),
+            t("t", "Zoo Autumn", "Die", "X"), t("r", "Yes", "Author", "Y"), t("i", "Beautiful", "Z", "Z")))
+        assertEquals(listOf("t", "r", "a", "c", "i"), searchLibrary(l, "au", SearchField.Any).songs.map { it.id })
+        fun why(id: String) = foundBy(l.tracks.first { it.id == id }, "Au ")
+        assertEquals(SearchField.Composer to "Autumn Rowe", why("c"))
+        assertEquals(SearchField.Album to "Automation EP", why("a"))
+        listOf("t", "r", "i").forEach { assertEquals(null, why(it)) }
+        assertEquals(null, foundBy(l.albums.first { it.name == "Automation EP" }, "au"))
+        assertEquals("Someone", foundBy(lib.albums.first { it.name == "Dub Album" }, "someone"))
+    }
+
+    @Test fun wordStarts() {
+        assertTrue(startsWord("the au pair", "au"))
+        assertTrue(startsWord("beau (aurora)", "au"))
+        assertTrue(!startsWord("black is beautiful", "au"))
+        assertTrue(!startsWord("", "au"))
+    }
+
     @Test fun oneField() {
         assertEquals(setOf("1", "2"), ids(searchLibrary(lib, "DUB", SearchField.Title)))
         assertEquals(listOf("Dub Album"), searchLibrary(lib, "dub", SearchField.Album).albums.map { it.name })

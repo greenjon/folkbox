@@ -57,6 +57,7 @@ import llm.slop.folkbox.ui.MusicTree
 fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: BrowserState, pickRoot: () -> Unit) {
     val ctx = LocalContext.current
     val lib = rememberLibrary()
+    val rows = LocalSongRows.current
     val focus = remember { FocusRequester() }
     var results by remember { mutableStateOf<SearchResults?>(null) }
     val query = nnav.searchQuery
@@ -135,7 +136,9 @@ fun SearchScreen(controller: MediaController?, nnav: NativeNav, browser: Browser
                 val songs = sorted
                 items(songs, key = { "s:" + it.id }) { t ->
                     TrackRow(t, onClick = { t.toItem(ctx)?.let { play(ctx, nnav, controller, listOf(it)) } },
-                        onMore = { t.toItem(ctx)?.let { nnav.trackMenu = TrackRef(it) } })
+                        onMore = { t.toItem(ctx)?.let { nnav.trackMenu = TrackRef(it) } },
+                        // The usual line, unless what matched isn't on it.
+                        line = if (any && foundBy(t, query)?.second?.let { it !in songLine(t, rows.line) } == true) foundLine(t, query) else null)
                 }
             }
             if (r.folders.isNotEmpty()) {

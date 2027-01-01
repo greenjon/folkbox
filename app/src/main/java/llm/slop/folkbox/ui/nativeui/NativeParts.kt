@@ -198,17 +198,18 @@ fun songRight(t: Track, right: Int, stats: (String) -> llm.slop.folkbox.ui.db.St
 
 /**
  * A database track as a [SongRow]. A [number]ed row (an album's page) shows the track number and
- * length; any other follows Song Rows. A [trailing] text given here wins over the right side's.
+ * length; any other follows Song Rows. A [trailing] text given here wins over the right side's,
+ * and a [line] over the second line.
  */
 @Composable
-fun TrackRow(track: Track, onClick: () -> Unit, onMore: (() -> Unit)?, showCover: Boolean = true, number: Boolean = false, trailing: String = "") {
+fun TrackRow(track: Track, onClick: () -> Unit, onMore: (() -> Unit)?, showCover: Boolean = true, number: Boolean = false, trailing: String = "", line: String? = null) {
     val rows = LocalSongRows.current
     val ctx = LocalContext.current
     // Rating and play count change while the list is shown: read the revision so the row follows.
     if (!number && rows.right in 3..4) TagDb.statsRevision
     SongRow(
         title = track.title.ifEmpty { track.name.substringBeforeLast('.') },
-        subtitle = if (number) track.artist else songLine(track, rows.line),
+        subtitle = line ?: if (number) track.artist else songLine(track, rows.line),
         cover = {
             if (showCover) Cover(track, rows.cover, 8.dp)
             else Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {

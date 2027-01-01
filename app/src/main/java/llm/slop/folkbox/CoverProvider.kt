@@ -24,10 +24,12 @@ import llm.slop.folkbox.ui.db.TagDb
 import llm.slop.folkbox.ui.nativeui.Thumbs
 import llm.slop.folkbox.ui.nativeui.coverKey
 import llm.slop.folkbox.ui.nativeui.toItem
+import java.io.File
 import java.io.FileNotFoundException
 
 /**
- * Small album covers for [MediaTree]'s lists, by a song's document ID. Not exported: only the apps
+ * Small album covers for [MediaTree]'s lists, by a song's document ID, and its letters as pictures
+ * ([CoverTile]); a song without a cover gets a record. Not exported: only the apps
  * [PlaybackService] lets browse the library are granted it ([grant]).
  */
 class CoverProvider : ContentProvider() {
@@ -35,14 +37,21 @@ class CoverProvider : ContentProvider() {
 
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
         val ctx = context ?: throw FileNotFoundException()
-        val id = uri.pathSegments.takeIf { it.size == 2 && it[0] == PATH }?.get(1)
-        if (mode != "r" || id == null) throw FileNotFoundException(uri.toString())
-        val file = runBlocking {
-            TagDb.load(ctx)
-            withTimeoutOrNull(5_000) { while (!TagDb.loaded) delay(50) }
-            TagDb.track(id)?.let { t -> Thumbs.file(ctx, t.coverKey()) { t.toItem(ctx) } }
+        val p = uri.pathSegments
+        if (mode != "r" || p.firstOrNull() != PATH) throw FileNotFoundException(uri.toString())
+        val file = when {
+            p.size == 2 -> cover(ctx, p[1])
+            p.size == 3 && p[1] == LETTER && p[2].length in 1..3 -> CoverTile.letter(ctx, p[2])
+            else -> null
         } ?: throw FileNotFoundException(uri.toString())
         return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+    }
+
+    /** The cover of the song [id], a record if it has none; null if the library has no such song. */
+    private fun cover(ctx: Context, id: String): File? = runBlocking {
+        TagDb.load(ctx)
+        withTimeoutOrNull(5_000) { while (!TagDb.loaded) delay(50) }
+        TagDb.track(id)?.let { t -> Thumbs.file(ctx, t.coverKey()) { t.toItem(ctx) } ?: CoverTile.record(ctx) }
     }
 
     override fun getType(uri: Uri) = "image/jpeg"
@@ -53,9 +62,11 @@ class CoverProvider : ContentProvider() {
 
     companion object {
         private const val PATH = "cover"
+        private const val LETTER = "letter"
         private fun base(ctx: Context) = Uri.Builder().scheme("content").authority(ctx.packageName + ".covers").appendPath(PATH)
 
         fun uri(ctx: Context, docId: String): Uri = base(ctx).appendPath(docId).build()
+        fun letterUri(ctx: Context, letter: String): Uri = base(ctx).appendPath(LETTER).appendPath(letter).build()
 
         /** Lets the app [pkg] read covers (and nothing else). */
         fun grant(ctx: Context, pkg: String) {

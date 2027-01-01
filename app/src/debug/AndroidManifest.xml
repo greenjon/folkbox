@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Starts StrictMode before anything else; not in release builds. -->
+        <provider android:name=".DebugChecks" android:authorities="${applicationId}.debugchecks"
+            android:exported="false" android:initOrder="100" />
+    </application>
+</manifest>

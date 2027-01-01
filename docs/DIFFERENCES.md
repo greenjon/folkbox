@@ -283,10 +283,12 @@ followed yet:
   another media browser Android trusts) can browse Home, Library, Playlists and
   Files, and search. Choosing a song queues its whole list; a song found by
   searching plays alone, as in Native. Lists over 100 rows are split by letter
-  or into hundreds. It replaces a changed playlist without the *Warn When
+  (drawn as large tiles) or into hundreds. It replaces a changed playlist without the *Warn When
   Erasing Dynamic Playlist* question, which a car can't show. A play button or
   Android's media card starts a closed Folkbox at the saved position, whatever
   *Start Screen* says; that setting acts only when the app itself is opened.
+- **No album art.** For a track without art, Android (notification, lock screen, car) gets a
+  picture of a record, also with *Album Art* off. Rockbox has no such screens.
 - **Headset Multi-Press Time.** A Folkbox addition at the end of Playback
   Settings. The headset button (KEYCODE_HEADSETHOOK or MEDIA_PLAY_PAUSE)
   plays/pauses with one press, skips to the next track with two and the
@@ -1075,7 +1077,9 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   at once (Any), or through one field chosen with a chip: artist, album, title, composer,
   genre, year, folder or file path. Rockbox's database search asks for one tag at a time and
   has no every-field search. Native's Year matches the start of the year, and Any shows at most
-  50 songs, 30 albums, 5 artists and 20 folders (one field: 500). Searching settings is in
+  50 songs, 30 albums, 5 artists and 20 folders (one field: 500), those with a word that
+  starts with the query first, then by field, title before artist before the rest; a song found by
+  another field shows it. Searching settings is in
   Settings; Search ends with a link to it.
 - **Song rows.** Native's own settings Songs: Second Line and Songs: Right Side choose what a
   song row shows besides its title (Rockbox lists have no such setting; their database lines

@@ -34,6 +34,8 @@ import llm.slop.folkbox.ui.nativeui.LibraryIndex
 import llm.slop.folkbox.ui.nativeui.SearchField
 import llm.slop.folkbox.ui.nativeui.SmartStore
 import llm.slop.folkbox.ui.nativeui.TrackList
+import llm.slop.folkbox.ui.nativeui.foundBy
+import llm.slop.folkbox.ui.nativeui.foundLine
 import llm.slop.folkbox.ui.nativeui.nameKey
 import llm.slop.folkbox.ui.nativeui.searchLibrary
 import llm.slop.folkbox.ui.nativeui.toItems
@@ -47,10 +49,11 @@ import llm.slop.folkbox.ui.nativeui.toStartItems
 @UnstableApi
 class MediaTree(private val ctx: Context) {
     /** A list that can be opened. [key] is what it's sorted by. */
-    private class Node(val id: String, val title: String, val subtitle: String = "", val art: Track? = null,
+    private class Node(val id: String, val title: String, val subtitle: String = "", val art: Track? = null, val letter: String? = null,
                        @DrawableRes val icon: Int = 0, val grid: Boolean = false, val key: String = title)
 
-    private class Song(val docId: String, val title: String, val artist: String)
+    /** [line] is shown in place of the artist. */
+    private class Song(val docId: String, val title: String, val artist: String, val line: String = artist)
 
     /** A list's rows, folders first; [play] makes the queue of its [songs], in the same order. */
     private class Content(val nodes: List<Node> = emptyList(), val songs: List<Song> = emptyList(),
@@ -77,7 +80,7 @@ class MediaTree(private val ctx: Context) {
         if (at.letter != null) nodes = nodes.filter { BrowseId.letterOf(it.key) == at.letter }
         else if (at.page == null && c.byLetter && nodes.size > BrowseId.MAX_ROWS) {
             BrowseId.letters(nodes.map { it.key })?.let { l ->
-                return@withContext l.map { item(Node(BrowseId.letter(at.base, it), it, grid = nodes.first().art != null)) }
+                return@withContext l.map { item(Node(BrowseId.letter(at.base, it), it, letter = it, grid = true)) }
             }
         }
         val total = nodes.size + c.songs.size
@@ -170,14 +173,14 @@ class MediaTree(private val ctx: Context) {
                 Node(BrowseId.of(VALUES, TrackList.Composer.name), tr(R.string.native_composers)),
                 Node(BrowseId.of(VALUES, TrackList.Year.name), tr(R.string.native_years)),
             ))
-            ALBUMS -> Content(library().albums.map(::albumNode), byLetter = true)
+            ALBUMS -> Content(library().albums.map { albumNode(it) }, byLetter = true)
             ARTISTS -> Content(library().artists.map { (name, n) -> artistNode(name, n) }, byLetter = true)
             ALBUM -> library().album(arg, p.getOrElse(2) { "" })?.let { tracks(it.tracks) }
             ARTIST -> library().let { lib ->
                 val songs = lib.artistTracks(arg)
                 val albums = lib.albums.filter { it.artist == arg }
                 if (albums.size < 2 && albums.sumOf { it.tracks.size } == (if (albums.isEmpty()) 0 else songs.size)) tracks(songs)
-                else Content(listOf(Node(BrowseId.of(ARTIST_SONGS, arg), tr(R.string.native_songs), count(songs.size))) + albums.map(::albumNode))
+                else Content(listOf(Node(BrowseId.of(ARTIST_SONGS, arg), tr(R.string.native_songs), count(songs.size))) + albums.map { albumNode(it) })
             }
             ARTIST_SONGS -> tracks(library().artistTracks(arg))
             VALUES -> kind(arg)?.let { k ->
@@ -213,7 +216,8 @@ class MediaTree(private val ctx: Context) {
             }
             SEARCH -> library().let { lib ->
                 val r = searchLibrary(lib, arg, SearchField.Any)
-                Content(r.artists.map { (name, n) -> artistNode(name, n) } + r.albums.map(::albumNode), r.songs.map(::song)) { r.songs.toItems(ctx) }
+                Content(r.artists.map { (name, n) -> artistNode(name, n) } + r.albums.map { albumNode(it, foundBy(it, arg)) },
+                    r.songs.map { t -> song(t).let { Song(it.docId, it.title, it.artist, foundLine(t, arg) ?: it.artist) } }) { r.songs.toItems(ctx) }
             }
             else -> null
         }
@@ -230,7 +234,8 @@ class MediaTree(private val ctx: Context) {
     private fun tracks(t: List<Track>) = Content(songs = t.map(::song)) { t.toStartItems(ctx) }
     private fun song(t: Track) = Song(t.id, t.title.ifEmpty { t.name.substringBeforeLast('.') }, t.artist)
     private fun song(docId: String, name: String) = TagDb.track(docId)?.let(::song) ?: Song(docId, name, "")
-    private fun albumNode(a: Album) = Node(BrowseId.of(ALBUM, a.artist, a.name), a.name, a.artist, a.first, key = nameKey(a.name))
+    private fun albumNode(a: Album, also: String? = null) =
+        Node(BrowseId.of(ALBUM, a.artist, a.name), a.name, listOfNotNull(a.artist.ifEmpty { null }, also).joinToString(" · "), a.first, key = nameKey(a.name))
     private fun artistNode(name: String, songs: Int) = Node(BrowseId.of(ARTIST, name), name, count(songs), key = nameKey(name))
     private fun docNode(d: Doc) =
         if (d.isDir) Node(BrowseId.of(FOLDER, d.id), d.name, icon = R.drawable.ic_browse_files)
@@ -243,6 +248,7 @@ class MediaTree(private val ctx: Context) {
         MediaMetadata.Builder().setTitle(n.title).setDisplayTitle(n.title).setSubtitle(n.subtitle.ifEmpty { null })
             .setIsBrowsable(true).setIsPlayable(false)
             .setArtworkUri(n.art?.let { CoverProvider.uri(ctx, it.id) }
+                ?: n.letter?.let { CoverProvider.letterUri(ctx, it) }
                 ?: n.icon.takeIf { it != 0 }?.let { Uri.parse("android.resource://${ctx.packageName}/drawable/${ctx.resources.getResourceEntryName(it)}") })
             .setExtras(Bundle().apply {
                 if (n.grid) putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE, MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM)
@@ -251,7 +257,7 @@ class MediaTree(private val ctx: Context) {
 
     private fun item(base: String, index: Int, s: Song, group: String? = null): MediaItem =
         MediaItem.Builder().setMediaId(BrowseId.song(base, index, s.docId)).setMediaMetadata(
-            MediaMetadata.Builder().setTitle(s.title).setArtist(s.artist.ifEmpty { null }).setSubtitle(s.artist.ifEmpty { null })
+            MediaMetadata.Builder().setTitle(s.title).setDisplayTitle(s.title).setArtist(s.artist.ifEmpty { null }).setSubtitle(s.line.ifEmpty { null })
                 .setIsBrowsable(false).setIsPlayable(true)
                 .setArtworkUri(if (TagDb.contains(s.docId)) CoverProvider.uri(ctx, s.docId) else null)
                 .setExtras(Bundle().apply { group?.let { putString(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_GROUP_TITLE, it) } })

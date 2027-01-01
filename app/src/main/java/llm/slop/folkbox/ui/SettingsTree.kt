@@ -122,7 +122,7 @@ fun SettingsTreeScreen(nav: Nav, pickRoot: () -> Unit, startAt: String? = null) 
     val backups = rememberBackupActions()
     val loader = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.bufferedReader().readText() }.getOrNull()
+        val text = runCatching { ctx.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() } }.getOrNull()
         if (text == null) toast(tr(R.string.settings_cant_read))
         // AutoEq's ParametricEQ.txt loads as the preset it describes (ParametricEq.kt).
         else { store.loadCfg(llm.slop.folkbox.ParametricEq.toCfg(text) ?: text); toast(cat.str("LANG_SETTINGS_LOADED")) }
